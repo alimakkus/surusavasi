@@ -277,6 +277,47 @@ static class P
         var bt = new SaveData { unlocked = 30 }; SaveSystem.Migrate(bt); Alliance.Join(bt, 4242);
         int b0 = AllianceTech.Lv(bt, 0); Check(b0 <= Alliance.Describe(4242).baseLevel, "bot ittifak hazır teknolojiyle başlar");
         Check(AllianceWar.Weight[5] == 4 && AllianceWar.TotalWins == 13, "düello 1-2-2-2-2-4");
+        // ---------------- Kaynak seferleri ----------------
+        long enow = new DateTimeOffset(2026, 12, 2, 10, 0, 0, TimeSpan.Zero).ToUnixTimeMilliseconds(); WorldMap.Clock = () => enow;
+        var ex = new SaveData { unlocked = 30, allySeed = 555 }; SaveSystem.Migrate(ex); WorldMap.Ensure(ex);
+        var nodes = Expedition.NodesIn(ex, 0, 0, 199, 199); Check(nodes.Count > 300 && nodes.Count <= 400, "maden sayısı: " + nodes.Count);
+        Check(!WorldMap.ZombiesIn(ex, 0, 0, 199, 199).Exists(z => Expedition.NodeTile(z.x, z.y)), "zombi maden karesine konmaz");
+        Check(Expedition.MaxMarches(ex) == 2, "sefer sınırı 2");
+        Expedition.Node n0 = null; double best = 1e9;
+        foreach (var n in nodes) { double dd = Math.Pow(n.x - ex.mapX, 2) + Math.Pow(n.y - ex.mapY, 2); if (dd < best) { best = dd; n0 = n; } }
+        Check(Expedition.Send(ex, n0) == null && Expedition.NodeAt(ex, n0.x, n0.y) == null, "sefer gönderildi, maden kullanıldı");
+        var mm = Expedition.Marches(ex)[0];
+        Check(Expedition.StateOf(mm) == Expedition.State.Outbound && mm.travel >= Expedition.MinTravel, "yolda: " + mm.travel + " sn");
+        enow += mm.travel * 1000L + 1000; Check(Expedition.StateOf(mm) == Expedition.State.Gathering, "topluyor");
+        Check(Expedition.Send(ex, nodes[0] == n0 ? nodes[1] : nodes[0]) == null && Expedition.Send(ex, nodes[2]) != null, "aynı anda en çok 2 sefer");
+        enow = Expedition.EndOf(mm) + 1000;
+        var col = Expedition.Collect(ex, out int cc); int got = col.gold + col.iron + col.food;
+        Check(cc == 1 && got == Expedition.Amount(ex, n0.lvl), $"sefer döndü: {got}");
+        var m2 = Expedition.Marches(ex)[0]; enow = m2.start + (m2.travel + m2.gather / 2) * 1000L;
+        Check(Expedition.Recall(ex, m2) && Expedition.StateOf(Expedition.Marches(ex)[0]) == Expedition.State.Returning, "geri çağır");
+        enow += m2.travel * 1000L + 2000; col = Expedition.Collect(ex, out cc); got = col.gold + col.iron + col.food;
+        Check(cc == 1 && got > 0 && got < m2.amount, $"yarım toplama: {got}/{m2.amount}");
+        enow += 86400000L; Check(Expedition.NodesIn(ex, 0, 0, 199, 199).Count != nodes.Count || ex.nodeUsed.Count == 0, "madenler her gün yenilenir");
+        // ---------------- Zombi İstilası ----------------
+        long L(int y, int mo, int dd, int h) => new DateTimeOffset(new DateTime(y, mo, dd, h, 0, 0, DateTimeKind.Local)).ToUnixTimeMilliseconds();
+        enow = L(2026, 12, 3, 12); Check(!Invasion.Active && Invasion.NextStart == new DateTime(2026, 12, 4), "istila cuma başlar");
+        enow = L(2026, 12, 4, 12); Check(Invasion.Active && Invasion.End == new DateTime(2026, 12, 7), "istila cuma-pazar");
+        var gz = WorldMap.ZombiesIn(ex, 0, 0, 199, 199).FindAll(z => z.gold); Check(gz.Count >= 200, "altın zombiler: " + gz.Count);
+        WorldMap.KillZombie(ex, gz[0], out _); Check(Invasion.Medals(ex) == Invasion.ZombieMedals(gz[0].lvl), "altın zombi madalya verir");
+        bool gb = false; for (int i = 1; i < gz.Count && !gb; i++) { WorldMap.KillZombie(ex, gz[i], out var nb); if (nb != null && nb.gold) gb = true; }
+        Check(gb, "altın patron ortaya çıkar");
+        Invasion.Add(ex, 500); Check(Invasion.MilestoneReady(ex, 0) && Invasion.MilestoneReady(ex, 1), "kademe sandıkları");
+        int tk0 = ex.speedTokens; Check(Invasion.ClaimMilestone(ex, 1) != null && ex.speedTokens == tk0 + 1 && Invasion.ClaimMilestone(ex, 1) == null, "sandık bir kez");
+        int md = Invasion.Medals(ex); Check(Invasion.Buy(ex, 1, new Random(1)) != null && Invasion.Medals(ex) == md - 40, "mağazadan alım");
+        enow = L(2026, 12, 8, 12); Check(!Invasion.Active && Invasion.ShopOpen && Invasion.Add(ex, 10) == 0, "bitti, mağaza 2 gün açık");
+        enow = L(2026, 12, 10, 12); Check(!Invasion.ShopOpen, "mağaza kapandı");
+        enow = L(2026, 12, 11, 12); Check(!Invasion.Active, "ara hafta istila yok");
+        enow = L(2026, 12, 18, 12); Check(Invasion.Active && Invasion.Medals(ex) == 0, "iki hafta sonra yeni istila, madalyalar sıfır");
+        // Bildirimler
+        Check(NotificationPlan.TargetOf(51) == "map" && NotificationPlan.TargetOf(52) == "map:event", "harita bildirim hedefleri");
+        enow = L(2026, 12, 15, 11); Alliance.Join(ex, 4242); Expedition.Send(ex, Expedition.NodesIn(ex, 0, 0, 199, 199)[3]);
+        var npl = NotificationPlan.Make(ex, new DateTime(2026, 12, 15, 11, 0, 0));
+        Check(npl.Exists(p => p.id >= 50 && p.id <= 54), "harita bildirimi planlandı");
         WorldMap.Clock = () => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
 
         Season.Clock = () => DateTime.UtcNow; Alliance.Clock = () => DateTime.Now;

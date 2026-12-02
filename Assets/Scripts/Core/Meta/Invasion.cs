@@ -1,0 +1,108 @@
+using System;
+
+namespace SuruSavasi.Core.Meta
+{
+    /// <summary>Zombi İstilası: iki haftada bir cuma–pazar (3 gün) süren harita etkinliği. Haritaya altın zombiler çıkar; kesince
+    /// İstila madalyası düşer ve 8'de 1 ihtimalle altın patron ortaya çıkar. Toplu saldırılar da madalya verir.
+    /// Madalyalar kademe sandıklarını açar ve İstila Mağazası'nda harcanır (mağaza etkinlikten sonra 2 gün daha açık).</summary>
+    public static class Invasion
+    {
+        public const int GoldPerZone = 3, GoldBossOneIn = 8, ShopExtraDays = 2;
+        public static readonly int[] Milestones = { 150, 400, 800, 1500 };
+        static readonly DateTime Anchor = new DateTime(2026, 11, 30); // pazartesi: bu haftanın cuması ilk istila
+
+        static DateTime Now => DateTimeOffset.FromUnixTimeMilliseconds(WorldMap.Clock()).LocalDateTime;
+        static DateTime WeekStart(DateTime t) => t.Date.AddDays(-(((int)t.DayOfWeek + 6) % 7));
+        static int WeekIndex(DateTime t) => (int)Math.Floor((WeekStart(t) - Anchor).TotalDays / 7);
+
+        /// <summary>İçinde bulunulan ya da en son başlayan istilanın başlangıcı (cuma 00:00).</summary>
+        static DateTime LastStart(DateTime t)
+        {
+            int wi = WeekIndex(t); if (wi % 2 != 0) wi--;
+            var s = Anchor.AddDays(wi * 7 + 4);
+            if (s > t) s = s.AddDays(-14);
+            return s;
+        }
+        public static DateTime Start => LastStart(Now);
+        public static DateTime End => Start.AddDays(3);
+        public static DateTime ShopEnd => End.AddDays(ShopExtraDays);
+        public static bool Active => Now >= Start && Now < End;
+        public static bool ShopOpen => Now >= Start && Now < ShopEnd;
+        public static DateTime NextStart => Active ? Start : Start.AddDays(14);
+        public static TimeSpan LeftActive => Active ? End - Now : TimeSpan.Zero;
+        public static int Id => WeekIndex(Start);
+
+        public static bool Open(SaveData d) => WorldMap.Open(d);
+
+        static void Check(SaveData d)
+        {
+            if (d.evBuys == null || d.evBuys.Length < Shop.Length) d.evBuys = new int[Shop.Length];
+            int id = Id;
+            if (d.evId == id) return;
+            d.evId = id; d.evMedals = 0; d.evTotal = 0; d.evClaim = 0; d.evBuys = new int[Shop.Length];
+        }
+        public static int Medals(SaveData d) { Check(d); return d.evMedals; }
+        public static int Total(SaveData d) { Check(d); return d.evTotal; }
+
+        /// <summary>Madalya ekler (yalnızca etkinlik sürerken).</summary>
+        public static int Add(SaveData d, int n)
+        {
+            if (!Active || n <= 0) return 0;
+            Check(d); d.evMedals += n; d.evTotal += n;
+            return n;
+        }
+        public static int ZombieMedals(int lvl) => 10 + lvl;
+        public const int RallyMedals = 30, GoldBossMedals = 60, JoinMedals = 15;
+
+        // ---------------- Kademe sandıkları ----------------
+        public static bool MilestoneReady(SaveData d, int i) { Check(d); return ShopOpen && (d.evClaim & (1 << i)) == 0 && d.evTotal >= Milestones[i]; }
+        public static bool MilestoneClaimed(SaveData d, int i) { Check(d); return (d.evClaim & (1 << i)) != 0; }
+        public static LevelReward MilestoneReward(SaveData d, int i)
+        {
+            float m = 1 + Math.Min(100, d.unlocked) / 20f;
+            int g = (int)(new[] { 800, 1200, 1800, 3000 }[i] * m);
+            return new LevelReward { gold = g, iron = g / 3, food = g / 2, gems = new[] { 0, 10, 0, 20 }[i] };
+        }
+        /// <summary>Sandığı açar; ek eşyaları (hızlandırıcı, parça, ışınlanma) burada verir. Ek metni döndürür.</summary>
+        public static string ClaimMilestone(SaveData d, int i)
+        {
+            if (!MilestoneReady(d, i)) return null;
+            d.evClaim |= 1 << i;
+            switch (i)
+            {
+                case 1: d.speedTokens++; return "+1 hızlandırıcı";
+                case 2: { int h = HeroShards.Give(d, 5); return h >= 0 ? $"+5 {Progress.Heroes[h].name} parçası" : ""; }
+                case 3: d.tpAlly++; return "+1 ittifak ışınlanması";
+            }
+            return "";
+        }
+        public static bool AnyMilestone(SaveData d) { for (int i = 0; i < Milestones.Length; i++) if (MilestoneReady(d, i)) return true; return false; }
+
+        // ---------------- İstila Mağazası ----------------
+        public class Item { public string id, name; public int price, limit; }
+        public static readonly Item[] Shop =
+        {
+            new Item { id = "shards", name = "5 kahraman parçası", price = 60, limit = 4 },
+            new Item { id = "token", name = "Hızlandırıcı", price = 40, limit = 5 },
+            new Item { id = "tp", name = "İttifak ışınlanması", price = 120, limit = 1 },
+            new Item { id = "energy", name = "+50 enerji", price = 30, limit = 3 },
+            new Item { id = "gear", name = "Nadir ekipman", price = 200, limit = 1 },
+        };
+        public static int Bought(SaveData d, int i) { Check(d); return d.evBuys[i]; }
+        public static bool CanBuy(SaveData d, int i) { Check(d); return ShopOpen && d.evMedals >= Shop[i].price && d.evBuys[i] < Shop[i].limit; }
+        public static string Buy(SaveData d, int i, Random rnd)
+        {
+            if (!CanBuy(d, i)) return null;
+            d.evMedals -= Shop[i].price; d.evBuys[i]++;
+            switch (Shop[i].id)
+            {
+                case "shards": { int h = HeroShards.Give(d, 5); if (h >= 0) return $"+5 {Progress.Heroes[h].name} parçası"; d.speedTokens++; return "Tüm kahramanlar açık: +1 hızlandırıcı"; }
+                case "token": d.speedTokens++; return "+1 hızlandırıcı";
+                case "tp": d.tpAlly++; return "+1 ittifak ışınlanması";
+                case "energy": WorldMap.AddEnergy(d, 50); return "+50 enerji";
+                case "gear": { var it = new GearItem { id = ++d.gearSeq, slot = rnd.Next(3), rarity = 1 }; Gear.AddToBag(d, it); return $"{Gear.Name(it)} (Nadir)"; }
+            }
+            return "";
+        }
+    }
+}

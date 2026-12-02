@@ -97,6 +97,17 @@ namespace SuruSavasi.Game
                 }
             }
             WorldMapScreen.Open(f, d.mapX + 3, d.mapY + 2); yield return Shot("23_harita_bos_kare");
+            var nn = Expedition.NodesIn(d, d.mapX - 6, d.mapY - 7, d.mapX + 6, d.mapY + 7);
+            if (nn.Count > 0)
+            {
+                WorldMapScreen.Open(f, nn[0].x, nn[0].y); yield return Shot("24_harita_maden");
+                Expedition.Send(d, nn[0]); WorldMapScreen.Open(f, nn[0].x, nn[0].y); yield return Shot("25_harita_sefer");
+            }
+            WorldMapScreen.Open(f); WorldMapScreen.ShowFinder(); yield return Shot("27_patron_bulucu");
+            long evAt = new DateTimeOffset(Invasion.NextStart.AddHours(12)).ToUnixTimeMilliseconds(); WorldMap.Clock = () => evAt;
+            WorldMapScreen.Invalidate(); WorldMapScreen.Open(f); yield return Shot("28_istila_harita");
+            Invasion.Add(d, 450); WorldMapScreen.Open(f); WorldMapScreen.ShowEvent(); yield return Shot("29_istila_penceresi");
+            WorldMap.Clock = () => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
             f.Show(GameScreen.Base); yield return Shot("16_us_ittifak");
             // Bildirime dokunarak açılış: doğru ekrana gitmeli
             long ts = DateTimeOffset.UtcNow.AddHours(-3).ToUnixTimeSeconds();

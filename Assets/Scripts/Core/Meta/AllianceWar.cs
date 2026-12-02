@@ -21,7 +21,7 @@ namespace SuruSavasi.Core.Meta
         public static readonly Theme[] Themes =
         {
             new Theme { name = "İnşaat Günü", icon = "▲", hint = "Bina yükselt, üretim topla, ittifaka yardım et",
-                pts = new Dictionary<string, int> { { "upgrade", 1500 }, { "gather", 80 }, { "ally_help", 60 } } },
+                pts = new Dictionary<string, int> { { "upgrade", 1500 }, { "gather", 80 }, { "ally_help", 60 }, { "map_gather", 400 } } },
             new Theme { name = "Savaş Günü", icon = "★", hint = "Bölüm geç, 3 yıldız al, patron devir",
                 pts = new Dictionary<string, int> { { "clear", 400 }, { "stars3", 200 }, { "boss", 600 }, { "gates", 20 }, { "map_zombie", 300 }, { "map_rally", 900 } } },
             new Theme { name = "Eğitim Günü", icon = "♦", hint = "Asker eğit, yetenek aç, bağış yap",

@@ -93,9 +93,35 @@ namespace SuruSavasi.Game
             int maxA = WorldMap.MaxAttack(d);
             foreach (var z in WorldMap.ZombiesIn(d, ax0, ay0, ax1, ay1))
             {
-                var r = T(z.x, z.y); var c = z.lvl <= maxA ? new Color(.45f, .62f, .38f) : new Color(.55f, .35f, .35f);
+                var r = T(z.x, z.y); var c = z.gold ? new Color(.95f, .75f, .2f) : z.lvl <= maxA ? new Color(.45f, .62f, .38f) : new Color(.55f, .35f, .35f);
+                if (z.gold) Fill(new Rect(r.x + ts * .08f, r.y + ts * .08f, ts * .84f, ts * .84f), new Color(1, .85f, .3f, .35f + .2f * Mathf.Sin(Time.time * 4)), ts * .42f);
                 Fill(new Rect(r.x + ts * .15f, r.y + ts * .15f, ts * .7f, ts * .7f), c, ts * .35f);
                 GUI.Label(r, $"<b>{z.lvl}</b>", new GUIStyle(Tiny) { fontSize = Mathf.Max(9, (int)(ts * .36f)) });
+            }
+            // Madenler
+            foreach (var n in Expedition.NodesIn(d, ax0, ay0, ax1, ay1))
+            {
+                var r = T(n.x, n.y); var c = ModeUi.C(Expedition.KindColors[n.kind]);
+                Fill(new Rect(r.x + ts * .12f, r.y + ts * .12f, ts * .76f, ts * .76f), new Color(.08f, .09f, .12f, .8f), 6);
+                GUI.Label(new Rect(r.x, r.y - ts * .08f, r.width, r.height), $"<color={Expedition.KindColors[n.kind]}>{Expedition.KindIcons[n.kind]}</color>", new GUIStyle(Center) { fontSize = (int)(ts * .45f) });
+                GUI.Label(new Rect(r.x, r.yMax - 13, r.width, 12), $"<b>{n.lvl}</b>", new GUIStyle(Tiny) { fontSize = 9 });
+            }
+            // Seferler: yol çizgisi + yürüyen birlik
+            foreach (var m in Expedition.Marches(d))
+            {
+                var st = Expedition.StateOf(m); if (st == Expedition.State.Back) continue;
+                var c = ModeUi.C(Expedition.KindColors[m.kind]);
+                float len = Mathf.Sqrt((m.x - d.mapX) * (m.x - d.mapX) + (m.y - d.mapY) * (m.y - d.mapY));
+                for (float k = 0; k <= len; k += .5f)
+                {
+                    float fx = d.mapX + (m.x - d.mapX) * k / Mathf.Max(.01f, len), fy = d.mapY + (m.y - d.mapY) * k / Mathf.Max(.01f, len);
+                    var pr = T(0, 0); float px = pr.center.x + fx * ts, py = pr.center.y + fy * ts;
+                    Fill(new Rect(px - 1.5f, py - 1.5f, 3, 3), new Color(c.r, c.g, c.b, .55f), 1.5f);
+                }
+                var (mx, my) = Expedition.Pos(d, m); var o = T(0, 0);
+                float ux = o.center.x + mx * ts, uy = o.center.y + my * ts;
+                Fill(new Rect(ux - 7, uy - 7, 14, 14), Color.white, 7); Fill(new Rect(ux - 5, uy - 5, 10, 10), c, 5);
+                if (st == Expedition.State.Gathering) GUI.Label(new Rect(ux - 30, uy - 22, 60, 14), "<b>topluyor</b>", new GUIStyle(Tiny) { fontSize = 9 });
             }
             // Patronlar (senin bulduğun + ittifak saldırıları)
             int frame = (int)(Time.time * 2.5f);
@@ -133,10 +159,27 @@ namespace SuruSavasi.Game
             if (GUI.Button(new Rect(bx, by + 92, 46, 40), "◎", UiSkin.Button)) { camX = d.mapX; camY = d.mapY; selX = d.mapX; selY = d.mapY; }
             if (GUI.Button(new Rect(bx, by + 138, 46, 40), "★", UiSkin.Button)) { popup = 1; sx = cxI.ToString(); sy = cyI.ToString(); markName = ""; }
             if (Alliance.Joined(d) && GUI.Button(new Rect(bx, by + 184, 46, 40), "♛", UiSkin.Button)) { var c = WorldMap.Center(d); camX = c.x; camY = c.y; }
+            if (GUI.Button(new Rect(bx, by + 230, 46, 40), "Bul", new GUIStyle(UiSkin.Button) { fontSize = 12 })) popup = 5;
+            var evr = new Rect(bx, by + 276, 46, 40);
+            if (GUI.Button(evr, "İstila", new GUIStyle(Invasion.Active ? UiSkin.ButtonGold : UiSkin.Button) { fontSize = 10 })) popup = 4;
+            if (Invasion.AnyMilestone(d) || Invasion.Active && Invasion.Total(d) == 0) { float pu = 1 + .15f * Mathf.Sin(Time.time * 6); Fill(new Rect(evr.xMax - 8 - 5 * pu, evr.y - 4 - 5 * pu, 12 * pu, 12 * pu), new Color(.88f, .27f, .23f), 6 * pu); }
 
             // --- Toplu saldırı / katılım sonucu şeridi ---
             float stripY = VY + 6;
             if (WorldMap.Rallying(d)) { RallyStrip(flow, new Rect(8, stripY, VW - 74, 58), d); stripY += 64; }
+            int backN = Expedition.BackCount(d);
+            if (backN > 0)
+            {
+                var r = new Rect(8, stripY, VW - 74, 46);
+                GUI.Box(r, "", UiSkin.CardGold);
+                GUI.Label(new Rect(r.x + 10, r.y, r.width - 100, r.height), $"<b>{backN} sefer döndü</b> <size=11>kaynaklar kapıda</size>", Sm);
+                if (GUI.Button(new Rect(r.xMax - 84, r.y + 6, 76, r.height - 12), "TOPLA", new GUIStyle(UiSkin.ButtonGold) { fontSize = 13 }))
+                {
+                    var rw = Expedition.Collect(d, out int cnt); ModeUi.Grant(rw, "map_gather"); Daily.Add(d, "map_gather", cnt); Daily.Add(d, "gather", cnt);
+                    GameServices.Save.Save(); SoundFx.Play("coin"); flow.ShowToast(ModeUi.RewardLine(rw).Replace("<color=#9fe8ff>", "").Replace("</color>", ""));
+                }
+                stripY += 52;
+            }
             var jr = WorldMap.JoinResults(d);
             if (jr.Count > 0)
             {
@@ -271,13 +314,43 @@ namespace SuruSavasi.Game
                 GUI.enabled = true;
                 return;
             }
+            // Sefer (bu madende askerin var)
+            var mh = Expedition.At(d, sxI, syI);
+            if (mh != null)
+            {
+                var st = Expedition.StateOf(mh); int sl = Expedition.SecondsLeft(mh);
+                string sn = st == Expedition.State.Outbound ? "yolda" : st == Expedition.State.Gathering ? "topluyor" : "dönüyor";
+                GUI.Label(new Rect(x, y, w, 26), $"<b><color={Expedition.KindColors[mh.kind]}>{Expedition.KindNames[mh.kind]} madeni</color> Sv. {mh.lvl}</b>  <size=12>X:{sxI} Y:{syI}</size>", Lb);
+                GUI.Label(new Rect(x, y + 28, w, 50), $"<size=12>Seferin {sn} · eve dönüşe {sl / 3600}sa {sl / 60 % 60}dk {sl % 60}sn\nGetireceği: {mh.amount:N0} {Expedition.KindNames[mh.kind].ToLowerInvariant()}</size>", Sm);
+                GUI.enabled = st == Expedition.State.Outbound || st == Expedition.State.Gathering;
+                if (GUI.Button(new Rect(x, by, w, bh), "Geri çağır  <size=12>(o ana kadar toplananla döner)</size>", new GUIStyle(UiSkin.ButtonGray) { richText = true }))
+                { Expedition.Recall(d, mh); GameServices.Save.Save(); SoundFx.Play("click"); }
+                GUI.enabled = true;
+                return;
+            }
+            // Maden
+            var node = Expedition.NodeAt(d, sxI, syI);
+            if (node != null)
+            {
+                int tr = Expedition.TravelSec(d, node.x, node.y), gs = Expedition.GatherSec(d, node), am = Expedition.Amount(d, node.lvl);
+                bool terr = WorldMap.InMyTerritory(d, node.x, node.y);
+                GUI.Label(new Rect(x, y, w, 26), $"<b><color={Expedition.KindColors[node.kind]}>{Expedition.KindNames[node.kind]} madeni</color> Sv. {node.lvl}</b>  <size=12>X:{sxI} Y:{syI}</size>", Lb);
+                GUI.Label(new Rect(x, y + 28, w, 60), $"<size=12>Kapasite <b>{am:N0}</b> · yol {tr / 60}dk {tr % 60}sn · toplama {gs / 60}dk{(terr ? " <color=#8be39d>(ittifak toprağı: %20 hızlı)</color>" : "")}\nSeferler: {Expedition.Active(d)}/{Expedition.MaxMarches(d)} · maden gün sonunda yenilenir</size>", Sm);
+                if (GUI.Button(new Rect(x, by, w, bh), "SEFER GÖNDER", UiSkin.ButtonGreen))
+                {
+                    string err = Expedition.Send(d, node);
+                    if (err == null) { GameServices.Save.Save(); Invalidate(); SoundFx.Play("board"); flow.ShowToast($"Sefer yola çıktı: {(2 * tr + gs) / 60} dk sonra döner"); }
+                    else flow.ShowToast(err);
+                }
+                return;
+            }
             // Zombi
             var z = WorldMap.ZombieAt(d, sxI, syI);
             if (z != null)
             {
                 int maxA = WorldMap.MaxAttack(d); var rw = WorldMap.ZombieReward(z.lvl);
                 GUI.Label(new Rect(x, y, w, 26), $"<b>{z.name}</b> Sv. {z.lvl}  <size=12>X:{sxI} Y:{syI}</size>", Lb);
-                GUI.Label(new Rect(x, y + 28, w, 50), $"<size=12>Ödül: {ModeUi.RewardLine(rw)}\nKesince %{WorldMap.BossChance} ihtimalle yakında patron ortaya çıkar.</size>", Sm);
+                GUI.Label(new Rect(x, y + 28, w, 50), z.gold ? $"<size=12>Ödül: {ModeUi.RewardLine(rw)} <color=#ffd23f>+{Invasion.ZombieMedals(z.lvl)} madalya</color>\n{Invasion.GoldBossOneIn}'de 1 ihtimalle altın patron çıkar.</size>" : $"<size=12>Ödül: {ModeUi.RewardLine(rw)}\nKesince %{WorldMap.BossChance} ihtimalle yakında patron ortaya çıkar.</size>", Sm);
                 if (z.lvl > maxA) { GUI.Label(new Rect(x, by, w, bh), $"<color=#ffb02e>Çok güçlü. Şu an en çok Sv. {maxA} zombiye saldırabilirsin (bölüm geçtikçe artar).</color>", Sm); return; }
                 if (GUI.Button(new Rect(x, by, w, bh), $"SALDIR  <size=13>({WorldMap.CostZombie} ♥)</size>", new GUIStyle(UiSkin.ButtonRed) { richText = true }))
                 {
@@ -352,7 +425,8 @@ namespace SuruSavasi.Game
         // ---------------- Açılır pencereler ----------------
         static void Popups(GameFlow flow, float VW, SaveData d)
         {
-            float pw = Mathf.Min(400, VW - 24), px = VW / 2 - pw / 2, ph = popup == 1 ? 520 : popup == 2 ? 300 : 230, py = 400 - ph / 2;
+            float pw = Mathf.Min(420, VW - 16), px = VW / 2 - pw / 2, ph = popup == 1 ? 520 : popup == 2 ? 300 : popup == 4 ? 660 : popup == 5 ? 560 : 230, py = 400 - ph / 2;
+            Fill(new Rect(0, 0, VW, 800), new Color(0, 0, 0, .55f));
             var box = new Rect(px, py, pw, ph);
             GUI.Box(box, "", UiSkin.CardGold);
             float x = px + 16, w = pw - 32, y = py + 14;
@@ -407,9 +481,72 @@ namespace SuruSavasi.Game
                     popup = 0;
                 }
             }
+            else if (popup == 4) EventPopup(flow, d, x, y, w, py + ph);
+            else if (popup == 5) FinderPopup(d, x, y, w, py + ph);
             if (GUI.Button(new Rect(px + pw - 46, py + 8, 38, 34), "✕", new GUIStyle(UiSkin.ButtonGray) { fontSize = 14 })) popup = 0;
             // pencere dışına dokunma kapatır, alttaki haritaya geçmez
             if (GUI.Button(new Rect(0, 0, VW, 800), "", GUIStyle.none)) popup = 0;
+        }
+
+        public static void ShowEvent() => popup = 4;
+        public static void ShowFinder() => popup = 5;
+        static readonly System.Random rnd = new System.Random();
+
+        static void EventPopup(GameFlow flow, SaveData d, float x, float y, float w, float yMax)
+        {
+            GUI.Label(new Rect(x, y, w - 50, 26), "<b>Zombi İstilası</b>", Lb); y += 28;
+            string when = Invasion.Active ? $"<color=#8be39d>Sürüyor</color> · bitişe {(int)Invasion.LeftActive.TotalDays}g {Invasion.LeftActive.Hours}sa" : Invasion.ShopOpen ? $"Bitti · mağaza {Invasion.ShopEnd:dd.MM} tarihine kadar açık" : $"Sonraki: {Invasion.NextStart:dd.MM ddd} (cuma–pazar)";
+            GUI.Label(new Rect(x, y, w, 22), $"<size=12>{when}</size>", Sm); y += 22;
+            GUI.Label(new Rect(x, y, w, 40), "<size=11>Altın zombi kes, altın patronu devir, toplu saldırılara katıl: madalya topla.</size>", Sm); y += 40;
+            GUI.Label(new Rect(x, y, w, 24), $"<b>Madalyan: <color=#ffd23f>{Invasion.Medals(d)}</color></b>  <size=11>bu istilada toplam {Invasion.Total(d)}</size>", Lb); y += 30;
+            float cw = (w - 18) / 4;
+            for (int i = 0; i < Invasion.Milestones.Length; i++)
+            {
+                var r = new Rect(x + i * (cw + 6), y, cw, 86);
+                bool ready = Invasion.MilestoneReady(d, i), got = Invasion.MilestoneClaimed(d, i);
+                GUI.Box(r, "", ready ? UiSkin.CardGold : UiSkin.Card);
+                var rw = Invasion.MilestoneReward(d, i);
+                string extra = i == 1 ? "+hız" : i == 2 ? "+parça" : i == 3 ? "+ışınl." : "";
+                GUI.Label(new Rect(r.x, r.y + 2, r.width, 20), $"<b>{Invasion.Milestones[i]}</b>", ModeUi.Center);
+                GUI.Label(new Rect(r.x + 2, r.y + 22, r.width - 4, 34), $"<size=10>{UiSkin.Short(rw.gold)} altın\n{extra}{(rw.gems > 0 ? $" <color=#9fe8ff>{rw.gems}♦</color>" : "")}</size>", ModeUi.Small);
+                if (got) GUI.Label(new Rect(r.x, r.yMax - 24, r.width, 20), "<size=11><color=#8be39d>Alındı</color></size>", ModeUi.Small);
+                else if (ready && GUI.Button(new Rect(r.x + 4, r.yMax - 28, r.width - 8, 24), "AL", new GUIStyle(UiSkin.ButtonGold) { fontSize = 12 }))
+                { string ex = Invasion.ClaimMilestone(d, i); ModeUi.Grant(rw, "event"); GameServices.Save.Save(); SoundFx.Play("chest"); flow.ShowToast(ModeUi.RewardLine(rw).Replace("<color=#9fe8ff>", "").Replace("</color>", "") + (string.IsNullOrEmpty(ex) ? "" : "  " + ex)); }
+            }
+            y += 94;
+            GUI.Label(new Rect(x, y, w, 24), $"<b>İstila Mağazası</b> <size=11>{(Invasion.ShopOpen ? "madalyayla" : "istila sırasında açılır")}</size>", Lb); y += 28;
+            for (int i = 0; i < Invasion.Shop.Length && y < yMax - 50; i++)
+            {
+                var it = Invasion.Shop[i]; var r = new Rect(x, y, w, 50);
+                GUI.Box(r, "", UiSkin.Card);
+                GUI.Label(new Rect(r.x + 10, r.y, r.width - 140, r.height), $"<b>{it.name}</b> <size=11>{Invasion.Bought(d, i)}/{it.limit}</size>", Sm);
+                GUI.enabled = Invasion.CanBuy(d, i);
+                if (GUI.Button(new Rect(r.xMax - 124, r.y + 6, 116, r.height - 12), Invasion.Bought(d, i) >= it.limit ? "Tükendi" : $"{it.price} madalya", new GUIStyle(UiSkin.ButtonGold) { fontSize = 13 }))
+                { var s = Invasion.Buy(d, i, rnd); if (s != null) { GameServices.Save.Save(); SoundFx.Play("chest"); flow.ShowToast(s); } }
+                GUI.enabled = true;
+                y += 56;
+            }
+        }
+
+        static void FinderPopup(SaveData d, float x, float y, float w, float yMax)
+        {
+            GUI.Label(new Rect(x, y, w - 50, 26), "<b>Patron bulucu</b>", Lb); y += 30;
+            var list = new List<(WorldMap.Ent e, float dist)>();
+            foreach (var b in WorldMap.Bosses(d)) list.Add((b, Mathf.Sqrt((b.x - d.mapX) * (b.x - d.mapX) + (b.y - d.mapY) * (b.y - d.mapY))));
+            foreach (var b in WorldMap.AllyRallies(d)) if (WorldMap.Clock() < b.until) list.Add((b, Mathf.Sqrt((b.x - d.mapX) * (b.x - d.mapX) + (b.y - d.mapY) * (b.y - d.mapY))));
+            list.Sort((a, b) => a.dist.CompareTo(b.dist));
+            if (list.Count == 0) { GUI.Label(new Rect(x, y, w, 80), "Şu an haritada patron yok. Zombi kestikçe patron ortaya çıkar; ittifak üyelerin de toplu saldırı başlatır.", Sm); return; }
+            foreach (var (e, dist) in list)
+            {
+                if (y > yMax - 60) break;
+                var r = new Rect(x, y, w, 54);
+                GUI.Box(r, "", e.gold ? UiSkin.CardGold : UiSkin.Card);
+                string who = e.kind == WorldMap.Kind.AllyBoss ? $"{e.tag} saldırıyor · katıl" : e.mine ? $"senin buldun · can %{e.hp / 10}" : $"can %{e.hp / 10}";
+                GUI.Label(new Rect(r.x + 10, r.y + 2, r.width - 100, r.height - 4), $"<b>{e.name}</b> Sv. {e.lvl}  <size=11>X:{e.x} Y:{e.y} · {dist:0} kare\n{who}</size>", Sm);
+                if (GUI.Button(new Rect(r.xMax - 84, r.y + 8, 76, r.height - 16), "Git", new GUIStyle(UiSkin.ButtonGold) { fontSize = 14 }))
+                { camX = e.x; camY = e.y; selX = e.x; selY = e.y; popup = 0; }
+                y += 60;
+            }
         }
 
         /// <summary>Üs ekranı düğmesinde kırmızı nokta için.</summary>

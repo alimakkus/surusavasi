@@ -55,7 +55,7 @@ namespace SuruSavasi.Core.Meta
 
         // ---------------- Varlıklar ----------------
         public enum Kind { Me, Member, Rival, Zombie, Boss, AllyBoss }
-        public class Ent { public Kind kind; public int x, y, lvl, hp; public string key, name, tag, color; public long until; public bool mine; }
+        public class Ent { public Kind kind; public int x, y, lvl, hp; public string key, name, tag, color; public long until; public bool mine, gold; }
 
         /// <summary>İlk açılışta üssü kolay bir bölgeye (seviye 1–4) yerleştirir.</summary>
         public static void Ensure(SaveData d)
@@ -187,8 +187,8 @@ namespace SuruSavasi.Core.Meta
         static string ZKey(long w, int x, int y) => $"z{w}_{x}_{y}";
         static void Clean(SaveData d)
         {
-            string pre = "z" + Window + "_";
-            d.mapKilled.RemoveAll(k => !k.StartsWith(pre));
+            string pre = "z" + Window + "_", gpre = "g" + Window + "_";
+            d.mapKilled.RemoveAll(k => !k.StartsWith(pre) && !k.StartsWith(gpre));
             long now = Now;
             d.mapBosses.RemoveAll(s => { var p = s.Split('|'); return p.Length < 7 || long.Parse(p[5]) < now || int.Parse(p[4]) <= 0; });
             d.mapJoined.RemoveAll(s => { var p = s.Split('|'); return p.Length < 4 || (p[3] == "1" && long.Parse(p[1]) < now - WindowMs); });
@@ -206,10 +206,21 @@ namespace SuruSavasi.Core.Meta
                         int x = zx * Zone + H((int)w, zx, zy, i) % Zone, y = zy * Zone + H((int)w, zx, zy, i + 50) % Zone;
                         if (x < x0 || x > x1 || y < y0 || y > y1 || !InBounds(x, y)) continue;
                         string k = ZKey(w, x, y);
-                        if (d.mapKilled.Contains(k)) continue;
+                        if (d.mapKilled.Contains(k) || Expedition.NodeTile(x, y)) continue;
                         int lvl = Math.Max(1, Math.Min(30, ZoneLevel(x, y) + H((int)w, x, y, 3) % 3 - 1));
                         list.Add(new Ent { kind = Kind.Zombie, x = x, y = y, lvl = lvl, key = k, name = ZombieName(lvl) });
                     }
+            if (Invasion.Active)   // Zombi İstilası: her bölgede 3 altın zombi
+                for (int zx = Math.Max(0, x0 / Zone); zx <= Math.Min(Zones - 1, x1 / Zone); zx++)
+                    for (int zy = Math.Max(0, y0 / Zone); zy <= Math.Min(Zones - 1, y1 / Zone); zy++)
+                        for (int i = 0; i < Invasion.GoldPerZone; i++)
+                        {
+                            int x = zx * Zone + H((int)w, zx, zy, i + 100) % Zone, y = zy * Zone + H((int)w, zx, zy, i + 150) % Zone;
+                            if (x < x0 || x > x1 || y < y0 || y > y1 || !InBounds(x, y)) continue;
+                            string k = $"g{w}_{x}_{y}";
+                            if (d.mapKilled.Contains(k) || Expedition.NodeTile(x, y) || list.Exists(z => z.x == x && z.y == y)) continue;
+                            list.Add(new Ent { kind = Kind.Zombie, x = x, y = y, lvl = ZoneLevel(x, y), key = k, name = "Altın Zombi", gold = true });
+                        }
             return list;
         }
         static readonly string[] ZNames = { "Aylak Sürü", "Çürük Sürü", "Kemirgen Sürü", "Zırhlı Sürü", "Uluyan Sürü", "Kızıl Sürü" };
@@ -228,7 +239,9 @@ namespace SuruSavasi.Core.Meta
             boss = null;
             if (!d.mapKilled.Contains(z.key)) d.mapKilled.Add(z.key);
             d.mapKills++;
-            if (H((int)Window, z.x, z.y, 7) % 100 < BossChance || d.mapKills == 3) // 3. av her zaman patron gösterir (tanıtım)
+            if (z.gold) Invasion.Add(d, Invasion.ZombieMedals(z.lvl));
+            bool spawn = z.gold ? H((int)Window, z.x, z.y, 8) % Invasion.GoldBossOneIn == 0 : H((int)Window, z.x, z.y, 7) % 100 < BossChance;
+            if (spawn || d.mapKills == 3) // 3. av her zaman patron gösterir (tanıtım)
             {
                 for (int k = 0; k < 20 && boss == null; k++)
                 {
@@ -236,7 +249,7 @@ namespace SuruSavasi.Core.Meta
                     if (!IsFree(d, bx, by, false) || BossAt(d, bx, by) != null) continue;
                     int lvl = Math.Min(30, z.lvl + 2);
                     string key = $"b{Window}_{bx}_{by}";
-                    d.mapBosses.Add($"{key}|{bx}|{by}|{lvl}|1000|{Now + BossHours * 3600 * 1000L}|1");
+                    d.mapBosses.Add($"{key}|{bx}|{by}|{lvl}|1000|{Now + BossHours * 3600 * 1000L}|1|{(z.gold && spawn ? 1 : 0)}");
                     boss = BossAt(d, bx, by);
                 }
             }
@@ -250,7 +263,7 @@ namespace SuruSavasi.Core.Meta
         {
             var p = s.Split('|'); if (p.Length < 7) return null;
             int lvl = int.Parse(p[3]);
-            return new Ent { kind = Kind.Boss, key = p[0], x = int.Parse(p[1]), y = int.Parse(p[2]), lvl = lvl, hp = int.Parse(p[4]), until = long.Parse(p[5]), mine = p[6] == "1", name = BossName(lvl) };
+            return new Ent { kind = Kind.Boss, key = p[0], x = int.Parse(p[1]), y = int.Parse(p[2]), lvl = lvl, hp = int.Parse(p[4]), until = long.Parse(p[5]), mine = p[6] == "1", gold = p.Length > 7 && p[7] == "1", name = (p.Length > 7 && p[7] == "1" ? "Altın " : "") + BossName(lvl) };
         }
         public static List<Ent> Bosses(SaveData d) { Clean(d); var l = new List<Ent>(); foreach (var s in d.mapBosses) { var b = ParseBoss(s); if (b != null) l.Add(b); } return l; }
         public static Ent BossAt(SaveData d, int x, int y) { foreach (var s in d.mapBosses) { var b = ParseBoss(s); if (b != null && b.x == x && b.y == y && b.hp > 0) return b; } return null; }
@@ -312,11 +325,13 @@ namespace SuruSavasi.Core.Meta
             int hp = b.hp - (int)Math.Round(Math.Max(0, Math.Min(1, frac)) * 1000);
             SetBossHp(d, b.key, hp);
             float m = 1 + b.lvl * .5f;
+            Invasion.Add(d, Invasion.RallyMedals);
             int g = (int)(150 * m * Math.Max(.2f, frac));
             var r = new LevelReward { gold = g, iron = g / 3, food = g / 2 };
             if (hp <= 0)
             {
                 killed = true; d.mapBossKills++;
+                if (b.gold) Invasion.Add(d, Invasion.GoldBossMedals);
                 r.gold += (int)(600 * m); r.iron += (int)(200 * m); r.food += (int)(300 * m); r.gems += 5 + (b.mine ? 5 : 0);
                 d.allyCoins += 10 + joiners * 2;
                 Alliance.Say(d, "Sistem", $"{b.name} devrildi! {joiners} üye ödül aldı.");
@@ -353,6 +368,7 @@ namespace SuruSavasi.Core.Meta
             if (!CanJoin(d, r) || !UseEnergy(d, CostJoin)) return false;
             bool win = H(Hs(r.key), d.allyId, 5) % 100 < 65 + 5 * AllianceTech.Lv(d, AllianceTech.Rally) + (HomeInTerritory(d) ? 10 : 0);
             d.mapJoined.Add($"{r.key}|{r.until}|{(win ? 1 : 0)}|0|{r.lvl}");
+            Invasion.Add(d, Invasion.JoinMedals);
             Alliance.Say(d, "Sen", $"{r.tag} liderliğindeki toplu saldırıya katıldı.", true);
             return true;
         }
@@ -468,7 +484,7 @@ namespace SuruSavasi.Core.Meta
         public static bool AnyTodo(SaveData d)
         {
             if (!Open(d)) return false;
-            if (RallyReady(d) || JoinResults(d).Count > 0) return true;
+            if (RallyReady(d) || JoinResults(d).Count > 0 || Expedition.BackCount(d) > 0 || Invasion.AnyMilestone(d)) return true;
             foreach (var r in AllyRallies(d)) if (CanJoin(d, r) && Now >= r.until - 20 * 60 * 1000L) return true;
             return false;
         }

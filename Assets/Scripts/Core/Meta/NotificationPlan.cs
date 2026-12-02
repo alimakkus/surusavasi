@@ -27,6 +27,8 @@ namespace SuruSavasi.Core.Meta
                 case 31: case 32: case 34: return "alliance:2";
                 case 33: return "alliance:1";
                 case 40: return "daily";
+                case 50: case 51: case 54: return "map";
+                case 52: case 53: return "map:event";
                 default: return "base";
             }
         }
@@ -124,6 +126,21 @@ namespace SuruSavasi.Core.Meta
                 if (Alliance.TotalPct(d) < 100)
                     Add(32, NoteCat.Alliance, 72, "Patron devrilmek üzere", "Hafta bitmeden ittifak patronuna son darbeyi sen vur!", weekEnd.AddDays(-1).AddHours(18));
                 Add(33, NoteCat.Alliance, 30, v % 2 == 0 ? "İttifakın bağışını bekliyor" : "Bugünkü bağışını yaptın mı?", "Günde 5 bağış: katkı puanı topla, ittifakın seviye atlasın.", now.Date.AddDays(1).AddHours(19).AddMinutes(30));
+            }
+
+            // ---------- Dünya haritası ----------
+            if (WorldMap.Open(d))
+            {
+                if (WorldMap.Rallying(d))
+                    Add(50, NoteCat.Alliance, 78, "Toplu saldırın hazır!", $"{WorldMap.RallyJoiners(d).Count} üye katıldı. Patron kaçmadan saldır!", Local(d.rallyAt + WorldMap.RallySeconds * 1000L));
+                long back = Expedition.NextReturn(d);
+                if (back > 0) Add(51, NoteCat.Base, 58, "Seferin döndü", "Askerlerin madenden kaynakla döndü. Haritadan topla, yeni sefere gönder!", Local(back));
+                if (Invasion.Active)
+                    Add(53, NoteCat.Event, 68, "Zombi İstilası bitiyor", $"Bu gece bitiyor! {Invasion.Medals(d)} madalyan var, İstila Mağazası'na bak.", Invasion.End.AddDays(-1).Date.AddHours(17));
+                else
+                    Add(52, NoteCat.Event, 82, "Zombi İstilası başladı!", "Haritada altın zombiler var: madalya topla, altın patronu ittifakınla devir!", Invasion.NextStart.AddHours(12));
+                int en = WorldMap.Energy(d), max = WorldMap.EnergyMax(d);
+                if (en < max) Add(54, NoteCat.Return, 25, "Enerjin doldu", "Haritada zombiler seni bekliyor. Enerjin boşa gitmesin!", Local(d.energyAt + (long)(max - en) * WorldMap.EnergyRegenSec * 1000L));
             }
 
             // ---------- Hatırlatmalar ----------

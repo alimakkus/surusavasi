@@ -116,6 +116,7 @@ namespace SuruSavasi.Game
             else if (t == "modes") { if (Modes.TowerOpen(d) || SnowEvent.Unlocked(d)) Show(GameScreen.Modes); }
             else if (t.StartsWith("alliance")) { if (!Alliance.Open(d)) return; int tab = t.Length > 9 && int.TryParse(t.Substring(9), out int k) ? k : 0; AllianceScreen.Open(this, Alliance.Joined(d) ? tab : 0); }
             else if (t == "daily") Show(GameScreen.Daily);
+            else if (t.StartsWith("map")) { if (!WorldMap.Open(d)) return; WorldMapScreen.Open(this); if (t == "map:event") WorldMapScreen.ShowEvent(); }
             Debug.Log("[Bildirim] Yönlendirildi: " + t);
         }
         void OnApplicationQuit() => PlanNotifications();

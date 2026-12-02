@@ -55,6 +55,10 @@ namespace SuruSavasi.Core
         public string energyAdDay = "", tpRandDay = "", rallyKey = "";
         public List<string> mapKilled = new List<string>(), mapBosses = new List<string>(), mapMarks = new List<string>(), mapJoined = new List<string>(), allyFlags = new List<string>();
         public int[] allyTechLv = new int[6], allyTechPts = new int[6];
+        // Kaynak seferleri (Meta.Expedition) ve Zombi İstilası (Meta.Invasion)
+        public List<string> nodeUsed = new List<string>(), marches = new List<string>();
+        public int evId = -999, evMedals, evTotal, evClaim;
+        public int[] evBuys = new int[5];
         // Hafta sonu etkinliği (Kar Fırtınası)
         public string eventDay = "";
         public int eventTries, eventBest, eventWins;
@@ -204,6 +208,7 @@ namespace SuruSavasi.Core
             if (d.mapKilled == null) d.mapKilled = new List<string>(); if (d.mapBosses == null) d.mapBosses = new List<string>(); if (d.mapMarks == null) d.mapMarks = new List<string>();
             if (d.mapJoined == null) d.mapJoined = new List<string>(); if (d.allyFlags == null) d.allyFlags = new List<string>();
             if (d.energyAdDay == null) d.energyAdDay = ""; if (d.tpRandDay == null) d.tpRandDay = ""; if (d.rallyKey == null) d.rallyKey = "";
+            if (d.nodeUsed == null) d.nodeUsed = new List<string>(); if (d.marches == null) d.marches = new List<string>(); if (d.evBuys == null || d.evBuys.Length < 5) d.evBuys = new int[5];
             if (d.allyTechLv == null || d.allyTechLv.Length < 6) d.allyTechLv = new int[6]; if (d.allyTechPts == null || d.allyTechPts.Length < 6) d.allyTechPts = new int[6];
             if (d.allyShopBuys == null || d.allyShopBuys.Length < 4) d.allyShopBuys = new int[4];
             if (d.allyDonDay == null) d.allyDonDay = ""; if (d.allyHelpDay == null) d.allyHelpDay = ""; if (d.allyBossTriesDay == null) d.allyBossTriesDay = "";
