@@ -185,7 +185,7 @@ static class P
         var mon2 = new DateTime(2026, 11, 30, 12, 0, 0); var wnow = mon2; Alliance.Clock = () => wnow;
         var wd = new SaveData { unlocked = 30 }; SaveSystem.Migrate(wd);
         Check(AllianceWar.OnEvent(wd, "upgrade") == 0, "ittifak yokken düello puanı yok");
-        Alliance.Join(wd, Alliance.Suggestions(wd)[0].id);
+        Alliance.Join(wd, Alliance.Suggestions(wd)[0].id); wd.allyTechLv[AllianceTech.Duel] = 0; // puanları bonussuz say
         Check(AllianceWar.OnEvent(wd, "upgrade") == 1500 && AllianceWar.OnEvent(wd, "clear") == 0, "pazartesi: inşaat puan verir, savaş vermez");
         Daily.Add(wd, "upgrade", 2); Check(wd.warPts[0] == 4500, "Daily.Add düello puanı verir: " + wd.warPts[0]);
         Check(AllianceWar.ChestReady(wd, 0, 0) && AllianceWar.ChestReady(wd, 0, 1) && !AllianceWar.ChestReady(wd, 0, 2), "1. ve 2. sandık hazır");
@@ -195,7 +195,7 @@ static class P
         for (int dd = 1; dd < 6; dd++) wd.warPts[dd] += 5000;
         wnow = mon2.AddDays(6).AddHours(2);
         var wr = AllianceWar.Week(wd);
-        Check(wr.usWins + wr.themWins == 7 && wr.decided, $"hafta sonucu {wr.usWins}-{wr.themWins}");
+        Check(wr.usWins + wr.themWins == 13 && wr.decided, $"hafta sonucu {wr.usWins}-{wr.themWins}");
         Check(AllianceWar.WeekClaimable(wd) == (wr.win ? 1 : 0), "pazar hafta ödülü alınabilir");
         AllianceWar.ClaimWeek(wd); Check(AllianceWar.WeekClaimable(wd) == -1, "hafta ödülü bir kez");
         var wd2 = new SaveData { unlocked = 30 }; SaveSystem.Migrate(wd2); wnow = mon2; Alliance.Join(wd2, 5555); AllianceWar.OnEvent(wd2, "upgrade");
@@ -204,7 +204,7 @@ static class P
         AllianceWar.ClaimWeek(wd2); Check(AllianceWar.WeekClaimable(wd2) == -1, "taşınan ödül alındı");
         var od = new SaveData { unlocked = 30 }; SaveSystem.Migrate(od); wnow = mon2.AddDays(2); Alliance.Create(od, "Yeni Ittifak", "YI", "#8be39d", 0);
         wnow = mon2.AddDays(6).AddHours(1); var orr = AllianceWar.Week(od);
-        Check(AllianceWar.Score(od, 0).skip && AllianceWar.Score(od, 1).skip && orr.usWins + orr.themWins == 5 && orr.decided, $"kurulmadan önceki günler sayılmaz: {orr.usWins}-{orr.themWins}");
+        Check(AllianceWar.Score(od, 0).skip && AllianceWar.Score(od, 1).skip && orr.usWins + orr.themWins == 10 && orr.decided, $"kurulmadan önceki günler sayılmaz: {orr.usWins}-{orr.themWins}");
         Check(Alliance.Validate("Anadolu Kartalları", "AK") == null && Alliance.Validate("Çok Uzun Bir İttifak Adı", "AK") != null, "ad en çok 20 karakter");
         // Kazanma oranı: 40 farklı ittifak, oyuncu hiç oynamazsa / günde 6000 puan toplarsa
         int w0 = 0, w6 = 0;
@@ -220,6 +220,64 @@ static class P
         }
         Console.WriteLine($"Düello kazanma oranı: hiç oynamayan %{w0 * 100 / 40}, günde 6000 puan toplayan %{w6 * 100 / 40}");
         Check(w6 > w0 && w6 >= 24 && w0 <= 24, "aktif oyuncu düelloyu daha çok kazanır");
+
+        // ---------------- Dünya haritası ----------------
+        long mnow = new DateTimeOffset(2026, 11, 30, 9, 0, 0, TimeSpan.Zero).ToUnixTimeMilliseconds(); WorldMap.Clock = () => mnow; wnow = mon2;
+        var mp = new SaveData { unlocked = 30, allySeed = 777 }; SaveSystem.Migrate(mp);
+        WorldMap.Ensure(mp); Check(mp.mapX > 0 && WorldMap.ZoneLevel(mp.mapX, mp.mapY) <= 4, "üs kolay bölgeye yerleşti: " + WorldMap.ZoneLevel(mp.mapX, mp.mapY));
+        Check(WorldMap.ZoneLevel(100, 100) == 30 && WorldMap.ZoneLevel(1, 1) <= 2, "merkez zor, köşe kolay");
+        var zs = WorldMap.ZombiesIn(mp, 0, 0, 199, 199); Check(zs.Count > 1000 && zs.Count <= 1400, "zombi sayısı: " + zs.Count);
+        var zs2 = WorldMap.ZombiesIn(mp, 0, 0, 199, 199); Check(zs2[5].x == zs[5].x && zs2[5].lvl == zs[5].lvl, "aynı pencerede aynı zombiler");
+        Check(WorldMap.MaxAttack(mp) == 11 && WorldMap.CampaignLevel(11) == 31, "saldırı sınırı ve savaş seviyesi");
+        Check(WorldMap.Energy(mp) == 100 && WorldMap.UseEnergy(mp, WorldMap.CostZombie) && WorldMap.Energy(mp) == 92, "enerji harcanır");
+        mnow += 3 * 300 * 1000L; Check(WorldMap.Energy(mp) == 95, "5 dakikada 1 enerji: " + mp.energy);
+        int bc = 0; for (int i = 0; i < 3; i++) { WorldMap.KillZombie(mp, zs[i], out var nb); if (nb != null) bc++; }
+        Check(WorldMap.ZombiesIn(mp, 0, 0, 199, 199).Count == zs.Count - 3, "kesilen zombi haritadan kalkar");
+        Check(bc >= 1 && WorldMap.Bosses(mp).Count == bc, "patron ortaya çıktı: " + bc);
+        mnow += WorldMap.WindowMs; WorldMap.ZombiesIn(mp, 0, 0, 10, 10);
+        Check(mp.mapKilled.Count == 0 && WorldMap.Bosses(mp).Count == bc, "4 saatte zombiler yenilenir, patron 8 saat kalır");
+        // Toplu saldırı
+        Alliance.Join(mp, 4242); var bk = WorldMap.Bosses(mp)[0];
+        Check(WorldMap.StartRally(mp, bk.key) && WorldMap.Rallying(mp) && WorldMap.RallyJoiners(mp).Count == 0, "toplu saldırı başladı");
+        Check(!WorldMap.StartRally(mp, bk.key), "aynı anda tek toplu saldırı");
+        mnow += 301 * 1000L;
+        int tr = WorldMap.RallyTroops(mp); Check(WorldMap.RallyReady(mp) && WorldMap.RallyJoiners(mp).Count >= 3 && tr > 0, $"5 dk sonra katılanlar: {WorldMap.RallyJoiners(mp).Count}, +{tr} asker");
+        var rr = WorldMap.RallyResult(mp, 1f, out bool killed);
+        Check(killed && rr.gems >= 10 && !WorldMap.Rallying(mp) && WorldMap.Bosses(mp).Count == bc - 1, "patron devrildi, bulan ek elmas aldı: " + rr.gems);
+        // İttifak üyelerinin toplu saldırısına katıl
+        WorldMap.Ent ar = null; for (int s = 0; s < 30 && ar == null; s++) { foreach (var ra in WorldMap.AllyRallies(mp)) if (WorldMap.CanJoin(mp, ra)) ar = ra; if (ar == null) mnow += 10 * 60 * 1000L; }
+        Check(ar != null, "ittifak üyesi toplu saldırı başlattı");
+        if (ar != null)
+        {
+            int e0 = WorldMap.Energy(mp);
+            Check(WorldMap.Join(mp, ar) && WorldMap.Energy(mp) == e0 - WorldMap.CostJoin && !WorldMap.CanJoin(mp, ar), "katıldın");
+            Check(WorldMap.JoinResults(mp).Count == 0, "sonuç süre bitmeden gelmez");
+            mnow = ar.until + 1000; Check(WorldMap.JoinResults(mp).Count == 1 && WorldMap.ClaimJoin(mp, ar.key) != null && WorldMap.ClaimJoin(mp, ar.key) == null, "katılım ödülü bir kez");
+        }
+        // Işınlanma ve toprak
+        Check(WorldMap.TeleportToAlliance(mp) && WorldMap.HomeInTerritory(mp) && mp.tpFree, "ilk ışınlanma ücretsiz, ittifak toprağına");
+        Check(!WorldMap.TeleportToAlliance(mp), "ikinci ittifak ışınlanması için eşya gerekir");
+        mp.tpAlly = 1; Check(WorldMap.TeleportToAlliance(mp) && mp.tpAlly == 0, "ittifak ışınlanması eşyası");
+        Check(!WorldMap.TeleportTo(mp, 50, 50, false), "ücretsiz hak bittiyse hedefli ışınlanma ücretli");
+        Check(WorldMap.TeleportRandom(mp) && !WorldMap.TeleportRandom(mp), "günde 1 rastgele ışınlanma");
+        Check(!WorldMap.IsFree(mp, mp.mapX + 1, mp.mapY, false), "üssün yanına kimse yerleşemez");
+        WorldMap.TeleportTo(mp, WorldMap.Center(mp).x + 3, WorldMap.Center(mp).y + 3, true);
+        Check(WorldMap.ProdMul(mp) >= 1.05f, "toprakta üretim bonusu: " + WorldMap.ProdMul(mp));
+        Check(WorldMap.AddMark(mp, "Patron", 100, 100) && WorldMap.Marks(mp)[0].x == 100, "yer imi");
+        WorldMap.AdWatched(mp); Check(WorldMap.AdsLeft(mp) == 2, "reklamla enerji");
+        // Kendi ittifakı: bayrak ve Ar-Ge
+        var fo = new SaveData { unlocked = 30, allySeed = 99 }; SaveSystem.Migrate(fo); Alliance.Create(fo, "Bayrak Ustalari", "BU", "#ffd23f", 0);
+        Check(fo.allyCx == fo.mapX && WorldMap.HomeInTerritory(fo), "karargâh kurduğun yerde");
+        Check(WorldMap.CanFlag(fo, fo.allyCx + 40, fo.allyCy) != null, "uzak bayrak reddedilir");
+        int fx = fo.allyCx + 10 <= 197 ? fo.allyCx + 10 : fo.allyCx - 10;
+        Check(WorldMap.PlaceFlag(fo, fx, fo.allyCy) && WorldMap.InMyTerritory(fo, fx + 4, fo.allyCy), "bayrak toprağı genişletir");
+        Check(WorldMap.MaxFlags(fo) == 3, "bayrak sınırı 2 + seviye");
+        Check(AllianceTech.Lv(fo, 0) == 0 && AllianceTech.Add(fo, 0, 100000) == 1 && AllianceTech.Capped(fo, 0), "Ar-Ge ittifak seviyesiyle sınırlı");
+        Alliance.Donated(fo, Alliance.Res.Gold, AllianceTech.Rally); Check(AllianceTech.Pts(fo, AllianceTech.Rally) == AllianceTech.DonatePts, "bağış seçilen teknolojiye gider");
+        var bt = new SaveData { unlocked = 30 }; SaveSystem.Migrate(bt); Alliance.Join(bt, 4242);
+        int b0 = AllianceTech.Lv(bt, 0); Check(b0 <= Alliance.Describe(4242).baseLevel, "bot ittifak hazır teknolojiyle başlar");
+        Check(AllianceWar.Weight[5] == 4 && AllianceWar.TotalWins == 13, "düello 1-2-2-2-2-4");
+        WorldMap.Clock = () => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
 
         Season.Clock = () => DateTime.UtcNow; Alliance.Clock = () => DateTime.Now;
 

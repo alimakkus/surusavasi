@@ -15,8 +15,8 @@ namespace SuruSavasi.Game
         static Wallet Wl => GameServices.Wallet;
         static int tab; static Vector2 scroll;
         // Sekme kimlikleri sabit (bildirimler "alliance:2" = Patron); Düello (5) görsel olarak 3. sırada.
-        static readonly string[] Tabs = { "Akış", "Bağış", "Patron", "Üyeler", "Mağaza", "Düello" };
-        static readonly int[] Order = { 0, 1, 5, 2, 3, 4 };
+        static readonly string[] Tabs = { "Akış", "Bağış", "Patron", "Üyeler", "Mağaza", "Düello", "Ar-Ge" };
+        static readonly int[] Order = { 0, 1, 5, 6, 2, 3, 4 };
         static readonly System.Random rnd = new System.Random();
 
         static GUIStyle sm, lb;
@@ -69,12 +69,12 @@ namespace SuruSavasi.Game
             GUI.Label(new Rect(tx, top.y + 74, tw, 34), $"<size=11>Yardım: {Alliance.HelpsPerBuild(d)}/inşaat · patron sandığı +%{(Alliance.BossBonus(d) - 1) * 100:0}" + (Alliance.ShopDiscount(d) > 0 ? $" · mağaza %{Alliance.ShopDiscount(d)} indirim" : "") + "</size>", Sm);
 
             // Sekmeler
-            float tbw = (w - 5 * 5) / 6, ty = 216;
+            float tbw = (w - 6 * 4) / 7, ty = 216;
             for (int oi = 0; oi < Order.Length; oi++)
             {
                 int i = Order[oi];
-                var r = new Rect(x0 + oi * (tbw + 5), ty, tbw, 38);
-                if (GUI.Button(r, Tabs[i], new GUIStyle(i == tab ? UiSkin.ButtonGold : UiSkin.Button) { fontSize = 13 })) { tab = i; scroll = Vector2.zero; confirmLeave = false; SoundFx.Play("click"); }
+                var r = new Rect(x0 + oi * (tbw + 4), ty, tbw, 38);
+                if (GUI.Button(r, Tabs[i], new GUIStyle(i == tab ? UiSkin.ButtonGold : UiSkin.Button) { fontSize = 12 })) { tab = i; scroll = Vector2.zero; confirmLeave = false; SoundFx.Play("click"); }
                 bool todo = i == 1 ? Alliance.DonationsLeft(d) > 0 || Alliance.HelpsLeft(d) > 0 : i == 2 ? Alliance.BossTriesLeft(d) > 0 && Alliance.TotalPct(d) < 100 || MilestoneAny(d) : i == 5 ? AllianceWar.AnyChest(d) || AllianceWar.WeekClaimable(d) >= 0 : i == 3 ? d.allyOwn && d.allyApps.Count > 0 : false;
                 if (todo) Dot(r);
             }
@@ -87,6 +87,7 @@ namespace SuruSavasi.Game
                 case 3: MembersTab(flow, area, d); break;
                 case 4: ShopTab(flow, area, d); break;
                 case 5: WarTab(flow, area, d); break;
+                case 6: TechTab(flow, area, d); break;
             }
         }
 
@@ -375,6 +376,42 @@ namespace SuruSavasi.Game
             if (GUI.Button(new Rect(x0, y, w, 44), "Vazgeç", UiSkin.ButtonGray)) { creating = false; SoundFx.Play("click"); }
         }
 
+        // ---------------- Ar-Ge ----------------
+        static void TechTab(GameFlow flow, Rect area, SaveData d)
+        {
+            int left = Alliance.DonationsLeft(d), rec = AllianceTech.Recommended(d), cost = Alliance.DonateCost(d, Alliance.Res.Gold);
+            GUI.Label(new Rect(area.x, area.y, area.width, 24), $"<b>Ar-Ge</b>  <size=12>bugün {left}/{Alliance.DonatePerDay} bağış · her bağış +{AllianceTech.DonatePts} puan</size>", Lb);
+            GUI.Label(new Rect(area.x, area.y + 24, area.width, 20), $"<size=11>Teknoloji en çok ittifak seviyesi ({Alliance.Level(d)}) kadar yükselir · üyeler önerilene katkı verir</size>", Sm);
+            float y = area.y + 50, rowH = 76;
+            for (int i = 0; i < AllianceTech.Defs.Length; i++)
+            {
+                var def = AllianceTech.Defs[i]; int lv = AllianceTech.Lv(d, i);
+                bool maxed = AllianceTech.Maxed(d, i), capped = AllianceTech.Capped(d, i);
+                var r = new Rect(area.x, y, area.width, rowH - 6);
+                GUI.Box(r, "", i == rec ? UiSkin.CardGold : UiSkin.Card);
+                GUI.Label(new Rect(r.x + 12, r.y + 4, r.width - 160, 24), $"<b>{def.icon} {def.name}</b> <size=11>Sv. {lv}/{def.max}{(i == rec ? " · <color=#ffd23f>önerilen</color>" : "")}</size>", Sm);
+                GUI.Label(new Rect(r.x + 12, r.y + 26, r.width - 160, 20), $"<size=11>{def.effect}: {AllianceTech.Effect(i, lv)}{(maxed ? "" : $" → {AllianceTech.Effect(i, lv + 1)}")}</size>", Sm);
+                var bar = new Rect(r.x + 12, r.y + 50, r.width - 172, 10);
+                GUI.DrawTexture(bar, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(0, 0, 0, .55f), 0, 5);
+                float p = maxed ? 1 : Mathf.Clamp01(AllianceTech.Pts(d, i) / (float)AllianceTech.Need(lv));
+                GUI.DrawTexture(new Rect(bar.x, bar.y, Mathf.Max(6, bar.width * p), bar.height), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, ModeUi.C(maxed ? "#8be39d" : "#7fd6ff"), 0, 5);
+                var br = new Rect(r.xMax - 140, r.y + 10, 128, r.height - 20);
+                if (maxed) GUI.Label(br, "<color=#8be39d>En üst seviye</color>", ModeUi.Small);
+                else if (capped) GUI.Label(br, $"<size=11><color=#ffb02e>İttifak Sv. {lv + 1} gerekli</color></size>", ModeUi.Small);
+                else
+                {
+                    GUI.enabled = left > 0;
+                    if (GUI.Button(br, $"Bağış\n<size=11>{UiSkin.Short(cost)} altın</size>", new GUIStyle(UiSkin.ButtonGreen) { fontSize = 14, richText = true }))
+                    {
+                        if (Wl.Spend(Currency.Gold, cost, "alliance_donate")) { Alliance.Donated(d, Alliance.Res.Gold, i); Daily.Add(d, "donate"); GameServices.Save.Save(); SoundFx.Play("coin"); flow.ShowToast($"{def.name} +{AllianceTech.DonatePts} puan · +{Alliance.DonateCoins} katkı"); }
+                        else flow.ShowToast("Yeterli altın yok");
+                    }
+                    GUI.enabled = true;
+                }
+                y += rowH;
+            }
+        }
+
         // ---------------- Düello ----------------
         static readonly System.Collections.Generic.Dictionary<string, string> KeyName = new System.Collections.Generic.Dictionary<string, string>
         {
@@ -396,7 +433,7 @@ namespace SuruSavasi.Game
             GUI.Label(new Rect(top.x + 4, top.y + 72, 140, 20), $"<size=11><color={me.color}>[{me.tag}]</color> biz</size>", Sm);
             GUI.Label(new Rect(top.xMax - 144, top.y + 72, 140, 20), $"<size=11><color={opp.color}>[{opp.tag}]</color> {opp.name}</size>", new GUIStyle(Sm) { alignment = TextAnchor.UpperRight });
             GUI.Label(new Rect(top.x + 80, top.y + 8, top.width - 160, 44), $"<b>{wk.usWins}  –  {wk.themWins}</b>", new GUIStyle(ModeUi.CenterBig) { fontSize = 30 });
-            string sub = wk.decided ? (wk.win ? "<color=#8be39d>Düelloyu kazandık!</color>" : "<color=#ff8a65>Düelloyu kaybettik</color>") : $"<size=11>{AllianceWar.WinTarget} galibiyet kazandırır · Cmt 2 sayılır</size>";
+            string sub = wk.decided ? (wk.win ? "<color=#8be39d>Düelloyu kazandık!</color>" : "<color=#ff8a65>Düelloyu kaybettik</color>") : $"<size=11>{AllianceWar.WinTarget} galibiyet puanı kazandırır · Cmt ×4</size>";
             GUI.Label(new Rect(top.x + 80, top.y + 52, top.width - 160, 34), sub, ModeUi.Small);
 
             // Gün şeridi
@@ -408,7 +445,7 @@ namespace SuruSavasi.Game
                 Color c = s.skip ? new Color(.16f, .18f, .22f) : s.done ? (s.won ? new Color(.25f, .6f, .32f) : new Color(.62f, .24f, .22f)) : i == today ? new Color(.85f, .65f, .15f) : new Color(.2f, .23f, .3f);
                 GUI.DrawTexture(r, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, c, 0, 8);
                 string mark = s.skip ? "–" : s.done ? (s.won ? "✦" : "■") : i == today ? "◎" : AllianceWar.Themes[i].icon;
-                GUI.Label(r, $"<b>{AllianceWar.DayShort[i]}</b>{(i == 5 ? "<size=10>×2</size>" : "")}\n<size=12>{mark}</size>", new GUIStyle(ModeUi.Small) { fontSize = 12 });
+                GUI.Label(r, $"<b>{AllianceWar.DayShort[i]}</b><size=10>×{AllianceWar.Weight[i]}</size>\n<size=12>{mark}</size>", new GUIStyle(ModeUi.Small) { fontSize = 12 });
                 if (AllianceWar.ChestReady(d, i, 0) || AllianceWar.ChestReady(d, i, 1) || AllianceWar.ChestReady(d, i, 2)) Dot(r);
             }
             y += 54;

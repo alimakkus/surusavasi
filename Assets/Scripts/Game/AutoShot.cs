@@ -80,6 +80,23 @@ namespace SuruSavasi.Game
             Alliance.Create(d, "Anadolu Kartalları", "AK", Alliance.ColorChoices[3], 1); d.allyId = 100000 + d.allySeed;
             AllianceScreen.Open(f, 3); yield return Shot("15c_kendi_ittifak_uyeler");
             AllianceScreen.Open(f, 5); yield return Shot("15d_kendi_ittifak_duello");
+            AllianceScreen.Open(f, 6); yield return Shot("15e_ittifak_arge");
+            // Dünya haritası
+            Alliance.SetRule(d, 0); WorldMap.Ensure(d);
+            WorldMapScreen.Open(f); yield return Shot("19_harita");
+            var near = WorldMap.ZombiesIn(d, d.mapX - 6, d.mapY - 7, d.mapX + 6, d.mapY + 7).FindAll(z => z.lvl <= WorldMap.MaxAttack(d));
+            if (near.Count >= 3)
+            {
+                WorldMapScreen.Open(f, near[0].x, near[0].y); yield return Shot("20_harita_zombi");
+                WorldMap.Ent mb = null; for (int i = 0; i < 3; i++) { WorldMap.KillZombie(d, near[i], out var nb); if (nb != null) mb = nb; }
+                if (mb != null)
+                {
+                    WorldMapScreen.Invalidate(); WorldMapScreen.Open(f, mb.x, mb.y); yield return Shot("21_harita_patron");
+                    WorldMap.StartRally(d, mb.key); d.rallyAt -= 200 * 1000L; WorldMapScreen.Invalidate();
+                    WorldMapScreen.Open(f, mb.x, mb.y); yield return Shot("22_harita_toplu_saldiri");
+                }
+            }
+            WorldMapScreen.Open(f, d.mapX + 3, d.mapY + 2); yield return Shot("23_harita_bos_kare");
             f.Show(GameScreen.Base); yield return Shot("16_us_ittifak");
             // Bildirime dokunarak açılış: doğru ekrana gitmeli
             long ts = DateTimeOffset.UtcNow.AddHours(-3).ToUnixTimeSeconds();

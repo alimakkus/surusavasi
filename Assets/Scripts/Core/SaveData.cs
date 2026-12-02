@@ -48,6 +48,13 @@ namespace SuruSavasi.Core
         // İttifak Düellosu (haftalık)
         public int warWeek, warOpp, warClaim, warPendWeek, warPendRes; public bool warDone;
         public int[] warPts = new int[7];
+        // Dünya haritası (Meta.WorldMap) ve ittifak teknolojisi (Meta.AllianceTech)
+        public int mapX, mapY, mapKills, mapBossKills, energy, energyAds, tpAlly, allyCx, allyCy;
+        public long energyAt, rallyAt;
+        public bool tpFree;
+        public string energyAdDay = "", tpRandDay = "", rallyKey = "";
+        public List<string> mapKilled = new List<string>(), mapBosses = new List<string>(), mapMarks = new List<string>(), mapJoined = new List<string>(), allyFlags = new List<string>();
+        public int[] allyTechLv = new int[6], allyTechPts = new int[6];
         // Hafta sonu etkinliği (Kar Fırtınası)
         public string eventDay = "";
         public int eventTries, eventBest, eventWins;
@@ -194,6 +201,10 @@ namespace SuruSavasi.Core
             if (d.allyRoster == null) d.allyRoster = new List<string>(); if (d.allyApps == null) d.allyApps = new List<string>();
             if (d.allyName == null) d.allyName = ""; if (d.allyTag == null) d.allyTag = ""; if (d.allyColor == null) d.allyColor = "";
             if (d.warPts == null || d.warPts.Length < 7) d.warPts = new int[7];
+            if (d.mapKilled == null) d.mapKilled = new List<string>(); if (d.mapBosses == null) d.mapBosses = new List<string>(); if (d.mapMarks == null) d.mapMarks = new List<string>();
+            if (d.mapJoined == null) d.mapJoined = new List<string>(); if (d.allyFlags == null) d.allyFlags = new List<string>();
+            if (d.energyAdDay == null) d.energyAdDay = ""; if (d.tpRandDay == null) d.tpRandDay = ""; if (d.rallyKey == null) d.rallyKey = "";
+            if (d.allyTechLv == null || d.allyTechLv.Length < 6) d.allyTechLv = new int[6]; if (d.allyTechPts == null || d.allyTechPts.Length < 6) d.allyTechPts = new int[6];
             if (d.allyShopBuys == null || d.allyShopBuys.Length < 4) d.allyShopBuys = new int[4];
             if (d.allyDonDay == null) d.allyDonDay = ""; if (d.allyHelpDay == null) d.allyHelpDay = ""; if (d.allyBossTriesDay == null) d.allyBossTriesDay = "";
             if (d.seasonKeyDay == null) d.seasonKeyDay = "";

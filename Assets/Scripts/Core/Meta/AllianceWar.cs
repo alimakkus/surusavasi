@@ -10,7 +10,9 @@ namespace SuruSavasi.Core.Meta
     /// 3 kişisel sandık açar. Rakip ve takım arkadaşları şimdilik bot; puanları kimlik + gün + saatten hesaplanır.</summary>
     public static class AllianceWar
     {
-        public const int Days = 6, ResultDay = 6, WinTarget = 4, TotalWins = 7;
+        public const int Days = 6, ResultDay = 6, WinTarget = 7, TotalWins = 13;
+        /// <summary>Günlerin galibiyet puanı (Last War düzeni): son gün tek başına 4.</summary>
+        public static readonly int[] Weight = { 1, 2, 2, 2, 2, 4 };
         public const int BotDayPts = 5000;                       // tam aktif bir botun bir günde topladığı puan
         public static readonly int[] Chest = { 1500, 4000, 8000 }; // günlük kişisel sandık eşikleri
 
@@ -21,14 +23,14 @@ namespace SuruSavasi.Core.Meta
             new Theme { name = "İnşaat Günü", icon = "▲", hint = "Bina yükselt, üretim topla, ittifaka yardım et",
                 pts = new Dictionary<string, int> { { "upgrade", 1500 }, { "gather", 80 }, { "ally_help", 60 } } },
             new Theme { name = "Savaş Günü", icon = "★", hint = "Bölüm geç, 3 yıldız al, patron devir",
-                pts = new Dictionary<string, int> { { "clear", 400 }, { "stars3", 200 }, { "boss", 600 }, { "gates", 20 } } },
+                pts = new Dictionary<string, int> { { "clear", 400 }, { "stars3", 200 }, { "boss", 600 }, { "gates", 20 }, { "map_zombie", 300 }, { "map_rally", 900 } } },
             new Theme { name = "Eğitim Günü", icon = "♦", hint = "Asker eğit, yetenek aç, bağış yap",
                 pts = new Dictionary<string, int> { { "train", 500 }, { "talent", 700 }, { "donate", 250 } } },
             new Theme { name = "Meydan Okuma", icon = "♜", hint = "Kule, Hayatta Kalma ve Patron Avı",
-                pts = new Dictionary<string, int> { { "tower_floor", 350 }, { "surv_wave", 60 }, { "hunt_tier", 600 }, { "clear", 150 } } },
+                pts = new Dictionary<string, int> { { "tower_floor", 350 }, { "surv_wave", 60 }, { "hunt_tier", 600 }, { "clear", 150 }, { "map_zombie", 250 } } },
             new Theme { name = "Ortak Güç", icon = "♥", hint = "İttifak patronu, bağış, yardım, görevler",
-                pts = new Dictionary<string, int> { { "ally_boss", 1200 }, { "donate", 300 }, { "ally_help", 80 }, { "quest", 300 } } },
-            new Theme { name = "Topyekün Savaş", icon = "♛", hint = "Her iş puan verir (%60) · gün 2 galibiyet sayar",
+                pts = new Dictionary<string, int> { { "ally_boss", 1200 }, { "donate", 300 }, { "ally_help", 80 }, { "quest", 300 }, { "map_rally", 1000 } } },
+            new Theme { name = "Topyekün Savaş", icon = "♛", hint = "Her iş puan verir (%60) · gün 4 galibiyet sayar",
                 pts = null },
         };
         public static readonly string[] DayShort = { "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz" };
@@ -84,7 +86,7 @@ namespace SuruSavasi.Core.Meta
         {
             if (!Open(d) || n <= 0) return 0;
             WeekCheck(d);
-            int day = Today, p = PtsFor(day, key) * n;
+            int day = Today, p = (int)(PtsFor(day, key) * n * (1 + .04f * AllianceTech.Lv(d, AllianceTech.Duel)));
             if (p <= 0) return 0;
             d.warPts[day] += p;
             return p;
@@ -139,7 +141,7 @@ namespace SuruSavasi.Core.Meta
                 var s = ScoreAt(d, week, opp, pts, i, now);
                 if (!s.done) { r.allDone = false; continue; }
                 if (s.skip) continue;
-                int w = i == Days - 1 ? 2 : 1;
+                int w = Weight[i];
                 if (s.won) r.usWins += w; else r.themWins += w;
             }
             r.decided = r.usWins >= WinTarget || r.themWins >= WinTarget || r.allDone;

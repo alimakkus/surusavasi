@@ -110,9 +110,9 @@ namespace SuruSavasi.Core.Meta
         public static void Shorten(SaveData d, BuildingKind k, int seconds) { int s = SlotOf(d, k); if (s >= 0) SetSlot(d, s, SlotKind(d, s), SlotFrom(d, s), SlotEnd(d, s) - seconds * 1000L); }
 
         // ---------- Üretim ----------
-        public static float RateGold(SaveData d) => 1f * Progress.Eff(d, BuildingKind.Mine);
-        public static float RateIron(SaveData d) => .7f * Progress.Eff(d, BuildingKind.Quarry);
-        public static float RateFood(SaveData d) => .8f * Progress.Eff(d, BuildingKind.Farm);
+        public static float RateGold(SaveData d) => 1f * Progress.Eff(d, BuildingKind.Mine) * WorldMap.ProdMul(d);
+        public static float RateIron(SaveData d) => .7f * Progress.Eff(d, BuildingKind.Quarry) * WorldMap.ProdMul(d);
+        public static float RateFood(SaveData d) => .8f * Progress.Eff(d, BuildingKind.Farm) * WorldMap.ProdMul(d);
         public const float CapMinutes = 480; // 8 saat birikir, sonra durur
 
         public static void TickProduction(SaveData d)

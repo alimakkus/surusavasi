@@ -712,6 +712,7 @@ namespace SuruSavasi.Game
             QuestPanel(x0, 90, Mathf.Min(270, w - 110));
             SeasonHudButton(x0 + w - 104, 90);
             AllianceHudButton(x0 + w - 104, 158);
+            WorldHudButton(x0 + w - 104, 208);
 
             FounderHudButton(x0);
 
@@ -747,6 +748,15 @@ namespace SuruSavasi.Game
             string tag = Alliance.Joined(D) ? $"<size=10>[{Alliance.Mine(D).tag}]</size>" : "<size=10>katıl</size>";
             if (GUI.Button(r, $"İttifak\n{tag}", new GUIStyle(btn) { fontSize = 13, richText = true })) { SoundFx.Play("click"); AllianceScreen.Open(flow); }
             if (Alliance.AnyTodo(D)) { float pu = 1 + .15f * Mathf.Sin(t * 6); GUI.DrawTexture(new Rect(r.xMax - 10 - 6 * pu, r.y - 4 - 6 * pu, 14 * pu, 14 * pu), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(.88f, .27f, .23f), 0, 7 * pu); }
+        }
+
+        /// <summary>İttifak düğmesinin altında Dünya haritası düğmesi; hazır toplu saldırı ya da sonuç varsa kırmızı nokta.</summary>
+        void WorldHudButton(float x, float y)
+        {
+            if (!WorldMap.Open(D)) return;
+            var r = new Rect(x, y, 104, 44);
+            if (GUI.Button(r, $"Dünya\n<size=10>♥ {WorldMap.Energy(D)}</size>", new GUIStyle(btn) { fontSize = 13, richText = true })) { SoundFx.Play("click"); WorldMapScreen.Open(flow); }
+            if (WorldMapScreen.Todo(D)) { float pu = 1 + .15f * Mathf.Sin(t * 6); GUI.DrawTexture(new Rect(r.xMax - 10 - 6 * pu, r.y - 4 - 6 * pu, 14 * pu, 14 * pu), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(.88f, .27f, .23f), 0, 7 * pu); }
         }
 
         /// <summary>Sağ üstte sezon kartı: sezon adı, kademe ve SP çubuğu; alınacak ödül varsa kırmızı nokta.</summary>

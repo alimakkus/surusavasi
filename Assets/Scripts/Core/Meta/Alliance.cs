@@ -33,6 +33,7 @@ namespace SuruSavasi.Core.Meta
         static int DayNo(DateTime t) => (int)(t.Date - new DateTime(2026, 1, 1)).TotalDays;
 
         public static bool Open(SaveData d) => d.unlocked >= OpenAt;
+        public static string BotName(int i) => Bots[Math.Abs(i) % Bots.Length];
         public static bool Joined(SaveData d) => d.allyId != 0;
 
         // ---------------- İttifak tanımı (kimlikten türetilir) ----------------
@@ -87,7 +88,9 @@ namespace SuruSavasi.Core.Meta
         {
             if (d.allySeed == 0) d.allySeed = 1 + Math.Abs(name.GetHashCode()) % 99998;
             d.allyOwn = true; d.allyName = name.Trim(); d.allyTag = tag.Trim().ToUpperInvariant(); d.allyColor = color; d.allyRule = rule;
-            d.allyRoster = new List<string>(); d.allyApps = new List<string>();
+            d.allyRoster = new List<string>(); d.allyApps = new List<string>(); d.allyFlags = new List<string>();
+            AllianceTech.Reset(d, true, 1, 0);
+            WorldMap.Ensure(d); d.allyCx = d.mapX; d.allyCy = d.mapY;   // karargâh, kurduğun yerdeki üssün
             d.allyId = 100000 + d.allySeed; d.allyJoinDay = DayNo(Now); d.allyXp = 0; d.allyBotDay = DayNo(Now); d.allyAppDay = DayNo(Now);
             d.allyMsgs = new List<string>();
             Say(d, "Sistem", $"[{d.allyTag}] {d.allyName} kuruldu. Lider sensin!");
@@ -97,7 +100,7 @@ namespace SuruSavasi.Core.Meta
         /// <summary>İttifaktan ayrılır; kendi ittifakınsa dağıtır. Katkı puanın kalır.</summary>
         public static void Leave(SaveData d)
         {
-            d.allyId = 0; d.allyOwn = false; d.allyRoster = new List<string>(); d.allyApps = new List<string>();
+            d.allyId = 0; d.allyOwn = false; d.allyRoster = new List<string>(); d.allyApps = new List<string>(); d.allyFlags = new List<string>(); WorldMap.CancelRally(d);
             d.allyMsgs = new List<string>(); d.allyReqKind = -1;
         }
 
@@ -208,7 +211,7 @@ namespace SuruSavasi.Core.Meta
 
         public static void Join(SaveData d, int id)
         {
-            d.allyId = id; d.allyOwn = false; d.allyRoster = new List<string>(); d.allyApps = new List<string>(); d.allyJoinDay = DayNo(Now); d.allyXp = 0; d.allyBotDay = DayNo(Now);
+            d.allyId = id; d.allyOwn = false; d.allyRoster = new List<string>(); d.allyApps = new List<string>(); d.allyFlags = new List<string>(); AllianceTech.Reset(d, false, Describe(id).baseLevel, id); d.allyJoinDay = DayNo(Now); d.allyXp = 0; d.allyBotDay = DayNo(Now);
             d.allyMsgs = new List<string>();
             Say(d, "Sistem", "İttifaka katıldın. Hoş geldin!");
             var m = AnyBot(MembersOf(d), new Random(id)); if (m != null) Say(d, m.name, "Hoş geldin! Günlük bağışları unutma, patronu hafta bitmeden düşürelim.");
@@ -229,7 +232,7 @@ namespace SuruSavasi.Core.Meta
             return lv >= MaxLevel ? (1, 1) : ((int)xp, XpFor(lv));
         }
         /// <summary>İnşaat başına gelen yardım sayısı.</summary>
-        public static int HelpsPerBuild(SaveData d) => Math.Min(4 + Level(d) / 2, Mine(d).members);
+        public static int HelpsPerBuild(SaveData d) => Math.Min(4 + Level(d) / 2 + AllianceTech.Lv(d, AllianceTech.Helpers), Mine(d).members);
         /// <summary>Patron sandığı çarpanı.</summary>
         public static float BossBonus(SaveData d) => 1f + .05f * (Level(d) - 1);
         /// <summary>Mağaza indirimi (yüzde).</summary>
@@ -246,6 +249,7 @@ namespace SuruSavasi.Core.Meta
             {
                 d.allyBotDay++;
                 d.allyXp += (int)(info.members * 60 * info.activity);
+                AllianceTech.BotDay(d, info.members, info.activity);
                 if (d.allyOwn) NewApplicants(d, 1 + new Random(d.allyBotDay * 17 + d.allySeed).Next(3), d.allyBotDay);
             }
             BossCheck(d);
@@ -258,8 +262,9 @@ namespace SuruSavasi.Core.Meta
         public static int DonationsLeft(SaveData d) => d.allyDonDay == Today ? Math.Max(0, DonatePerDay - d.allyDonCount) : DonatePerDay;
 
         /// <summary>Kaynak ödendikten sonra çağrılır: katkı puanı ve ittifak XP'si verir.</summary>
-        public static void Donated(SaveData d, Res r)
+        public static void Donated(SaveData d, Res r, int tech = -1)
         {
+            AllianceTech.Add(d, tech >= 0 ? tech : AllianceTech.Recommended(d), AllianceTech.DonatePts);
             if (d.allyDonDay != Today) { d.allyDonDay = Today; d.allyDonCount = 0; }
             d.allyDonCount++; d.allyCoins += DonateCoins; d.allyXp += DonateXp;
             Say(d, "Sen", $"{DonateCost(d, r)} {(r == Res.Gold ? "altın" : r == Res.Iron ? "demir" : "yiyecek")} bağışladı.", true);
@@ -400,6 +405,7 @@ namespace SuruSavasi.Core.Meta
             new ShopItem { id = "shards", name = "5 kahraman parçası", desc = "Kilitli kahramana", price = 80, weekly = 4 },
             new ShopItem { id = "res", name = "Kaynak sandığı", desc = "Altın, demir, yiyecek", price = 30, weekly = 5 },
             new ShopItem { id = "gear", name = "Nadir ekipman", desc = "Rastgele yuva", price = 150, weekly = 1 },
+            new ShopItem { id = "tp", name = "İttifak ışınlanması", desc = "Üssünü ittifak toprağına taşır", price = 100, weekly = 1 },
         };
         public static int PriceOf(SaveData d, ShopItem it) => (int)Math.Ceiling(it.price * (100 - ShopDiscount(d)) / 100f);
         public static int Bought(SaveData d, int i) => d.allyShopWeek == League.WeekKey(Now) && d.allyShopBuys != null && i < d.allyShopBuys.Length ? d.allyShopBuys[i] : 0;
@@ -418,6 +424,7 @@ namespace SuruSavasi.Core.Meta
                 case "token": d.speedTokens++; return "+1 hızlandırıcı";
                 case "shards": { int h = HeroShards.Give(d, 5); if (h >= 0) return $"+5 {Progress.Heroes[h].name} parçası"; int g = (int)(800 * m); grant("gold", g); return $"+{g} altın"; }
                 case "res": { int g = (int)(500 * m); grant("gold", g); grant("iron", g / 3); grant("food", g / 2); return $"+{g} altın, +{g / 3} demir, +{g / 2} yiyecek"; }
+                case "tp": d.tpAlly++; return "+1 ittifak ışınlanması";
                 case "gear": { var it = new GearItem { id = ++d.gearSeq, slot = rnd.Next(3), rarity = 1 }; Gear.AddToBag(d, it); return $"{Gear.Name(it)} (Nadir)"; }
             }
             return "";
