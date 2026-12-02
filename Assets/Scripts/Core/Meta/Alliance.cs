@@ -56,9 +56,123 @@ namespace SuruSavasi.Core.Meta
             return list;
         }
 
+        /// <summary>Oyuncunun ittifakı: kendi kurduysa kayıttaki bilgiler, değilse kimlikten türetilen bot ittifak.</summary>
+        public static Info Mine(SaveData d)
+        {
+            if (!d.allyOwn) return Describe(d.allyId);
+            float act = 0; int n = 0;
+            foreach (var s in d.allyRoster) { var p = s.Split('|'); if (p.Length >= 4 && int.TryParse(p[3], out int a)) { act += a / 100f; n++; } }
+            return new Info { id = d.allyId, name = d.allyName, tag = d.allyTag, color = d.allyColor, baseLevel = 1, activity = n == 0 ? .6f : act / n, members = d.allyRoster.Count };
+        }
+
+        // ---------------- Kendi ittifakını kurma ----------------
+        public const int CreateGems = 100, MaxOfficers = 4, MaxApps = 8;
+        public static readonly string[] ColorChoices = Colors;
+        public const string RuleFree = "Serbest katılım", RuleApprove = "Onaylı katılım";
+
+        /// <summary>Ad 3–20 karakter (harf, rakam, boşluk), etiket 2–4 harf/rakam. Hata metni ya da null döndürür.</summary>
+        public static string Validate(string name, string tag)
+        {
+            name = (name ?? "").Trim(); tag = (tag ?? "").Trim();
+            if (name.Length < 3 || name.Length > 20) return "Ad 3–20 karakter olmalı";
+            foreach (var c in name) if (!char.IsLetterOrDigit(c) && c != ' ') return "Adda yalnızca harf, rakam ve boşluk olabilir";
+            if (tag.Length < 2 || tag.Length > 4) return "Etiket 2–4 karakter olmalı";
+            foreach (var c in tag) if (!char.IsLetterOrDigit(c)) return "Etikette yalnızca harf ve rakam olabilir";
+            foreach (var p in Prefix) if (string.Equals(name, p, StringComparison.OrdinalIgnoreCase)) return "Bu ad kullanılıyor";
+            return null;
+        }
+
+        /// <summary>İttifakı kurar (elmas ödendikten sonra çağrılır). Oyuncu lider olur; ilk başvurular hemen gelir.</summary>
+        public static void Create(SaveData d, string name, string tag, string color, int rule)
+        {
+            if (d.allySeed == 0) d.allySeed = 1 + Math.Abs(name.GetHashCode()) % 99998;
+            d.allyOwn = true; d.allyName = name.Trim(); d.allyTag = tag.Trim().ToUpperInvariant(); d.allyColor = color; d.allyRule = rule;
+            d.allyRoster = new List<string>(); d.allyApps = new List<string>();
+            d.allyId = 100000 + d.allySeed; d.allyJoinDay = DayNo(Now); d.allyXp = 0; d.allyBotDay = DayNo(Now); d.allyAppDay = DayNo(Now);
+            d.allyMsgs = new List<string>();
+            Say(d, "Sistem", $"[{d.allyTag}] {d.allyName} kuruldu. Lider sensin!");
+            NewApplicants(d, 3, DayNo(Now));
+        }
+
+        /// <summary>İttifaktan ayrılır; kendi ittifakınsa dağıtır. Katkı puanın kalır.</summary>
+        public static void Leave(SaveData d)
+        {
+            d.allyId = 0; d.allyOwn = false; d.allyRoster = new List<string>(); d.allyApps = new List<string>();
+            d.allyMsgs = new List<string>(); d.allyReqKind = -1;
+        }
+
+        public static void SetRule(SaveData d, int rule) { d.allyRule = rule; if (rule == 0) { var apps = new List<string>(d.allyApps); foreach (var a in apps) Accept(d, a); } }
+
+        static string RosterName(string s) => s.Split('|')[0];
+        static bool Taken(SaveData d, string nm)
+        {
+            foreach (var s in d.allyRoster) if (RosterName(s) == nm) return true;
+            foreach (var s in d.allyApps) if (RosterName(s) == nm) return true;
+            return false;
+        }
+
+        /// <summary>Gün başına 1–3 bot başvurur. Serbest katılımda hemen üye olurlar.</summary>
+        static void NewApplicants(SaveData d, int count, int day)
+        {
+            var r = new Random(day * 389 + d.allySeed);
+            for (int i = 0; i < count; i++)
+            {
+                if (d.allyRoster.Count >= Members - 1) return;
+                string nm = Bots[r.Next(Bots.Length)]; if (Taken(d, nm)) continue;
+                int pw = 45 + r.Next(110), act = 25 + r.Next(70);
+                string app = $"{nm}|{pw}|{act}";
+                if (d.allyRule == 0) Accept(d, app, true);
+                else if (d.allyApps.Count < MaxApps) d.allyApps.Add(app);
+            }
+        }
+
+        public static List<(string name, int power, float activity, string raw)> Applicants(SaveData d)
+        {
+            var list = new List<(string, int, float, string)>(); int my = Power(d);
+            foreach (var a in d.allyApps) { var p = a.Split('|'); if (p.Length < 3) continue; list.Add((p[0], my * int.Parse(p[1]) / 100, int.Parse(p[2]) / 100f, a)); }
+            return list;
+        }
+
+        public static bool Accept(SaveData d, string app, bool auto = false)
+        {
+            d.allyApps.Remove(app);
+            if (d.allyRoster.Count >= Members - 1) return false;
+            var p = app.Split('|'); if (p.Length < 3 || Taken(d, p[0])) return false;
+            d.allyRoster.Add($"{p[0]}|0|{p[1]}|{p[2]}");
+            Say(d, p[0], auto ? "ittifaka katıldı. Merhaba!" : "başvurusu kabul edildi. Teşekkürler lider!", true);
+            return true;
+        }
+        public static void Reject(SaveData d, string app) => d.allyApps.Remove(app);
+
+        static int RosterIndex(SaveData d, string nm) { for (int i = 0; i < d.allyRoster.Count; i++) if (RosterName(d.allyRoster[i]) == nm) return i; return -1; }
+        public static void Kick(SaveData d, string nm) { int i = RosterIndex(d, nm); if (i >= 0) { d.allyRoster.RemoveAt(i); Say(d, "Sistem", $"{nm} ittifaktan çıkarıldı."); } }
+        public static int Officers(SaveData d) { int n = 0; foreach (var s in d.allyRoster) if (s.Split('|')[1] == "1") n++; return n; }
+        /// <summary>Üye ↔ subay. Subay sınırı 4.</summary>
+        public static bool ToggleOfficer(SaveData d, string nm)
+        {
+            int i = RosterIndex(d, nm); if (i < 0) return false;
+            var p = d.allyRoster[i].Split('|');
+            if (p[1] == "0" && Officers(d) >= MaxOfficers) return false;
+            p[1] = p[1] == "1" ? "0" : "1"; d.allyRoster[i] = string.Join("|", p);
+            Say(d, "Sistem", p[1] == "1" ? $"{nm} subay yapıldı." : $"{nm} artık üye.");
+            return true;
+        }
+
         public static List<Member> MembersOf(SaveData d)
         {
-            var info = Describe(d.allyId);
+            if (d.allyOwn)
+            {
+                var own = new List<Member>(); int my = Power(d);
+                foreach (var s in d.allyRoster)
+                {
+                    var p = s.Split('|'); if (p.Length < 4) continue;
+                    own.Add(new Member { name = p[0], role = p[1] == "1" ? 1 : 0, power = Math.Max(50, my * int.Parse(p[2]) / 100), activity = int.Parse(p[3]) / 100f });
+                }
+                own.Add(new Member { name = "Sen", power = my, role = 2, activity = 1, me = true });
+                own.Sort((x, y) => y.role != x.role ? y.role.CompareTo(x.role) : y.power.CompareTo(x.power));
+                return own;
+            }
+            var info = Mine(d);
             var r = new Random(d.allyId * 131 + 7);
             var pool = new List<string>(Bots); var list = new List<Member>();
             int myPower = Power(d);
@@ -83,30 +197,39 @@ namespace SuruSavasi.Core.Meta
             return p;
         }
 
+        /// <summary>Rastgele bir bot üye (oyuncunun kendisi hariç); ittifakta bot yoksa null.</summary>
+        static Member AnyBot(List<Member> mem, Random r)
+        {
+            int bots = 0; foreach (var m in mem) if (!m.me) bots++;
+            if (bots == 0) return null;
+            int k = r.Next(bots); foreach (var m in mem) if (!m.me && k-- == 0) return m;
+            return null;
+        }
+
         public static void Join(SaveData d, int id)
         {
-            d.allyId = id; d.allyJoinDay = DayNo(Now); d.allyXp = 0; d.allyBotDay = DayNo(Now);
+            d.allyId = id; d.allyOwn = false; d.allyRoster = new List<string>(); d.allyApps = new List<string>(); d.allyJoinDay = DayNo(Now); d.allyXp = 0; d.allyBotDay = DayNo(Now);
             d.allyMsgs = new List<string>();
             Say(d, "Sistem", "İttifaka katıldın. Hoş geldin!");
-            var m = MembersOf(d); Say(d, m[0].name, "Hoş geldin! Günlük bağışları unutma, patronu hafta bitmeden düşürelim.");
+            var m = AnyBot(MembersOf(d), new Random(id)); if (m != null) Say(d, m.name, "Hoş geldin! Günlük bağışları unutma, patronu hafta bitmeden düşürelim.");
         }
 
         // ---------------- Seviye ----------------
         public static int XpFor(int level) => (int)(1000 * Math.Pow(level, 1.3));   // level → level+1 için gereken
         public static int Level(SaveData d)
         {
-            int lv = Describe(d.allyId).baseLevel; long xp = d.allyXp;
+            int lv = Mine(d).baseLevel; long xp = d.allyXp;
             while (lv < MaxLevel && xp >= XpFor(lv)) { xp -= XpFor(lv); lv++; }
             return lv;
         }
         public static (int cur, int need) LevelProgress(SaveData d)
         {
-            int lv = Describe(d.allyId).baseLevel; long xp = d.allyXp;
+            int lv = Mine(d).baseLevel; long xp = d.allyXp;
             while (lv < MaxLevel && xp >= XpFor(lv)) { xp -= XpFor(lv); lv++; }
             return lv >= MaxLevel ? (1, 1) : ((int)xp, XpFor(lv));
         }
         /// <summary>İnşaat başına gelen yardım sayısı.</summary>
-        public static int HelpsPerBuild(SaveData d) => 4 + Level(d) / 2;
+        public static int HelpsPerBuild(SaveData d) => Math.Min(4 + Level(d) / 2, Mine(d).members);
         /// <summary>Patron sandığı çarpanı.</summary>
         public static float BossBonus(SaveData d) => 1f + .05f * (Level(d) - 1);
         /// <summary>Mağaza indirimi (yüzde).</summary>
@@ -118,11 +241,12 @@ namespace SuruSavasi.Core.Meta
             if (!Joined(d)) return;
             int today = DayNo(Now);
             if (d.allyBotDay <= 0) d.allyBotDay = today;
-            var info = Describe(d.allyId);
+            var info = Mine(d);
             while (d.allyBotDay < today)
             {
                 d.allyBotDay++;
                 d.allyXp += (int)(info.members * 60 * info.activity);
+                if (d.allyOwn) NewApplicants(d, 1 + new Random(d.allyBotDay * 17 + d.allySeed).Next(3), d.allyBotDay);
             }
             BossCheck(d);
             ApplyHelps(d);
@@ -151,7 +275,7 @@ namespace SuruSavasi.Core.Meta
             string[] b = { "Kışla", "Çiftlik", "Altın Madeni", "Demir Ocağı", "Hastane", "Kale Duvarı", "Silahhane", "Karargâh" };
             for (int i = 0; i < HelpsOthersPerDay; i++)
             {
-                var m = mem[r.Next(mem.Count)]; if (m.me) m = mem[0];
+                var m = AnyBot(mem, r); if (m == null) break;
                 list.Add(new Request { who = m.name, what = $"{b[r.Next(b.Length)]} Sv. {3 + r.Next(10)}", idx = i });
             }
             return list;
@@ -202,7 +326,7 @@ namespace SuruSavasi.Core.Meta
             if (got > 0)
             {
                 var mem = MembersOf(d); var r = new Random(d.allyReqGot * 31 + (int)(d.allyReqAt % 10000));
-                Say(d, mem[r.Next(mem.Count - 1)].name, got > 1 ? $"ve {got - 1} kişi inşaatına yardım etti." : "inşaatına yardım etti.", true);
+                var who = AnyBot(mem, r); if (who != null) Say(d, who.name, got > 1 ? $"ve {got - 1} kişi inşaatına yardım etti." : "inşaatına yardım etti.", true);
             }
             return got;
         }
@@ -220,9 +344,9 @@ namespace SuruSavasi.Core.Meta
         /// <summary>Botların patrona verdiği toplam hasar (%) — hafta ilerledikçe artar; aktif ittifak haftayı %70-95 bitirir.</summary>
         public static float BotsPct(SaveData d)
         {
-            var info = Describe(d.allyId);
+            var info = Mine(d);
             float frac = League.WeekFrac(Now);
-            float fin = 60 + 38 * info.activity;     // hafta sonunda botların toplamı
+            float fin = (60 + 38 * info.activity) * Math.Min(1f, info.members / 15f); // hafta sonunda botların toplamı (az üyeli ittifakta daha az)
             return (float)(fin * Math.Pow(frac, .85));
         }
         public static float MinePct(SaveData d) => d.allyBossMine / 100f;
@@ -317,7 +441,7 @@ namespace SuruSavasi.Core.Meta
             string[] chat = { "Günaydın ittifak!", "Patron bu hafta düşer bence", "Bağışları unutmayın", "Kim kulede kaçıncı katta?", "Hayatta kalmada 20. dalgayı geçtim!", "Yardımlar için teşekkürler", "İyi geceler herkese" };
             for (int i = 0; i < 24; i++)
             {
-                int minute = r.Next(24 * 60); var m = mem[r.Next(mem.Count)]; if (m.me) m = mem[0];
+                int minute = r.Next(24 * 60); var m = AnyBot(mem, r); if (m == null) break;
                 bool isChat = r.NextDouble() < .35;
                 string tx = isChat ? chat[r.Next(chat.Length)] : string.Format(acts[r.Next(acts.Length)], 200 + r.Next(30) * 50, (1 + r.NextDouble() * 4).ToString("0.0"), 2 + r.Next(6), 4 + r.Next(10));
                 if (minute <= now.Hour * 60 + now.Minute) list.Add(($"{minute / 60:00}:{minute % 60:00}", m.name, tx, !isChat, false, minute));
@@ -343,6 +467,8 @@ namespace SuruSavasi.Core.Meta
             if (!Open(d)) return false;
             if (!Joined(d)) return true;
             Tick(d);
+            if (d.allyOwn && d.allyApps.Count > 0) return true;
+            if (AllianceWar.AnyChest(d) || AllianceWar.WeekClaimable(d) >= 0) return true;
             if (DonationsLeft(d) > 0 || HelpsLeft(d) > 0 || BossTriesLeft(d) > 0) return true;
             for (int i = 0; i < BossMilestones.Length; i++) if (MilestoneReady(d, i)) return true;
             return false;

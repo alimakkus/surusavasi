@@ -74,6 +74,12 @@ namespace SuruSavasi.Game
             Alliance.BossHit(d, .7f); AllianceScreen.Open(f, 2); yield return Shot("13_ittifak_patron");
             AllianceScreen.Open(f, 3); yield return Shot("14_ittifak_uyeler");
             AllianceScreen.Open(f, 4); yield return Shot("15_ittifak_magaza");
+            Daily.Add(d, "upgrade", 2); Daily.Add(d, "clear", 6); Daily.Add(d, "train", 4); Daily.Add(d, "ally_boss", 2);
+            AllianceScreen.Open(f, 5); yield return Shot("15a_ittifak_duello");
+            Alliance.Leave(d); AllianceScreen.OpenCreate(f, "Anadolu Kartalları", "AK"); yield return Shot("15b_ittifak_kur");
+            Alliance.Create(d, "Anadolu Kartalları", "AK", Alliance.ColorChoices[3], 1); d.allyId = 100000 + d.allySeed;
+            AllianceScreen.Open(f, 3); yield return Shot("15c_kendi_ittifak_uyeler");
+            AllianceScreen.Open(f, 5); yield return Shot("15d_kendi_ittifak_duello");
             f.Show(GameScreen.Base); yield return Shot("16_us_ittifak");
             // Bildirime dokunarak açılış: doğru ekrana gitmeli
             long ts = DateTimeOffset.UtcNow.AddHours(-3).ToUnixTimeSeconds();

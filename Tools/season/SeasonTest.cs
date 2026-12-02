@@ -159,6 +159,68 @@ static class P
         Check(plan.Exists(p => p.cat == NoteCat.Alliance), "ittifak bildirimi");
         var noEv = NotificationPlan.Make(nd, nnow, c => c != NoteCat.Event);
         Check(!noEv.Exists(p => p.cat == NoteCat.Event), "tür kapatılınca o tür gelmez");
+        // ---------------- İttifak 2: kendi ittifakını kur ----------------
+        var t2 = new DateTime(2026, 11, 30, 10, 0, 0); Alliance.Clock = () => t2; // pazartesi
+        var ow = new SaveData { unlocked = 30 }; SaveSystem.Migrate(ow);
+        Check(Alliance.Validate("ab", "X") != null && Alliance.Validate("Kurt Ordusu", "KO") == null && Alliance.Validate("Kötü!", "KO") != null, "ad/etiket kuralı");
+        Alliance.Create(ow, "Anadolu Kartalları", "ak", "#ffd23f", 1);
+        var om = Alliance.MembersOf(ow);
+        Check(Alliance.Joined(ow) && ow.allyOwn && Alliance.Mine(ow).tag == "AK" && om[0].me && om[0].role == 2, "kuruldu, lider sensin");
+        Check(ow.allyApps.Count >= 1 && ow.allyRoster.Count == 0, "onaylı kuralda başvurular bekler: " + ow.allyApps.Count);
+        var ap = Alliance.Applicants(ow); Check(Alliance.Accept(ow, ap[0].raw) && ow.allyRoster.Count == 1, "başvuru kabul");
+        Alliance.SetRule(ow, 0); Check(ow.allyApps.Count == 0, "serbest kurala geçince bekleyenler katılır");
+        t2 = t2.AddDays(5); Alliance.Tick(ow);
+        Check(ow.allyRoster.Count >= 4 && ow.allyRoster.Count <= Alliance.Members - 1, "günler geçtikçe üye gelir: " + ow.allyRoster.Count);
+        string bn = Alliance.MembersOf(ow).Find(m => !m.me).name;
+        Check(Alliance.ToggleOfficer(ow, bn) && Alliance.Officers(ow) == 1, "subay yap");
+        Alliance.Kick(ow, bn); Check(Alliance.MembersOf(ow).TrueForAll(m => m.name != bn), "üye çıkar");
+        Check(Alliance.OthersRequests(ow).TrueForAll(q => q.who != "Sen"), "yardım isteyenler arasında sen yoksun");
+        Check(Alliance.HelpsPerBuild(ow) <= Alliance.Mine(ow).members, "yardım sayısı üye sayısını geçmez");
+        var lone = new SaveData { unlocked = 30 }; SaveSystem.Migrate(lone); Alliance.Create(lone, "Yalniz Kurt", "YK", "#ff6f91", 1);
+        Check(Alliance.OthersRequests(lone).Count == 0 && Alliance.Feed(lone).Count >= 1 && Alliance.BotsPct(lone) < 1, "üyesiz ittifak çökmez");
+        Alliance.Leave(ow); Check(!Alliance.Joined(ow) && !ow.allyOwn && ow.allyRoster.Count == 0, "ayrıl / dağıt");
+        Alliance.Join(ow, 4242); Check(!ow.allyOwn && Alliance.MembersOf(ow).Count > 10, "başka ittifaka katıl");
+
+        // ---------------- İttifak Düellosu ----------------
+        var mon2 = new DateTime(2026, 11, 30, 12, 0, 0); var wnow = mon2; Alliance.Clock = () => wnow;
+        var wd = new SaveData { unlocked = 30 }; SaveSystem.Migrate(wd);
+        Check(AllianceWar.OnEvent(wd, "upgrade") == 0, "ittifak yokken düello puanı yok");
+        Alliance.Join(wd, Alliance.Suggestions(wd)[0].id);
+        Check(AllianceWar.OnEvent(wd, "upgrade") == 1500 && AllianceWar.OnEvent(wd, "clear") == 0, "pazartesi: inşaat puan verir, savaş vermez");
+        Daily.Add(wd, "upgrade", 2); Check(wd.warPts[0] == 4500, "Daily.Add düello puanı verir: " + wd.warPts[0]);
+        Check(AllianceWar.ChestReady(wd, 0, 0) && AllianceWar.ChestReady(wd, 0, 1) && !AllianceWar.ChestReady(wd, 0, 2), "1. ve 2. sandık hazır");
+        int tk = wd.speedTokens; Check(AllianceWar.ClaimChest(wd, 0, 1) && wd.speedTokens == tk + 1 && !AllianceWar.ClaimChest(wd, 0, 1), "sandık bir kez açılır");
+        var s0 = AllianceWar.Score(wd, 0); Check(!s0.done && s0.us > s0.mine && s0.them > 0, $"canlı skor: biz {s0.us} - rakip {s0.them}");
+        Check(AllianceWar.PtsFor(5, "upgrade") == 900 && AllianceWar.PtsFor(6, "upgrade") == 0, "cumartesi %60, pazar puan yok");
+        for (int dd = 1; dd < 6; dd++) wd.warPts[dd] += 5000;
+        wnow = mon2.AddDays(6).AddHours(2);
+        var wr = AllianceWar.Week(wd);
+        Check(wr.usWins + wr.themWins == 7 && wr.decided, $"hafta sonucu {wr.usWins}-{wr.themWins}");
+        Check(AllianceWar.WeekClaimable(wd) == (wr.win ? 1 : 0), "pazar hafta ödülü alınabilir");
+        AllianceWar.ClaimWeek(wd); Check(AllianceWar.WeekClaimable(wd) == -1, "hafta ödülü bir kez");
+        var wd2 = new SaveData { unlocked = 30 }; SaveSystem.Migrate(wd2); wnow = mon2; Alliance.Join(wd2, 5555); AllianceWar.OnEvent(wd2, "upgrade");
+        wnow = mon2.AddDays(9);
+        Check(AllianceWar.WeekClaimable(wd2) >= 0 && wd2.warPendRes != 0 && wd2.warPts[0] == 0, "alınmayan hafta ödülü sonraki haftaya taşınır");
+        AllianceWar.ClaimWeek(wd2); Check(AllianceWar.WeekClaimable(wd2) == -1, "taşınan ödül alındı");
+        var od = new SaveData { unlocked = 30 }; SaveSystem.Migrate(od); wnow = mon2.AddDays(2); Alliance.Create(od, "Yeni Ittifak", "YI", "#8be39d", 0);
+        wnow = mon2.AddDays(6).AddHours(1); var orr = AllianceWar.Week(od);
+        Check(AllianceWar.Score(od, 0).skip && AllianceWar.Score(od, 1).skip && orr.usWins + orr.themWins == 5 && orr.decided, $"kurulmadan önceki günler sayılmaz: {orr.usWins}-{orr.themWins}");
+        Check(Alliance.Validate("Anadolu Kartalları", "AK") == null && Alliance.Validate("Çok Uzun Bir İttifak Adı", "AK") != null, "ad en çok 20 karakter");
+        // Kazanma oranı: 40 farklı ittifak, oyuncu hiç oynamazsa / günde 6000 puan toplarsa
+        int w0 = 0, w6 = 0;
+        for (int k = 0; k < 40; k++)
+        {
+            foreach (int pts in new[] { 0, 6000 })
+            {
+                var sd = new SaveData { unlocked = 40 }; SaveSystem.Migrate(sd); wnow = mon2; Alliance.Join(sd, 2000 + k * 1777);
+                AllianceWar.WeekCheck(sd); for (int dd = 0; dd < 6; dd++) sd.warPts[dd] = pts;
+                wnow = mon2.AddDays(6).AddHours(1);
+                if (AllianceWar.Week(sd).win) { if (pts == 0) w0++; else w6++; }
+            }
+        }
+        Console.WriteLine($"Düello kazanma oranı: hiç oynamayan %{w0 * 100 / 40}, günde 6000 puan toplayan %{w6 * 100 / 40}");
+        Check(w6 > w0 && w6 >= 24 && w0 <= 24, "aktif oyuncu düelloyu daha çok kazanır");
+
         Season.Clock = () => DateTime.UtcNow; Alliance.Clock = () => DateTime.Now;
 
         Console.WriteLine(fail == 0 ? "Sezon testleri: hepsi geçti" : $"Sezon testleri: {fail} hata");

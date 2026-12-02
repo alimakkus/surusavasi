@@ -744,7 +744,7 @@ namespace SuruSavasi.Game
             int got = Alliance.ApplyHelps(D);
             if (got > 0) { GameServices.Save.Save(); nextTick = 0; flow.ShowToast(got > 1 ? $"İttifaktan {got} yardım geldi!" : "İttifaktan yardım geldi!"); }
             var r = new Rect(x, y, 104, 44);
-            string tag = Alliance.Joined(D) ? $"<size=10>[{Alliance.Describe(D.allyId).tag}]</size>" : "<size=10>katıl</size>";
+            string tag = Alliance.Joined(D) ? $"<size=10>[{Alliance.Mine(D).tag}]</size>" : "<size=10>katıl</size>";
             if (GUI.Button(r, $"İttifak\n{tag}", new GUIStyle(btn) { fontSize = 13, richText = true })) { SoundFx.Play("click"); AllianceScreen.Open(flow); }
             if (Alliance.AnyTodo(D)) { float pu = 1 + .15f * Mathf.Sin(t * 6); GUI.DrawTexture(new Rect(r.xMax - 10 - 6 * pu, r.y - 4 - 6 * pu, 14 * pu, 14 * pu), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(.88f, .27f, .23f), 0, 7 * pu); }
         }

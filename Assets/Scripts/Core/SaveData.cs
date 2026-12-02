@@ -42,6 +42,12 @@ namespace SuruSavasi.Core
         public int allyBossWeek, allyBossMine, allyBossClaim, allyBossTries, allyShopWeek;
         public int[] allyShopBuys = new int[4];
         public List<string> allyMsgs = new List<string>();
+        // Kendi kurduğun ittifak (allyOwn): ad, etiket, renk, katılım kuralı (0 serbest, 1 onaylı), üyeler "ad|rol|güç%|aktiflik%", başvurular
+        public bool allyOwn; public string allyName = "", allyTag = "", allyColor = ""; public int allyRule, allyAppDay;
+        public List<string> allyRoster = new List<string>(), allyApps = new List<string>();
+        // İttifak Düellosu (haftalık)
+        public int warWeek, warOpp, warClaim, warPendWeek, warPendRes; public bool warDone;
+        public int[] warPts = new int[7];
         // Hafta sonu etkinliği (Kar Fırtınası)
         public string eventDay = "";
         public int eventTries, eventBest, eventWins;
@@ -185,6 +191,9 @@ namespace SuruSavasi.Core
             if (d.seasonDay == null) d.seasonDay = "";
             if (d.eventDay == null) d.eventDay = "";
             if (d.allyMsgs == null) d.allyMsgs = new List<string>();
+            if (d.allyRoster == null) d.allyRoster = new List<string>(); if (d.allyApps == null) d.allyApps = new List<string>();
+            if (d.allyName == null) d.allyName = ""; if (d.allyTag == null) d.allyTag = ""; if (d.allyColor == null) d.allyColor = "";
+            if (d.warPts == null || d.warPts.Length < 7) d.warPts = new int[7];
             if (d.allyShopBuys == null || d.allyShopBuys.Length < 4) d.allyShopBuys = new int[4];
             if (d.allyDonDay == null) d.allyDonDay = ""; if (d.allyHelpDay == null) d.allyHelpDay = ""; if (d.allyBossTriesDay == null) d.allyBossTriesDay = "";
             if (d.seasonKeyDay == null) d.seasonKeyDay = "";

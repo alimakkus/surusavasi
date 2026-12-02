@@ -14,14 +14,17 @@ namespace SuruSavasi.Game
         static SaveData D => GameServices.Save.Data;
         static Wallet Wl => GameServices.Wallet;
         static int tab; static Vector2 scroll;
-        static readonly string[] Tabs = { "Akış", "Bağış", "Patron", "Üyeler", "Mağaza" };
+        // Sekme kimlikleri sabit (bildirimler "alliance:2" = Patron); Düello (5) görsel olarak 3. sırada.
+        static readonly string[] Tabs = { "Akış", "Bağış", "Patron", "Üyeler", "Mağaza", "Düello" };
+        static readonly int[] Order = { 0, 1, 5, 2, 3, 4 };
         static readonly System.Random rnd = new System.Random();
 
         static GUIStyle sm, lb;
         static GUIStyle Sm => sm ??= new GUIStyle(UiSkin.Small) { richText = true, wordWrap = true, fontSize = 13 };
         static GUIStyle Lb => lb ??= new GUIStyle(UiSkin.Label) { richText = true, wordWrap = true };
 
-        public static void Open(GameFlow flow, int t = -1) { if (t >= 0) tab = t; scroll = Vector2.zero; flow.Show(GameScreen.Alliance); }
+        public static void Open(GameFlow flow, int t = -1) { if (t >= 0) tab = t; scroll = Vector2.zero; confirmLeave = false; flow.Show(GameScreen.Alliance); }
+        public static void OpenCreate(GameFlow flow, string name = "", string tag = "") { creating = true; cName = name; cTag = tag; cErr = null; flow.Show(GameScreen.Alliance); }
 
         static void Grant(string kind, int n)
         {
@@ -50,9 +53,9 @@ namespace SuruSavasi.Game
             var d = D; Alliance.Tick(d);
             if (GUI.Button(new Rect(x0, 48, 90, 40), "‹ Geri", UiSkin.Button)) { flow.Show(GameScreen.Base); return; }
             GUI.Label(new Rect(x0 + 100, 48, w - 100, 40), "<b>İttifak</b>", UiSkin.Label);
-            if (!Alliance.Joined(d)) { Choose(flow, x0, w, d); return; }
+            if (!Alliance.Joined(d)) { if (creating) CreateForm(flow, x0, w, d); else Choose(flow, x0, w, d); return; }
 
-            var info = Alliance.Describe(d.allyId);
+            var info = Alliance.Mine(d);
             int lv = Alliance.Level(d); var (cur, need) = Alliance.LevelProgress(d);
             var top = new Rect(x0, 96, w, 112);
             GUI.Box(top, "", UiSkin.CardGold);
@@ -66,12 +69,13 @@ namespace SuruSavasi.Game
             GUI.Label(new Rect(tx, top.y + 74, tw, 34), $"<size=11>Yardım: {Alliance.HelpsPerBuild(d)}/inşaat · patron sandığı +%{(Alliance.BossBonus(d) - 1) * 100:0}" + (Alliance.ShopDiscount(d) > 0 ? $" · mağaza %{Alliance.ShopDiscount(d)} indirim" : "") + "</size>", Sm);
 
             // Sekmeler
-            float tbw = (w - 4 * 6) / 5, ty = 216;
-            for (int i = 0; i < Tabs.Length; i++)
+            float tbw = (w - 5 * 5) / 6, ty = 216;
+            for (int oi = 0; oi < Order.Length; oi++)
             {
-                var r = new Rect(x0 + i * (tbw + 6), ty, tbw, 38);
-                if (GUI.Button(r, Tabs[i], new GUIStyle(i == tab ? UiSkin.ButtonGold : UiSkin.Button) { fontSize = 14 })) { tab = i; scroll = Vector2.zero; SoundFx.Play("click"); }
-                bool todo = i == 1 ? Alliance.DonationsLeft(d) > 0 || Alliance.HelpsLeft(d) > 0 : i == 2 ? Alliance.BossTriesLeft(d) > 0 && Alliance.TotalPct(d) < 100 || MilestoneAny(d) : false;
+                int i = Order[oi];
+                var r = new Rect(x0 + oi * (tbw + 5), ty, tbw, 38);
+                if (GUI.Button(r, Tabs[i], new GUIStyle(i == tab ? UiSkin.ButtonGold : UiSkin.Button) { fontSize = 13 })) { tab = i; scroll = Vector2.zero; confirmLeave = false; SoundFx.Play("click"); }
+                bool todo = i == 1 ? Alliance.DonationsLeft(d) > 0 || Alliance.HelpsLeft(d) > 0 : i == 2 ? Alliance.BossTriesLeft(d) > 0 && Alliance.TotalPct(d) < 100 || MilestoneAny(d) : i == 5 ? AllianceWar.AnyChest(d) || AllianceWar.WeekClaimable(d) >= 0 : i == 3 ? d.allyOwn && d.allyApps.Count > 0 : false;
                 if (todo) Dot(r);
             }
             var area = new Rect(x0, ty + 46, w, 800 - ty - 54);
@@ -80,8 +84,9 @@ namespace SuruSavasi.Game
                 case 0: Feed(area, d); break;
                 case 1: Donate(flow, area, d); break;
                 case 2: Boss(flow, area, d); break;
-                case 3: MembersTab(area, d); break;
+                case 3: MembersTab(flow, area, d); break;
                 case 4: ShopTab(flow, area, d); break;
+                case 5: WarTab(flow, area, d); break;
             }
         }
 
@@ -108,6 +113,8 @@ namespace SuruSavasi.Game
                 }
                 y += 160;
             }
+            if (GUI.Button(new Rect(x0, y + 2, w, 54), $"KENDİ İTTİFAKINI KUR  <size=13>({Alliance.CreateGems} elmas)</size>", new GUIStyle(UiSkin.ButtonGreen) { richText = true }))
+            { creating = true; cErr = null; SoundFx.Play("click"); }
         }
 
         // ---------------- Akış ----------------
@@ -253,22 +260,251 @@ namespace SuruSavasi.Game
             GUI.EndScrollView();
         }
 
-        // ---------------- Üyeler ----------------
-        static void MembersTab(Rect area, SaveData d)
+        // ---------------- Üyeler (+ kendi ittifakında yönetim) ----------------
+        static bool confirmLeave;
+        static void MembersTab(GameFlow flow, Rect area, SaveData d)
         {
             var mem = Alliance.MembersOf(d);
-            float rowH = 50;
-            scroll = GUI.BeginScrollView(area, scroll, new Rect(0, 0, area.width - 18, mem.Count * rowH));
+            bool own = d.allyOwn;
+            var apps = own ? Alliance.Applicants(d) : new System.Collections.Generic.List<(string name, int power, float activity, string raw)>();
+            float rowH = 50, topH = own ? 46 : 0, appH = apps.Count > 0 ? 28 + apps.Count * rowH : 0;
+            var list = new Rect(area.x, area.y, area.width, area.height - 54);
+            if (own)
+            {
+                GUI.Label(new Rect(area.x, area.y + 6, area.width - 200, 30), $"<b>Katılım:</b> {(d.allyRule == 0 ? Alliance.RuleFree : Alliance.RuleApprove)}", Sm);
+                if (GUI.Button(new Rect(area.xMax - 190, area.y + 2, 190, 36), d.allyRule == 0 ? "Onaylıya çevir" : "Serbest yap", new GUIStyle(UiSkin.Button) { fontSize = 13 }))
+                { Alliance.SetRule(d, d.allyRule == 0 ? 1 : 0); GameServices.Save.Save(); SoundFx.Play("click"); }
+                list = new Rect(area.x, area.y + topH, area.width, area.height - 54 - topH);
+            }
+            scroll = GUI.BeginScrollView(list, scroll, new Rect(0, 0, list.width - 18, appH + mem.Count * rowH));
+            float y = 0, rw = list.width - 18;
+            if (apps.Count > 0)
+            {
+                GUI.Label(new Rect(0, 0, rw, 26), $"<b>Başvurular ({apps.Count})</b>", Lb); y = 28;
+                foreach (var a in apps)
+                {
+                    var r = new Rect(0, y, rw, rowH - 6);
+                    GUI.Box(r, "", UiSkin.CardGold);
+                    string act = a.activity > .7f ? "<color=#8be39d>çok aktif</color>" : a.activity > .45f ? "<color=#ffd23f>aktif</color>" : "<color=#c9d3e0>az aktif</color>";
+                    GUI.Label(new Rect(r.x + 10, r.y + 3, r.width - 190, r.height - 6), $"<b>{a.name}</b>  <size=11>güç {a.power:N0} · {act}</size>", Sm);
+                    if (GUI.Button(new Rect(r.xMax - 176, r.y + 5, 84, r.height - 10), "Kabul", new GUIStyle(UiSkin.ButtonGreen) { fontSize = 13 }))
+                    { Alliance.Accept(d, a.raw); GameServices.Save.Save(); SoundFx.Play("promote"); }
+                    if (GUI.Button(new Rect(r.xMax - 88, r.y + 5, 80, r.height - 10), "Red", new GUIStyle(UiSkin.ButtonGray) { fontSize = 13 }))
+                    { Alliance.Reject(d, a.raw); GameServices.Save.Save(); SoundFx.Play("click"); }
+                    y += rowH;
+                }
+            }
             string[] roles = { "Üye", "Subay", "Lider" }; string[] rc = { "#c9d3e0", "#9fd0ff", "#ffd23f" };
             for (int i = 0; i < mem.Count; i++)
             {
-                var m = mem[i]; var r = new Rect(0, i * rowH, area.width - 18, rowH - 6);
+                var m = mem[i]; var r = new Rect(0, y, rw, rowH - 6); y += rowH;
                 GUI.Box(r, "", m.me ? UiSkin.CardGold : UiSkin.Card);
                 string on = m.me ? "<color=#8be39d>çevrimiçi</color>" : m.activity > .8f ? "<color=#8be39d>çevrimiçi</color>" : m.activity > .5f ? $"<color=#7d8696>{1 + (int)((1 - m.activity) * 10)} sa önce</color>" : "<color=#7d8696>dün</color>";
-                GUI.Label(new Rect(r.x + 12, r.y + 3, r.width - 150, r.height - 6), $"<b>{(m.me ? "Sen" : m.name)}</b>  <size=11><color={rc[m.role]}>{roles[m.role]}</color> · {on}</size>", Sm);
-                GUI.Label(new Rect(r.xMax - 140, r.y + 3, 128, r.height - 6), $"<size=12>Güç</size> <b>{m.power:N0}</b>", new GUIStyle(Sm) { alignment = TextAnchor.MiddleRight });
+                bool manage = own && !m.me;
+                GUI.Label(new Rect(r.x + 12, r.y + 3, r.width - (manage ? 250 : 150), r.height - 6), $"<b>{(m.me ? "Sen" : m.name)}</b>  <size=11><color={rc[m.role]}>{roles[m.role]}</color> · {on}</size>", Sm);
+                GUI.Label(new Rect(r.xMax - (manage ? 236 : 140), r.y + 3, 128, r.height - 6), $"<size=12>Güç</size> <b>{m.power:N0}</b>", new GUIStyle(Sm) { alignment = TextAnchor.MiddleRight });
+                if (manage)
+                {
+                    if (GUI.Button(new Rect(r.xMax - 102, r.y + 5, 50, r.height - 10), m.role == 1 ? "▼" : "▲", new GUIStyle(UiSkin.Button) { fontSize = 14 }))
+                    {
+                        if (Alliance.ToggleOfficer(d, m.name)) { GameServices.Save.Save(); SoundFx.Play("click"); }
+                        else flow.ShowToast($"En çok {Alliance.MaxOfficers} subay olabilir");
+                    }
+                    if (GUI.Button(new Rect(r.xMax - 48, r.y + 5, 42, r.height - 10), "✕", new GUIStyle(UiSkin.ButtonRed) { fontSize = 14 }))
+                    { Alliance.Kick(d, m.name); GameServices.Save.Save(); SoundFx.Play("click"); flow.ShowToast($"{m.name} çıkarıldı"); }
+                }
             }
             GUI.EndScrollView();
+
+            var lb = new Rect(area.x, area.yMax - 48, area.width, 46);
+            string lt = confirmLeave ? (own ? "Emin misin? İttifak dağılır — tekrar dokun" : "Emin misin? Tekrar dokun") : own ? "İttifakı dağıt" : "İttifaktan ayrıl";
+            if (GUI.Button(lb, lt, new GUIStyle(confirmLeave ? UiSkin.ButtonRed : UiSkin.ButtonGray) { fontSize = 14 }))
+            {
+                if (!confirmLeave) { confirmLeave = true; SoundFx.Play("click"); }
+                else { confirmLeave = false; Alliance.Leave(d); GameServices.Save.Save(); SoundFx.Play("click"); flow.ShowToast(own ? "İttifak dağıtıldı" : "İttifaktan ayrıldın"); tab = 0; }
+            }
+        }
+
+        // ---------------- İttifak kur ----------------
+        static bool creating; static string cName = "", cTag = "", cErr; static int cColor, cRule;
+        static void CreateForm(GameFlow flow, float x0, float w, SaveData d)
+        {
+            var fs = new GUIStyle(GUI.skin.textField) { fontSize = 18, alignment = TextAnchor.MiddleLeft, padding = new RectOffset(10, 10, 4, 4) };
+            float y = 100;
+            GUI.Label(new Rect(x0, y, w, 26), "<b>Kendi ittifakını kur</b>  <size=12>lider sen olursun</size>", Lb); y += 34;
+            GUI.Label(new Rect(x0, y, w, 22), "İttifak adı (3–20 harf)", Sm); y += 24;
+            cName = GUI.TextField(new Rect(x0, y, w, 44), cName, 20, fs); y += 56;
+            GUI.Label(new Rect(x0, y, w, 22), "Etiket (2–4 harf, adının yanında görünür)", Sm); y += 24;
+            cTag = GUI.TextField(new Rect(x0, y, 120, 44), cTag, 4, fs).ToUpperInvariant();
+            var col = Alliance.ColorChoices[cColor];
+            Emblem(new Rect(x0 + w - 76, y - 20, 76, 76), new Alliance.Info { tag = cTag.Length > 0 ? cTag : "?", color = col });
+            y += 62;
+            GUI.Label(new Rect(x0, y, w, 22), "Renk", Sm); y += 24;
+            float cw = (w - 7 * 6) / 8;
+            for (int i = 0; i < Alliance.ColorChoices.Length; i++)
+            {
+                var r = new Rect(x0 + i * (cw + 6), y, cw, cw);
+                if (i == cColor) GUI.DrawTexture(new Rect(r.x - 3, r.y - 3, r.width + 6, r.height + 6), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, Color.white, 0, 10);
+                GUI.DrawTexture(r, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, ModeUi.C(Alliance.ColorChoices[i]), 0, 8);
+                if (GUI.Button(r, "", GUIStyle.none)) { cColor = i; SoundFx.Play("click"); }
+            }
+            y += cw + 14;
+            GUI.Label(new Rect(x0, y, w, 22), "Katılım", Sm); y += 24;
+            float hw = (w - 6) / 2;
+            if (GUI.Button(new Rect(x0, y, hw, 44), Alliance.RuleFree, new GUIStyle(cRule == 0 ? UiSkin.ButtonGold : UiSkin.Button) { fontSize = 14 })) cRule = 0;
+            if (GUI.Button(new Rect(x0 + hw + 6, y, hw, 44), Alliance.RuleApprove, new GUIStyle(cRule == 1 ? UiSkin.ButtonGold : UiSkin.Button) { fontSize = 14 })) cRule = 1;
+            y += 50;
+            GUI.Label(new Rect(x0, y, w, 40), cRule == 0 ? "<size=12>Başvuran herkes hemen katılır.</size>" : "<size=12>Başvuruları sen onaylarsın (Üyeler sekmesi).</size>", Sm); y += 44;
+            if (!string.IsNullOrEmpty(cErr)) GUI.Label(new Rect(x0, y, w, 24), $"<color=#ff8a65>{cErr}</color>", Sm);
+            y += 28;
+            if (GUI.Button(new Rect(x0, y, w, 56), $"KUR  <size=14>({Alliance.CreateGems} elmas)</size>", new GUIStyle(UiSkin.ButtonGold) { richText = true }))
+            {
+                cErr = Alliance.Validate(cName, cTag);
+                if (cErr == null)
+                {
+                    if (Wl != null && Wl.Spend(Currency.Diamonds, Alliance.CreateGems, "alliance_create"))
+                    {
+                        Alliance.Create(d, cName, cTag, col, cRule); GameServices.Save.Save(); SoundFx.Play("promote");
+                        creating = false; tab = 3; scroll = Vector2.zero;
+                        flow.ShowToast($"[{d.allyTag}] {d.allyName} kuruldu!");
+                    }
+                    else cErr = "Yeterli elmas yok";
+                }
+            }
+            y += 64;
+            if (GUI.Button(new Rect(x0, y, w, 44), "Vazgeç", UiSkin.ButtonGray)) { creating = false; SoundFx.Play("click"); }
+        }
+
+        // ---------------- Düello ----------------
+        static readonly System.Collections.Generic.Dictionary<string, string> KeyName = new System.Collections.Generic.Dictionary<string, string>
+        {
+            { "upgrade", "Bina yükselt" }, { "gather", "Üretim topla" }, { "ally_help", "Yardım et" }, { "clear", "Bölüm geç" }, { "stars3", "3 yıldız" },
+            { "boss", "Patron" }, { "gates", "Kapı" }, { "train", "Asker eğit" }, { "talent", "Yetenek aç" }, { "donate", "Bağış" },
+            { "tower_floor", "Kule katı" }, { "surv_wave", "Dalga" }, { "hunt_tier", "Av kademesi" }, { "ally_boss", "İttifak patronu" }, { "quest", "Günlük görev" },
+        };
+
+        static void WarTab(GameFlow flow, Rect area, SaveData d)
+        {
+            var me = Alliance.Mine(d); var opp = Alliance.Describe(AllianceWar.Opponent(d));
+            var wk = AllianceWar.Week(d); int today = AllianceWar.Today;
+
+            // Skor kartı
+            var top = new Rect(area.x, area.y, area.width, 96);
+            GUI.Box(top, "", UiSkin.CardDark);
+            Emblem(new Rect(top.x + 10, top.y + 10, 60, 60), me);
+            Emblem(new Rect(top.xMax - 70, top.y + 10, 60, 60), opp);
+            GUI.Label(new Rect(top.x + 4, top.y + 72, 140, 20), $"<size=11><color={me.color}>[{me.tag}]</color> biz</size>", Sm);
+            GUI.Label(new Rect(top.xMax - 144, top.y + 72, 140, 20), $"<size=11><color={opp.color}>[{opp.tag}]</color> {opp.name}</size>", new GUIStyle(Sm) { alignment = TextAnchor.UpperRight });
+            GUI.Label(new Rect(top.x + 80, top.y + 8, top.width - 160, 44), $"<b>{wk.usWins}  –  {wk.themWins}</b>", new GUIStyle(ModeUi.CenterBig) { fontSize = 30 });
+            string sub = wk.decided ? (wk.win ? "<color=#8be39d>Düelloyu kazandık!</color>" : "<color=#ff8a65>Düelloyu kaybettik</color>") : $"<size=11>{AllianceWar.WinTarget} galibiyet kazandırır · Cmt 2 sayılır</size>";
+            GUI.Label(new Rect(top.x + 80, top.y + 52, top.width - 160, 34), sub, ModeUi.Small);
+
+            // Gün şeridi
+            float y = top.yMax + 8, dw = (area.width - 5 * 5) / 6;
+            for (int i = 0; i < AllianceWar.Days; i++)
+            {
+                var r = new Rect(area.x + i * (dw + 5), y, dw, 46);
+                var s = AllianceWar.Score(d, i);
+                Color c = s.skip ? new Color(.16f, .18f, .22f) : s.done ? (s.won ? new Color(.25f, .6f, .32f) : new Color(.62f, .24f, .22f)) : i == today ? new Color(.85f, .65f, .15f) : new Color(.2f, .23f, .3f);
+                GUI.DrawTexture(r, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, c, 0, 8);
+                string mark = s.skip ? "–" : s.done ? (s.won ? "✦" : "■") : i == today ? "◎" : AllianceWar.Themes[i].icon;
+                GUI.Label(r, $"<b>{AllianceWar.DayShort[i]}</b>{(i == 5 ? "<size=10>×2</size>" : "")}\n<size=12>{mark}</size>", new GUIStyle(ModeUi.Small) { fontSize = 12 });
+                if (AllianceWar.ChestReady(d, i, 0) || AllianceWar.ChestReady(d, i, 1) || AllianceWar.ChestReady(d, i, 2)) Dot(r);
+            }
+            y += 54;
+
+            // Hafta ödülü (pazar ya da geçen haftadan kalan)
+            int wc = AllianceWar.WeekClaimable(d);
+            if (wc >= 0)
+            {
+                var rw = AllianceWar.WeekReward(d, wc == 1);
+                var r = new Rect(area.x, y, area.width, 116);
+                GUI.Box(r, "", UiSkin.CardGold);
+                GUI.Label(new Rect(r.x + 12, r.y + 6, r.width - 24, 26), wc == 1 ? "<b>Zafer sandığı</b>" : "<b>Teselli sandığı</b>", Lb);
+                GUI.Label(new Rect(r.x + 12, r.y + 32, r.width - 24, 24), "<size=12>" + ModeUi.RewardLine(rw) + $"  +{(wc == 1 ? 150 : 60)} katkı · +{(wc == 1 ? 2 : 1)} hızlandırıcı</size>", Sm);
+                if (GUI.Button(new Rect(r.x + 12, r.y + 62, r.width - 24, 46), "AL", UiSkin.ButtonGold))
+                {
+                    AllianceWar.ClaimWeek(d); ModeUi.Grant(rw, "alliance"); GameServices.Save.Save(); SoundFx.Play("chest");
+                    flow.ShowToast((wc == 1 ? "Zafer sandığı: " : "Teselli sandığı: ") + ModeUi.RewardLine(rw).Replace("<color=#9fe8ff>", "").Replace("</color>", ""));
+                }
+                y += 124;
+            }
+
+            if (today >= AllianceWar.Days)
+            {
+                GUI.Label(new Rect(area.x, y, area.width, 60), "<b>Pazar: sonuç günü.</b> <size=12>Yeni düello pazartesi başlar; yeni rakip ve yeni temalar gelir.</size>", Lb);
+                y += 64;
+            }
+            else
+            {
+                // Bugünün teması + canlı skor
+                var th = AllianceWar.Themes[today]; var s = AllianceWar.Score(d, today);
+                var left = DateTime.Now.Date.AddDays(1) - DateTime.Now;
+                var card = new Rect(area.x, y, area.width, 118);
+                GUI.Box(card, "", UiSkin.Card);
+                GUI.Label(new Rect(card.x + 12, card.y + 6, card.width - 24, 24), $"<b>{th.icon} {th.name}</b>  <size=11>bitişe {left.Hours}sa {left.Minutes}dk</size>", Lb);
+                string keys;
+                if (th.pts == null) keys = th.hint;
+                else { var parts = new System.Collections.Generic.List<string>(); foreach (var kv in th.pts) parts.Add($"{(KeyName.TryGetValue(kv.Key, out var n) ? n : kv.Key)} <color=#ffd23f>{kv.Value}</color>"); keys = string.Join(" · ", parts); }
+                GUI.Label(new Rect(card.x + 12, card.y + 30, card.width - 24, 36), $"<size=11>{keys}</size>", Sm);
+                float tot = Mathf.Max(1, s.us + s.them);
+                var bar = new Rect(card.x + 12, card.y + 70, card.width - 24, 18);
+                GUI.DrawTexture(bar, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, ModeUi.C(opp.color) * new Color(.8f, .8f, .8f, 1), 0, 9);
+                GUI.DrawTexture(new Rect(bar.x, bar.y, Mathf.Max(10, bar.width * s.us / tot), bar.height), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, ModeUi.C(me.color), 0, 9);
+                GUI.Label(new Rect(card.x + 12, card.y + 90, card.width / 2, 22), $"<size=12><b>{s.us:N0}</b> biz</size>", Sm);
+                GUI.Label(new Rect(card.center.x, card.y + 90, card.width / 2 - 12, 22), $"<size=12>rakip <b>{s.them:N0}</b></size>", new GUIStyle(Sm) { alignment = TextAnchor.UpperRight });
+                y += 126;
+
+                // Kişisel sandıklar
+                GUI.Label(new Rect(area.x, y, area.width, 22), $"<b>Senin puanın bugün: <color=#ffd23f>{d.warPts[today]:N0}</color></b>", Lb);
+                y += 26;
+                float cw = (area.width - 12) / 3;
+                for (int i = 0; i < 3; i++)
+                {
+                    var r = new Rect(area.x + i * (cw + 6), y, cw, 74);
+                    bool ready = AllianceWar.ChestReady(d, today, i), got = AllianceWar.ChestClaimed(d, today, i);
+                    GUI.Box(r, "", ready ? UiSkin.CardGold : UiSkin.Card);
+                    var rw = AllianceWar.ChestReward(d, i);
+                    GUI.Label(new Rect(r.x, r.y + 2, r.width, 20), $"<b>{AllianceWar.Chest[i]:N0}</b>", ModeUi.Center);
+                    GUI.Label(new Rect(r.x + 2, r.y + 20, r.width - 4, 24), $"<size=10>{UiSkin.Short(rw.gold)} altın" + (i >= 1 ? " +hız" : "") + (rw.gems > 0 ? $" <color=#9fe8ff>+{rw.gems}♦</color>" : "") + "</size>", ModeUi.Small);
+                    if (got) GUI.Label(new Rect(r.x, r.yMax - 24, r.width, 20), "<size=11><color=#8be39d>Alındı</color></size>", ModeUi.Small);
+                    else if (ready && GUI.Button(new Rect(r.x + 6, r.yMax - 28, r.width - 12, 24), "AL", new GUIStyle(UiSkin.ButtonGold) { fontSize = 12 }))
+                    { if (AllianceWar.ClaimChest(d, today, i)) { ModeUi.Grant(rw, "alliance"); GameServices.Save.Save(); SoundFx.Play("chest"); flow.ShowToast("Düello sandığı: " + ModeUi.RewardLine(rw).Replace("<color=#9fe8ff>", "").Replace("</color>", "")); } }
+                    else if (!ready) { float p = Mathf.Clamp01(d.warPts[today] / (float)AllianceWar.Chest[i]); var pb = new Rect(r.x + 8, r.yMax - 18, r.width - 16, 8); GUI.DrawTexture(pb, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(0, 0, 0, .5f), 0, 4); GUI.DrawTexture(new Rect(pb.x, pb.y, pb.width * p, pb.height), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, ModeUi.C("#ffd23f"), 0, 4); }
+                    if (ready) Dot(r);
+                }
+                y += 82;
+            }
+
+            // Önceki günlerden açılmamış sandıklar
+            bool old = false; for (int dd = 0; dd < AllianceWar.Days; dd++) if (dd != today) for (int i = 0; i < 3; i++) if (AllianceWar.ChestReady(d, dd, i)) old = true;
+            if (old && GUI.Button(new Rect(area.x, y, area.width, 40), "Önceki günlerin sandıklarını al", new GUIStyle(UiSkin.ButtonGreen) { fontSize = 14 }))
+            {
+                var sum = new LevelReward();
+                for (int dd = 0; dd < AllianceWar.Days; dd++) if (dd != today) for (int i = 0; i < 3; i++)
+                    if (AllianceWar.ClaimChest(d, dd, i)) { var rw = AllianceWar.ChestReward(d, i); sum.gold += rw.gold; sum.iron += rw.iron; sum.food += rw.food; sum.gems += rw.gems; }
+                ModeUi.Grant(sum, "alliance"); GameServices.Save.Save(); SoundFx.Play("chest");
+                flow.ShowToast(ModeUi.RewardLine(sum).Replace("<color=#9fe8ff>", "").Replace("</color>", ""));
+            }
+            if (old) y += 46;
+
+            // Bugünkü katkı sıralaması
+            if (today < AllianceWar.Days && y < area.yMax - 60)
+            {
+                GUI.Label(new Rect(area.x, y, area.width, 22), "<b>Bugün en çok katkı verenler</b>", Lb);
+                var rank = AllianceWar.Ranking(d, today);
+                var inner = new Rect(area.x, y + 24, area.width, area.yMax - y - 24);
+                float rowH = 28;
+                scroll = GUI.BeginScrollView(inner, scroll, new Rect(0, 0, inner.width - 18, rank.Count * rowH));
+                for (int i = 0; i < rank.Count; i++)
+                {
+                    var e = rank[i]; var r = new Rect(0, i * rowH, inner.width - 18, rowH - 3);
+                    GUI.DrawTexture(r, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, e.me ? new Color(1, .82f, .25f, .3f) : new Color(1, 1, 1, .05f), 0, 6);
+                    GUI.Label(new Rect(r.x + 8, r.y, r.width - 110, r.height), $"<b>{i + 1}.</b> {(e.me ? "<color=#ffe27a>Sen</color>" : e.name)}", Sm);
+                    GUI.Label(new Rect(r.xMax - 100, r.y, 94, r.height), $"<b>{e.pts:N0}</b>", new GUIStyle(Sm) { alignment = TextAnchor.MiddleRight });
+                }
+                GUI.EndScrollView();
+            }
         }
 
         // ---------------- Mağaza ----------------
