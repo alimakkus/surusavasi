@@ -97,7 +97,20 @@ def ic_energy():
     return im.resize((96, 96), Image.LANCZOS)
 
 
+def ic_point():
+    """Görev hedefini gösteren altın ok (aşağı bakar)."""
+    n = 96 * S; im = Image.new("RGBA", (n, n), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
+    arrow = [(30, 6), (66, 6), (66, 44), (86, 44), (48, 88), (10, 44), (30, 44)]
+    dr.polygon([(x * S + 3 * S, y * S + 4 * S) for x, y in arrow], fill=(60, 30, 0, 150))
+    dr.polygon([(x * S, y * S) for x, y in arrow], fill=(120, 70, 10, 255))
+    inner = [(36, 12), (60, 12), (60, 50), (74, 50), (48, 80), (22, 50), (36, 50)]
+    dr.polygon([(x * S, y * S) for x, y in inner], fill=(255, 200, 50, 255))
+    dr.polygon([(x * S, y * S) for x, y in [(36, 12), (46, 12), (46, 50), (36, 50)]], fill=(255, 238, 150, 255))
+    return im.resize((96, 96), Image.LANCZOS)
+
+
 if __name__ == "__main__":
+    ic_point().save(os.path.join(ROOT, "UI", "ic_point.png"))
     ic_energy().save(os.path.join(ROOT, "UI", "ic_energy.png"))
     p = os.path.join(ROOT, "Art", "base_misc.png")
     sheet = Image.open(p).convert("RGBA")

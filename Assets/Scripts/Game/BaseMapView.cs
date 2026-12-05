@@ -576,6 +576,7 @@ namespace SuruSavasi.Game
             GUI.matrix = Matrix4x4.TRS(Vector3.zero, Quaternion.identity, new Vector3(gs, gs, 1));
 
             // Bina yazıları
+            var quest = QuestTarget();
             foreach (var kv in Pos)
             {
                 var k = kv.Key; var p = kv.Value; int L = Progress.Level(D, k);
@@ -584,7 +585,13 @@ namespace SuruSavasi.Game
                 if (sel != k) Outlined(ToGui(p.x, p.y + 32 * bs), BaseLogic.Def(k).name, Color.white, tiny);
                 if (L > 0) Outlined(ToGui(p.x + 40 * bs, p.y - 30 * bs), L.ToString(), Color.white, tiny, 40);
                 if (busy) Outlined(ToGui(p.x, p.y - 62), Fmt(BaseLogic.Remaining(D, k)), Color.white, center);
-                else if (sel != k && BaseLogic.Check(D, k) == BaseLogic.UpResult.Ok)
+                else if (sel != k && quest == k)
+                {
+                    // görev hedefi: zıplayan altın ok
+                    var qp = ToGui(p.x, p.y - 64 * bs + Mathf.Sin(t * 5) * 6); var qi = UiSkin.Icon("point");
+                    if (qi != null) GUI.DrawTexture(new Rect(qp.x - 22, qp.y - 22, 44, 44), qi); else Outlined(qp, "▼", Gold, big, 40);
+                }
+                else if (sel != k && L > 0 && BaseLogic.Check(D, k) == BaseLogic.UpResult.Ok)
                 {
                     var up = ToGui(p.x - 42, p.y - 8 + Mathf.Sin(t * 5 + p.x) * 3); var ic = UiSkin.Icon("up");
                     if (ic != null) GUI.DrawTexture(new Rect(up.x - 16, up.y - 16, 32, 32), ic); else Outlined(up, "▲", Hex("#5be06a"), big, 40);
@@ -642,6 +649,20 @@ namespace SuruSavasi.Game
                     GameServices.Analytics?.LogEvent("story_quest", new Dictionary<string, object> { { "index", D.storyIndex } });
                 }
                 else QuestGo(q);
+            }
+        }
+
+        /// <summary>Şu anki hikâye görevi bir binayla ilgiliyse o bina (üstünde altın ok çıkar); değilse null.</summary>
+        BuildingKind? QuestTarget()
+        {
+            var q = Quests.Current(D); if (q == null || Quests.Done(D)) return null;
+            switch (q.kind)
+            {
+                case "level": case "stars": case "hero": case "weapon": case "defense": case "raid": return null;
+                case "gather":
+                    foreach (var k in new[] { BuildingKind.Farm, BuildingKind.Mine, BuildingKind.Quarry }) if (Progress.Level(D, k) > 0) return k;
+                    return BuildingKind.Farm;
+                default: return q.kind == "hq" ? BuildingKind.Headquarters : q.bld;
             }
         }
 
@@ -848,7 +869,7 @@ namespace SuruSavasi.Game
                 else if (third == "Tema") { MetaScreens.shopTab = 2; flow.Show(GameScreen.Shop); }
                 else flow.Show(GameScreen.Weapons);
             }
-            if (HexBtn(bot.x + gap, bot.y + 26, "▲", "Yükselt", hexGreen)) { popKind = k; popup = Popup.Upgrade; SoundFx.Play("click"); }
+            if (HexBtn(bot.x + gap, bot.y + 26, Progress.Level(D, k) > 0 ? "▲" : "+", Progress.Level(D, k) > 0 ? "Yükselt" : "Kur", hexGreen)) { popKind = k; popup = Popup.Upgrade; SoundFx.Play("click"); }
         }
 
         void DrawPopup()
@@ -902,7 +923,7 @@ namespace SuruSavasi.Game
             }
 
             // Başlık: bina görseli + ad
-            var sp = k == BuildingKind.Wall ? Art.WallGate(Mathf.CeilToInt(L / 4f)) : L > 0 ? Art.Building(k, L) : Art.BaseMisc(0);
+            var sp = k == BuildingKind.Wall ? Art.WallGate(Mathf.CeilToInt(L / 4f)) : Art.Building(k, Mathf.Max(1, L)) ?? Art.BaseMisc(0);   // kurulmamışsa kurulunca nasıl görüneceği
             if (sp != null) { var r = sp.textureRect; var tx = sp.texture; GUI.DrawTextureWithTexCoords(new Rect(x + 8, y + 4, 110, 110), tx, new Rect(r.x / tx.width, r.y / tx.height, r.width / tx.width, r.height / tx.height)); }
             GUI.Label(new Rect(x + 122, y + 22, w - 180, 32), def.name, head);
             GUI.Label(new Rect(x + 122, y + 54, w - 140, 26), $"<color=#ffd23f>Seviye {L} / {Progress.MaxLevel(k)}</color>", label);

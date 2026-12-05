@@ -353,7 +353,7 @@ namespace SuruSavasi.Game
             float aspect = (float)Screen.width / Mathf.Max(1, Screen.height);
             cam.orthographicSize = Mathf.Max(2.8f, 1.8f / Mathf.Max(.01f, aspect));
 
-            if (DialogBox.Active) return; // hikâye sahnesi oynarken savaş durur
+            if (DialogBox.Active) { Render(); return; } // hikâye sahnesi oynarken savaş durur (arkada savaş alanı görünür)
             if (sim.Live)
             {
                 if (Input.GetMouseButton(0) && GUIUtility.hotControl == 0 && Input.mousePosition.y > Screen.height * .14f)
@@ -485,7 +485,7 @@ namespace SuruSavasi.Game
                         var T = o.type; float sc = T.sc * sim.mapScale;
                         var es = Art.Enemy(m, T.id, (frame + o.seed) & 1);
                         Draw(glow, Shade, o.x, sy + 1, 30 * sc * (T.big ? 1.5f : 1), 10 * sc * (T.big ? 1.5f : 1), 4);
-                        if (es != null) DrawSprite(es, o.x, sy, 1, ord, tint ?? (T.ghost ? new Color(1, 1, 1, .75f) : (Color?)null));
+                        if (es != null) DrawSprite(es, o.x, sy, 1.3f, ord, tint ?? (T.ghost ? new Color(1, 1, 1, .75f) : (Color?)null));
                         else Draw(circle, C(T.skin ?? M.enemySkin), o.x, sy - 10, 30, 30, ord);
                         float top = T.big ? sy - 21 * sc - 8 : sy - 17 * sc * 1.4f - 12;
                         Bar(o.x, top, Mathf.Min(84, 30 + 14 * sc * (T.big ? 1 : 1.4f)), o.hp / o.max, o.chip / o.max, C("#ff5a4d"));
@@ -522,7 +522,7 @@ namespace SuruSavasi.Game
                     float a = i * 2.39996f, rr = rad * Mathf.Sqrt((i + .5f) / Mathf.Max(1, cnt));
                     float sx = sim.x + Mathf.Cos(a) * rr, sy2 = Field.SQY + 4 + Mathf.Sin(a) * rr * .6f;
                     Draw(glow, Shade, sx, sy2 + 1, 18, 6, 4);
-                    DrawSprite(Art.Soldier((int)(Time.time * 8 + i)), sx, sy2, 1, 280 + (int)(sy2 - Field.SQY + 40));
+                    DrawSprite(Art.Soldier((int)(Time.time * 8 + i)), sx, sy2, 1.15f, 280 + (int)(sy2 - Field.SQY + 40));
                 }
                 Draw(glow, new Color(0, 0, 0, .38f), sim.x, Field.SQY + 3, 34, 11, 4);
                 DrawSprite(Art.Hero(heroIndex, frame), sim.x, Field.SQY + 2, 1, 340);
