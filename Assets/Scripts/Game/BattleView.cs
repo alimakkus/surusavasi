@@ -30,6 +30,8 @@ namespace SuruSavasi.Game
         class Part { public float x, y, vx, vy, life, max, size; public Color c; }
         class Decal { public float x, wy, r; public Color c; }
         readonly List<Part> parts = new List<Part>();
+        Sprite glow, vignette, gatePanel, gatePost;   // yumuşak parıltı/gölge, kenar karartma, enerji kapısı parçaları
+        static readonly Color Shade = new Color(0, 0, 0, .32f);
         readonly List<Decal> decals = new List<Decal>();
         float shake, flash;
         int heroIndex, skinId;
@@ -70,6 +72,14 @@ namespace SuruSavasi.Game
             spriteMat = RenderSetup.SpriteMaterial();
             square = MakeSquare();
             circle = MakeCircle(64);
+            glow = MakeGlow(64); vignette = MakeVignette(96);
+            var gt = Resources.Load<Texture2D>("Art/gate");
+            if (gt != null)
+            {
+                gt.filterMode = FilterMode.Bilinear; float k = gt.width / 512f;
+                gatePanel = Sprite.Create(gt, new Rect(0, 128 * k, 384 * k, 128 * k), new Vector2(.5f, .5f), 384 * k, 0, SpriteMeshType.FullRect);
+                gatePost = Sprite.Create(gt, new Rect(384 * k, 0, 128 * k, 256 * k), new Vector2(.5f, 12f / 256f), 366 * k, 0, SpriteMeshType.FullRect);
+            }
         }
 
         public void Begin(int lv)
@@ -165,6 +175,34 @@ namespace SuruSavasi.Game
             return Sprite.Create(tex, new Rect(0, 0, s, s), new Vector2(.5f, .5f), s);
         }
 
+        /// <summary>Ortası dolu, kenara doğru sönen yuvarlak (parıltı, gölge, kıvılcım).</summary>
+        static Sprite MakeGlow(int s)
+        {
+            var tex = new Texture2D(s, s); var px = new Color[s * s]; float r = s / 2f;
+            for (int y = 0; y < s; y++)
+                for (int x = 0; x < s; x++)
+                {
+                    float d = Mathf.Sqrt((x + .5f - r) * (x + .5f - r) + (y + .5f - r) * (y + .5f - r)) / r, a = Mathf.Clamp01(1 - d);
+                    px[y * s + x] = new Color(1, 1, 1, a * a);
+                }
+            tex.SetPixels(px); tex.Apply(); tex.filterMode = FilterMode.Bilinear; tex.wrapMode = TextureWrapMode.Clamp;
+            return Sprite.Create(tex, new Rect(0, 0, s, s), new Vector2(.5f, .5f), s);
+        }
+
+        /// <summary>Ekran kenarlarını hafifçe karartan katman (göz ortaya toplanır).</summary>
+        static Sprite MakeVignette(int s)
+        {
+            var tex = new Texture2D(s, s); var px = new Color[s * s]; float r = s / 2f;
+            for (int y = 0; y < s; y++)
+                for (int x = 0; x < s; x++)
+                {
+                    float dx = (x + .5f - r) / r, dy = (y + .5f - r) / r, d = Mathf.Sqrt(dx * dx * 1.1f + dy * dy * .75f);
+                    float a = Mathf.Clamp01((d - .62f) / .5f); px[y * s + x] = new Color(.02f, .02f, .05f, a * a * .5f);
+                }
+            tex.SetPixels(px); tex.Apply(); tex.filterMode = FilterMode.Bilinear; tex.wrapMode = TextureWrapMode.Clamp;
+            return Sprite.Create(tex, new Rect(0, 0, s, s), new Vector2(.5f, .5f), s);
+        }
+
         Color C(string hex)
         {
             if (string.IsNullOrEmpty(hex)) return Color.white;
@@ -191,6 +229,14 @@ namespace SuruSavasi.Game
             r.sprite = s; r.color = c; r.sortingOrder = order;
             r.transform.position = W(px, py);
             r.transform.localScale = new Vector3(w / 100f, h / 100f, 1);
+        }
+
+        /// <summary>Sprite'ı tam olarak w x h oyun pikseline sığdırarak çizer.</summary>
+        void DrawFit(Sprite s, Color c, float px, float py, float w, float h, int order)
+        {
+            if (s == null) return;
+            Draw(s, c, px, py, 100, 100, order);
+            var b = s.bounds.size; pool[used - 1].transform.localScale = new Vector3(w / 100f / Mathf.Max(.0001f, b.x), h / 100f / Mathf.Max(.0001f, b.y), 1);
         }
 
         void DrawSprite(Sprite s, float px, float py, float scale, int order, Color? tint = null)
@@ -381,8 +427,8 @@ namespace SuruSavasi.Game
             for (int i = i0; i <= i1; i++)
             {
                 float ty = -i * 110 + sim.scroll + 20;
-                if (Hh(i) > .2f) DrawSprite(tree, 14 + Hh(i + 5) * 10, ty, .85f + Hh(i + 9) * .4f, 3);
-                if (Hh(i + 50) > .2f) DrawSprite(tree, Field.W - 14 - Hh(i + 15) * 10, ty + 40, .85f + Hh(i + 19) * .4f, 3);
+                if (Hh(i) > .2f) DrawSprite(tree, 8 + Hh(i + 5) * 10, ty, .52f + Hh(i + 9) * .22f, 3);
+                if (Hh(i + 50) > .2f) DrawSprite(tree, Field.W - 8 - Hh(i + 15) * 10, ty + 40, .52f + Hh(i + 19) * .22f, 3);
             }
 
             int frame = Mathf.FloorToInt(Time.time * 4) & 1;
@@ -396,10 +442,12 @@ namespace SuruSavasi.Game
                 switch (o.kind)
                 {
                     case ObjKind.Barrel:
+                        Draw(glow, Shade, o.x, sy + 18, 64, 18, 4);
                         DrawSprite(Art.Prop(0), o.x, sy, 1, ord, tint);
                         Bar(o.x, sy - 38, 54, o.hp / o.max, o.chip / o.max, C("#8be39d"));
                         break;
                     case ObjKind.Power:
+                        Draw(glow, Shade, o.x, sy + 18, 50, 14, 4);
                         DrawSprite(Art.Prop(o.pk == Power.Double ? 1 : o.pk == Power.Rapid ? 2 : 3), o.x, sy + Mathf.Sin(Time.time * 4 + o.x) * 2, 1, ord, tint);
                         Bar(o.x, sy - 38, 54, o.hp / o.max, o.chip / o.max, C("#8be39d"));
                         break;
@@ -408,22 +456,35 @@ namespace SuruSavasi.Game
                         break;
                     case ObjKind.Gate:
                     {
-                        // Yarı saydam enerji kapısı: ordunun bulunduğu taraf parlar
+                        // Enerji kapısı: iki taş direk arasında renkli alan; ordunun bulunduğu taraf parlar
                         bool good = LevelGen.GateGood(o), mine = (o.x < Field.W / 2) == (sim.x < Field.W / 2);
                         var gc = good ? (o.gk == GateFx.Add || o.gk == GateFx.Mul ? C("#3aa0ff") : C("#2fd08a")) : C("#ff4d4d");
-                        float pulse = .5f + .5f * Mathf.Sin(Time.time * 5 + o.x);
-                        gc.a = mine ? .55f + .15f * pulse : .32f;
-                        Draw(square, gc, o.x, sy, Field.W * .46f, 46, 9);
-                        var edge = gc; edge.a = Mathf.Min(1, gc.a + .35f);
-                        Draw(square, edge, o.x, sy - 22, Field.W * .46f, 4, 9);
-                        Draw(square, edge, o.x, sy + 22, Field.W * .46f, 4, 9);
-                        float px = o.x < Field.W / 2 ? o.x - Field.W * .23f : o.x + Field.W * .23f;
-                        Draw(square, C("#e8e8f0"), px, sy, 8, 56, 9);
+                        float pulse = .5f + .5f * Mathf.Sin(Time.time * 5 + o.x), gw = Field.W * .46f;
+                        if (gatePanel != null)
+                        {
+                            Draw(glow, new Color(gc.r, gc.g, gc.b, mine ? .35f + .15f * pulse : .18f), o.x, sy, gw * 1.15f, 90, 8);
+                            DrawFit(gatePanel, new Color(gc.r, gc.g, gc.b, mine ? .75f + .2f * pulse : .45f), o.x, sy, gw, 50, 9);
+                            for (int e = -1; e <= 1; e += 2)
+                            {
+                                bool inner = (e > 0) == (o.x < Field.W / 2);
+                                float px = inner ? Field.W / 2 : o.x + e * gw / 2, foot = sy + 26;
+                                Draw(glow, Shade, px, foot, 30, 9, 4);
+                                if (gatePost != null) DrawSprite(gatePost, px, foot, 1, ord + 1);
+                                Draw(glow, new Color(gc.r, gc.g, gc.b, .5f + .35f * pulse), px, foot - 44, 36, 36, ord + 2);
+                                Draw(circle, Color.Lerp(gc, Color.white, .5f), px, foot - 44, 12, 12, ord + 3);
+                            }
+                        }
+                        else
+                        {
+                            gc.a = mine ? .55f + .15f * pulse : .32f;
+                            Draw(square, gc, o.x, sy, gw, 46, 9);
+                        }
                         break;
                     }
                     default:
                         var T = o.type; float sc = T.sc * sim.mapScale;
                         var es = Art.Enemy(m, T.id, (frame + o.seed) & 1);
+                        Draw(glow, Shade, o.x, sy + 1, 30 * sc * (T.big ? 1.5f : 1), 10 * sc * (T.big ? 1.5f : 1), 4);
                         if (es != null) DrawSprite(es, o.x, sy, 1, ord, tint ?? (T.ghost ? new Color(1, 1, 1, .75f) : (Color?)null));
                         else Draw(circle, C(T.skin ?? M.enemySkin), o.x, sy - 10, 30, 30, ord);
                         float top = T.big ? sy - 21 * sc - 8 : sy - 17 * sc * 1.4f - 12;
@@ -436,6 +497,7 @@ namespace SuruSavasi.Game
             {
                 var B = sim.boss;
                 Color? bt = B.flash > 0 ? new Color(1.6f, 1.6f, 1.6f) : (Color?)null;
+                Draw(glow, new Color(0, 0, 0, .4f), B.x, B.y + 2, 30 * B.sc, 10 * B.sc, 4);
                 if (B.isBoss) DrawSprite(Art.Boss(B.bossIndex, frame), B.x, B.y, B.sc / 3.9f, 260, bt);
                 else DrawSprite(Art.Elite(B.typeId, frame), B.x, B.y, B.sc / 2.6f, 260, bt);
                 // Zayıf nokta: nabız atan hedef halkası (son saniyede yanıp söner)
@@ -459,8 +521,10 @@ namespace SuruSavasi.Game
                 {
                     float a = i * 2.39996f, rr = rad * Mathf.Sqrt((i + .5f) / Mathf.Max(1, cnt));
                     float sx = sim.x + Mathf.Cos(a) * rr, sy2 = Field.SQY + 4 + Mathf.Sin(a) * rr * .6f;
+                    Draw(glow, Shade, sx, sy2 + 1, 18, 6, 4);
                     DrawSprite(Art.Soldier((int)(Time.time * 8 + i)), sx, sy2, 1, 280 + (int)(sy2 - Field.SQY + 40));
                 }
+                Draw(glow, new Color(0, 0, 0, .38f), sim.x, Field.SQY + 3, 34, 11, 4);
                 DrawSprite(Art.Hero(heroIndex, frame), sim.x, Field.SQY + 2, 1, 340);
             }
 
@@ -471,19 +535,19 @@ namespace SuruSavasi.Game
                 // Görünüme özel mermi rengi (patlayıcı güç her zaman turuncu)
                 string skc = skinId == 3 ? Skins.FestColors[(bi + (int)(b.x)) % Skins.FestColors.Length] : Skins.Bullet[skinId];
                 var bc = sim.buffBlast > 0 ? C("#ff9a3a") : C(skc ?? sim.mods.weaponColor);
-                Draw(circle, new Color(bc.r, bc.g, bc.b, .35f), b.x, b.y, 12, 16, 345);
+                Draw(glow, new Color(bc.r, bc.g, bc.b, .7f), b.x, b.y, 22, 26, 345);
                 Draw(circle, bc, b.x, b.y, 5, 9, 346);
             }
             foreach (var e in sim.eb)
             {
                 var ec = C(e.color);
-                Draw(circle, new Color(ec.r, ec.g, ec.b, .35f), e.x, e.y, 18, 18, 347);
+                Draw(glow, new Color(ec.r, ec.g, ec.b, .75f), e.x, e.y, 30, 30, 347);
                 Draw(circle, ec, e.x, e.y, 9, 9, 348);
             }
             foreach (var p in parts)
             {
                 var pc = p.c; pc.a = Mathf.Clamp01(p.life / p.max);
-                Draw(circle, pc, p.x, p.y, p.size, p.size, 350);
+                Draw(glow, pc, p.x, p.y, p.size * 2.4f, p.size * 2.4f, 350);
             }
             // Hayatta Kalma savunma kuleleri: yol kenarında, seviyeye göre büyür
             for (int side = 0; side < 2; side++)
@@ -494,6 +558,7 @@ namespace SuruSavasi.Game
                 var tw = Art.WallTower(Mathf.Clamp(tl, 1, 5));
                 if (tw != null) DrawSprite(tw, side == 0 ? 26 : Field.W - 26, Field.SQY + 6, .62f + .04f * tl, 10 + (int)(Field.SQY / 4) + 1);
             }
+            Draw(vignette, Color.white, 180, 280, 430, 760, 355);
             if (flash > 0) Draw(square, new Color(.8f, .72f, 1f, flash * .35f), 180, 280, 400, 700, 360);
 
             for (int i = used; i < pool.Count; i++) if (pool[i].gameObject.activeSelf) pool[i].gameObject.SetActive(false);
