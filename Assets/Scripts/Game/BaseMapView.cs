@@ -716,6 +716,7 @@ namespace SuruSavasi.Game
             SeasonHudButton(x0 + w - 104, 90);
             AllianceHudButton(x0 + w - 104, 158);
             WorldHudButton(x0 + w - 104, 208);
+            RaidHudButton(x0 + w - 104, 258);
 
             FounderHudButton(x0);
 
@@ -760,6 +761,17 @@ namespace SuruSavasi.Game
             var r = new Rect(x, y, 104, 44);
             if (GUI.Button(r, $"Dünya\n<size=10>♥ {WorldMap.Energy(D)}</size>", new GUIStyle(btn) { fontSize = 13, richText = true })) { SoundFx.Play("click"); WorldMapScreen.Open(flow); }
             if (WorldMapScreen.Todo(D)) { float pu = 1 + .15f * Mathf.Sin(t * 6); GUI.DrawTexture(new Rect(r.xMax - 10 - 6 * pu, r.y - 4 - 6 * pu, 14 * pu, 14 * pu), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(.88f, .27f, .23f), 0, 7 * pu); }
+        }
+
+        /// <summary>Dünya düğmesinin altında Yağma düğmesi (kupa); gelen saldırıları işler, görülmemiş kayıt ya da ilk yağma hazırsa kırmızı nokta.</summary>
+        float raidTick;
+        void RaidHudButton(float x, float y)
+        {
+            if (!Raid.Open(D)) return;
+            if (Time.unscaledTime > raidTick) { raidTick = Time.unscaledTime + 5; int n = Raid.Tick(D); if (n > 0) { GameServices.Save.Save(); flow.ShowToast(n > 1 ? $"Köyüne {n} saldırı geldi!" : "Köyüne saldırı geldi!"); } }
+            var r = new Rect(x, y, 104, 44);
+            if (GUI.Button(r, $"Yağma\n<size=10>{D.raidTrophies} kupa</size>", new GUIStyle(btn) { fontSize = 13, richText = true })) { SoundFx.Play("click"); RaidScreen.Open(flow); }
+            if (RaidScreen.Todo(D)) { float pu = 1 + .15f * Mathf.Sin(t * 6); GUI.DrawTexture(new Rect(r.xMax - 10 - 6 * pu, r.y - 4 - 6 * pu, 14 * pu, 14 * pu), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(.88f, .27f, .23f), 0, 7 * pu); }
         }
 
         /// <summary>Sağ üstte sezon kartı: sezon adı, kademe ve SP çubuğu; alınacak ödül varsa kırmızı nokta.</summary>

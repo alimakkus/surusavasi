@@ -141,6 +141,11 @@ namespace SuruSavasi.Game
             WorldMapScreen.Invalidate(); WorldMapScreen.Open(f); yield return Shot("28_istila_harita");
             Invasion.Add(d, 450); WorldMapScreen.Open(f); WorldMapScreen.ShowEvent(); yield return Shot("29_istila_penceresi");
             WorldMap.Clock = () => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(); WorldMapScreen.Invalidate();
+            // Köy yağması
+            d.buildings[(int)BuildingKind.Barracks] = Mathf.Max(d.buildings[(int)BuildingKind.Barracks], 3); d.troops = Troops.Capacity(d);
+            RaidScreen.Open(f); yield return Shot("34_yagma_rakipler");
+            Raid.Finish(d, Raid.Opponents(d)[2], 1f, 3); d.raidDefAt = Raid.Clock() - 20 * 3600000L; d.gold += 30000; d.food += 20000;
+            Raid.Tick(d); RaidScreen.Open(f, 1); yield return Shot("35_yagma_savunma");
             f.Show(GameScreen.Base); yield return Shot("16_us_ittifak");
             // Bildirime dokunarak açılış: doğru ekrana gitmeli
             long ts = DateTimeOffset.UtcNow.AddHours(-3).ToUnixTimeSeconds();
@@ -161,6 +166,9 @@ namespace SuruSavasi.Game
             WorldMap.Clock = () => mAt; var mon2 = WorldMap.CurrentMonster(d);
             if (mon2 != null) { f.PlayMode(new MapMonsterMode(mon2, 1000)); yield return new WaitForSecondsRealtime(4f); yield return Shot("33_savas_canavar"); bv = FindObjectOfType<BattleView>(); if (bv != null) bv.GoMenu(); }
             WorldMap.Clock = () => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            yield return new WaitForSecondsRealtime(1f); d.troops = Troops.Capacity(d);
+            f.PlayMode(new RaidMode(Raid.Opponents(d)[0])); yield return new WaitForSecondsRealtime(6f); yield return Shot("36_savas_yagma");
+            bv = FindObjectOfType<BattleView>(); if (bv != null) bv.GoMenu();
             Debug.Log("[AutoShot] bitti");
             Application.Quit();
         }

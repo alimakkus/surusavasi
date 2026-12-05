@@ -57,6 +57,11 @@ namespace SuruSavasi.Core
         public int[] allyTechLv = new int[6], allyTechPts = new int[6];
         // İttifak bölgesi (2. aşama): bölge sürümü, yerleşilen ittifak, canavar izleri "anahtar|hasar|vuruş|alındı|ilkVuruşMs|seviye"
         public int mapVer, mapAlly;
+        // Köy yağması (Meta.Raid): kupa, rakip tohumu, savunma kayıtları "tohum|köy|sahip|zaman|tuttu|altın|demir|yiyecek|kupa|intikam"
+        public int raidTrophies, raidBest, raidCount, raidWins, raidSeed;
+        public int[] raidPick = new int[3];
+        public long raidDefAt, shieldUntil, raidSeen;
+        public List<string> raidLog = new List<string>();
         public List<string> monRows = new List<string>();
         // Kaynak seferleri (Meta.Expedition) ve Zombi İstilası (Meta.Invasion)
         public List<string> nodeUsed = new List<string>(), marches = new List<string>();
@@ -211,7 +216,7 @@ namespace SuruSavasi.Core
             if (d.mapKilled == null) d.mapKilled = new List<string>(); if (d.mapBosses == null) d.mapBosses = new List<string>(); if (d.mapMarks == null) d.mapMarks = new List<string>();
             if (d.mapJoined == null) d.mapJoined = new List<string>(); if (d.allyFlags == null) d.allyFlags = new List<string>();
             if (d.energyAdDay == null) d.energyAdDay = ""; if (d.tpRandDay == null) d.tpRandDay = ""; if (d.rallyKey == null) d.rallyKey = "";
-            if (d.monRows == null) d.monRows = new List<string>(); if (d.nodeUsed == null) d.nodeUsed = new List<string>(); if (d.marches == null) d.marches = new List<string>(); if (d.evBuys == null || d.evBuys.Length < 5) d.evBuys = new int[5];
+            if (d.monRows == null) d.monRows = new List<string>(); if (d.raidLog == null) d.raidLog = new List<string>(); if (d.raidPick == null || d.raidPick.Length < 3) d.raidPick = new int[3]; if (d.nodeUsed == null) d.nodeUsed = new List<string>(); if (d.marches == null) d.marches = new List<string>(); if (d.evBuys == null || d.evBuys.Length < 5) d.evBuys = new int[5];
             if (d.allyTechLv == null || d.allyTechLv.Length < 6) d.allyTechLv = new int[6]; if (d.allyTechPts == null || d.allyTechPts.Length < 6) d.allyTechPts = new int[6];
             if (d.allyShopBuys == null || d.allyShopBuys.Length < 4) d.allyShopBuys = new int[4];
             if (d.allyDonDay == null) d.allyDonDay = ""; if (d.allyHelpDay == null) d.allyHelpDay = ""; if (d.allyBossTriesDay == null) d.allyBossTriesDay = "";

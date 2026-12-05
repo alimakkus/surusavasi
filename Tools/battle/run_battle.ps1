@@ -15,4 +15,4 @@ if ($LASTEXITCODE -ne 0) { exit 1 }
 Copy-Item "$u\Managed\UnityEngine\UnityEngine.CoreModule.dll", "$u\Managed\UnityEngine\UnityEngine.JSONSerializeModule.dll" $w -Force
 $rt = (Get-ChildItem "$u\NetCoreRuntime\shared\Microsoft.NETCore.App" | Select-Object -First 1).Name
 '{"runtimeOptions":{"tfm":"net6.0","framework":{"name":"Microsoft.NETCore.App","version":"' + $rt + '"}}}' | Set-Content "$w\sim.runtimeconfig.json"
-Push-Location $w; & "$u\NetCoreRuntime\dotnet.exe" sim.dll; Pop-Location
+Push-Location $w; & "$u\NetCoreRuntime\dotnet.exe" sim.dll @args; Pop-Location

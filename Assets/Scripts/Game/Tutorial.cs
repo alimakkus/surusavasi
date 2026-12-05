@@ -151,6 +151,7 @@ namespace SuruSavasi.Game
             new Unlock { id = "unlock_tower", title = "Yeni mod: Kule Tırmanışı", body = "Tek canla kat kat tırman, her kattan sonra <b>3 güçlendirmeden birini seç</b>. Günde 1 koşu ücretsiz!", to = GameScreen.Modes, cond = d => Modes.TowerOpen(d) },
             new Unlock { id = "unlock_surv", title = "Yeni mod: Hayatta Kalma", body = "Dalga dalga gelen zombilere dayan; aralarda <b>asker, hasar ve savunma kulesi</b> al.", to = GameScreen.Modes, cond = d => Modes.SurvOpen(d) },
             new Unlock { id = "unlock_hunt", title = "Yeni mod: Patron Avı", body = "Her gün farklı bir patron! 75 saniyede en çok hasarı ver, <b>Bronz'dan Elmas'a</b> kademe ödülleri topla.", to = GameScreen.Modes, cond = d => Modes.HuntOpen(d) },
+            new Unlock { id = "unlock_raid", title = "Köy Yağması açıldı!", body = "Kışla'da eğittiğin askerlerle başka köylere saldır: <b>ganimet</b> ve <b>kupa</b> topla, arena atla. Dikkat: sen de yağmalanabilirsin!", to = GameScreen.Raid, cond = d => Raid.Open(d) },
             new Unlock { id = "unlock_talent", title = "Yetenek Ağacı", body = "Kahramanın yetenek puanı kazandı! Kahramanlar ekranındaki <b>Yetenek Ağacı</b>'ndan tarzını seç.", to = GameScreen.Heroes, cond = d => Talents.Free(d, Progress.HeroIndex(d.hero)) > 0 && d.unlocked >= 3 },
         };
 

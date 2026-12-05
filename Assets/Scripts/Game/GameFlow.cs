@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace SuruSavasi.Game
 {
-    public enum GameScreen { Splash, Base, Levels, Heroes, Weapons, Battle, Shop, Daily, Gear, Modes, League, Talents, Skins, Achievements, Account, Season, Alliance, WorldMap }
+    public enum GameScreen { Splash, Base, Levels, Heroes, Weapons, Battle, Shop, Daily, Gear, Modes, League, Talents, Skins, Achievements, Account, Season, Alliance, WorldMap, Raid }
 
     /// <summary>Oyunun ekran akışı: açılış (yükleme) → üs. Üsten savaş, bölümler, kahramanlar ve silahlara gidilir.
     /// Geçici arayüz (OnGUI); ileride Unity UI'ya taşınacak.</summary>
@@ -116,6 +116,7 @@ namespace SuruSavasi.Game
             else if (t == "modes") { if (Modes.TowerOpen(d) || SnowEvent.Unlocked(d)) Show(GameScreen.Modes); }
             else if (t.StartsWith("alliance")) { if (!Alliance.Open(d)) return; int tab = t.Length > 9 && int.TryParse(t.Substring(9), out int k) ? k : 0; AllianceScreen.Open(this, Alliance.Joined(d) ? tab : 0); }
             else if (t == "daily") Show(GameScreen.Daily);
+            else if (t.StartsWith("raid")) { if (!Raid.Open(d)) return; RaidScreen.Open(this, t == "raid:def" ? 1 : 0); }
             else if (t.StartsWith("map")) { if (!WorldMap.Open(d)) return; WorldMapScreen.Open(this); if (t == "map:event") WorldMapScreen.ShowEvent(); }
             Debug.Log("[Bildirim] Yönlendirildi: " + t);
         }
@@ -248,6 +249,7 @@ namespace SuruSavasi.Game
                     case GameScreen.Season: SeasonScreen.Draw(this, x0, w); break;
                     case GameScreen.Alliance: AllianceScreen.Draw(this, x0, w); break;
                     case GameScreen.WorldMap: WorldMapScreen.Draw(this, x0, w); break;
+                    case GameScreen.Raid: RaidScreen.Draw(this, x0, w); break;
                 }
                 GUI.enabled = true;
                 if (intro) Tutorial.DrawIntro(screen, VW);

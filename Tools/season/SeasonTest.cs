@@ -315,6 +315,44 @@ static class P
         Check(monL.Count == 0 || monL[0].when.Hour == 13, "gece canavarı sabaha kaymaz");
         WorldMap.Clock = () => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
 
+        // ---------------- Köy yağması ----------------
+        long rnow = L(2026, 12, 6, 10); Raid.Clock = () => rnow; WorldMap.Clock = () => rnow;
+        var rd = new SaveData { unlocked = 30, raidSeed = 4321 }; SaveSystem.Migrate(rd);
+        rd.buildings[(int)BuildingKind.Barracks] = 4; rd.buildings[(int)BuildingKind.Headquarters] = 3; rd.buildings[(int)BuildingKind.Mine] = 5;
+        Check(Raid.Open(rd) && !Raid.Open(new SaveData { unlocked = 5 }), "yağma 10. bölümde açılır");
+        Check(Raid.CanAttack(rd) != null, "askersiz saldırı yok");
+        rd.troops = Troops.Capacity(rd); Check(Raid.CanAttack(rd) == null, "ordu hazır: " + rd.troops);
+        var ops = Raid.Opponents(rd); var ops2 = Raid.Opponents(rd);
+        Check(ops.Count == 3 && ops[0].name == ops2[0].name && ops[0].gold == ops2[0].gold, "3 rakip, aynı tohum aynı köy");
+        Check(ops.TrueForAll(o => o.LootGold > 0 && o.hard >= .85f && o.hard <= 1.17f && o.power > 0), "rakip gücü ve ganimeti makul");
+        Raid.NextOpponents(rd); Check(Raid.Opponents(rd)[0].seed != ops[0].seed, "yeni rakipler");
+        ops = Raid.Opponents(rd); var v0 = ops[1];
+        var res = Raid.Finish(rd, v0, 1f, 3);
+        Check(res.trophies > 0 && rd.raidTrophies == res.trophies && res.loot.gold == v0.LootGold + Raid.WinBonus(rd) && res.loot.iron == v0.LootIron, $"3 yıldız: +{res.trophies} kupa, {res.loot.gold} altın");
+        Check(Raid.Opponents(rd)[1].seed != v0.seed && Raid.Opponents(rd)[0].seed == ops[0].seed, "saldırılan köy yenilenir, diğerleri kalır");
+        var res2 = Raid.Finish(rd, Raid.Opponents(rd)[0], .3f, 0);
+        Check(res2.trophies < 0 && res2.loot.gold > 0 && res2.bonus == 0, $"yenilgi: {res2.trophies} kupa, yine de yıkım kadar ganimet");
+        Check(Raid.Arena(0) == 0 && Raid.Arena(450) == 1 && Raid.Arena(5000) == 5, "arenalar");
+        // Savunma: ilk yağmadan sonra botlar saldırır
+        Check(rd.raidDefAt > rnow, "ilk saldırı planlandı");
+        rd.gold = 200000; rd.iron = 1000; rd.food = 90000; int g0r = rd.gold;
+        rnow += 3 * 86400000L; int ndef = Raid.Tick(rd); var lg = Raid.Log(rd);
+        Check(ndef >= 1 && ndef <= 3 && lg.Count == ndef, "bot saldırıları işlendi: " + ndef);
+        Check(rd.iron == 1000, "korunan miktarın altındaki kaynak gitmez");
+        bool anyLost = lg.Exists(e => !e.held);
+        Check(!anyLost || (rd.gold < g0r && rd.shieldUntil > 0), "yağmalanınca kaynak gider, kalkan gelir");
+        Check(Raid.Unseen(rd) == ndef, "görülmemiş kayıtlar"); Raid.MarkSeen(rd); Check(Raid.Unseen(rd) == 0, "görüldü");
+        var lost = lg.Find(e => !e.held);
+        if (lost != null)
+        {
+            var rv = Raid.Revenge(rd, lost);
+            Check(rv != null && rv.revenge && rv.LootGold > (int)(rv.gold * Raid.LootShare), "intikam: +%50 ganimet");
+            Raid.Finish(rd, rv, 1f, 2); Check(Raid.Revenge(rd, Raid.Log(rd).Find(e => e.idx == lost.idx)) == null && rd.shieldUntil == 0, "intikam bir kez, saldırınca kalkan düşer");
+        }
+        var shd = new SaveData { unlocked = 30, raidCount = 1 }; SaveSystem.Migrate(shd); shd.raidDefAt = rnow - 1000; shd.shieldUntil = rnow + 3600000L;
+        Check(Raid.Tick(shd) == 0 && shd.raidDefAt > shd.shieldUntil, "kalkanlıyken saldırı gelmez");
+        Raid.Clock = () => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(); WorldMap.Clock = () => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+
         Season.Clock = () => DateTime.UtcNow; Alliance.Clock = () => DateTime.Now;
 
         Console.WriteLine(fail == 0 ? "Sezon testleri: hepsi geçti" : $"Sezon testleri: {fail} hata");
