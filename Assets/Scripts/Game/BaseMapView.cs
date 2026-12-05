@@ -72,8 +72,7 @@ namespace SuruSavasi.Game
             if (inited) return;
             inited = true;
             cam = Camera.main;
-            var sh = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default");
-            mat = sh != null ? new Material(sh) : null;
+            mat = RenderSetup.SpriteMaterial();
             var tex = new Texture2D(4, 4); var px = new Color[16]; for (int i = 0; i < 16; i++) px[i] = Color.white; tex.SetPixels(px); tex.Apply();
             square = Sprite.Create(tex, new Rect(0, 0, 4, 4), new Vector2(.5f, .5f), 4);
             int s = 64; var ct = new Texture2D(s, s); var cp = new Color[s * s];

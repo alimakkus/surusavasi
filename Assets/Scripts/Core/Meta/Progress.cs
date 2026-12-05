@@ -44,7 +44,7 @@ namespace SuruSavasi.Core.Meta
         {
             new WeaponDef { id = "pistol", name = "Tabanca", reqArmory = 0, rate = 1, dmg = 1, desc = "Dengeli, her işe yarar", color = "#ffe27a" },
             new WeaponDef { id = "pierce", name = "Delici Tüfek", reqArmory = 1, rate = 1, dmg = .8f, pierce = 1, desc = "Mermi bir düşmanı delip arkasındakine de vurur", color = "#9fd6ff" },
-            new WeaponDef { id = "flame", name = "Alev Atar", reqArmory = 3, rate = .55f, dmg = .62f, life = .34f, desc = "Çok hızlı ama kısa menzilli alev", color = "#ff8a3a" },
+            new WeaponDef { id = "flame", name = "Alev Atar", reqArmory = 3, rate = .55f, dmg = .75f, life = .75f, desc = "Çok hızlı, orta menzilli alev", color = "#ff8a3a" },
             new WeaponDef { id = "rocket", name = "Roketatar", reqArmory = 5, rate = 1.7f, dmg = 2.1f, blast = true, vy = -420, desc = "Yavaş ama her mermi patlar", color = "#ffb070" },
         };
 

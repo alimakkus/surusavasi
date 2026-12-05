@@ -274,6 +274,27 @@ namespace SuruSavasi.Core.Meta
                 if (d.mapBosses[i].StartsWith(key + "|")) { var p = d.mapBosses[i].Split('|'); p[4] = Math.Max(0, hp).ToString(); d.mapBosses[i] = string.Join("|", p); }
         }
 
+        // ---------------- Savaş kurulumu (oyun ve denge testi aynı kodu kullanır) ----------------
+        // Denge (Tools/battle/run_battle.ps1 ile ölçüldü): zombi kolay av, patron tek başına ~%35-55, 24 askerle ~%65-100.
+        public static float ZombieTime = 60, RallyTime = 60, TroopsPerArmy = 15f, ZombieHpMul = 1f, RallyHpMul = 4f;
+        public static bool MapFatigue = true;
+        /// <summary>Geç bölümlerde (60+) harita savaşları yumuşar: kampanya oradan sonra çok sertleşiyor.</summary>
+        public static float LateEase(int campaignLevel) => campaignLevel <= 60 ? 1f : Math.Max(.45f, 1f - (campaignLevel - 60) * .018f);
+        /// <summary>Harita zombisi: koşu atlanır, doğrudan son düşman grubu.</summary>
+        public static void SetupZombieBattle(BattleSim s) { s.L.fin.hp = (float)Math.Ceiling(s.L.fin.hp * ZombieHpMul * LateEase(s.lv)); s.SkipToFinal(1f); s.noFatigue = !MapFatigue; }
+        /// <summary>Patron toplu saldırısı: son düşman patrona dönüşür, kalan canı kadar; katılanların askerleri orduyu büyütür.</summary>
+        public static void SetupRallyBattle(BattleSim s, int lvl, int hp1000, int troops, string name)
+        {
+            int bi = Math.Max(0, Math.Min(BattleData.BossNames.Length - 1, (lvl - 1) / 3));
+            var F = s.L.fin;
+            if (!F.boss) F.hp *= Balance.BossHp * Balance.BossEase(s.lv);
+            F.boss = true; F.bossIndex = bi; F.name = name; F.color = BattleData.BossColors[bi];
+            F.sc = 3.6f + s.lv / 100f * .8f; F.typeId = null;
+            F.hp = (float)Math.Ceiling(F.hp * RallyHpMul * LateEase(s.lv) * Math.Max(.1f, hp1000 / 1000f));
+            s.SkipToFinal(1f + troops / TroopsPerArmy);
+            s.noFatigue = !MapFatigue;
+        }
+
         // ---------------- Toplu saldırı (senin başlattığın) ----------------
         public static bool Rallying(SaveData d) => !string.IsNullOrEmpty(d.rallyKey) && BossByKey(d, d.rallyKey) != null;
         public static float RallyLeft(SaveData d) => Math.Max(0, RallySeconds - (Now - d.rallyAt) / 1000f);

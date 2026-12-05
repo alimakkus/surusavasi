@@ -565,13 +565,13 @@ namespace SuruSavasi.Game
         public string Intro => "SÜRÜYÜ DAĞIT!";
         public int Level => WorldMap.CampaignLevel(z.lvl);
         public float HardMul => 1;
-        public float TimeLimit => 45;
+        public float TimeLimit => WorldMap.ZombieTime;
         public void Configure(BattleMods m) { }
-        public void Setup(BattleSim s) { s.SkipToFinal(1f); s.noFatigue = true; }
+        public void Setup(BattleSim s) => WorldMap.SetupZombieBattle(s);
         public void Tick(BattleSim s, float dt) { }
         public bool Paused => false;
         public bool DrawOverlay(BattleView v, float VW) => false;
-        public string Hud(BattleSim s) { float left = Mathf.Max(0, TimeLimit - s.t); return $"<color={(left < 10 ? "#ff8a80" : "#ffffff")}>{left:0} sn</color>   {z.name} Sv. {z.lvl}"; }
+        public string Hud(BattleSim s) => $"{z.name} Sv. {z.lvl}";   // geri sayımı BattleView çiziyor
         public void OnEnd(BattleSim s)
         {
             var d = D; won = s.state == BattleState.Won;
@@ -608,23 +608,13 @@ namespace SuruSavasi.Game
         public string Intro => "TOPLU SALDIRI!";
         public int Level => WorldMap.CampaignLevel(b.lvl);
         public float HardMul => 1;
-        public float TimeLimit => 60;
+        public float TimeLimit => WorldMap.RallyTime;
         public void Configure(BattleMods m) { }
-        public void Setup(BattleSim s)
-        {
-            int bi = Mathf.Clamp((b.lvl - 1) / 3, 0, BattleData.BossNames.Length - 1);
-            var F = s.L.fin;
-            if (!F.boss) F.hp *= Balance.BossHp * Balance.BossEase(s.lv);
-            F.boss = true; F.bossIndex = bi; F.name = b.name; F.color = BattleData.BossColors[bi];
-            F.sc = 3.6f + s.lv / 100f * .8f; F.typeId = null;
-            F.hp = Mathf.Ceil(F.hp * 1.3f * Mathf.Max(.1f, b.hp / 1000f));
-            s.SkipToFinal(1f + troops / 40f);   // katılanların askerleri orduyu büyütür
-            s.noFatigue = true;
-        }
+        public void Setup(BattleSim s) => WorldMap.SetupRallyBattle(s, b.lvl, b.hp, troops, b.name);
         public void Tick(BattleSim s, float dt) { }
         public bool Paused => false;
         public bool DrawOverlay(BattleView v, float VW) => false;
-        public string Hud(BattleSim s) { float left = Mathf.Max(0, TimeLimit - s.t); return $"<color={(left < 10 ? "#ff8a80" : "#ffffff")}>{left:0} sn</color>   +{troops} asker"; }
+        public string Hud(BattleSim s) => $"Toplu saldırı · +{troops} asker";
         public void OnEnd(BattleSim s)
         {
             var d = D;

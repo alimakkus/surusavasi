@@ -84,6 +84,7 @@ namespace SuruSavasi.Core.Meta
             public int maxAttempts = 80;           // bir bölümde vazgeçmeden önce deneme
             public int seed = 1;
             public int builders = 1;               // 2: ikinci inşaatçıyı almış oyuncu
+            public Action<int, SaveData> onLevel;  // her bölüm kazanıldıktan sonra (oyuncunun o anki durumu; ölçüm araçları için)
         }
 
         public static List<Row> Run(Options o)
@@ -193,6 +194,7 @@ namespace SuruSavasi.Core.Meta
                     hq = Progress.Level(d, BuildingKind.Headquarters), hero = Progress.HeroLevel(d, Progress.HeroIndex(d.hero)),
                     weapon = Progress.WeaponLevel(d, Progress.WeaponIndex(d.weapon)), battleSec = bsec / Math.Max(1, attempts)
                 });
+                if (won) o.onLevel?.Invoke(lv, d);
                 if (!won) break;
             }
             return rows;

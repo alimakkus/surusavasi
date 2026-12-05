@@ -67,8 +67,7 @@ namespace SuruSavasi.Game
             cam.backgroundColor = new Color(.08f, .08f, .1f);
             cam.transform.position = new Vector3(0, 0, -10);
 
-            var sh = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default");
-            spriteMat = sh != null ? new Material(sh) : null;
+            spriteMat = RenderSetup.SpriteMaterial();
             square = MakeSquare();
             circle = MakeCircle(64);
         }

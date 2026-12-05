@@ -1,4 +1,4 @@
-#if UNITY_STANDALONE || UNITY_EDITOR
+#if UNITY_STANDALONE || UNITY_EDITOR || UNITY_ANDROID
 using System;
 using System.Collections;
 using System.IO;
@@ -21,8 +21,20 @@ namespace SuruSavasi.Game
         {
             var a = Environment.GetCommandLineArgs();
             int i = Array.IndexOf(a, "-autoshot");
-            if (i < 0 || i + 1 >= a.Length) return;
-            dir = a[i + 1]; Directory.CreateDirectory(dir);
+            if (i >= 0 && i + 1 < a.Length) dir = a[i + 1];
+#if UNITY_ANDROID && !UNITY_EDITOR
+            // Android: adb shell am start ... --es autoshot 1  (Tools/android/run_android.ps1)
+            try
+            {
+                using (var up = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+                using (var act = up.GetStatic<AndroidJavaObject>("currentActivity"))
+                using (var intent = act.Call<AndroidJavaObject>("getIntent"))
+                    if (!string.IsNullOrEmpty(intent.Call<string>("getStringExtra", "autoshot"))) dir = Path.Combine(Application.persistentDataPath, "shots");
+            }
+            catch (Exception e) { Debug.Log("[AutoShot] intent okunamadı: " + e.Message); }
+#endif
+            if (string.IsNullOrEmpty(dir)) return;
+            Directory.CreateDirectory(dir);
             PlayerPrefs.DeleteAll();                       // temiz, ayrı bir oyuncu (bu sürümün kendi kaydı)
             PlayerPrefs.SetInt("surusavasi-consent", 0); PlayerPrefs.Save();
             var go = new GameObject("AutoShot"); DontDestroyOnLoad(go); go.AddComponent<AutoShot>();
@@ -117,6 +129,13 @@ namespace SuruSavasi.Game
             yield return Shot("18_bildirim_ittifak_patron");
             Debug.Log("[AutoShot] bildirim sayaçları: " + NotifStats.TallyText() + " · ekran: " + f.screen);
             // Not: Windows test sürümünde URP dünya çizimi çalışmıyor (serileştirme uyumsuzluğu), savaş görüntüsü alınmaz.
+            // Gerçek savaş ekranları (çizim denetimi)
+            f.Show(GameScreen.Base); f.Play(5); yield return new WaitForSecondsRealtime(4f); yield return Shot("30_savas_bolum5");
+            yield return new WaitForSecondsRealtime(6f); yield return Shot("31_savas_bolum5_ileri");
+            var bv = FindObjectOfType<BattleView>(); if (bv != null) bv.GoMenu();
+            yield return new WaitForSecondsRealtime(1f);
+            var mz = WorldMap.ZombiesIn(d, d.mapX - 10, d.mapY - 10, d.mapX + 10, d.mapY + 10).Find(z => z.lvl <= WorldMap.MaxAttack(d));
+            if (mz != null) { f.PlayMode(new MapZombieMode(mz)); yield return new WaitForSecondsRealtime(4f); yield return Shot("32_savas_harita_zombi"); bv = FindObjectOfType<BattleView>(); if (bv != null) bv.GoMenu(); }
             Debug.Log("[AutoShot] bitti");
             Application.Quit();
         }

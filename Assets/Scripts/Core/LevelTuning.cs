@@ -5,6 +5,6 @@ namespace SuruSavasi.Core
     public static class LevelTuning
     {
         public static float Factor(int lv) => lv >= 1 && lv <= T.Length ? T[lv - 1] : 1f;
-        static readonly float[] T = new float[100] { 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f };
+        static readonly float[] T = new float[100] { 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 0.95f, 1f, 0.85f, 1f, 1f, 1f, 1f, 1f, 0.95f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 0.85f, 1f, 1f, 1f, 1f, 1f, 1f, 0.95f, 1f, 0.95f, 0.9f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 0.65f };
     }
 }
