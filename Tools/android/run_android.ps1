@@ -29,7 +29,7 @@ do { Start-Sleep 5; $done = (& $adb logcat -d -s Unity | Select-String "\[AutoSh
 if (-not $done) { "AutoShot zaman asimi" }
 Remove-Item "$out\*" -Recurse -ErrorAction SilentlyContinue
 & $adb pull "/sdcard/Android/data/$pkg/files/shots" $w | Out-Null
-& $adb logcat -d -s Unity | Select-String "Exception|serialization layout|\[AutoShot\]" | Select-Object -Last 60 | % { $_.Line } | Set-Content "$w\device.log"
+& $adb logcat -d -s Unity | Select-String "Exception|serialization layout|\[AutoShot\]|\[FPS\]" | Select-Object -Last 60 | % { $_.Line } | Set-Content "$w\device.log"
 & $adb shell pm clear $pkg | Out-Null   # oyuncu tableti actiginda sifirdan baslasin (AutoShot ornek kaydi silinir)
 & $adb shell pm grant $pkg android.permission.POST_NOTIFICATIONS 2>$null
 Get-ChildItem $out -Filter *.png | % { $_.FullName }

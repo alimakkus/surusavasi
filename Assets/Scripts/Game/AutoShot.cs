@@ -50,6 +50,19 @@ namespace SuruSavasi.Game
             Debug.Log("[AutoShot] " + name);
         }
 
+        /// <summary>Kare hızı ölçümü: secs boyunca ortalama ve en kötü kare süresi; logcat/oyun günlüğüne "[FPS]" satırı yazar.</summary>
+        IEnumerator Fps(string tag, float secs = 4f)
+        {
+            yield return new WaitForSecondsRealtime(.5f);
+            int n = 0; float worst = 0, t0 = Time.realtimeSinceStartup, last = t0;
+            while (Time.realtimeSinceStartup - t0 < secs)
+            {
+                yield return null; float now = Time.realtimeSinceStartup; worst = Mathf.Max(worst, now - last); last = now; n++;
+            }
+            float el = Time.realtimeSinceStartup - t0;
+            Debug.Log($"[FPS] {tag}: ort {n / el:0.0} · en kötü kare {worst * 1000:0} ms · bellek {UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong() / 1048576} MB · hedef {Application.targetFrameRate}");
+        }
+
         IEnumerator Start()
         {
             while (!GameServices.Ready || GameServices.Save?.Data == null) yield return null;
@@ -67,6 +80,14 @@ namespace SuruSavasi.Game
             while (GameFlow.I == null || GameFlow.I.screen == GameScreen.Splash) yield return null;
             var f = GameFlow.I;
             f.Show(GameScreen.Base); yield return Shot("01_us");
+            yield return Fps("us");
+            // Binaların kademe görselleri: geçici olarak farklı seviyeler (sonra geri alınır)
+            var oldB = (int[])d.buildings.Clone();
+            int[] demo = { 9, 13, 6, 17, 5, 20, 10, 14, 18, 7 };
+            for (int bi = 0; bi < d.buildings.Length && bi < demo.Length; bi++) d.buildings[bi] = demo[bi];
+            d.buildings[(int)BuildingKind.Headquarters] = 8;
+            f.Show(GameScreen.Base); yield return Shot("01b_us_binalar");
+            d.buildings = oldB; f.Show(GameScreen.Base);
             f.Show(GameScreen.Season); yield return Shot("02_sezon");
             SeasonScreen.ShowTasks(true); yield return Shot("03_sezon_gorevler");
             SeasonScreen.ShowTasks(false); Season.UnlockPremium(d); f.Show(GameScreen.Season); yield return Shot("04_sezon_bilet");
@@ -93,33 +114,33 @@ namespace SuruSavasi.Game
             AllianceScreen.Open(f, 3); yield return Shot("15c_kendi_ittifak_uyeler");
             AllianceScreen.Open(f, 5); yield return Shot("15d_kendi_ittifak_duello");
             AllianceScreen.Open(f, 6); yield return Shot("15e_ittifak_arge");
-            // Dünya haritası
-            Alliance.SetRule(d, 0); WorldMap.Ensure(d);
+            // İttifak bölgesi (2. aşama)
+            Alliance.SetRule(d, 0); WorldMap.Ensure(d); WorldMapScreen.Invalidate();
             WorldMapScreen.Open(f); yield return Shot("19_harita");
-            var near = WorldMap.ZombiesIn(d, d.mapX - 6, d.mapY - 7, d.mapX + 6, d.mapY + 7).FindAll(z => z.lvl <= WorldMap.MaxAttack(d));
-            if (near.Count >= 3)
+            yield return Fps("harita");
+            Expedition.Node n0 = null; float bd = 1e9f;
+            foreach (var n in Expedition.NodesIn(d, 0, 0, WorldMap.Size - 1, WorldMap.Size - 1)) { float dd = (n.x - d.mapX) * (n.x - d.mapX) + (n.y - d.mapY) * (n.y - d.mapY); if (dd < bd) { bd = dd; n0 = n; } }
+            if (n0 != null)
             {
-                WorldMapScreen.Open(f, near[0].x, near[0].y); yield return Shot("20_harita_zombi");
-                WorldMap.Ent mb = null; for (int i = 0; i < 3; i++) { WorldMap.KillZombie(d, near[i], out var nb); if (nb != null) mb = nb; }
-                if (mb != null)
-                {
-                    WorldMapScreen.Invalidate(); WorldMapScreen.Open(f, mb.x, mb.y); yield return Shot("21_harita_patron");
-                    WorldMap.StartRally(d, mb.key); d.rallyAt -= 200 * 1000L; WorldMapScreen.Invalidate();
-                    WorldMapScreen.Open(f, mb.x, mb.y); yield return Shot("22_harita_toplu_saldiri");
-                }
+                WorldMapScreen.Open(f, n0.x, n0.y); yield return Shot("20_harita_maden_bekci");
+                Expedition.ClearGuard(d, n0); WorldMapScreen.Invalidate(); WorldMapScreen.Open(f, n0.x, n0.y); yield return Shot("24_harita_maden_acik");
+                Expedition.Send(d, n0); WorldMapScreen.Invalidate(); WorldMapScreen.Open(f, n0.x, n0.y); yield return Shot("25_harita_sefer");
             }
-            WorldMapScreen.Open(f, d.mapX + 3, d.mapY + 2); yield return Shot("23_harita_bos_kare");
-            var nn = Expedition.NodesIn(d, d.mapX - 6, d.mapY - 7, d.mapX + 6, d.mapY + 7);
-            if (nn.Count > 0)
+            long mAt = new DateTimeOffset(WorldMap.LocalNow.Date.AddHours(19).AddMinutes(30)).ToUnixTimeMilliseconds(); WorldMap.Clock = () => mAt;
+            WorldMapScreen.Invalidate(); var mon = WorldMap.CurrentMonster(d);
+            if (mon != null)
             {
-                WorldMapScreen.Open(f, nn[0].x, nn[0].y); yield return Shot("24_harita_maden");
-                Expedition.Send(d, nn[0]); WorldMapScreen.Open(f, nn[0].x, nn[0].y); yield return Shot("25_harita_sefer");
+                WorldMapScreen.Open(f, mon.x, mon.y); yield return Shot("21_harita_canavar");
+                WorldMap.StartHit(d, mon); WorldMap.Hit(d, mon, .6f, WorldMap.HitCap(d, mon)); WorldMapScreen.Invalidate();
+                WorldMapScreen.Open(f, mon.x, mon.y); yield return Shot("22_harita_canavar_vurdum");
+                WorldMapScreen.ShowTable(); yield return Shot("22b_harita_hasar_tablosu");
             }
-            WorldMapScreen.Open(f); WorldMapScreen.ShowFinder(); yield return Shot("27_patron_bulucu");
+            WorldMapScreen.Open(f, WorldMap.Mid, WorldMap.Mid); yield return Shot("23_harita_karargah");
+            WorldMap.Clock = () => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
             long evAt = new DateTimeOffset(Invasion.NextStart.AddHours(12)).ToUnixTimeMilliseconds(); WorldMap.Clock = () => evAt;
             WorldMapScreen.Invalidate(); WorldMapScreen.Open(f); yield return Shot("28_istila_harita");
             Invasion.Add(d, 450); WorldMapScreen.Open(f); WorldMapScreen.ShowEvent(); yield return Shot("29_istila_penceresi");
-            WorldMap.Clock = () => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            WorldMap.Clock = () => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(); WorldMapScreen.Invalidate();
             f.Show(GameScreen.Base); yield return Shot("16_us_ittifak");
             // Bildirime dokunarak açılış: doğru ekrana gitmeli
             long ts = DateTimeOffset.UtcNow.AddHours(-3).ToUnixTimeSeconds();
@@ -132,10 +153,14 @@ namespace SuruSavasi.Game
             // Gerçek savaş ekranları (çizim denetimi)
             f.Show(GameScreen.Base); f.Play(5); yield return new WaitForSecondsRealtime(4f); yield return Shot("30_savas_bolum5");
             yield return new WaitForSecondsRealtime(6f); yield return Shot("31_savas_bolum5_ileri");
+            yield return Fps("savas", 3f);
             var bv = FindObjectOfType<BattleView>(); if (bv != null) bv.GoMenu();
             yield return new WaitForSecondsRealtime(1f);
-            var mz = WorldMap.ZombiesIn(d, d.mapX - 10, d.mapY - 10, d.mapX + 10, d.mapY + 10).Find(z => z.lvl <= WorldMap.MaxAttack(d));
-            if (mz != null) { f.PlayMode(new MapZombieMode(mz)); yield return new WaitForSecondsRealtime(4f); yield return Shot("32_savas_harita_zombi"); bv = FindObjectOfType<BattleView>(); if (bv != null) bv.GoMenu(); }
+            var gz = Expedition.NodesIn(d, 0, 0, WorldMap.Size - 1, WorldMap.Size - 1).Find(n => !Expedition.Cleared(d, n));
+            if (gz != null) { f.PlayMode(new MapZombieMode(gz)); yield return new WaitForSecondsRealtime(4f); yield return Shot("32_savas_maden_bekci"); bv = FindObjectOfType<BattleView>(); if (bv != null) bv.GoMenu(); yield return new WaitForSecondsRealtime(1f); }
+            WorldMap.Clock = () => mAt; var mon2 = WorldMap.CurrentMonster(d);
+            if (mon2 != null) { f.PlayMode(new MapMonsterMode(mon2, 1000)); yield return new WaitForSecondsRealtime(4f); yield return Shot("33_savas_canavar"); bv = FindObjectOfType<BattleView>(); if (bv != null) bv.GoMenu(); }
+            WorldMap.Clock = () => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
             Debug.Log("[AutoShot] bitti");
             Application.Quit();
         }

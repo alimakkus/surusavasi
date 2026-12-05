@@ -131,16 +131,16 @@ namespace SuruSavasi.Core.Meta
             // ---------- Dünya haritası ----------
             if (WorldMap.Open(d))
             {
-                if (WorldMap.Rallying(d))
-                    Add(50, NoteCat.Alliance, 78, "Toplu saldırın hazır!", $"{WorldMap.RallyJoiners(d).Count} üye katıldı. Patron kaçmadan saldır!", Local(d.rallyAt + WorldMap.RallySeconds * 1000L));
+                if (Alliance.Joined(d))
+                    Add(50, NoteCat.Alliance, 78, "İttifak canavarı çıktı!", "Bölgende canavar var. Hasar ver, ganimetten payını al!", (WorldMap.NextMonster(now).Hour >= 22 ? WorldMap.NextMonster(WorldMap.NextMonster(now)) : WorldMap.NextMonster(now)).AddMinutes(1));
                 long back = Expedition.NextReturn(d);
                 if (back > 0) Add(51, NoteCat.Base, 58, "Seferin döndü", "Askerlerin madenden kaynakla döndü. Haritadan topla, yeni sefere gönder!", Local(back));
                 if (Invasion.Active)
                     Add(53, NoteCat.Event, 68, "Zombi İstilası bitiyor", $"Bu gece bitiyor! {Invasion.Medals(d)} madalyan var, İstila Mağazası'na bak.", Invasion.End.AddDays(-1).Date.AddHours(17));
                 else
-                    Add(52, NoteCat.Event, 82, "Zombi İstilası başladı!", "Haritada altın zombiler var: madalya topla, altın patronu ittifakınla devir!", Invasion.NextStart.AddHours(12));
+                    Add(52, NoteCat.Event, 82, "Zombi İstilası başladı!", "Maden bekçileri altına döndü: madalya topla, altın canavarı ittifakınla devir!", Invasion.NextStart.AddHours(12));
                 int en = WorldMap.Energy(d), max = WorldMap.EnergyMax(d);
-                if (en < max) Add(54, NoteCat.Return, 25, "Enerjin doldu", "Haritada zombiler seni bekliyor. Enerjin boşa gitmesin!", Local(d.energyAt + (long)(max - en) * WorldMap.EnergyRegenSec * 1000L));
+                if (en < max) Add(54, NoteCat.Return, 25, "Enerjin doldu", "Madenlerin bekçileri seni bekliyor. Enerjin boşa gitmesin!", Local(d.energyAt + (long)(max - en) * WorldMap.EnergyRegenSec * 1000L));
             }
 
             // ---------- Hatırlatmalar ----------

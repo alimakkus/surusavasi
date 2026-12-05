@@ -584,7 +584,11 @@ namespace SuruSavasi.Game
                 if (sel != k) Outlined(ToGui(p.x, p.y + 32 * bs), BaseLogic.Def(k).name, Color.white, tiny);
                 if (L > 0) Outlined(ToGui(p.x + 40 * bs, p.y - 30 * bs), L.ToString(), Color.white, tiny, 40);
                 if (busy) Outlined(ToGui(p.x, p.y - 62), Fmt(BaseLogic.Remaining(D, k)), Color.white, center);
-                else if (sel != k && BaseLogic.Check(D, k) == BaseLogic.UpResult.Ok) Outlined(ToGui(p.x - 42, p.y - 8 + Mathf.Sin(t * 5 + p.x) * 3), "▲", Hex("#5be06a"), big, 40);
+                else if (sel != k && BaseLogic.Check(D, k) == BaseLogic.UpResult.Ok)
+                {
+                    var up = ToGui(p.x - 42, p.y - 8 + Mathf.Sin(t * 5 + p.x) * 3); var ic = UiSkin.Icon("up");
+                    if (ic != null) GUI.DrawTexture(new Rect(up.x - 16, up.y - 16, 32, 32), ic); else Outlined(up, "▲", Hex("#5be06a"), big, 40);
+                }
                 if (ProdOf(k).HasValue && L > 0 && Pending(k) >= 1 && !busy)
                     Outlined(ToGui(p.x + 34, p.y - 62 + Mathf.Sin(t * 3 + p.x) * 3), Mathf.FloorToInt(Pending(k)).ToString(), Color.white, tiny, 60);
             }

@@ -2,12 +2,12 @@ using System;
 
 namespace SuruSavasi.Core.Meta
 {
-    /// <summary>Zombi İstilası: iki haftada bir cuma–pazar (3 gün) süren harita etkinliği. Haritaya altın zombiler çıkar; kesince
-    /// İstila madalyası düşer ve 8'de 1 ihtimalle altın patron ortaya çıkar. Toplu saldırılar da madalya verir.
+    /// <summary>Zombi İstilası: iki haftada bir cuma–pazar (3 gün) süren harita etkinliği. Maden bekçileri altın sürüye, ittifak canavarı
+    /// altın canavara döner: bekçi yenmek, canavara vurmak ve altın canavarı devirmek İstila madalyası verir.
     /// Madalyalar kademe sandıklarını açar ve İstila Mağazası'nda harcanır (mağaza etkinlikten sonra 2 gün daha açık).</summary>
     public static class Invasion
     {
-        public const int GoldPerZone = 3, GoldBossOneIn = 8, ShopExtraDays = 2;
+        public const int ShopExtraDays = 2;
         public static readonly int[] Milestones = { 150, 400, 800, 1500 };
         static readonly DateTime Anchor = new DateTime(2026, 11, 30); // pazartesi: bu haftanın cuması ilk istila
 
@@ -27,6 +27,8 @@ namespace SuruSavasi.Core.Meta
         public static DateTime End => Start.AddDays(3);
         public static DateTime ShopEnd => End.AddDays(ShopExtraDays);
         public static bool Active => Now >= Start && Now < End;
+        /// <summary>Verilen yerel anda istila sürüyor mu?</summary>
+        public static bool ActiveAt(DateTime t) { var s = LastStart(t); return t >= s && t < s.AddDays(3); }
         public static bool ShopOpen => Now >= Start && Now < ShopEnd;
         public static DateTime NextStart => Active ? Start : Start.AddDays(14);
         public static TimeSpan LeftActive => Active ? End - Now : TimeSpan.Zero;
@@ -52,7 +54,7 @@ namespace SuruSavasi.Core.Meta
             return n;
         }
         public static int ZombieMedals(int lvl) => 10 + lvl;
-        public const int RallyMedals = 30, GoldBossMedals = 60, JoinMedals = 15;
+        public const int RallyMedals = 30, GoldBossMedals = 60;
 
         // ---------------- Kademe sandıkları ----------------
         public static bool MilestoneReady(SaveData d, int i) { Check(d); return ShopOpen && (d.evClaim & (1 << i)) == 0 && d.evTotal >= Milestones[i]; }
@@ -72,7 +74,7 @@ namespace SuruSavasi.Core.Meta
             {
                 case 1: d.speedTokens++; return "+1 hızlandırıcı";
                 case 2: { int h = HeroShards.Give(d, 5); return h >= 0 ? $"+5 {Progress.Heroes[h].name} parçası" : ""; }
-                case 3: d.tpAlly++; return "+1 ittifak ışınlanması";
+                case 3: d.speedTokens += 2; return "+2 hızlandırıcı";
             }
             return "";
         }
@@ -84,7 +86,7 @@ namespace SuruSavasi.Core.Meta
         {
             new Item { id = "shards", name = "5 kahraman parçası", price = 60, limit = 4 },
             new Item { id = "token", name = "Hızlandırıcı", price = 40, limit = 5 },
-            new Item { id = "tp", name = "İttifak ışınlanması", price = 120, limit = 1 },
+            new Item { id = "res", name = "Kaynak sandığı", price = 50, limit = 3 },
             new Item { id = "energy", name = "+50 enerji", price = 30, limit = 3 },
             new Item { id = "gear", name = "Nadir ekipman", price = 200, limit = 1 },
         };
@@ -98,7 +100,7 @@ namespace SuruSavasi.Core.Meta
             {
                 case "shards": { int h = HeroShards.Give(d, 5); if (h >= 0) return $"+5 {Progress.Heroes[h].name} parçası"; d.speedTokens++; return "Tüm kahramanlar açık: +1 hızlandırıcı"; }
                 case "token": d.speedTokens++; return "+1 hızlandırıcı";
-                case "tp": d.tpAlly++; return "+1 ittifak ışınlanması";
+                case "res": { int g = (int)(700 * (1 + Math.Min(100, d.unlocked) / 20f)); d.gold += g; d.iron += g / 3; d.food += g / 2; return $"+{g} altın, +{g / 3} demir, +{g / 2} yiyecek"; }
                 case "energy": WorldMap.AddEnergy(d, 50); return "+50 enerji";
                 case "gear": { var it = new GearItem { id = ++d.gearSeq, slot = rnd.Next(3), rarity = 1 }; Gear.AddToBag(d, it); return $"{Gear.Name(it)} (Nadir)"; }
             }

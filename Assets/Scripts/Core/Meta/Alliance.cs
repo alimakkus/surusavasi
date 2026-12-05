@@ -90,7 +90,7 @@ namespace SuruSavasi.Core.Meta
             d.allyOwn = true; d.allyName = name.Trim(); d.allyTag = tag.Trim().ToUpperInvariant(); d.allyColor = color; d.allyRule = rule;
             d.allyRoster = new List<string>(); d.allyApps = new List<string>(); d.allyFlags = new List<string>();
             AllianceTech.Reset(d, true, 1, 0);
-            WorldMap.Ensure(d); d.allyCx = d.mapX; d.allyCy = d.mapY;   // karargâh, kurduğun yerdeki üssün
+            d.allyCx = WorldMap.Mid; d.allyCy = WorldMap.Mid;   // karargâh, kurduğun yerdeki üssün
             d.allyId = 100000 + d.allySeed; d.allyJoinDay = DayNo(Now); d.allyXp = 0; d.allyBotDay = DayNo(Now); d.allyAppDay = DayNo(Now);
             d.allyMsgs = new List<string>();
             Say(d, "Sistem", $"[{d.allyTag}] {d.allyName} kuruldu. Lider sensin!");
@@ -100,7 +100,7 @@ namespace SuruSavasi.Core.Meta
         /// <summary>İttifaktan ayrılır; kendi ittifakınsa dağıtır. Katkı puanın kalır.</summary>
         public static void Leave(SaveData d)
         {
-            d.allyId = 0; d.allyOwn = false; d.allyRoster = new List<string>(); d.allyApps = new List<string>(); d.allyFlags = new List<string>(); WorldMap.CancelRally(d);
+            d.allyId = 0; d.allyOwn = false; d.allyRoster = new List<string>(); d.allyApps = new List<string>(); d.allyFlags = new List<string>();
             d.allyMsgs = new List<string>(); d.allyReqKind = -1;
         }
 
@@ -405,7 +405,8 @@ namespace SuruSavasi.Core.Meta
             new ShopItem { id = "shards", name = "5 kahraman parçası", desc = "Kilitli kahramana", price = 80, weekly = 4 },
             new ShopItem { id = "res", name = "Kaynak sandığı", desc = "Altın, demir, yiyecek", price = 30, weekly = 5 },
             new ShopItem { id = "gear", name = "Nadir ekipman", desc = "Rastgele yuva", price = 150, weekly = 1 },
-            new ShopItem { id = "tp", name = "İttifak ışınlanması", desc = "Üssünü ittifak toprağına taşır", price = 100, weekly = 1 },
+            new ShopItem { id = "energy", name = "+50 enerji", desc = "Harita: canavar ve bekçiler için", price = 50, weekly = 2 },
+            // name = "İttifak ışınlanması", desc = "Üssünü ittifak toprağına taşır", price = 100, weekly = 1 },
         };
         public static int PriceOf(SaveData d, ShopItem it) => (int)Math.Ceiling(it.price * (100 - ShopDiscount(d)) / 100f);
         public static int Bought(SaveData d, int i) => d.allyShopWeek == League.WeekKey(Now) && d.allyShopBuys != null && i < d.allyShopBuys.Length ? d.allyShopBuys[i] : 0;
@@ -424,7 +425,7 @@ namespace SuruSavasi.Core.Meta
                 case "token": d.speedTokens++; return "+1 hızlandırıcı";
                 case "shards": { int h = HeroShards.Give(d, 5); if (h >= 0) return $"+5 {Progress.Heroes[h].name} parçası"; int g = (int)(800 * m); grant("gold", g); return $"+{g} altın"; }
                 case "res": { int g = (int)(500 * m); grant("gold", g); grant("iron", g / 3); grant("food", g / 2); return $"+{g} altın, +{g / 3} demir, +{g / 2} yiyecek"; }
-                case "tp": d.tpAlly++; return "+1 ittifak ışınlanması";
+                case "energy": WorldMap.AddEnergy(d, 50); return "+50 enerji";
                 case "gear": { var it = new GearItem { id = ++d.gearSeq, slot = rnd.Next(3), rarity = 1 }; Gear.AddToBag(d, it); return $"{Gear.Name(it)} (Nadir)"; }
             }
             return "";

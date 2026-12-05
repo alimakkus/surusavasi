@@ -3,71 +3,89 @@ using System.Collections.Generic;
 
 namespace SuruSavasi.Core.Meta
 {
-    /// <summary>Kaynak seferleri: haritada her gün yenilenen altın/demir/yiyecek madenleri. Askerler madene yürür (mesafeye göre),
-    /// toplar (seviyeye göre), geri döner; dönünce kaynak toplanır. Aynı anda en çok 1–4 sefer (bölüm ilerledikçe artar).
+    /// <summary>Değerli madenler: ittifak bölgesinde 4 saatte bir yenilenen altın/demir/yiyecek madenleri. Her madeni küçük bir
+    /// bekçi sürü korur: önce bekçiyi yen (enerji + kısa savaş), sonra askerlerini sefere gönder. Askerler madene yürür,
+    /// toplar, döner; dönünce kaynak toplanır. Uzak madenler zengin ama yol uzun. Aynı anda en çok 1–4 sefer.
     /// İttifak toprağındaki madenler %20 daha hızlı toplanır. Sefer geri çağrılırsa o ana kadar toplanan kadarıyla döner.</summary>
     public static class Expedition
     {
-        public const int PerZone = 4, SecPerTile = 15, MinTravel = 30, MaxTravel = 1800;
+        public const int Count = 12, MinRing = 9, MaxRing = 27, SecPerTile = 15, MinTravel = 30, MaxTravel = 1800;
         public static readonly string[] KindNames = { "Altın", "Demir", "Yiyecek" };
         public static readonly string[] KindColors = { "#ffd23f", "#b0bec5", "#8be39d" };
         public static readonly string[] KindIcons = { "◆", "■", "♣" };
         public enum State { Outbound, Gathering, Returning, Back }
 
         static long Now => WorldMap.Clock();
-        public static long Day => Now / 86400000L;
-
-        static int H(int a, int b, int c, int e)
-        {
-            unchecked
-            {
-                uint h = 2166136261;
-                h = (h ^ (uint)a) * 16777619; h = (h ^ (uint)b) * 16777619; h = (h ^ (uint)c) * 16777619; h = (h ^ (uint)e) * 16777619;
-                h ^= h >> 13; h *= 0x5bd1e995; h ^= h >> 15;
-                return (int)(h & 0x7fffffff);
-            }
-        }
+        static int H(int a, int b, int c = 0, int e = 0) => WorldMap.H(a, b, c, e);
 
         public class Node { public int x, y, kind, lvl; public string key; }
 
-        static Node Make(long day, int zx, int zy, int i)
+        static List<Node> cache; static string cacheKey;
+        /// <summary>Bu penceredeki (4 saat) tüm madenler (kullanılmış olsa bile). Konumlar ittifak + pencereden gelir.</summary>
+        public static List<Node> All(SaveData d)
         {
-            int x = zx * WorldMap.Zone + H((int)day, zx, zy, i + 200) % WorldMap.Zone, y = zy * WorldMap.Zone + H((int)day, zx, zy, i + 300) % WorldMap.Zone;
-            if (!WorldMap.InBounds(x, y)) return null;
-            int lvl = Math.Max(1, Math.Min(8, 1 + (WorldMap.ZoneLevel(x, y) - 1) / 4));
-            return new Node { x = x, y = y, kind = H((int)day, x, y, 9) % 3, lvl = lvl, key = $"n{day}_{x}_{y}" };
+            long win = WorldMap.Window; int seed = WorldMap.Seed(d);
+            var mem = WorldMap.MemberBases(d);
+            string ck = $"{win}_{seed}_{d.mapX}_{d.mapY}_{mem.Count}";
+            if (cache != null && cacheKey == ck) return cache;
+            var l = new List<Node>();
+            for (int i = 0; i < Count; i++)
+                for (int k = 0; k < 30; k++)
+                {
+                    int h = H(seed, (int)win, i, k);
+                    int r = MinRing + h % (MaxRing - MinRing + 1);
+                    double a = (H(h, 7) % 3600) / 3600.0 * Math.PI * 2;
+                    int x = WorldMap.Mid + (int)Math.Round(Math.Cos(a) * r), y = WorldMap.Mid + (int)Math.Round(Math.Sin(a) * r);
+                    if (x < 2 || y < 2 || x > WorldMap.Size - 3 || y > WorldMap.Size - 3) continue;
+                    if (WorldMap.Cheb(x, y, d.mapX, d.mapY) < 3) continue;
+                    bool bad = false;
+                    foreach (var m in mem) if (WorldMap.Cheb(x, y, m.x, m.y) < 2) { bad = true; break; }
+                    foreach (var n in l) if (WorldMap.Cheb(x, y, n.x, n.y) < 3) { bad = true; break; }
+                    if (bad) continue;
+                    l.Add(new Node { x = x, y = y, kind = H(h, 9) % 3, lvl = WorldMap.RingLevel(x, y), key = $"n{win}_{x}_{y}" });
+                    break;
+                }
+            cache = l; cacheKey = ck;
+            return l;
         }
 
-        /// <summary>Bu karede (bugün) maden var mı? Kullanılmış olsa bile döner (zombiler maden karesine konmasın diye).</summary>
-        public static bool NodeTile(int x, int y)
+        static void Clean(SaveData d)
         {
-            long day = Day; int zx = x / WorldMap.Zone, zy = y / WorldMap.Zone;
-            for (int i = 0; i < PerZone; i++) { var n = Make(day, zx, zy, i); if (n != null && n.x == x && n.y == y) return true; }
-            return false;
+            string pre = "n" + WorldMap.Window + "_";
+            d.nodeUsed.RemoveAll(k => !k.StartsWith(pre));
+            d.mapKilled.RemoveAll(k => k.StartsWith("n") && !k.StartsWith(pre));
         }
-
-        static void Clean(SaveData d) { string pre = "n" + Day + "_"; d.nodeUsed.RemoveAll(k => !k.StartsWith(pre)); }
 
         /// <summary>Bir dikdörtgendeki kullanılmamış madenler.</summary>
         public static List<Node> NodesIn(SaveData d, int x0, int y0, int x1, int y1)
         {
             Clean(d);
-            var list = new List<Node>(); long day = Day;
-            for (int zx = Math.Max(0, x0 / WorldMap.Zone); zx <= Math.Min(WorldMap.Zones - 1, x1 / WorldMap.Zone); zx++)
-                for (int zy = Math.Max(0, y0 / WorldMap.Zone); zy <= Math.Min(WorldMap.Zones - 1, y1 / WorldMap.Zone); zy++)
-                    for (int i = 0; i < PerZone; i++)
-                    {
-                        var n = Make(day, zx, zy, i);
-                        if (n == null || n.x < x0 || n.x > x1 || n.y < y0 || n.y > y1 || d.nodeUsed.Contains(n.key)) continue;
-                        list.Add(n);
-                    }
+            var list = new List<Node>();
+            foreach (var n in All(d)) if (n.x >= x0 && n.x <= x1 && n.y >= y0 && n.y <= y1 && !d.nodeUsed.Contains(n.key)) list.Add(n);
             return list;
         }
         public static Node NodeAt(SaveData d, int x, int y) { foreach (var n in NodesIn(d, x, y, x, y)) return n; return null; }
+        /// <summary>Madenlerin yenilenmesine kalan saniye.</summary>
+        public static int RefreshIn => (int)(((WorldMap.Window + 1) * WorldMap.WindowMs - Now) / 1000);
+
+        // ---------------- Bekçi ----------------
+        /// <summary>Bekçi sürünün seviyesi: zengin madenin bekçisi güçlü (en çok saldırabildiğin seviye kadar).</summary>
+        public static int GuardLevel(SaveData d, Node n) { int max = WorldMap.MaxAttack(d); return Math.Max(1, Math.Min(max, max - 8 + n.lvl)); }
+        public static bool Cleared(SaveData d, Node n) => d.mapKilled.Contains(n.key);
+        public static string GuardName(SaveData d, Node n) => (Invasion.Active ? "Altın " : "") + WorldMap.ZombieName(GuardLevel(d, n));
+        /// <summary>Bekçiye saldırı için enerji harcar. Hata metni ya da null.</summary>
+        public static string StartGuard(SaveData d, Node n)
+        {
+            if (n == null || d.nodeUsed.Contains(n.key)) return "Bu maden artık yok";
+            if (Cleared(d, n)) return "Bekçi zaten yenildi";
+            if (!WorldMap.UseEnergy(d, WorldMap.CostZombie)) return "Yeterli enerji yok";
+            return null;
+        }
+        public static LevelReward ClearGuard(SaveData d, Node n) => WorldMap.KillGuard(d, n.key, GuardLevel(d, n));
 
         // ---------------- Sayılar ----------------
         public static int MaxMarches(SaveData d) => 1 + Math.Min(3, d.unlocked / 25);
-        public static int Amount(SaveData d, int lvl) => (int)(600 * lvl * (1 + Math.Min(100, d.unlocked) / 25f));
+        public static int Amount(SaveData d, int lvl) => (int)(600 * lvl * (1 + Math.Min(100, d.unlocked) / 25f) * (1 + .05f * AllianceTech.Lv(d, AllianceTech.Border)));
         public static int GatherSec(SaveData d, Node n) => (int)((20 + 8 * n.lvl) * 60 * (WorldMap.InMyTerritory(d, n.x, n.y) ? .8f : 1f));
         public static int TravelSec(SaveData d, int x, int y)
         {
@@ -106,10 +124,11 @@ namespace SuruSavasi.Core.Meta
         public static int Active(SaveData d) { int n = 0; foreach (var m in Marches(d)) if (StateOf(m) != State.Back) n++; return n; }
         public static March At(SaveData d, int x, int y) { foreach (var m in Marches(d)) if (m.x == x && m.y == y && StateOf(m) != State.Back) return m; return null; }
 
-        /// <summary>Sefer gönderir. Hata metni ya da null.</summary>
+        /// <summary>Sefer gönderir (bekçi yenilmiş olmalı). Hata metni ya da null.</summary>
         public static string Send(SaveData d, Node n)
         {
             if (n == null || d.nodeUsed.Contains(n.key)) return "Bu maden artık yok";
+            if (!Cleared(d, n)) return "Önce madenin bekçisini yen";
             if (Active(d) >= MaxMarches(d)) return $"Aynı anda en çok {MaxMarches(d)} sefer (bölüm ilerledikçe artar)";
             d.nodeUsed.Add(n.key);
             var m = new March { key = n.key, kind = n.kind, lvl = n.lvl, x = n.x, y = n.y, start = Now, travel = TravelSec(d, n.x, n.y), gather = GatherSec(d, n), amount = Amount(d, n.lvl) };

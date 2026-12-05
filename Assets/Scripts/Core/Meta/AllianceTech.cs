@@ -14,11 +14,11 @@ namespace SuruSavasi.Core.Meta
         public static readonly Def[] Defs =
         {
             new Def { name = "Bereket", effect = "Üretim", icon = "♣", per = 2, unit = "%", max = 5 },
-            new Def { name = "Ortak Güç", effect = "Toplu saldırıya gelen asker", icon = "♜", per = 5, unit = "%", max = 5 },
+            new Def { name = "Canavar Avcısı", effect = "İttifak canavarına hasar", icon = "♜", per = 5, unit = "%", max = 5 },
             new Def { name = "Dayanıklılık", effect = "Enerji sınırı", icon = "♥", per = 5, unit = "", max = 5 },
             new Def { name = "Düello Ustalığı", effect = "Düello puanı", icon = "★", per = 4, unit = "%", max = 5 },
             new Def { name = "Yardımlaşma", effect = "İnşaat başına yardım", icon = "♦", per = 1, unit = "", max = 3 },
-            new Def { name = "Sınır Genişletme", effect = "Bayrak sınırı", icon = "▲", per = 1, unit = "", max = 3 },
+            new Def { name = "Maden Ustalığı", effect = "Madenden gelen kaynak", icon = "▲", per = 5, unit = "%", max = 3 },
         };
 
         /// <summary>lv → lv+1 için gereken puan.</summary>
