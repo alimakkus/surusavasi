@@ -31,9 +31,16 @@ namespace SuruSavasi.Core.Battle
             { "toxic", "Zehir aurası: yanındaki zombileri iyileştirir, önce onu vur" },
         };
 
+        /// <summary>Kuşanılan patron ganimeti (bkz. Meta.BossRelics).</summary>
+        public bool Relic(int i) => (mods.relics & (1 << i)) != 0;
+
+        /// <summary>Ganimetlere göre düşman mermisi hasar çarpanı.</summary>
+        float ShotMul(string kind) =>
+            kind == "wave" && Relic(1) ? .5f : (kind == "fire" || kind == "fireball") && Relic(5) ? .5f : kind == "dagger" && Relic(8) ? .5f : 1f;
+
         public bool Phased(BattleObj o) => o.type != null && o.type.id == "wraith" && (o.abT % 4f) > 3.35f;
         public bool Rising(BattleObj o) => o.revived && o.abT > 0 && o.type != null && o.type.id == "mummy";
-        public bool Untouchable(BattleObj o) => Phased(o) || Rising(o);
+        public bool Untouchable(BattleObj o) => (Phased(o) && !Relic(8)) || Rising(o);
 
         void InitEnemy(BattleObj o)
         {
@@ -120,7 +127,7 @@ namespace SuruSavasi.Core.Battle
             switch (e.type.id)
             {
                 case "mummy":
-                    if (!e.revived)
+                    if (!e.revived && !Relic(4))
                     {
                         e.revived = true; e.hp = e.chip = e.max * .4f; e.abT = 1.1f; e.flash = 0;
                         AddFloat(e.x, sy - 42, "DİRİLDİ!", "#ffd25a"); Emit("mrise", e.x, sy);
@@ -131,7 +138,7 @@ namespace SuruSavasi.Core.Battle
                     Emit("eburst", e.x, sy);
                     if (Live && sy > Field.SQY - 80 && Math.Abs(e.x - x) < 55 + Radius * .3f)
                     {
-                        float d = Math.Max(1, (float)Math.Ceiling(e.contact * .2f * mods.guard));
+                        float d = Math.Max(1, (float)Math.Ceiling(e.contact * .2f * mods.guard * (Relic(5) ? .5f : 1f)));
                         DamageSquad(d); AddFloat(x, Field.SQY - 30, "−" + d, "#ff8a3a");
                     }
                     break;
@@ -237,7 +244,7 @@ namespace SuruSavasi.Core.Battle
 
         void Summon(int count, float hpMul)
         {
-            float mhp = Math.Max(4, (float)Math.Ceiling(Balance.DpsOf(.33f * L.efin, lv) * Balance.Tw(lv) * .5f * L.hard * hpMul));
+            float mhp = Math.Max(4, (float)Math.Ceiling(Balance.DpsOf(.33f * L.efin, lv) * Balance.Tw(lv) * .5f * L.hard * hpMul * (Relic(4) ? .5f : 1f)));
             float con = Math.Max(1, (float)Math.Ceiling(L.efin * .04f * Math.Pow(L.hard, .25)));
             for (int s = 0; s < count; s++)
             {
@@ -281,16 +288,16 @@ namespace SuruSavasi.Core.Battle
                 h.life -= dt;
                 if (h.life <= 0 || h.y > Field.H + 40) { hazards.RemoveAt(i); continue; }
                 if (!Live || h.kind == "lane") continue;
-                if (h.kind == "void") { float d = h.x - x; x += Math.Sign(d) * Math.Min(Math.Abs(d), 120 * dt); }
+                if (h.kind == "void" && !Relic(9)) { float d = h.x - x; x += Math.Sign(d) * Math.Min(Math.Abs(d), 120 * dt); }
                 if (Math.Abs(h.x - x) < h.r + Radius * .4f && Math.Abs(h.y - Field.SQY) < h.r + 18)
-                    DamageSquad(Math.Max(.2f, n * h.dmg * mods.guard) * dt);
+                    DamageSquad(Math.Max(.2f, n * h.dmg * mods.guard) * dt * ((h.kind == "acid" || h.kind == "poison") && Relic(2) ? .4f : 1f));
             }
         }
 
         void LaneStrike(Hazard h)
         {
             if (!Live || Math.Abs(h.x - x) >= h.r + Radius * .4f) return;
-            float d = SpecDmg(h.dmg); DamageSquad(d); AddFloat(x, Field.SQY - 40, "−" + d, "#ff8a80"); Emit("hurt", x, Field.SQY);
+            float d = SpecDmg(h.dmg * (Relic(1) ? .5f : 1f)); DamageSquad(d); AddFloat(x, Field.SQY - 40, "−" + d, "#ff8a80"); Emit("hurt", x, Field.SQY);
         }
 
         void UpdateEnemyBullets(float dt)
@@ -313,8 +320,9 @@ namespace SuruSavasi.Core.Battle
                 if (Live && e.dmg > 0 && e.y > Field.SQY - 24 - e.r * .5f && e.y < Field.SQY + 24 && Math.Abs(e.x - x) < hw)
                 {
                     if (shieldT > 0) { Emit("shieldblock", e.x, e.y); eb.RemoveAt(ei); continue; }
-                    DamageSquad(e.dmg); AddFloat(e.x, e.y - 10, "−" + e.dmg, "#ff8a80"); Emit("hurt", e.x, e.y);
-                    if (e.kind == "ice") { if (chillT <= 0) AddFloat(x, Field.SQY - 62, "DONDU! Ateş yavaşladı", "#bfeaff"); chillT = 2f; Emit("chill", x, Field.SQY); }
+                    float dm = (float)Math.Ceiling(e.dmg * ShotMul(e.kind));
+                    DamageSquad(dm); AddFloat(e.x, e.y - 10, "−" + dm, "#ff8a80"); Emit("hurt", e.x, e.y);
+                    if (e.kind == "ice" && !Relic(3)) { if (chillT <= 0) AddFloat(x, Field.SQY - 62, "DONDU! Ateş yavaşladı", "#bfeaff"); chillT = 2f; Emit("chill", x, Field.SQY); }
                     if (e.kind == "fire") foreach (var o in eb) if (o.group == e.group) o.dmg = 0;   // duvar ordudan bir kez geçer
                     eb.RemoveAt(ei); continue;
                 }

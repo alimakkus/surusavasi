@@ -129,7 +129,7 @@ namespace SuruSavasi.Core.Battle
             {
                 for (int k = -1; k <= 1; k += 2)
                 {
-                    float hp = Math.Max(3, (float)Math.Ceiling(e.max * .3f));
+                    float hp = Math.Max(3, (float)Math.Ceiling(e.max * .3f * (Relic(7) ? .5f : 1f)));
                     objs.Add(new BattleObj { kind = ObjKind.Enemy, type = BattleData.Types["walker"], x = Math.Max(40, Math.Min(Field.W - 40, e.x + k * 22)),
                         wy = sy - scroll, max = hp, hp = hp, chip = hp, contact = Math.Max(1, (float)Math.Ceiling(e.contact * .4f)), seed = e.seed + k });
                 }
@@ -139,11 +139,12 @@ namespace SuruSavasi.Core.Battle
         void Hurt(BattleObj e, float sy, float dmg, bool skill = false)
         {
             InitEnemy(e);
-            if (Rising(e) || (Phased(e) && !skill)) return;
+            if (Rising(e) || (Phased(e) && !skill && !Relic(8))) return;
             if (e.type.ghost) dmg *= .5f;
+            if (e.type.big && Relic(7)) dmg *= 1.15f;
             if (e.armor > 0)
             {
-                if (skill) ArmorBreak(e, sy);
+                if (skill || Relic(6)) ArmorBreak(e, sy);
                 else { float ab = dmg * .5f; e.armor -= ab; dmg -= ab; if (e.armor <= 0) ArmorBreak(e, sy); }
             }
             e.hp -= dmg; e.flash = .08f; e.acc += dmg; e.adv -= e.type.big ? .1f : .3f;
@@ -479,7 +480,7 @@ namespace SuruSavasi.Core.Battle
                         var e2 = eb[ej];
                         if (!e2.unblock && Math.Abs(bu.x - e2.x) < 10 + e2.r && Math.Abs(bu.y - e2.y) < 12 + e2.r)
                         {
-                            gone = true; e2.hp -= 1;
+                            gone = true; e2.hp -= Relic(0) ? 99 : 1;
                             if (e2.hp <= 0) { eb.RemoveAt(ej); Emit("block", e2.x, e2.y); } else Emit("chip", e2.x, e2.y);
                         }
                     }
@@ -579,7 +580,7 @@ namespace SuruSavasi.Core.Battle
                         if (boss.isBoss && boss.bossIndex != 4 && boss.sum >= 7 * rage)   // Mezar Bekçisi ölüleri kendi özel saldırısıyla çağırır
                         {
                             boss.sum = 0;
-                            float mhp = Math.Max(4, (float)Math.Ceiling(Balance.DpsOf(.33f * L.efin, lv) * Balance.Tw(lv) * .5f * L.hard));
+                            float mhp = Math.Max(4, (float)Math.Ceiling(Balance.DpsOf(.33f * L.efin, lv) * Balance.Tw(lv) * .5f * L.hard * (Relic(4) ? .5f : 1f)));
                             for (int s2 = -1; s2 <= 1; s2 += 2)
                                 objs.Add(new BattleObj { kind = ObjKind.Enemy, type = BattleData.Types["walker"], x = boss.x + s2 * 70, wy = boss.y + 40 - scroll,
                                     max = mhp, hp = mhp, chip = mhp, contact = Math.Max(1, (float)Math.Ceiling(L.efin * .04f * Math.Pow(L.hard, .25))), seed = s2 + 3 });

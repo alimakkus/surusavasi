@@ -310,7 +310,7 @@ namespace SuruSavasi.Game
             if (Back(x0)) { Show(GameScreen.Base); return; }
             GUI.Label(new Rect(x0 + 100, 48, w - 300, 40), $"<b>Kahramanlar</b>\n<size=12>★ {Progress.TotalStars(D)}</size>", label);
             if (GUI.Button(new Rect(x0 + w - 196, 48, 76, 40), "Silah", UiSkin.Button)) { SoundFx.Play("click"); Show(GameScreen.Weapons); return; }
-            if (GUI.Button(new Rect(x0 + w - 116, 48, 116, 40), "Ekipman", UiSkin.ButtonGold)) { SoundFx.Play("click"); Show(GameScreen.Gear); return; }
+            if (GUI.Button(new Rect(x0 + w - 116, 48, 116, 40), BossRelics.AnyClaim(D) ? "Ekipman <color=#ff5a4d><b>!</b></color>" : "Ekipman", UiSkin.ButtonGold)) { SoundFx.Play("click"); GearScreen.badges = BossRelics.AnyClaim(D); Show(GameScreen.Gear); return; }
             string[] tint = { "#7a5cff", "#ff6a3a", "#2ad6b0", "#ffb02e", "#3fd16a" };
             // 5 kahraman: kaydırılabilir liste
             float sx0 = x0; x0 = 0;

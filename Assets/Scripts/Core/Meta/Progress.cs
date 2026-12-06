@@ -115,6 +115,7 @@ namespace SuruSavasi.Core.Meta
             };
             Talents.Apply(d, hi, mods);
             Gear.Apply(d, mods);
+            BossRelics.Apply(d, mods);
             return mods;
         }
     }

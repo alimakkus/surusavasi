@@ -9,6 +9,7 @@ namespace SuruSavasi.Game
     public static class GearScreen
     {
         static int selId;
+        public static bool badges;   // Rozetler sekmesi
         static Vector2 scroll;
         static SaveData D => GameServices.Save.Data;
         static Wallet Wl => GameServices.Wallet;
@@ -17,8 +18,11 @@ namespace SuruSavasi.Game
         public static void Draw(GameFlow flow, float x0, float w)
         {
             var label = UiSkin.Label; var small = UiSkin.Small; var btn = UiSkin.Button; var card = UiSkin.Card;
-            if (GUI.Button(new Rect(x0, 48, 90, 40), "‹ Geri", btn)) { flow.Show(GameScreen.Heroes); return; }
-            GUI.Label(new Rect(x0 + 100, 48, w - 100, 40), $"<b>Ekipman</b>   <color=#c07bff>Parça {D.shards}</color>", label);
+            if (GUI.Button(new Rect(x0, 48, 90, 40), "‹ Geri", btn)) { badges = false; flow.Show(GameScreen.Heroes); return; }
+            GUI.Label(new Rect(x0 + 100, 48, w - 230, 40), badges ? "<b>Rozetler</b>" : $"<b>Ekipman</b>   <color=#c07bff>Parça {D.shards}</color>", label);
+            bool dot = !badges && BossRelics.AnyClaim(D);
+            if (GUI.Button(new Rect(x0 + w - 124, 48, 124, 40), badges ? "Ekipman" : (dot ? "Rozetler <color=#ff5a4d><b>!</b></color>" : "Rozetler"), UiSkin.ButtonGold)) { badges = !badges; SoundFx.Play("click"); }
+            if (badges) { BadgeScreen.Draw(flow, x0, w, 96); return; }
 
             // Kuşanılan yuvalar
             float sw = (w - 16) / 3, y = 96;
@@ -26,9 +30,9 @@ namespace SuruSavasi.Game
             {
                 var g = Gear.Equipped(D, s); var r = new Rect(x0 + s * (sw + 8), y, sw, 110);
                 GUI.Box(r, "", card);
-                if (g != null) GUI.DrawTexture(new Rect(r.x + 4, r.y + 4, r.width - 8, 5), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, C(Gear.RarityColors[g.rarity]), 0, 2);
+                if (g != null) GUI.DrawTexture(new Rect(r.x + 4, r.y + 4, r.width - 8, 5), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, C(Gear.Color(g)), 0, 2);
                 GUI.Label(new Rect(r.x + 8, r.y + 10, r.width - 16, 22), $"<b>{Gear.SlotNames[s]}</b>", new GUIStyle(small) { alignment = TextAnchor.MiddleCenter });
-                GUI.Label(new Rect(r.x + 6, r.y + 32, r.width - 12, 46), g != null ? $"<color={Gear.RarityColors[g.rarity]}><b>{Gear.Name(g)}</b></color>\nSv. {g.lvl}" : "<color=#8b97a0>Boş</color>", new GUIStyle(small) { alignment = TextAnchor.MiddleCenter, fontSize = 13 });
+                GUI.Label(new Rect(r.x + 6, r.y + 32, r.width - 12, 46), g != null ? $"<color={Gear.Color(g)}><b>{Gear.Name(g)}</b></color>\nSv. {g.lvl}" : "<color=#8b97a0>Boş</color>", new GUIStyle(small) { alignment = TextAnchor.MiddleCenter, fontSize = 13 });
                 if (g != null && GUI.Button(r, "", GUIStyle.none)) selId = g.id;
                 if (g != null) GUI.Label(new Rect(r.x + 4, r.y + 78, r.width - 8, 30), Gear.Describe(g), new GUIStyle(small) { alignment = TextAnchor.MiddleCenter, fontSize = 10 });
             }
@@ -37,12 +41,13 @@ namespace SuruSavasi.Game
             // Seçili eşya
             var sel = Gear.Find(D, selId);
             GUI.Box(new Rect(x0, y, w, 132), "", card);
+            if (sel != null && sel.relic > 0) GUI.DrawTexture(new Rect(x0, y, w, 132), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(1, .7f, .2f, .8f), 2, 10);
             if (sel == null) GUI.Label(new Rect(x0 + 14, y + 10, w - 28, 110), "Bir eşyaya dokun. Eşyalar savaş ve savunma zaferlerinden düşer; patron bölümleri kesin eşya verir.", small);
             else
             {
                 bool eq = Gear.IsEquipped(D, sel);
-                GUI.Label(new Rect(x0 + 14, y + 6, w - 28, 26), $"<color={Gear.RarityColors[sel.rarity]}><b>{Gear.Name(sel)}</b></color>  {Gear.RarityNames[sel.rarity]} {Gear.SlotNames[sel.slot]} · Sv. {sel.lvl}/{Gear.MaxLevel}{(eq ? "  <color=#8be39d>(kuşanılı)</color>" : "")}", label);
-                GUI.Label(new Rect(x0 + 14, y + 32, w - 28, 24), Gear.Describe(sel), small);
+                GUI.Label(new Rect(x0 + 14, y + 6, w - 28, 26), $"<color={Gear.Color(sel)}><b>{Gear.Name(sel)}</b></color>  {Gear.Kind(sel)} {Gear.SlotNames[sel.slot]} · Sv. {sel.lvl}/{Gear.MaxLevel}{(eq ? "  <color=#8be39d>(kuşanılı)</color>" : "")}", label);
+                GUI.Label(new Rect(x0 + 14, y + 30, w - 28, 34), Gear.Describe(sel), new GUIStyle(small) { fontSize = 12, wordWrap = true });
                 float bw = (w - 40) / 3, by = y + 64;
                 GUI.enabled = !eq;
                 if (GUI.Button(new Rect(x0 + 12, by, bw, 54), "Kuşan", btn)) { D.equipped[sel.slot] = sel.id; GameServices.Save.Save(); SoundFx.Play("power"); }
@@ -52,8 +57,8 @@ namespace SuruSavasi.Game
                 {
                     if (Wl.Spend(Currency.Gold, gg, "gear_up")) { D.shards -= sh; sel.lvl++; GameServices.Save.Save(); SoundFx.Play("power"); flow.ShowToast($"{Gear.Name(sel)} Sv. {sel.lvl}!"); }
                 }
-                GUI.enabled = !eq;
-                if (GUI.Button(new Rect(x0 + 28 + bw * 2, by, bw, 54), $"Parçala\n<size=11>+{Gear.DismantleShards(sel)} parça</size>", btn)) { Gear.Dismantle(D, sel); selId = 0; GameServices.Save.Save(); SoundFx.Play("board"); }
+                GUI.enabled = !eq && sel.relic == 0;
+                if (GUI.Button(new Rect(x0 + 28 + bw * 2, by, bw, 54), sel.relic > 0 ? "Parçalanmaz" : $"Parçala\n<size=11>+{Gear.DismantleShards(sel)} parça</size>", btn)) { Gear.Dismantle(D, sel); selId = 0; GameServices.Save.Save(); SoundFx.Play("board"); }
                 GUI.enabled = true;
             }
             y += 142;
@@ -82,9 +87,10 @@ namespace SuruSavasi.Game
             {
                 var g = D.gear[i]; var r = new Rect((i % cols) * (cw + 6), (i / cols) * (ch + 6), cw, ch);
                 GUI.Box(r, "", card);
-                GUI.DrawTexture(new Rect(r.x + 3, r.y + 3, 5, r.height - 6), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, C(Gear.RarityColors[g.rarity]), 0, 2);
+                GUI.DrawTexture(new Rect(r.x + 3, r.y + 3, 5, r.height - 6), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, C(Gear.Color(g)), 0, 2);
+                if (g.relic > 0) GUI.DrawTexture(r, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(1, .7f, .2f, .7f), 1.5f, 8);
                 if (g.id == selId) GUI.DrawTexture(r, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(1, .9f, .3f, .18f), 0, 8);
-                GUI.Label(new Rect(r.x + 10, r.y + 2, r.width - 12, r.height - 4), $"<color={Gear.RarityColors[g.rarity]}><b>{Gear.SlotNames[g.slot]}</b></color>\n<size=11>Sv. {g.lvl}{(Gear.IsEquipped(D, g) ? " ✓" : "")}</size>", new GUIStyle(small) { alignment = TextAnchor.MiddleCenter, fontSize = 13 });
+                GUI.Label(new Rect(r.x + 10, r.y + 2, r.width - 12, r.height - 4), $"<color={Gear.Color(g)}><b>{(g.relic > 0 ? "Patron" : Gear.SlotNames[g.slot])}</b></color>\n<size=11>Sv. {g.lvl}{(Gear.IsEquipped(D, g) ? " ✓" : "")}</size>", new GUIStyle(small) { alignment = TextAnchor.MiddleCenter, fontSize = 13 });
                 if (GUI.Button(r, "", GUIStyle.none)) { selId = g.id; SoundFx.Play("click"); }
             }
             GUI.EndScrollView();

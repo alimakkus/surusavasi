@@ -1,5 +1,6 @@
 using System;
 using SuruSavasi.Core;
+using SuruSavasi.Core.Battle;
 using SuruSavasi.Core.Meta;
 
 // Sezon bileti: hız (kaç günde kaçıncı kademe) ve ödül kontrolleri. Çalıştırma: Tools/season/run_season.ps1
@@ -352,6 +353,30 @@ static class P
         var shd = new SaveData { unlocked = 30, raidCount = 1 }; SaveSystem.Migrate(shd); shd.raidDefAt = rnow - 1000; shd.shieldUntil = rnow + 3600000L;
         Check(Raid.Tick(shd) == 0 && shd.raidDefAt > shd.shieldUntil, "kalkanlıyken saldırı gelmez");
         Raid.Clock = () => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(); WorldMap.Clock = () => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+
+        // Patron rozetleri ve ganimetleri
+        {
+            var bd = new SaveData { unlocked = 25 };
+            Check(BossRelics.BossOfLevel(10) == 0 && BossRelics.BossOfLevel(100) == 9 && BossRelics.BossOfLevel(15) == -1, "patron bölümü sırası");
+            var rg = BossRelics.OnBossWin(bd, 0);
+            Check(rg != null && rg.relic == 1 && rg.slot == 0 && rg.rarity == 2, "ilk zafer ganimet verir");
+            Check(BossRelics.OnBossWin(bd, 0) == null && BossRelics.Badges(bd) == 1, "tekrar zafer ganimet vermez");
+            Check(Gear.Equipped(bd, 0) == rg, "ganimet boş yuvaya kuşanılır");
+            var bm = Progress.BuildMods(bd);
+            Check((bm.relics & 1) != 0, "kuşanılan ganimet savaşa geçer");
+            Gear.Dismantle(bd, rg); bd.equipped[0] = 0; Gear.Dismantle(bd, rg);
+            Check(bd.gear.Contains(rg), "ganimet parçalanamaz");
+            bd.stars[19] = 3; BossRelics.Sync(bd);
+            Check(BossRelics.Has(bd, 1) && BossRelics.CanClaim(bd, 1) && BossRelics.AnyClaim(bd), "eski kayıtta rozet, ganimet alınabilir");
+            var r2 = BossRelics.Claim(bd, 1);
+            Check(r2 != null && r2.slot == 1 && !BossRelics.CanClaim(bd, 1), "ganimet bir kez alınır");
+            for (int i = 0; i < 30; i++) Gear.AddToBag(bd, new GearItem { id = ++bd.gearSeq, slot = i % 3 });
+            Check(bd.gear.Contains(rg) && bd.gear.Contains(r2), "çanta dolunca ganimet parçalanmaz");
+            var wm = new BattleMods { relics = 1 << 8 };
+            var ws = new BattleSim(50, wm, 0, 1); var wo = new BattleObj { kind = ObjKind.Enemy, type = BattleData.Types["wraith"], abT = 3.5f, init = true };
+            var ws2 = new BattleSim(50, new BattleMods(), 0, 1);
+            Check(!ws.Untouchable(wo) && ws2.Untouchable(wo), "Gölge Pelerini görünmez hayaleti vurdurur");
+        }
 
         Season.Clock = () => DateTime.UtcNow; Alliance.Clock = () => DateTime.Now;
 

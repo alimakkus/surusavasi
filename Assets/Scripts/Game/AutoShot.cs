@@ -170,6 +170,10 @@ namespace SuruSavasi.Game
             yield return new WaitForSecondsRealtime(1f); d.troops = Troops.Capacity(d);
             f.PlayMode(new RaidMode(Raid.Opponents(d)[0])); yield return new WaitForSecondsRealtime(6f); yield return Shot("36_savas_yagma");
             bv = FindObjectOfType<BattleView>(); if (bv != null) bv.GoMenu();
+            // Patron rozetleri ve ganimet
+            BossRelics.OnBossWin(d, 0); BossRelics.OnBossWin(d, 1); d.bossBadges |= 4;
+            GearScreen.badges = true; f.Show(GameScreen.Gear); yield return Shot("37_rozetler");
+            GearScreen.badges = false; f.Show(GameScreen.Gear); yield return Shot("38_ekipman_ganimet");
             // Yetenek galerisi: kahraman yetenekleri ve patron özel saldırıları
             yield return new WaitForSecondsRealtime(1f);
             Tutorial.SkipAll();

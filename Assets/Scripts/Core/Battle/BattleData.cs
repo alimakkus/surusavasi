@@ -114,6 +114,7 @@ namespace SuruSavasi.Core.Battle
         public float goldMul = 1f, marketMul = 1f; // ödül çarpanları
         public float barrelMul = 1f;       // fıçılardan gelen asker çarpanı (yetenek ağacı)
         public float turretMul = 1f;       // savunma kulesi hasar çarpanı
+        public int relics;                 // kuşanılan patron ganimetleri (bit = patron sırası)
         public float boardMul = 1f;        // tabelanın götürdüğü asker çarpanı
         public int startTurret;            // Hayatta Kalma'ya hazır kule
         public float skillTurret;          // Deniz: yetenek bu kadar saniye iki yanda geçici taret kurar

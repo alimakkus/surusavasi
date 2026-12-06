@@ -5,7 +5,7 @@ using SuruSavasi.Core.Battle;
 namespace SuruSavasi.Core.Meta
 {
     [Serializable]
-    public class GearItem { public int id, slot, rarity, lvl = 1; }
+    public class GearItem { public int id, slot, rarity, lvl = 1, relic; }   // relic: patron ganimeti (patron sırası + 1), 0 = normal
 
     /// <summary>Kahraman ekipmanı: Silah (hasar), Zırh (alınan hasar ve can), Muska (yetenek gücü ve bekleme).
     /// Savaş ve savunma zaferlerinden düşer, sandıktan çıkar. Fazlası parçalanır, parçalarla yükseltilir.</summary>
@@ -23,7 +23,9 @@ namespace SuruSavasi.Core.Meta
             new[] { "Deri Yelek", "Zincir Zırh", "Kale Zırhı", "Titan Kalkanı" },
             new[] { "Kemik Kolye", "Ay Taşı", "Ruh Kristali", "Güneş Mührü" },
         };
-        public static string Name(GearItem g) => Names[g.slot][g.rarity];
+        public static string Name(GearItem g) => g.relic > 0 && g.relic <= BossRelics.Count ? BossRelics.All[g.relic - 1].name : Names[g.slot][g.rarity];
+        public static string Color(GearItem g) => g.relic > 0 ? "#ffb02e" : RarityColors[g.rarity];
+        public static string Kind(GearItem g) => g.relic > 0 ? "Patron ganimeti" : RarityNames[g.rarity];
 
         // Seviye başına +%10 güç
         static float Pow(GearItem g) => RarityMul[g.rarity] * (1 + .1f * (g.lvl - 1));
@@ -36,7 +38,8 @@ namespace SuruSavasi.Core.Meta
         public static string Describe(GearItem g)
         {
             string P(float v) => "%" + Math.Round(v * 100);
-            return g.slot == 0 ? $"Hasar +{P(DmgBonus(g))}" : g.slot == 1 ? $"Alınan hasar −{P(GuardBonus(g))}, can +{P(HpBonus(g))}" : $"Yetenek +{P(SkillBonus(g))}, bekleme −{P(CdBonus(g))}";
+            string s = g.slot == 0 ? $"Hasar +{P(DmgBonus(g))}" : g.slot == 1 ? $"Alınan hasar −{P(GuardBonus(g))}, can +{P(HpBonus(g))}" : $"Yetenek +{P(SkillBonus(g))}, bekleme −{P(CdBonus(g))}";
+            return g.relic > 0 && g.relic <= BossRelics.Count ? s + ". " + BossRelics.All[g.relic - 1].perk : s;
         }
 
         public static GearItem Find(SaveData d, int id) { foreach (var g in d.gear) if (g.id == id) return g; return null; }
@@ -54,6 +57,7 @@ namespace SuruSavasi.Core.Meta
                 m.heroHpMul += HpBonus(g);
                 m.skillMul *= 1 + SkillBonus(g);
                 m.skillCd *= 1 - Math.Min(.5f, CdBonus(g));
+                if (g.relic > 0) m.relics |= 1 << (g.relic - 1);
             }
         }
 
@@ -79,7 +83,7 @@ namespace SuruSavasi.Core.Meta
             while (d.gear.Count > BagSize)
             {
                 GearItem worst = null;
-                foreach (var x in d.gear) if (!IsEquipped(d, x) && (worst == null || x.rarity * 100 + x.lvl < worst.rarity * 100 + worst.lvl)) worst = x;
+                foreach (var x in d.gear) if (!IsEquipped(d, x) && x.relic == 0 && (worst == null || x.rarity * 100 + x.lvl < worst.rarity * 100 + worst.lvl)) worst = x;
                 if (worst == null) break;
                 Dismantle(d, worst);
             }
@@ -88,7 +92,7 @@ namespace SuruSavasi.Core.Meta
         }
 
         public static bool IsEquipped(SaveData d, GearItem g) => Array.IndexOf(d.equipped, g.id) >= 0;
-        public static void Dismantle(SaveData d, GearItem g) { if (IsEquipped(d, g)) return; d.shards += DismantleShards(g); d.gear.Remove(g); }
+        public static void Dismantle(SaveData d, GearItem g) { if (IsEquipped(d, g) || g.relic > 0) return; d.shards += DismantleShards(g); d.gear.Remove(g); }
 
         /// <summary>Savaş zaferinde düşme şansı: normal %30, patron bölümünde kesin ve daha iyi.</summary>
         public static GearItem BattleDrop(SaveData d, int level, Random r)
