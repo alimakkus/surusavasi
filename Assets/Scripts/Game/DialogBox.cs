@@ -11,6 +11,8 @@ namespace SuruSavasi.Game
     {
         static Scene scene; static int idx, level; static float shown, t0; static Action done;
         public static bool Active => scene != null;
+        /// <summary>Sahneyi hemen kapatır (otomatik ekran görüntüsü için).</summary>
+        public static void Stop() { scene = null; }
 
         public static void Play(Scene s, int lv, Action onDone)
         {

@@ -41,6 +41,11 @@ namespace SuruSavasi.Core.Meta
                         case ObjKind.Enemy: sc -= o.contact * w * Math.Min(1, o.hp / Math.Max(1, Balance.DpsOf(s.n, s.lv) * 1.2f)); break;
                     }
                 }
+                // Tehlikeden kaç: patron saldırısı/asit alanı ve durdurulamaz dalgalar
+                foreach (var h in s.hazards)
+                    if (Math.Abs(h.x - lx) < h.r + 30 && h.y > Field.SQY - 120 && h.y < Field.SQY + 40) sc -= Math.Max(4, s.n * .5f) * (h.kind == "lane" ? 2 : 1);
+                foreach (var b in s.eb)
+                    if (b.unblock && b.dmg > 0 && b.y > Field.SQY - 260 && b.y < Field.SQY && Math.Abs(b.x - lx) < b.r + 40) sc -= Math.Max(4, s.n * .4f);
                 if (skill < 1) sc += (float)(rnd.NextDouble() - .5) * 20 * (1 - skill);
                 if (sc > best) { best = sc; bl = l; }
             }

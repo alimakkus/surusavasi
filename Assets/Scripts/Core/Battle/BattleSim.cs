@@ -6,7 +6,12 @@ namespace SuruSavasi.Core.Battle
     public enum BattleState { Play, Boss, Won, Lost }
 
     public class Bullet { public float x, y, vx, vy, dmg, life; public bool blast; public int pierce; public List<BattleObj> hits; }
-    public class EnemyBullet { public float x, y, vx, vy, dmg; public string color; }
+    /// <summary>Düşman mermisi. kind: null düz, acid (yere asit bırakır), rock (3 vuruşta düşer), wave (engellenemez yer dalgası),
+    /// ice (ateşi yavaşlatır), fire (engellenemez ateş duvarı), hat (bumerang), slash (engellenemez kılıç dalgası), dagger, fireball, spirit, toxic.</summary>
+    public class EnemyBullet { public float x, y, vx, vy, dmg, r, hp = 1, t; public string color, kind; public bool unblock, back; public int group; }
+
+    /// <summary>Yerdeki tehlike: önce uyarı (arm sn), sonra etki. world: yolla birlikte kayar.</summary>
+    public class Hazard { public string kind; public float x, y, wy, r, arm, armMax, life, dmg, t; public bool world, fired; }
     public class FloatText { public float x, y, life; public string text, color; }
 
     public class BossState
@@ -17,6 +22,7 @@ namespace SuruSavasi.Core.Battle
         public float fightT, weakT, weakCd = 3f, weakX, tired = 1f;
         public int weakHits;
         public bool tiredShown;
+        public float specT = 4f, castT;   // patron özel saldırısı: geri sayım ve hazırlık (uyarı) süresi
         public string color, name, typeId;
         public bool isBoss;
         public int bossIndex;
@@ -24,7 +30,7 @@ namespace SuruSavasi.Core.Battle
 
     /// <summary>Tek bir bölümün savaş simülasyonu. Çizimden bağımsızdır: Unity sahnesi bunu okuyup çizer.
     /// Kurallar prototipteki step() fonksiyonuyla aynıdır.</summary>
-    public class BattleSim
+    public partial class BattleSim
     {
         public readonly int lv;
         public readonly int map;
@@ -116,6 +122,7 @@ namespace SuruSavasi.Core.Battle
 
         void KillEnemy(BattleObj e, float sy)
         {
+            if (!OnEnemyDeath(e, sy)) return;
             e.done = true; e.hp = 0; kills++;
             Emit(e.type.big ? "bigkill" : "kill", e.x, sy);
             if (e.type.split)
@@ -129,12 +136,21 @@ namespace SuruSavasi.Core.Battle
             }
         }
 
-        void Hurt(BattleObj e, float sy, float dmg)
+        void Hurt(BattleObj e, float sy, float dmg, bool skill = false)
         {
+            InitEnemy(e);
+            if (Rising(e) || (Phased(e) && !skill)) return;
             if (e.type.ghost) dmg *= .5f;
+            if (e.armor > 0)
+            {
+                if (skill) ArmorBreak(e, sy);
+                else { float ab = dmg * .5f; e.armor -= ab; dmg -= ab; if (e.armor <= 0) ArmorBreak(e, sy); }
+            }
             e.hp -= dmg; e.flash = .08f; e.acc += dmg; e.adv -= e.type.big ? .1f : .3f;
             if (e.hp <= 0) KillEnemy(e, sy);
         }
+
+        void HurtSkill(BattleObj e, float sy, float dmg) => Hurt(e, sy, dmg, true);
 
         void Explode(float ex, float ey, float dmg, BattleObj skip)
         {
@@ -147,10 +163,11 @@ namespace SuruSavasi.Core.Battle
             if (boss != null && Math.Abs(boss.x - ex) < 70 + 10 * boss.sc && Math.Abs(boss.y - 10 - ey) < 60 + 12 * boss.sc) { boss.hp -= dmg * .5f * boss.vuln * boss.tired; boss.flash = .08f; }
         }
 
-        void EnemyShoot(float sx, float sy, float spd, float dm, string col, float spread = 0)
+        EnemyBullet EnemyShoot(float sx, float sy, float spd, float dm, string col, float spread = 0, string kind = null)
         {
             float dx = x + spread - sx, dy = Field.SQY - sy, len = Math.Max(1, (float)Math.Sqrt(dx * dx + dy * dy));
-            eb.Add(new EnemyBullet { x = sx, y = sy, vx = dx / len * spd, vy = dy / len * spd, dmg = dm, color = col });
+            var b = new EnemyBullet { x = sx, y = sy, vx = dx / len * spd, vy = dy / len * spd, dmg = dm, color = col, kind = kind };
+            eb.Add(b); return b;
         }
 
         float EnemyShotDamage(BattleObj o) => Math.Max(1, (float)Math.Ceiling(Math.Min(o.contact * .5f, n * .1f) * mods.guard));
@@ -169,7 +186,7 @@ namespace SuruSavasi.Core.Battle
             {
                 if (o.done) continue;
                 float sy = Osy(o); if (sy < -10 || sy > Field.SQY) continue;
-                if (o.kind == ObjKind.Enemy) { AddFloat(o.x, sy - 20, Fmt(dmg), "#c9b8ff"); Hurt(o, sy, dmg); }
+                if (o.kind == ObjKind.Enemy) { AddFloat(o.x, sy - 20, Fmt(dmg), "#c9b8ff"); HurtSkill(o, sy, dmg); }
                 else if (o.kind == ObjKind.Barrel || o.kind == ObjKind.Power) HitBarrel(o, dmg * .6f);
                 else if (o.kind == ObjKind.Board)
                 {
@@ -194,6 +211,7 @@ namespace SuruSavasi.Core.Battle
             }
             // Cem: zar
             if (mods.dice) RollDice();
+            HeroSkillExtra(dmg);
         }
 
         public float tempTurretT, tempTurretDmg;   // Deniz'in geçici taretleri
@@ -233,7 +251,7 @@ namespace SuruSavasi.Core.Battle
             revived = true;
             n = Math.Max(hv0, (float)Math.Ceiling(peak * .5f));
             hhp = HeroMax;
-            eb.Clear();
+            eb.Clear(); hazards.Clear(); chillT = 0;
             foreach (var o in objs) if (!o.done && o.kind == ObjKind.Enemy && Osy(o) > Field.SQY - 140) o.done = true;
             state = boss != null ? BattleState.Boss : BattleState.Play;
             AddFloat(x, Field.SQY - 60, "İKİNCİ ŞANS", "#8be39d");
@@ -343,6 +361,7 @@ namespace SuruSavasi.Core.Battle
             if (cd > 0) { cd = Math.Max(0, cd - dt); if (cd == 0 && Live) AddFloat(x, Field.SQY - 70, "YETENEK HAZIR", "#c9b8ff"); }
             buffDouble = Math.Max(0, buffDouble - dt); buffRapid = Math.Max(0, buffRapid - dt); buffBlast = Math.Max(0, buffBlast - dt);
             tempTurretT = Math.Max(0, tempTurretT - dt);
+            shieldT = Math.Max(0, shieldT - dt); chillT = Math.Max(0, chillT - dt);
 
             x += (tx - x) * Math.Min(1, dt * 14);
             float rad = Radius;
@@ -361,13 +380,15 @@ namespace SuruSavasi.Core.Battle
                         var T = o.type;
                         if (sy > -30)
                         {
-                            o.adv += T.spd * enemySlow * dt;
-                            float dx = x - o.x, mv = (T.spd > 40 ? 40 : 22) * enemySlow * dt; o.x += Math.Max(-mv, Math.Min(mv, dx));
+                            float sm = EnemyTick(o, sy, dt);
+                            if (o.stun > 0) { o.stun -= dt; sm = 0; }
+                            o.adv += T.spd * enemySlow * sm * dt;
+                            float dx = x - o.x, mv = (T.spd > 40 ? 40 : 22) * enemySlow * Math.Min(sm, 1.5f) * dt; o.x += Math.Max(-mv, Math.Min(mv, dx));
                             anyTarget = true;
-                            if (T.shootInt > 0 && sy > 0 && sy < Field.SQY - 90)
+                            if (T.shootInt > 0 && sy > 0 && sy < Field.SQY - 90 && sm > 0)
                             {
                                 o.shootT = (o.shootT < 0 ? .3f + Rand * .6f : o.shootT) - dt;
-                                if (o.shootT <= 0) { o.shootT = T.shootInt * (.8f + Rand * .4f); EnemyShoot(o.x, sy - 12, T.shootSpd, EnemyShotDamage(o), T.shootColor); Emit("spit", o.x, sy); }
+                                if (o.shootT <= 0) { o.shootT = T.shootInt * (.8f + Rand * .4f); EnemyFire(o, sy); Emit("spit", o.x, sy); }
                             }
                         }
                         if (o.flash > 0) o.flash -= dt;
@@ -406,7 +427,7 @@ namespace SuruSavasi.Core.Battle
 
                 // Ateş
                 fireT += dt;
-                float fi = (buffRapid > 0 ? Balance.Fire * .55f : Balance.Fire) * mods.fireMul;
+                float fi = (buffRapid > 0 ? Balance.Fire * .55f : Balance.Fire) * mods.fireMul * (chillT > 0 ? 1.25f : 1f);
                 if (fireT >= fi)
                 {
                     fireT = 0;
@@ -443,7 +464,7 @@ namespace SuruSavasi.Core.Battle
                     BattleObj near = null; float nd = 1e9f;
                     foreach (var o in objs)
                     {
-                        if (o.done || o.kind != ObjKind.Enemy) continue;
+                        if (o.done || o.kind != ObjKind.Enemy || Untouchable(o)) continue;
                         float sy = Osy(o);
                         if (sy < bu.y && sy > -20 && Math.Abs(o.x - bu.x) < 90) { float d = bu.y - sy; if (d < nd) { nd = d; near = o; } }
                     }
@@ -456,13 +477,18 @@ namespace SuruSavasi.Core.Battle
                     for (int ej = eb.Count - 1; ej >= 0 && !gone; ej--)
                     {
                         var e2 = eb[ej];
-                        if (Math.Abs(bu.x - e2.x) < 10 && Math.Abs(bu.y - e2.y) < 12) { eb.RemoveAt(ej); gone = true; Emit("block", e2.x, e2.y); }
+                        if (!e2.unblock && Math.Abs(bu.x - e2.x) < 10 + e2.r && Math.Abs(bu.y - e2.y) < 12 + e2.r)
+                        {
+                            gone = true; e2.hp -= 1;
+                            if (e2.hp <= 0) { eb.RemoveAt(ej); Emit("block", e2.x, e2.y); } else Emit("chip", e2.x, e2.y);
+                        }
                     }
                     if (!gone)
                     {
                         for (int k = 0; k < objs.Count && !gone; k++)
                         {
                             var o2 = objs[k]; if (o2.done || (bu.hits != null && bu.hits.Contains(o2))) continue;
+                            if (o2.kind == ObjKind.Enemy && Untouchable(o2)) continue;
                             float sy2 = Osy(o2);
                             if (o2.kind == ObjKind.Enemy)
                             {
@@ -544,14 +570,13 @@ namespace SuruSavasi.Core.Battle
                         }
                         float rage = boss.phase == 2 ? .55f : boss.phase == 1 ? .75f : 1f;
                         boss.sum += dt; boss.shootT -= dt;
-                        if (boss.shootT <= 0)
+                        if (boss.shootT <= 0 && boss.castT <= 0)
                         {
                             boss.shootT = (boss.isBoss ? 2.6f : 3.4f) * rage;
-                            float bdm = Math.Max(1, (float)Math.Ceiling(n * (boss.isBoss ? .04f : .03f) * mods.guard));
-                            for (int sp = boss.isBoss ? -1 : 0; sp <= (boss.isBoss ? 1 : 0); sp++) EnemyShoot(boss.x + sp * 24, boss.y + 10, 150, bdm, "#ff6a5a", sp * 55);
-                            Emit("spit", boss.x, boss.y);
+                            BossFire(rage);
                         }
-                        if (boss.isBoss && boss.sum >= 7 * rage)
+                        BossSpecial(dt, rage);
+                        if (boss.isBoss && boss.bossIndex != 4 && boss.sum >= 7 * rage)   // Mezar Bekçisi ölüleri kendi özel saldırısıyla çağırır
                         {
                             boss.sum = 0;
                             float mhp = Math.Max(4, (float)Math.Ceiling(Balance.DpsOf(.33f * L.efin, lv) * Balance.Tw(lv) * .5f * L.hard));
@@ -567,13 +592,8 @@ namespace SuruSavasi.Core.Battle
             foreach (var f in floats) { f.y -= 40 * dt; f.life -= dt * .9f; }
             floats.RemoveAll(f => f.life <= 0);
 
-            for (int ei = eb.Count - 1; ei >= 0; ei--)
-            {
-                var e = eb[ei]; e.x += e.vx * dt; e.y += e.vy * dt;
-                if (Live && e.y > Field.SQY - 24 && Math.Abs(e.x - x) < 38 + Radius * .6f)
-                { DamageSquad(e.dmg); AddFloat(e.x, e.y - 10, "−" + e.dmg, "#ff8a80"); Emit("hurt", e.x, e.y); eb.RemoveAt(ei); }
-                else if (e.y > Field.H + 20 || e.x < -20 || e.x > Field.W + 20 || !Live) eb.RemoveAt(ei);
-            }
+            UpdateEnemyBullets(dt);
+            if (Live) UpdateHazards(dt); else hazards.Clear();
             if (objs.Count > 90) objs.RemoveAll(o => o.done && Osy(o) >= Field.H);
             if (Live && n < .5f) { n = 0; Finish(false); }
         }

@@ -20,6 +20,9 @@ namespace SuruSavasi.Core.Battle
         public float hp, max, chip, flash, rel;
         public EnemyType type;
         public float contact, acc, accT, shootT = -1f;
+        // Türe özel yetenek durumu (bkz. BattleSim.Abilities): ab/abT zamanlayıcı, armor zırh payı, revived mumya dirildi mi
+        public float ab, abT, armor, stun;
+        public bool revived, init;
         public GateFx gk;               // kapı: etkisi (v = miktar), seed = çift kimliği
     }
 

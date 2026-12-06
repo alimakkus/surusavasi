@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.IO;
 using SuruSavasi.Core;
+using SuruSavasi.Core.Battle;
 using SuruSavasi.Core.Meta;
 using SuruSavasi.Services;
 using UnityEngine;
@@ -169,6 +170,36 @@ namespace SuruSavasi.Game
             yield return new WaitForSecondsRealtime(1f); d.troops = Troops.Capacity(d);
             f.PlayMode(new RaidMode(Raid.Opponents(d)[0])); yield return new WaitForSecondsRealtime(6f); yield return Shot("36_savas_yagma");
             bv = FindObjectOfType<BattleView>(); if (bv != null) bv.GoMenu();
+            // Yetenek galerisi: kahraman yetenekleri ve patron özel saldırıları
+            yield return new WaitForSecondsRealtime(1f);
+            Tutorial.SkipAll();
+            int unl = d.unlocked; d.unlocked = Balance.MaxLevel;
+            string[] heroes = { "kaya", "mira", "deniz", "cem", "ayaz" };
+            int[] lvls = { 66, 47, 88, 58, 72 };
+            for (int h = 0; h < heroes.Length; h++)
+            {
+                d.hero = heroes[h]; f.Play(lvls[h]); DialogBox.Stop(); yield return new WaitForSecondsRealtime(5f);
+                bv = FindObjectOfType<BattleView>();
+                if (bv != null && bv.Sim != null) { bv.Sim.cd = 0; bv.Sim.UseSkill(); }
+                yield return new WaitForSecondsRealtime(.35f); yield return Shot($"40_yetenek_{heroes[h]}");
+                if (bv != null) bv.GoMenu();
+                yield return new WaitForSecondsRealtime(.5f);
+            }
+            d.hero = "ayaz";
+            for (int b = 0; b < 10; b++)
+            {
+                f.Play((b + 1) * 10); DialogBox.Stop(); yield return new WaitForSecondsRealtime(.5f);
+                bv = FindObjectOfType<BattleView>();
+                if (bv == null || bv.Sim == null) continue;
+                bv.Sim.SkipToFinal(bv.Sim.n * 3);
+                yield return new WaitForSecondsRealtime(4.6f);
+                DialogBox.Stop();
+                if (bv.Sim.boss != null) bv.Sim.boss.specT = .05f;
+                yield return new WaitForSecondsRealtime(.5f); yield return Shot($"41_patron_{b}_hazirlik");
+                yield return new WaitForSecondsRealtime(1f); yield return Shot($"42_patron_{b}_saldiri");
+                bv.GoMenu(); yield return new WaitForSecondsRealtime(.5f);
+            }
+            d.unlocked = unl;
             Debug.Log("[AutoShot] bitti");
             Application.Quit();
         }
