@@ -118,6 +118,9 @@ namespace SuruSavasi.Core
         public int[] equipped = new int[3];  // Silah, Zırh, Muska (eşya kimliği, 0 = boş)
         public int gearSeq, shards;
         public int bossBadges, relicClaimed;   // patron rozetleri ve alınan ganimetler (bit = patron sırası)
+        public int nightmareWins;              // Kâbus zaferleri (bit = patron sırası)
+        public int bestSeen;                   // Bestiyer: görülen türler (bit = BattleData.TypeOrder sırası)
+        public int[] bestKills = new int[12], bestTier = new int[12];   // türe göre toplam öldürme ve alınan ödül kademesi
 
         // Senaryo: görülen hikâye sahneleri
         public List<string> seenScenes = new List<string>();
@@ -217,7 +220,7 @@ namespace SuruSavasi.Core
             if (d.mapKilled == null) d.mapKilled = new List<string>(); if (d.mapBosses == null) d.mapBosses = new List<string>(); if (d.mapMarks == null) d.mapMarks = new List<string>();
             if (d.mapJoined == null) d.mapJoined = new List<string>(); if (d.allyFlags == null) d.allyFlags = new List<string>();
             if (d.energyAdDay == null) d.energyAdDay = ""; if (d.tpRandDay == null) d.tpRandDay = ""; if (d.rallyKey == null) d.rallyKey = "";
-            Meta.BossRelics.Sync(d);
+            Meta.BossRelics.Sync(d); Meta.Bestiary.Ensure(d);
             if (d.monRows == null) d.monRows = new List<string>(); if (d.raidLog == null) d.raidLog = new List<string>(); if (d.raidPick == null || d.raidPick.Length < 3) d.raidPick = new int[3]; if (d.nodeUsed == null) d.nodeUsed = new List<string>(); if (d.marches == null) d.marches = new List<string>(); if (d.evBuys == null || d.evBuys.Length < 5) d.evBuys = new int[5];
             if (d.allyTechLv == null || d.allyTechLv.Length < 6) d.allyTechLv = new int[6]; if (d.allyTechPts == null || d.allyTechPts.Length < 6) d.allyTechPts = new int[6];
             if (d.allyShopBuys == null || d.allyShopBuys.Length < 4) d.allyShopBuys = new int[4];

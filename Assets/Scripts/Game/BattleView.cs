@@ -113,7 +113,8 @@ namespace SuruSavasi.Game
             var mods = GameServices.Save != null ? Progress.BuildMods(GameServices.Save.Data) : new BattleMods();
             m.Configure(mods);
             level = m.Level;
-            sim = new BattleSim(level, mods, 0, 0, m.HardMul);
+            if (sim != null && sim.Live) RecordBestiary();
+            sim = new BattleSim(level, mods, 0, 0, m.HardMul); bestRecorded = false;
             sim.Fx += OnFx;
             m.Setup(sim);
             parts.Clear(); decals.Clear(); rings.Clear(); turretDrop = diceT = 0; shake = 0; flash = 0;
@@ -132,7 +133,7 @@ namespace SuruSavasi.Game
             gameObject.SetActive(false);
         }
 
-        public void GoMenu() { Stop(); mode = null; onMenu?.Invoke(); }
+        public void GoMenu() { RecordBestiary(); GameServices.Save?.Save(); Stop(); mode = null; onMenu?.Invoke(); }
 
         void StartLevel(int lv)
         {
@@ -143,7 +144,8 @@ namespace SuruSavasi.Game
             int trained = 0; bool boosted = false;
             if (GameServices.Save != null) boosted = Offers.ApplyBoost(GameServices.Save.Data, mods);
             if (GameServices.Save != null) { Troops.Tick(GameServices.Save.Data, BaseLogic.Now); trained = Troops.TakeForBattle(GameServices.Save.Data); mods.startBonus += trained; GameServices.Save.Save(); }
-            sim = new BattleSim(lv, mods, f);
+            if (sim != null && sim.Live) RecordBestiary();
+            sim = new BattleSim(lv, mods, f); bestRecorded = false;
             sim.Fx += OnFx;
             if (trained > 0) sim.AddFloat(Field.W / 2, Field.SQY - 90, $"+{trained} eğitimli asker", "#8be39d");
             if (boosted) sim.AddFloat(Field.W / 2, Field.SQY - 130, "Güç takviyesi!", "#ffd23f");
@@ -609,8 +611,17 @@ namespace SuruSavasi.Game
             for (int i = used; i < pool.Count; i++) if (pool[i].gameObject.activeSelf) pool[i].gameObject.SetActive(false);
         }
 
+        bool bestRecorded;
+        /// <summary>Bestiyer: görülen türler ve öldürülenler kayda geçer (savaş başına bir kez).</summary>
+        void RecordBestiary()
+        {
+            if (bestRecorded || sim == null || GameServices.Save == null) return;
+            bestRecorded = true; Bestiary.Record(GameServices.Save.Data, sim);
+        }
+
         void OnBattleEnd()
         {
+            RecordBestiary();
             if (mode != null)
             {
                 mode.OnEnd(sim);

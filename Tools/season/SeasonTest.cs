@@ -376,6 +376,28 @@ static class P
             var ws = new BattleSim(50, wm, 0, 1); var wo = new BattleObj { kind = ObjKind.Enemy, type = BattleData.Types["wraith"], abT = 3.5f, init = true };
             var ws2 = new BattleSim(50, new BattleMods(), 0, 1);
             Check(!ws.Untouchable(wo) && ws2.Untouchable(wo), "Gölge Pelerini görünmez hayaleti vurdurur");
+
+            // Kâbus
+            Check(Nightmare.Open(bd, 0) && !Nightmare.Open(bd, 5), "Kâbus rozetle açılır");
+            Check(Nightmare.Level(0) == 10 && Nightmare.Level(9) == 100, "Kâbus seviyesi");
+            Check(Nightmare.OnWin(bd, 0) == Nightmare.WinGems && rg.rarity == 3 && Nightmare.OnWin(bd, 0) == 0, "Kâbus zaferi ganimeti Efsanevi yapar, bir kez ödül");
+            bd.bossBadges |= 1 << 4; bd.nightmareWins |= 1 << 4; var r4 = BossRelics.Claim(bd, 4);
+            Check(r4 != null && r4.rarity == 3, "Kâbus sonrası alınan ganimet Efsanevi");
+        }
+        // Bestiyer
+        {
+            var bs = new SaveData { unlocked = 30 }; Bestiary.Ensure(bs);
+            var sim = new BattleSim(5, new BattleMods(), 0, 1);
+            sim.killsByType[0] = 35; sim.seenMask = 1 | 4;
+            Bestiary.Record(bs, sim);
+            Check(Bestiary.Seen(bs, 0) && Bestiary.Seen(bs, 2) && !Bestiary.Seen(bs, 1) && Bestiary.SeenCount(bs) == 2, "görülen türler kaydolur");
+            Check(Bestiary.Mastery(bs, 0) == 1 && Bestiary.PendingGems(bs, 0) == Bestiary.FindGems + Bestiary.TierGems[0] && Bestiary.PendingGems(bs, 2) == Bestiary.FindGems, "keşif ve ustalık ödülü");
+            Check(Bestiary.ClaimAll(bs) == 2 * Bestiary.FindGems + Bestiary.TierGems[0] && !Bestiary.AnyClaim(bs), "ödüller bir kez alınır");
+            sim.killsByType[0] = 120; sim.seenMask = 0; Bestiary.Record(bs, sim);
+            Check(Bestiary.Mastery(bs, 0) == 2 && Bestiary.PendingGems(bs) == Bestiary.TierGems[1], "yeni kademe yeni ödül");
+            var bm2 = Progress.BuildMods(bs);
+            Check(bm2.typeDmg != null && Math.Abs(bm2.typeDmg[0] - (1 + 2 * Bestiary.TierDmg)) < 1e-4 && bm2.typeDmg[1] == 1, "ustalık hasarı hemen geçerli");
+            Check(Bestiary.FirstLevel(8) == 26 && Bestiary.FirstLevel(3) == 10, "türün ilk bölümü");
         }
 
         Season.Clock = () => DateTime.UtcNow; Alliance.Clock = () => DateTime.Now;

@@ -9,7 +9,7 @@ namespace SuruSavasi.Game
     public partial class BattleView
     {
         // Çizimdeki boylar (hücre pikseli, Tools/artgen/gen_chars.py HEIGHT ile aynı)
-        static readonly Dictionary<string, float> TypeH = new Dictionary<string, float>
+        internal static readonly Dictionary<string, float> TypeH = new Dictionary<string, float>
         {
             { "walker", 104 }, { "runner", 98 }, { "spitter", 100 }, { "armored", 110 }, { "splitter", 106 }, { "brute", 150 },
             { "wraith", 112 }, { "giant", 184 }, { "mummy", 106 }, { "frost", 106 }, { "ember", 104 }, { "toxic", 104 },

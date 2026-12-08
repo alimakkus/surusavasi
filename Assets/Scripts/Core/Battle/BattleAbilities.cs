@@ -10,6 +10,9 @@ namespace SuruSavasi.Core.Battle
         public readonly List<Hazard> hazards = new List<Hazard>();
         public float shieldT, chillT;   // Kaya'nın kalkanı, buz mermisinin ateşi yavaşlatması
         int fireGroup;
+        public readonly int[] killsByType = new int[BattleData.TypeOrder.Length];   // Bestiyer: bu savaşta öldürülenler
+        public int seenMask;                                                        // Bestiyer: bu savaşta görülen türler
+        public float specRate = 1f;                                                 // Kâbus: patron özel saldırı sıklığı
 
         public static readonly string[] BossSpecialNames =
             { "ŞAPKA BUMERANGI", "YER YARIĞI", "ZEHİR YAĞMURU", "BUZ NEFESİ", "ÖLÜLERİ ÇAĞIR", "ATEŞ DUVARI", "KARA KILIÇ", "KUSMA", "GÖLGE ADIMI", "KARA DELİK" };
@@ -46,6 +49,7 @@ namespace SuruSavasi.Core.Battle
         {
             if (o.init) return;
             o.init = true;
+            int ti = BattleData.TypeIndex(o.type.id); if (ti >= 0) seenMask |= 1 << ti;
             switch (o.type.id)
             {
                 case "armored": o.armor = o.max * .25f; break;
@@ -209,7 +213,7 @@ namespace SuruSavasi.Core.Battle
             B.specT -= dt;
             if (B.specT <= 0)
             {
-                B.specT = 6.5f * rage; B.castT = .8f;
+                B.specT = 6.5f * rage / specRate; B.castT = .8f;
                 AddFloat(B.x, B.y - 15 * B.sc - 30, BossSpecialNames[Math.Max(0, Math.Min(9, B.bossIndex))] + "!", "#ffb02e");
                 Emit("cast", B.x, B.y);
             }

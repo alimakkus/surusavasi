@@ -172,8 +172,14 @@ namespace SuruSavasi.Game
             bv = FindObjectOfType<BattleView>(); if (bv != null) bv.GoMenu();
             // Patron rozetleri ve ganimet
             BossRelics.OnBossWin(d, 0); BossRelics.OnBossWin(d, 1); d.bossBadges |= 4;
-            GearScreen.badges = true; f.Show(GameScreen.Gear); yield return Shot("37_rozetler");
-            GearScreen.badges = false; f.Show(GameScreen.Gear); yield return Shot("38_ekipman_ganimet");
+            GearScreen.tab = 1; f.Show(GameScreen.Gear); yield return Shot("37_rozetler");
+            GearScreen.tab = 0; f.Show(GameScreen.Gear); yield return Shot("38_ekipman_ganimet");
+            Bestiary.Ensure(d); d.bestSeen |= 0x3F; d.bestKills[0] = 170; d.bestKills[3] = 40; d.bestKills[1] = 12;
+            GearScreen.tab = 2; f.Show(GameScreen.Gear); yield return Shot("39_bestiyer");
+            GearScreen.tab = 0;
+            f.PlayMode(new NightmareMode(0)); yield return new WaitForSecondsRealtime(6f); yield return Shot("39b_kabus");
+            bv = FindObjectOfType<BattleView>(); if (bv != null) bv.GoMenu();
+            yield return new WaitForSecondsRealtime(.5f);
             // Yetenek galerisi: kahraman yetenekleri ve patron özel saldırıları
             yield return new WaitForSecondsRealtime(1f);
             Tutorial.SkipAll();

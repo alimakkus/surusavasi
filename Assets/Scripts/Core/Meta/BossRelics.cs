@@ -40,7 +40,7 @@ namespace SuruSavasi.Core.Meta
         {
             if (!CanClaim(d, i)) return null;
             d.relicClaimed |= 1 << i;
-            var g = new GearItem { id = ++d.gearSeq, slot = All[i].slot, rarity = 2, relic = i + 1 };
+            var g = new GearItem { id = ++d.gearSeq, slot = All[i].slot, rarity = Nightmare.Won(d, i) ? 3 : 2, relic = i + 1 };
             Gear.AddToBag(d, g);
             return g;
         }

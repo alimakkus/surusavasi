@@ -53,6 +53,10 @@ namespace SuruSavasi.Core.Battle
         /// <summary>Haritaya özel türler, prototipteki Object.keys sırasıyla.</summary>
         public static readonly string[] Themed = { "mummy", "frost", "ember", "toxic" };
 
+        /// <summary>Türlerin sabit sırası (çizim sayfası, Bestiyer ve kayıt dizileri bu sırayı kullanır).</summary>
+        public static readonly string[] TypeOrder = { "walker", "runner", "spitter", "armored", "splitter", "brute", "wraith", "giant", "mummy", "frost", "ember", "toxic" };
+        public static int TypeIndex(string id) => System.Array.IndexOf(TypeOrder, id);
+
         public static readonly string[] BossNames =
         {
             "Şapkalı Zombi", "Zırhlı Dev", "Zehir Kraliçesi", "Buz Golemi", "Mezar Bekçisi",
@@ -115,6 +119,7 @@ namespace SuruSavasi.Core.Battle
         public float barrelMul = 1f;       // fıçılardan gelen asker çarpanı (yetenek ağacı)
         public float turretMul = 1f;       // savunma kulesi hasar çarpanı
         public int relics;                 // kuşanılan patron ganimetleri (bit = patron sırası)
+        public float[] typeDmg;            // Bestiyer ustalığı: türe göre hasar çarpanı (BattleData.TypeOrder sırasıyla, null = yok)
         public float boardMul = 1f;        // tabelanın götürdüğü asker çarpanı
         public int startTurret;            // Hayatta Kalma'ya hazır kule
         public float skillTurret;          // Deniz: yetenek bu kadar saniye iki yanda geçici taret kurar

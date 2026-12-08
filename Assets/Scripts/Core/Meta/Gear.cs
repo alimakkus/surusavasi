@@ -25,7 +25,7 @@ namespace SuruSavasi.Core.Meta
         };
         public static string Name(GearItem g) => g.relic > 0 && g.relic <= BossRelics.Count ? BossRelics.All[g.relic - 1].name : Names[g.slot][g.rarity];
         public static string Color(GearItem g) => g.relic > 0 ? "#ffb02e" : RarityColors[g.rarity];
-        public static string Kind(GearItem g) => g.relic > 0 ? "Patron ganimeti" : RarityNames[g.rarity];
+        public static string Kind(GearItem g) => g.relic > 0 ? (g.rarity >= 3 ? "Kâbus ganimeti" : "Patron ganimeti") : RarityNames[g.rarity];
 
         // Seviye başına +%10 güç
         static float Pow(GearItem g) => RarityMul[g.rarity] * (1 + .1f * (g.lvl - 1));

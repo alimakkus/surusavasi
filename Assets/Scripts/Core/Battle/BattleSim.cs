@@ -124,6 +124,7 @@ namespace SuruSavasi.Core.Battle
         {
             if (!OnEnemyDeath(e, sy)) return;
             e.done = true; e.hp = 0; kills++;
+            int ti = BattleData.TypeIndex(e.type.id); if (ti >= 0) killsByType[ti]++;
             Emit(e.type.big ? "bigkill" : "kill", e.x, sy);
             if (e.type.split)
             {
@@ -142,6 +143,7 @@ namespace SuruSavasi.Core.Battle
             if (Rising(e) || (Phased(e) && !skill && !Relic(8))) return;
             if (e.type.ghost) dmg *= .5f;
             if (e.type.big && Relic(7)) dmg *= 1.15f;
+            if (mods.typeDmg != null) { int ti = BattleData.TypeIndex(e.type.id); if (ti >= 0 && ti < mods.typeDmg.Length) dmg *= mods.typeDmg[ti]; }
             if (e.armor > 0)
             {
                 if (skill || Relic(6)) ArmorBreak(e, sy);

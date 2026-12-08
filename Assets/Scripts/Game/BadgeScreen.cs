@@ -53,7 +53,7 @@ namespace SuruSavasi.Game
             // Seçilen patron
             int b = Mathf.Clamp(sel, 0, BossRelics.Count - 1);
             var rel = BossRelics.All[b]; bool hb = BossRelics.Has(D, b), cl = BossRelics.CanClaim(D, b);
-            float ch = 214;
+            float ch = hb ? 270 : 214;
             GUI.Box(new Rect(x0, y, w, ch), "", card);
             DrawSprite(new Rect(x0 + 6, y + 8, 110, 110), Art.Boss(b, Mathf.FloorToInt(Time.unscaledTime * 3) & 1), hb ? Color.white : new Color(.08f, .08f, .12f, .9f));
             string bossName = hb ? BattleData.BossNames[b] : "???";
@@ -63,7 +63,15 @@ namespace SuruSavasi.Game
             GUI.Label(new Rect(x0 + 12, y + 122, w - 24, 50),
                 $"<color=#ffb02e><b>Ganimet: {rel.name}</b></color> <size=11>({Gear.SlotNames[rel.slot]}, Epik)</size>\n<size=12>{rel.perk}</size>",
                 new GUIStyle(small) { fontSize = 14, wordWrap = true });
-            var br = new Rect(x0 + 12, y + ch - 46, w - 24, 38);
+            var br = new Rect(x0 + 12, y + 174, w - 24, 38);
+            if (hb)
+            {
+                // Kâbus: aynı patron daha zor; sınırsız deneme, ilk zafer ganimeti Efsanevi yapar
+                bool nw = Nightmare.Won(D, b);
+                var kr = new Rect(x0 + 12, y + ch - 50, w - 24, 44);
+                string kl = nw ? "<color=#ffd23f>Kâbus yenildi</color>  <size=11>(tekrar oyna)</size>" : $"Kâbus Savaşı  <size=11>İlk zafer: ganimet Efsanevi + {Nightmare.WinGems} elmas</size>";
+                if (GUI.Button(kr, kl, new GUIStyle(UiSkin.Button) { richText = true, fontSize = 15 })) { SoundFx.Play("click"); flow.PlayMode(new NightmareMode(b)); return; }
+            }
             if (cl)
             {
                 if (GUI.Button(br, "Ganimeti al", UiSkin.ButtonGold))

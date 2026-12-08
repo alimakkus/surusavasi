@@ -9,7 +9,8 @@ namespace SuruSavasi.Game
     public static class GearScreen
     {
         static int selId;
-        public static bool badges;   // Rozetler sekmesi
+        public static int tab;   // 0 Ekipman, 1 Rozetler, 2 Bestiyer
+        static readonly string[] Tabs = { "Ekipman", "Rozetler", "Bestiyer" };
         static Vector2 scroll;
         static SaveData D => GameServices.Save.Data;
         static Wallet Wl => GameServices.Wallet;
@@ -18,14 +19,21 @@ namespace SuruSavasi.Game
         public static void Draw(GameFlow flow, float x0, float w)
         {
             var label = UiSkin.Label; var small = UiSkin.Small; var btn = UiSkin.Button; var card = UiSkin.Card;
-            if (GUI.Button(new Rect(x0, 48, 90, 40), "‹ Geri", btn)) { badges = false; flow.Show(GameScreen.Heroes); return; }
-            GUI.Label(new Rect(x0 + 100, 48, w - 230, 40), badges ? "<b>Rozetler</b>" : $"<b>Ekipman</b>   <color=#c07bff>Parça {D.shards}</color>", label);
-            bool dot = !badges && BossRelics.AnyClaim(D);
-            if (GUI.Button(new Rect(x0 + w - 124, 48, 124, 40), badges ? "Ekipman" : (dot ? "Rozetler <color=#ff5a4d><b>!</b></color>" : "Rozetler"), UiSkin.ButtonGold)) { badges = !badges; SoundFx.Play("click"); }
-            if (badges) { BadgeScreen.Draw(flow, x0, w, 96); return; }
+            if (GUI.Button(new Rect(x0, 48, 90, 40), "‹ Geri", btn)) { tab = 0; flow.Show(GameScreen.Heroes); return; }
+            GUI.Label(new Rect(x0 + 100, 48, w - 100, 40), $"<b>{Tabs[tab]}</b>" + (tab == 0 ? $"   <color=#c07bff>Parça {D.shards}</color>" : ""), label);
+            // Sekmeler: alınacak ödül varsa kırmızı ünlem
+            float tw = (w - 12) / 3;
+            for (int t = 0; t < 3; t++)
+            {
+                bool dot = t == 1 ? BossRelics.AnyClaim(D) : t == 2 && Bestiary.AnyClaim(D);
+                string lb = Tabs[t] + (dot ? " <color=#ff5a4d><b>!</b></color>" : "");
+                if (GUI.Button(new Rect(x0 + t * (tw + 6), 94, tw, 38), lb, t == tab ? UiSkin.ButtonGold : btn) && t != tab) { tab = t; SoundFx.Play("click"); }
+            }
+            if (tab == 1) { BadgeScreen.Draw(flow, x0, w, 140); return; }
+            if (tab == 2) { BestiaryScreen.Draw(flow, x0, w, 140); return; }
 
             // Kuşanılan yuvalar
-            float sw = (w - 16) / 3, y = 96;
+            float sw = (w - 16) / 3, y = 140;
             for (int s = 0; s < 3; s++)
             {
                 var g = Gear.Equipped(D, s); var r = new Rect(x0 + s * (sw + 8), y, sw, 110);

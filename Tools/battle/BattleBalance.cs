@@ -56,6 +56,27 @@ public static class BattleBalance
             foreach (int tr in new[] { 0, 12, 24, 36 }) { float f = 0; for (int s = 0; s < 4; s++) f += Rally(bl, kv.Value, tr, 500 + s * 13 + tr); v.Add($"{f / 4 * 100:0}"); }
             Console.WriteLine($"  bolum {U,3}  zombi Sv{maxA,2}: {a * 100 / seeds,3} | {b * 100 / seeds,3}     patron Sv{bl,2}: {string.Join(" / ", v)}");
         }
+        Console.WriteLine("KABUS (patronu yeni gecmis oyuncu | 20 bolum sonra): kazanma % ve ort. indirilen can %");
+        foreach (var kv in snaps)
+        {
+            if (kv.Key % 10 != 0) continue;
+            int b = kv.Key / 10 - 1; string line = $"  patron {b} bolum {Nightmare.Level(b)} can x{Nightmare.HpMul[b]}:";
+            foreach (int later in new[] { 0, 20 })
+            {
+            if (!snaps.TryGetValue(kv.Key + later, out var mm)) continue;
+            int L = Nightmare.Level(b), w = 0; float f = 0;
+            for (int sd = 0; sd < 6; sd++)
+            {
+                var s = new BattleSim(L, mm, 0, 900 + sd * 7); Nightmare.Setup(s, b);
+                var bot = new AutoPilot(900 + sd) { skill = .7f };
+                while (s.Live && s.t < 300) { bot.Tick(s, Dt); s.Step(Dt); }
+                if (s.state == BattleState.Won) { w++; f += 1; } else if (s.boss != null) f += Math.Max(0, 1 - s.boss.hp / s.boss.max);
+            }
+            line += $"  {w * 100 / 6,3}% / {f / 6 * 100:0}%";
+            }
+            Console.WriteLine(line);
+        }
+        if (Environment.GetCommandLineArgs().Length > 1 && Environment.GetCommandLineArgs()[1] == "kabus") return 0;
         bool quick = Environment.GetCommandLineArgs().Length > 1;
         foreach (float bm in quick ? new[] { .8f, 1f, 1.25f } : new[] { Raid.BossHpMul })
         {
