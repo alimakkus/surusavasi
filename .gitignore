@@ -115,3 +115,6 @@ InitTestScene*.unity*
 /gecici/
 /SaveBackups/
 AutoShots/
+
+# Python onbellegi
+__pycache__/
