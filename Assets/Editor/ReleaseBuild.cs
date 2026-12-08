@@ -71,6 +71,18 @@ public static class ReleaseBuild
 
         AppIcons.Apply();
 
+        // Boyut: dokular ASTC ile sıkıştırılır (Android 5+ tüm cihazlar destekler; ETC2'ye göre daha küçük, daha net)
+        EditorUserBuildSettings.androidBuildSubtarget = MobileTextureSubtarget.ASTC;
+        // Çökme raporları: Unity Cloud Diagnostics (proje Unity Cloud'a bağlıysa panelde görünür)
+        try
+        {
+            var crt = typeof(Editor).Assembly.GetType("UnityEditor.CrashReporting.CrashReportingSettings");
+            crt?.GetProperty("enabled")?.SetValue(null, true);
+            crt?.GetProperty("captureEditorExceptions")?.SetValue(null, false);
+            Debug.Log("[ReleaseBuild] çökme raporu: " + (crt != null ? crt.GetProperty("enabled")?.GetValue(null) : "yok"));
+        }
+        catch (Exception e) { Debug.LogWarning("[ReleaseBuild] çökme raporu açılamadı: " + e.Message); }
+
         var resolver = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("GooglePlayServices.PlayServicesResolver")).FirstOrDefault(t => t != null);
         var rs = resolver?.GetMethods().FirstOrDefault(m => m.Name == "ResolveSync" && m.GetParameters().Length == 1);
         if (rs != null) Debug.Log("[ReleaseBuild] bağımlılık çözümü: " + rs.Invoke(null, new object[] { true }));

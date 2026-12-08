@@ -5,7 +5,8 @@
         "Unity.Services.Core",
         "Unity.Services.Authentication",
         "Unity.Services.CloudSave",
-        "Unity.Services.CloudCode"
+        "Unity.Services.CloudCode",
+        "Unity.Services.Analytics"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
@@ -24,6 +25,11 @@
             "name": "com.unity.services.cloudcode",
             "expression": "2.0.0",
             "define": "SURU_CC"
+        },
+        {
+            "name": "com.unity.services.analytics",
+            "expression": "6.0.0",
+            "define": "SURU_ANALYTICS"
         }
     ],
     "noEngineReferences": false

@@ -5,7 +5,8 @@ namespace SuruSavasi.Services.Platform
     {
         public static void Create(StoreTarget t, out IStore store, out IAdService ads, out IAnalytics analytics)
         {
-            analytics = new DebugAnalytics();
+            // Gerçek cihazda Unity Analytics (paket kuruluysa ve oyuncu onay verdiyse veri gider); editörde yalnızca günlük.
+            analytics = SuruSavasi.Cloud.CloudAnalytics.Supported && !UnityEngine.Application.isEditor ? (IAnalytics)new UgsAnalytics() : new DebugAnalytics();
             switch (t)
             {
                 case StoreTarget.GooglePlay: store = new GooglePlayStore(); ads = new PendingAds("LevelPlay"); break;

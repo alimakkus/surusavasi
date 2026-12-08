@@ -29,6 +29,7 @@ namespace SuruSavasi.Services
             // Kabul ettiyse iOS'ta Apple'ın takip iznini de sor; reddettiyse hiç sorma (takip yok)
             if (allowed) TrackingPermission.Request(st => { ApplyToAds(st == TrackingPermission.Authorized); Answered?.Invoke(); });
             else { ApplyToAds(false); Answered?.Invoke(); }
+            GameServices.Analytics?.Initialize(allowed);
             GameServices.Analytics?.LogEvent("consent", new System.Collections.Generic.Dictionary<string, object> { { "personalized", allowed } });
         }
 

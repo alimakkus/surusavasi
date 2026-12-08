@@ -43,8 +43,8 @@ Etiketler: strateji, zombi, ordu, üs kurma, patron savaşı
 
 ## İletişim
 E-posta: [iletişim e-postası]
-Web sitesi: https://alimakkus.github.io/surusavasi/
-Gizlilik politikası: https://alimakkus.github.io/surusavasi/gizlilik.html
+Web sitesi: https://alimakkus.github.io/surusavasi-site/
+Gizlilik politikası: https://alimakkus.github.io/surusavasi-site/gizlilik.html
 
 ## Görseller (Tools/release/store)
 • Uygulama ikonu: icon_512.png (512×512)
@@ -59,7 +59,7 @@ Bu taslak, oyundaki bugünkü kodla uyumludur. Reklam ve satın alma entegrasyon
 
 • Uygulamanız kullanıcı verisi topluyor veya paylaşıyor mu? Evet
 • Veriler aktarım sırasında şifreleniyor mu? Evet (HTTPS)
-• Kullanıcılar verilerinin silinmesini isteyebilir mi? Evet. Web adresi: https://alimakkus.github.io/surusavasi/hesap-silme.html
+• Kullanıcılar verilerinin silinmesini isteyebilir mi? Evet. Web adresi: https://alimakkus.github.io/surusavasi-site/hesap-silme.html
 • Hesap oluşturma: Kullanıcı adı ve şifre (isteğe bağlı)
 
 Toplanan veri türleri:
@@ -70,6 +70,9 @@ Toplanan veri türleri:
 | Satın alma geçmişi | Evet | Hayır | Uygulama işlevi, dolandırıcılığı önleme | Satın alma yapılırsa |
 | Cihaz veya diğer kimlikler (reklam kimliği) | Evet | Evet (reklam ağları) | Reklam, dolandırıcılığı önleme | Kişiselleştirme isteğe bağlı |
 | Yaklaşık konum (IP'den ülke) | Evet | Evet (reklam ağları) | Reklam | Reklam gösterilince |
+| Uygulama etkileşimleri (bölüm, yükseltme, harcama olayları) | Evet | Hayır | Analiz | İsteğe bağlı (onay penceresi) |
+| Kilitlenme günlükleri | Evet | Hayır | Analiz (hata düzeltme) | Otomatik |
+| Teşhis (oyun içi hata kayıtları) | Evet | Hayır | Analiz | İsteğe bağlı (onay penceresi) |
 
 ## Hedef kitle ve içerik
 • Hedef yaş grubu: 13 ve üzeri (çocuklara yönelik değil)

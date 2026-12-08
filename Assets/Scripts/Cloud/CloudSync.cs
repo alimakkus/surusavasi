@@ -143,6 +143,7 @@ namespace SuruSavasi.Cloud
                     foreach (var k in keys) { try { await CloudSaveService.Instance.Data.Player.DeleteAsync(k.Key); } catch (Exception) { } }
                 }
                 catch (Exception e) { Debug.LogWarning("[Bulut] Kayıt silinemedi: " + e.Message); }
+                CloudAnalytics.RequestDeletion();
                 await AuthenticationService.Instance.DeleteAccountAsync();
                 Status = State.Off; Message = "Hesap silindi";
                 Debug.Log("[Bulut] Hesap silindi");

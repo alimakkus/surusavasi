@@ -81,8 +81,7 @@ namespace SuruSavasi.Game
             int L = Mathf.Clamp(level, 1, 20);
             var custom = CustomBuilding(k, L);
             if (custom != null) return custom;
-            if (k == SuruSavasi.Core.BuildingKind.Headquarters) return null;
-            return Pick(Sheet("bld_" + BldNames[(int)k], 5, 4, 320, 36f / 160f, 200), L - 1);
+            return null; // eski bld_* sayfaları kaldırıldı (boyut); tüm binaların bld/<bina>_t1..t5 görselleri var
         }
 
         // ---------- Çizerden / yapay zekadan gelen bina görselleri ----------
@@ -144,7 +143,7 @@ namespace SuruSavasi.Game
         {
             var l = new List<string> { "bosses", "elites", "units", "props", "trees", "base_misc", "logo" };
             for (int m = 0; m < 20; m++) { l.Add($"enemies_m{m:00}"); l.Add($"bg_m{m:00}"); }
-            foreach (var b in BldNames) if (b != "wall") { if (b != "hq") l.Add("bld_" + b); for (int t = 1; t <= 5; t++) l.Add($"bld/{b}_t{t}"); }
+            foreach (var b in BldNames) if (b != "wall") for (int t = 1; t <= 5; t++) l.Add($"bld/{b}_t{t}");
             for (int t = 0; t < 6; t++) { l.Add("wall_seg_t" + t); l.Add("wall_tower_t" + t); l.Add("wall_gate_t" + t); }
             l.Add("base_ground_green");
             return l;
