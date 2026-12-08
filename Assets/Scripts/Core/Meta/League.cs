@@ -60,7 +60,7 @@ namespace SuruSavasi.Core.Meta
         /// <summary>Hafta değiştiyse geçen haftanın sonucunu hesaplar (ödül bekletilir) ve puanı sıfırlar.</summary>
         public static void Check(SaveData d)
         {
-            var now = DateTime.Now; int wk = WeekKey(now);
+            var now = GameClock.Now; int wk = WeekKey(now);
             if (d.leagueWeek == wk) return;
             if (d.leagueWeek != 0 && d.leaguePts > 0)
             {

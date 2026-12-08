@@ -72,6 +72,9 @@ mono_crash.*
 
 # Builds
 *.apk
+# Imza anahtarlari asla depoya girmez
+*.keystore
+*.jks
 *.aab
 *.unitypackage
 *.unitypackage.meta

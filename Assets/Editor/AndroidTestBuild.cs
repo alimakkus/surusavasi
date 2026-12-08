@@ -20,6 +20,7 @@ public static class AndroidTestBuild
         PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARMv7;
         PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
         EditorUserBuildSettings.buildAppBundle = false;
+        AppIcons.Apply();
         // Assets/Plugins/Android/baseProjectTemplate.gradle (yeni R8) kullanılsın
         var ps = new SerializedObject(Unsupported.GetSerializedAssetInterfaceSingleton("PlayerSettings"));
         var cb = ps.FindProperty("useCustomBaseGradleTemplate"); if (cb != null) { cb.boolValue = true; ps.ApplyModifiedPropertiesWithoutUndo(); }

@@ -1,4 +1,5 @@
-#if UNITY_STANDALONE || UNITY_EDITOR || UNITY_ANDROID
+// Yayın derlemesinde (SURU_RELEASE) tamamen dışarıda kalır: kaydı silen test aracı oyuncuya ulaşmamalı.
+#if (UNITY_STANDALONE || UNITY_EDITOR || UNITY_ANDROID) && !SURU_RELEASE
 using System;
 using System.Collections;
 using System.IO;

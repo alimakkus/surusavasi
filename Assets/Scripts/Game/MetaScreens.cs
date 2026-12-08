@@ -37,7 +37,7 @@ namespace SuruSavasi.Game
         /// <summary>Mağaza "Teklif" sekmesi: haftalık takvim şeridi + etkin teklifler (ilk alım, hafta sonu, kahraman paketi, hız paketi, başlangıç).</summary>
         static float OfferTab(GameFlow flow, float y, float w)
         {
-            var now = System.DateTime.Now;
+            var now = SuruSavasi.Core.GameClock.Now;
             // Takvim şeridi: Pazartesi-Pazar, bugün çerçeveli, hafta sonu yeşil
             string[] dn = { "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz" };
             float dw = (w - 36) / 7;
@@ -118,7 +118,7 @@ namespace SuruSavasi.Game
             GUI.Box(r, "", UiSkin.CardGold);
             var rib = new Rect(16, y + 10, w - 32, 32); GUI.Box(rib, "", UiSkin.Ribbon);
             GUI.Label(rib, "<b>HAFTANIN GÖRÜNÜMÜ  ·  %40 İNDİRİM</b>", new GUIStyle(UiSkin.Label) { alignment = TextAnchor.MiddleCenter, richText = true, fontSize = 15 });
-            var left = League.Left(System.DateTime.Now);
+            var left = League.Left(SuruSavasi.Core.GameClock.Now);
             string[] bg = { "#2a3550", "#5a4512", "#101836", "#5a1420" };
             ColorUtility.TryParseHtmlString(bg[ds], out var bc);
             GUI.DrawTexture(new Rect(16, y + 50, 180, 200), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, bc, 0, 12);
@@ -201,7 +201,7 @@ namespace SuruSavasi.Game
                 if (Offers.FounderActive(D, BaseLogic.Now))
                 {
                     int fl = Mathf.CeilToInt(Offers.FounderSecondsLeft(D, BaseLogic.Now));
-                    string inside = (D.builders < 2 ? "İkinci inşaatçı" : $"+{Offers.FounderBuilderGems} elmas") + $" + {Offers.FounderGems} elmas + Epik ekipman + {Offers.FounderGold(D)} altın";
+                    string inside = (D.builders < 2 ? "İkinci inşaatçı" : $"+{Offers.FounderBuilderGems} elmas") + $" + {Offers.FounderGems} elmas + Epik ekipman (Silah/Zırh/Muska %33) + {Offers.FounderGold(D)} altın";
                     y = Product(flow, Catalog.FounderPack, $"Kurucu Paketi  <color=#ff8a80><size=13>{fl / 3600}:{fl / 60 % 60:00}:{fl % 60:00}</size></color>", inside, "shop_founder", y, w, true);
                 }
                 // Kumbara
@@ -231,8 +231,8 @@ namespace SuruSavasi.Game
                 for (int i = 0; i < ids.Length; i++)
                 {
                     var def = Catalog.Find(ids[i]);
-                    int got = Packs.DiamondsFor(D, def.diamonds, System.DateTime.Now);
-                    string badge = Packs.FirstDouble(D) ? "  <color=#ff6f91><b>İLK ALIM 2 KAT!</b></color>" : Packs.Weekend(System.DateTime.Now) ? "  <color=#8be39d><b>Hafta sonu +%50</b></color>" : "";
+                    int got = Packs.DiamondsFor(D, def.diamonds, SuruSavasi.Core.GameClock.Now);
+                    string badge = Packs.FirstDouble(D) ? "  <color=#ff6f91><b>İLK ALIM 2 KAT!</b></color>" : Packs.Weekend(SuruSavasi.Core.GameClock.Now) ? "  <color=#8be39d><b>Hafta sonu +%50</b></color>" : "";
                     y = Product(flow, ids[i], got > def.diamonds ? $"<color=#ff8a80>{def.diamonds}</color> → {got} elmas" : $"{def.diamonds} elmas", extra[i] + badge, $"shop_gems_{i + 1}", y, w, got > def.diamonds);
                 }
                 if (!D.noAds) y = Product(flow, Catalog.NoAds, "Reklamsız", "Bölüm aralarındaki reklamlar kalkar. Ödüllü reklamlar isteğe bağlı kalır.", "shop_noads", y, w, false);

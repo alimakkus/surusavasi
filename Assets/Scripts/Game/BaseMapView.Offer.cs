@@ -54,7 +54,7 @@ namespace SuruSavasi.Game
             if (D.builders < 2) Line("#ffd23f", "<b>İkinci İnşaatçı</b> (kalıcı)");
             else Line("#9fe8ff", $"<b>+{Offers.FounderBuilderGems} elmas</b> (inşaatçın zaten var)");
             Line("#9fe8ff", $"<b>{Offers.FounderGems} elmas</b>");
-            Line("#c07bff", "<b>Kesin Epik ekipman</b>");
+            Line("#c07bff", "<b>Kesin Epik ekipman</b> <size=12>(Silah, Zırh ya da Muska: her biri %33)</size>");
             Line("#ffd23f", $"<b>{Offers.FounderGold(D)} altın</b>");
 
             GUI.Label(new Rect(x, ry + 4, w, 30), "<color=#8be39d><b>%500 değer</b></color> · ayrı ayrı alınana göre", new GUIStyle(small) { alignment = TextAnchor.MiddleCenter });

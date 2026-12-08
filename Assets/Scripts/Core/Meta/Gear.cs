@@ -66,12 +66,27 @@ namespace SuruSavasi.Core.Meta
         public static int DismantleShards(GearItem g) => (1 + g.rarity * 3) * 2 + (g.lvl - 1) * 2;
 
         /// <summary>Yeni eşya üretir. luck: 0 normal, 1 patron, 2 sandık.</summary>
-        public static GearItem Roll(SaveData d, Random r, int luck)
+        /// <summary>Nadirlik olasılıkları (Sıradan, Nadir, Epik, Efsanevi): ilerledikçe ve şansla iyileşir.
+        /// Mağaza kuralı: elmasla açılan sandığın olasılıkları açmadan önce gösterilir (GearScreen).</summary>
+        public static float[] Odds(SaveData d, int luck)
         {
             int lv = Math.Max(1, d.unlocked);
-            // Nadirlik ağırlıkları ilerledikçe ve şansla iyileşir
             float epic = .04f + lv * .0012f + luck * .06f, legend = .005f + lv * .0003f + luck * .03f, rare = .25f + lv * .002f + luck * .12f;
-            double x = r.NextDouble(); int rar = x < legend ? 3 : x < legend + epic ? 2 : x < legend + epic + rare ? 1 : 0;
+            return new[] { Math.Max(0, 1 - rare - epic - legend), rare, epic, legend };
+        }
+
+        /// <summary>Olasılıkların okunur hâli: "Sıradan %53 · Nadir %39 · Epik %15 · Efsanevi %4".</summary>
+        public static string OddsText(SaveData d, int luck)
+        {
+            var o = Odds(d, luck); var s = new System.Text.StringBuilder();
+            for (int i = 0; i < 4; i++) s.Append(i > 0 ? " · " : "").Append(RarityNames[i]).Append(" %").Append((o[i] * 100).ToString(o[i] < .1f ? "0.0" : "0", System.Globalization.CultureInfo.InvariantCulture).Replace('.', ','));
+            return s.ToString();
+        }
+
+        public static GearItem Roll(SaveData d, Random r, int luck)
+        {
+            var o = Odds(d, luck);
+            double x = r.NextDouble(); int rar = x < o[3] ? 3 : x < o[3] + o[2] ? 2 : x < o[3] + o[2] + o[1] ? 1 : 0;
             var g = new GearItem { id = ++d.gearSeq, slot = r.Next(3), rarity = rar };
             return g;
         }

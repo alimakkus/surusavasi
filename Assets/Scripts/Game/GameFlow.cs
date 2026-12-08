@@ -94,7 +94,7 @@ namespace SuruSavasi.Game
         public void CheckOpened()
         {
             var n = GameServices.Notifications; if (n == null || GameServices.Save == null) return;
-            var now = System.DateTime.Now;
+            var now = SuruSavasi.Core.GameClock.Now;
             string data = n.TakeOpened();
             if (data != null && NotificationPlan.TryParse(data, out var target, out _, out _, out _)) { NotifStats.Opened(data, now); pendingRoute = target; }
             else NotifStats.Returned(now);
@@ -129,9 +129,11 @@ namespace SuruSavasi.Game
             if (n == null || GameServices.Save == null || !GameServices.Ready) return;
             n.CancelAll();
             if (!NotificationsFactory.Enabled) return;
-            var now = System.DateTime.Now;
+            var now = SuruSavasi.Core.GameClock.Now;
             var plan = NotificationPlan.Make(D, now, NotificationsFactory.CatOn);
-            foreach (var p in plan) n.Schedule(p.id, p.title, p.body, p.when, NotificationPlan.DataOf(p, now));
+            // Plan oyun saatiyle yapılır; telefon bildirimi cihaz saatiyle çalar: aradaki farkı düzelt
+            var shift = System.DateTime.Now - now;
+            foreach (var p in plan) n.Schedule(p.id, p.title, p.body, p.when + shift, NotificationPlan.DataOf(p, now));
             NotifStats.Planned(plan, now);
             GameServices.Save.Save();
         }

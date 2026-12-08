@@ -18,7 +18,7 @@ namespace SuruSavasi.Core.Meta
         public static readonly int[] ArenaAt = { 0, 400, 800, 1400, 2000, 3000 };
 
         /// <summary>Saat kaynağı (UTC ms; testlerde değiştirilir).</summary>
-        public static Func<long> Clock = () => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        public static Func<long> Clock = () => GameClock.UnixMs;
         static long Now => Clock();
 
         public static bool Open(SaveData d) => d.unlocked >= Unlock;

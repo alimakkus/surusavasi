@@ -10,7 +10,8 @@ namespace SuruSavasi.Game
     public static class AccountScreen
     {
         static string user = "", pass = "", info = "";
-        static int mode;          // 0 durum, 1 hesabı koru, 2 başka hesapla giriş
+        static int mode;          // 0 durum, 1 hesabı koru, 2 başka hesapla giriş, 3 hesabı sil
+        static string confirm = "";
         static bool working;
         static SaveData D => GameServices.Save.Data;
 
@@ -66,6 +67,26 @@ namespace SuruSavasi.Game
                 y += 46;
                 if (GUI.Button(new Rect(x0, y, w, 56), "Başka cihazdaki hesabımla giriş yap", UiSkin.Button)) { mode = 2; info = ""; }
                 y += 66;
+                if (GUI.Button(new Rect(x0, y, w, 34), "<color=#ff8a80>Hesabımı ve verilerimi sil</color>", new GUIStyle(sm) { alignment = TextAnchor.MiddleCenter, fontSize = 14 })) { mode = 3; info = ""; confirm = ""; }
+                y += 40;
+            }
+            else if (mode == 3)
+            {
+                // Hesap silme: buluttaki kayıt ve hesap (varsa) ile bu cihazdaki ilerleme geri dönüşsüz silinir
+                GUI.Box(new Rect(x0, y, w, 150), "", UiSkin.CardDark);
+                GUI.Label(new Rect(x0 + 12, y + 8, w - 24, 140),
+                    "<b><color=#ff8a80>Hesabını silmek üzeresin.</color></b>\nBu cihazdaki ilerlemen" + (CloudSync.PlayerId != null ? ", buluttaki yedeğin ve hesabın (kullanıcı adı dahil)" : "") +
+                    " kalıcı olarak silinir. Satın aldığın elmaslar ve paketler de gider. Bu işlem <b>geri alınamaz</b>.\nOnaylamak için aşağıya büyük harfle <b>SİL</b> yaz.", sm);
+                y += 158;
+                confirm = GUI.TextField(new Rect(x0, y, w, 44), confirm, 6, new GUIStyle(GUI.skin.textField) { fontSize = 18, alignment = TextAnchor.MiddleCenter });
+                y += 52;
+                bool ok = confirm.Trim() == "SİL" || confirm.Trim() == "SIL";
+                GUI.enabled = ok && !working;
+                if (GUI.Button(new Rect(x0, y, w, 56), working ? "Siliniyor…" : "HESABIMI KALICI OLARAK SİL", UiSkin.ButtonRed)) DeleteAll(flow);
+                GUI.enabled = true;
+                y += 64;
+                if (GUI.Button(new Rect(x0, y, w, 30), "<color=#9fe8ff>Web'den silme talebi ve ayrıntılar ></color>", new GUIStyle(sm) { alignment = TextAnchor.MiddleCenter })) Application.OpenURL(Links.DeleteAccount);
+                y += 36;
             }
             else
             {
@@ -86,6 +107,27 @@ namespace SuruSavasi.Game
                 y += 68;
             }
             if (!string.IsNullOrEmpty(info)) GUI.Label(new Rect(x0, y, w, 60), info, new GUIStyle(sm) { alignment = TextAnchor.MiddleCenter });
+        }
+
+        /// <summary>Önce buluttaki hesap ve veriler (bağlıysa), sonra bu cihazdaki kayıt ve ayarlar silinir; oyun kapanır,
+        /// yeniden açılınca sıfırdan başlar.</summary>
+        static async void DeleteAll(GameFlow flow)
+        {
+            working = true; info = "";
+            if (CloudSync.Supported && CloudSync.PlayerId != null)
+            {
+                string err = await CloudSync.DeleteAccountAsync();
+                if (err != null) { working = false; info = $"<color=#ff8a80>{err}</color>\nİnternet yoksa sonra tekrar dene ya da web sayfasından talep gönder."; return; }
+            }
+            try { GameServices.Notifications?.CancelAll(); } catch (System.Exception) { }
+            GameServices.Analytics?.LogEvent("account_deleted", null);
+            LocalSaveService.Frozen = true;
+            PlayerPrefs.DeleteAll(); PlayerPrefs.Save();
+            working = false; mode = 0; confirm = "";
+            info = "<color=#8be39d>Hesabın ve verilerin silindi. Oyun kapanıyor.</color>";
+            flow.ShowToast("Hesabın silindi");
+            await System.Threading.Tasks.Task.Delay(1800);
+            Application.Quit();
         }
 
         static async void Reconnect() { info = "Bağlanıyor…"; info = await CloudSync.InitAsync() ? "Bağlandı" : CloudSync.Message; }

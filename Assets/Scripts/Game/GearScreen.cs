@@ -83,7 +83,9 @@ namespace SuruSavasi.Game
                 }
                 else flow.ShowToast("Yeterli elmas yok");
             }
-            y += 56;
+            // Olasılıklar açmadan önce görünür (mağaza kuralı); yuva (Silah/Zırh/Muska) eşit şansla seçilir
+            GUI.Label(new Rect(x0, y + 47, w, 20), $"<size=11><color=#c3ccd4>Olasılık: {Gear.OddsText(D, 2)} · yuva eşit şans</color></size>", new GUIStyle(small) { alignment = TextAnchor.MiddleCenter, wordWrap = false });
+            y += 72;
 
             // Çanta
             GUI.Label(new Rect(x0, y, w, 24), $"<b>Çanta</b>  {D.gear.Count}/{Gear.BagSize}", small);

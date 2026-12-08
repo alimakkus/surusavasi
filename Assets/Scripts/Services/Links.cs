@@ -1,0 +1,13 @@
+namespace SuruSavasi.Services
+{
+    /// <summary>Oyunun web sayfaları (depodaki docs/ klasörü, GitHub Pages ile yayınlanır) ve destek e-postası.
+    /// Mağaza kaydında da aynı adresler kullanılır: gizlilik politikası ve hesap silme talebi.</summary>
+    public static class Links
+    {
+        public const string Site = "https://alimakkus.github.io/surusavasi/";
+        public const string Privacy = Site + "gizlilik.html";
+        public const string DeleteAccount = Site + "hesap-silme.html";
+        /// <summary>Destek ve silme talepleri. Boşsa e-posta düğmeleri gizlenir (yalnızca web sayfası gösterilir).</summary>
+        public const string SupportEmail = "";
+    }
+}

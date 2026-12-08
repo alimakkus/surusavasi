@@ -37,7 +37,7 @@ namespace SuruSavasi.Core.Meta
         public const float DealOff = .4f;
         public static (int hero, int skin) WeeklyDeal()
         {
-            int wk = League.WeekKey(DateTime.Now);
+            int wk = League.WeekKey(GameClock.Now);
             int k = (int)((uint)(wk * 2654435761u) % (uint)(Progress.Heroes.Length * 3));
             return (k / 3, 1 + k % 3);
         }

@@ -21,7 +21,7 @@ namespace SuruSavasi.Game
             GUI.Label(new Rect(x0 + 100, 48, w - 200, 40), "<b>Haftalık Lig</b>", UiSkin.Label);
             if (GUI.Button(new Rect(x0 + w - 96, 48, 96, 40), help ? "Sıralama" : "Puanlar", UiSkin.Button)) help = !help;
 
-            var now = DateTime.Now;
+            var now = SuruSavasi.Core.GameClock.Now;
             string tc = League.TierColors[d.leagueTier];
             // Üst kart: rozet + lig adı + kalan süre + oyuncunun sırası
             var top = new Rect(x0, 96, w, 96);

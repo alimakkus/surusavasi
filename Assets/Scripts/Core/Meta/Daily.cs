@@ -47,8 +47,8 @@ namespace SuruSavasi.Core.Meta
         public const int FreeAdGems = 5, FreeAdsPerDay = 5, MonthlyDailyGems = 50, BonusGems = 8, BonusFood = 150;
 
         public static int Key(DateTime d) => d.Year * 10000 + d.Month * 100 + d.Day;
-        public static int Today => Key(DateTime.Now);
-        public static int Yesterday => Key(DateTime.Now.AddDays(-1));
+        public static int Today => Key(GameClock.Now);
+        public static int Yesterday => Key(GameClock.Now.AddDays(-1));
 
         public static QuestDef Def(string id) { foreach (var q in Quests) if (q.id == id) return q; return Quests[0]; }
 
@@ -87,9 +87,9 @@ namespace SuruSavasi.Core.Meta
         public static int LoginIndex(SaveData d) { var D = Ensure(d); return D.last == Yesterday ? D.streak % 7 : 0; }
         public static bool QuestDone(QuestState q) => q.p >= Def(q.id).n;
         public static bool AllClaimed(SaveData d) { foreach (var q in Ensure(d).quests) if (!q.c) return false; return true; }
-        public static bool MonthlyActive(SaveData d) => d.monthlyCardUntil > DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        public static bool MonthlyActive(SaveData d) => d.monthlyCardUntil > GameClock.UnixSec;
         public static bool CanClaimMonthly(SaveData d) => MonthlyActive(d) && Ensure(d).monthlyClaim != Today;
-        public static int MonthlyDaysLeft(SaveData d) => (int)Math.Ceiling(Math.Max(0, d.monthlyCardUntil - DateTimeOffset.UtcNow.ToUnixTimeSeconds()) / 86400.0);
+        public static int MonthlyDaysLeft(SaveData d) => (int)Math.Ceiling(Math.Max(0, d.monthlyCardUntil - GameClock.UnixSec) / 86400.0);
 
         /// <summary>Görev ödülü: 2 elmas + bölüme göre altın.</summary>
         public static (int gold, int gems) QuestReward(SaveData d) => (50 + 3 * Math.Min(100, d.unlocked), 2);
@@ -103,11 +103,11 @@ namespace SuruSavasi.Core.Meta
             return AllClaimed(d) && !D.bonus;
         }
 
-        public static EventDef CurrentEvent() => Events[EventByDay[(int)DateTime.Now.DayOfWeek]];
+        public static EventDef CurrentEvent() => Events[EventByDay[(int)GameClock.Now.DayOfWeek]];
 
         public static TimeSpan EventLeft()
         {
-            var now = DateTime.Now; string k = EventByDay[(int)now.DayOfWeek];
+            var now = GameClock.Now; string k = EventByDay[(int)now.DayOfWeek];
             var end = now.Date.AddDays(1);
             while (EventByDay[(int)end.DayOfWeek] == k) end = end.AddDays(1);
             return end - now;

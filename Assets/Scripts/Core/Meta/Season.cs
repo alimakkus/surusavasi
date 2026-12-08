@@ -17,7 +17,7 @@ namespace SuruSavasi.Core.Meta
         public static readonly string[] Colors = { "#7fd6ff", "#a8e6ff", "#8be39d", "#ff8a65", "#ffcc66", "#ffb02e", "#b39ddb", "#cfd8e0" };
 
         /// <summary>Saat kaynağı (testlerde değiştirilir).</summary>
-        public static Func<DateTime> Clock = () => DateTime.UtcNow;
+        public static Func<DateTime> Clock = () => GameClock.UtcNow;
         static DateTime Now => Clock();
 
         public static int Id(DateTime utc) => Math.Max(1, (int)Math.Floor((utc - Epoch).TotalDays / Days) + 1);

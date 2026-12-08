@@ -49,7 +49,7 @@ namespace SuruSavasi.Services
             var data = GameServices.Save.Data;
             int gems = def.diamonds;
             // Elmas paketleri: ilk alım 2 kat, hafta sonu +%50
-            if (IsDiamondPack(def.id)) gems = Core.Meta.Packs.DiamondsFor(data, def.diamonds, DateTime.Now);
+            if (IsDiamondPack(def.id)) gems = Core.Meta.Packs.DiamondsFor(data, def.diamonds, SuruSavasi.Core.GameClock.Now);
             if (gems > 0) GameServices.Wallet.Add(Currency.Diamonds, gems, "purchase:" + def.id);
             if (IsDiamondPack(def.id)) data.firstPurchaseDone = true;
             LastPackText = "";
@@ -75,7 +75,7 @@ namespace SuruSavasi.Services
                 LastFounderGear = Core.Meta.Offers.GrantFounder(data, new Random(), (c, n) =>
                     GameServices.Wallet.Add(c == "gold" ? Currency.Gold : Currency.Diamonds, n, "purchase:" + def.id));
             if (def.id == Catalog.MonthlyCard)
-                data.monthlyCardUntil = DateTimeOffset.UtcNow.AddDays(30).ToUnixTimeSeconds();
+                data.monthlyCardUntil = (SuruSavasi.Core.GameClock.UnixSec + 30 * 86400L);
             GameServices.Save.Save();
         }
 

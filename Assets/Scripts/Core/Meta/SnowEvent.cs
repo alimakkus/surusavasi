@@ -10,7 +10,7 @@ namespace SuruSavasi.Core.Meta
         public const float Slow = .7f, HpMul = 1.4f, GateBoost = .25f, ResMul = 1.5f;
 
         /// <summary>Yerel saat kaynağı (testlerde ve otomatik görüntüde değiştirilir).</summary>
-        public static Func<DateTime> Clock = () => DateTime.Now;
+        public static Func<DateTime> Clock = () => GameClock.Now;
         public static DateTime Now => Clock();
 
         public static bool Unlocked(SaveData d) => Season.Open(d);

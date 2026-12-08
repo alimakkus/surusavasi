@@ -11,7 +11,7 @@ namespace SuruSavasi.Core.Meta
     {
         static void DayCheck(SaveData d)
         {
-            string t = DateTime.Now.ToString("yyyyMMdd");
+            string t = GameClock.Now.ToString("yyyyMMdd");
             if (d.modeDay == t) return;
             d.modeDay = t;
             d.towerRuns = d.towerAdRuns = 0;
@@ -124,7 +124,7 @@ namespace SuruSavasi.Core.Meta
         public static int HuntBoss(SaveData d)
         {
             int beaten = Math.Max(1, Math.Min(10, (d.unlocked - 1) / 10));
-            return (int)((DateTime.Now.Date - new DateTime(2026, 1, 1)).TotalDays % beaten);
+            return (int)((GameClock.Now.Date - new DateTime(2026, 1, 1)).TotalDays % beaten);
         }
         public static int HuntLevel(SaveData d) => Math.Max(10, Math.Min(Balance.MaxLevel, d.unlocked));
 

@@ -7,7 +7,7 @@ namespace SuruSavasi.Game
     public static class ConsentScreen
     {
         /// <summary>Gizlilik politikası sayfası (mağaza kayıtlarında da bu adres kullanılır).</summary>
-        public const string PrivacyUrl = "https://claude.ai/artifact/N2obxUpEe9HR6jJZBp9NFx";
+        public const string PrivacyUrl = Links.Privacy;
 
         public static bool Needed => GameServices.Consent != null && !GameServices.Consent.HasAnswered;
 

@@ -23,7 +23,7 @@ namespace SuruSavasi.Core.Meta
         public const long WindowMs = 4L * 3600 * 1000;
 
         /// <summary>Saat kaynağı: UTC milisaniye (testlerde değiştirilir).</summary>
-        public static Func<long> Clock = () => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        public static Func<long> Clock = () => GameClock.UnixMs;
         static long Now => Clock();
         public static long Window => Now / WindowMs;
         static string Today => DateTimeOffset.FromUnixTimeMilliseconds(Now).ToLocalTime().ToString("yyyyMMdd");

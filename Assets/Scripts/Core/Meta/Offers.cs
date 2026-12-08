@@ -22,7 +22,7 @@ namespace SuruSavasi.Core.Meta
 
         // ---------- Günlük reklam hakları ----------
         public const int AdBoostPerDay = 3, AdResPerDay = 3, AdPiggyPerDay = 1;
-        static void DayCheck(SaveData d) { string t = DateTime.Now.ToString("yyyyMMdd"); if (d.adDay != t) { d.adDay = t; d.adBoost = d.adRes = d.adPiggy = 0; } }
+        static void DayCheck(SaveData d) { string t = GameClock.Now.ToString("yyyyMMdd"); if (d.adDay != t) { d.adDay = t; d.adBoost = d.adRes = d.adPiggy = 0; } }
         public static int AdLeft(SaveData d, string kind)
         {
             DayCheck(d);

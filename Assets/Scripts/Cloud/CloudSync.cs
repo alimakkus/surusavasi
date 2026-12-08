@@ -131,6 +131,26 @@ namespace SuruSavasi.Cloud
             }
         }
 
+        /// <summary>Hesabı ve buluttaki bütün verileri siler (Google Play hesap silme kuralı). Hata varsa açıklamasını döndürür.</summary>
+        public static async Task<string> DeleteAccountAsync()
+        {
+            if (!await InitAsync()) return "İnternet bağlantısı gerekli: " + Message;
+            try
+            {
+                try
+                {
+                    var keys = await CloudSaveService.Instance.Data.Player.ListAllKeysAsync();
+                    foreach (var k in keys) { try { await CloudSaveService.Instance.Data.Player.DeleteAsync(k.Key); } catch (Exception) { } }
+                }
+                catch (Exception e) { Debug.LogWarning("[Bulut] Kayıt silinemedi: " + e.Message); }
+                await AuthenticationService.Instance.DeleteAccountAsync();
+                Status = State.Off; Message = "Hesap silindi";
+                Debug.Log("[Bulut] Hesap silindi");
+                return null;
+            }
+            catch (Exception e) { return "Silinemedi: " + e.Message; }
+        }
+
         static string Explain(RequestFailedException e)
         {
             if (e.ErrorCode == AuthenticationErrorCodes.AccountAlreadyLinked) return "Bu kullanıcı adı alınmış ya da hesap zaten bağlı.";
@@ -156,6 +176,7 @@ namespace SuruSavasi.Cloud
         public static Task<bool> UploadAsync(string json, long savedAt, int progress) => Task.FromResult(false);
         public static Task<string> LinkPasswordAsync(string user, string pass) => Task.FromResult("Bulut paketi kurulu değil");
         public static Task<string> SignInPasswordAsync(string user, string pass) => Task.FromResult("Bulut paketi kurulu değil");
+        public static Task<string> DeleteAccountAsync() => Task.FromResult<string>(null);
 #endif
     }
 }

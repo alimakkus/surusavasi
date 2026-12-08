@@ -209,7 +209,7 @@ namespace SuruSavasi.Game
             var sp = Art.Boss(bi, (int)(Time.time * 2.5f));
             if (sp != null) DialogBox.DrawSprite(new Rect(art.x - 30, art.y - 14, art.width + 60, art.height + 14), sp);
             float tx = top.x + 130, tw = top.width - 142;
-            var lw = League.Left(DateTime.Now);
+            var lw = League.Left(SuruSavasi.Core.GameClock.Now);
             GUI.Label(new Rect(tx, top.y + 6, tw, 26), $"<b>Haftanın patronu: {Core.Battle.BattleData.BossNames[bi]}</b>", Lb);
             GUI.Label(new Rect(tx, top.y + 32, tw, 20), $"<size=12>Bitişe {(int)lw.TotalDays}g {lw.Hours}sa · senin payın %{Alliance.MinePct(d):0.0}</size>", Sm);
             float total = Alliance.TotalPct(d);
@@ -476,7 +476,7 @@ namespace SuruSavasi.Game
             {
                 // Bugünün teması + canlı skor
                 var th = AllianceWar.Themes[today]; var s = AllianceWar.Score(d, today);
-                var left = DateTime.Now.Date.AddDays(1) - DateTime.Now;
+                var left = SuruSavasi.Core.GameClock.Now.Date.AddDays(1) - SuruSavasi.Core.GameClock.Now;
                 var card = new Rect(area.x, y, area.width, 118);
                 GUI.Box(card, "", UiSkin.Card);
                 GUI.Label(new Rect(card.x + 12, card.y + 6, card.width - 24, 24), $"<b>{th.icon} {th.name}</b>  <size=11>bitişe {left.Hours}sa {left.Minutes}dk</size>", Lb);

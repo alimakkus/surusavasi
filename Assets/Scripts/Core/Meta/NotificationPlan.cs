@@ -81,7 +81,7 @@ namespace SuruSavasi.Core.Meta
                 if (missing > 0)
                     Add(10, NoteCat.Event, 85, $"Sezonun bitmesine 2 gün kaldı", $"{Season.Name(sid)}: {tier}. kademedesin, {missing} kademe eksik. Ödülleri kaçırma!", end.AddHours(-48).Date.AddHours(19));
                 Add(11, NoteCat.Event, 75, $"Yeni sezon başladı: {Season.Name(sid + 1)}", "Yeni ödüller, yeni sezon görevleri. Kademe 1'den başla!", end.ToLocalTime().Date.AddHours(12));
-                var wk = Season.Start(sid).AddDays((Season.Week(DateTime.UtcNow) + 1) * 7).ToLocalTime();
+                var wk = Season.Start(sid).AddDays((Season.Week(GameClock.UtcNow) + 1) * 7).ToLocalTime();
                 if (wk < end) Add(12, NoteCat.Event, 40, "Yeni sezon görevleri", $"Bu haftanın 3 görevi seni bekliyor: her biri +{Season.WeeklyPts} SP.", wk.Date.AddHours(12));
                 int cl = Season.Claimable(d);
                 if (cl > 0) Add(13, NoteCat.Event, 45, "Alınmamış sezon ödüllerin var", $"{cl} ödül seni bekliyor. Sezon Bileti ekranından al!", now.AddHours(3));

@@ -384,6 +384,19 @@ static class P
             bd.bossBadges |= 1 << 4; bd.nightmareWins |= 1 << 4; var r4 = BossRelics.Claim(bd, 4);
             Check(r4 != null && r4.rarity == 3, "Kâbus sonrası alınan ganimet Efsanevi");
         }
+        // Oyun saati: internet saatine göre düzelir, geriye gitmez
+        {
+            var dev = new DateTime(2026, 12, 10, 12, 0, 0, DateTimeKind.Utc);
+            GameClock.ResetForTests(); GameClock.DeviceUtc = () => dev;
+            Check(Math.Abs((GameClock.UtcNow - dev).TotalSeconds) < 1, "eşitlenmeden cihaz saati");
+            GameClock.SetTrusted(dev.AddHours(-5));   // cihaz 5 saat ileri alınmış
+            Check(Math.Abs((GameClock.UtcNow - dev.AddHours(-5)).TotalSeconds) < 1 && GameClock.DeviceAhead > 17000, "ileri alınan cihaz saati düzeltilir");
+            long seen = GameClock.UnixMs; dev = dev.AddHours(-24);   // saat geri alındı
+            Check(GameClock.UnixMs >= seen, "oyun saati geriye gitmez");
+            GameClock.ResetForTests(); GameClock.Restore(-3600, 0); dev = new DateTime(2026, 12, 10, 12, 0, 0, DateTimeKind.Utc); GameClock.DeviceUtc = () => dev;
+            Check(Math.Abs((GameClock.UtcNow - dev.AddHours(-1)).TotalSeconds) < 1, "kayıttaki düzeltme çevrimdışı da geçerli");
+            GameClock.ResetForTests();
+        }
         // Bestiyer
         {
             var bs = new SaveData { unlocked = 30 }; Bestiary.Ensure(bs);

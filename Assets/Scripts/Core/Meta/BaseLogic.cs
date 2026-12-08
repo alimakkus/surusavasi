@@ -41,7 +41,7 @@ namespace SuruSavasi.Core.Meta
         public static int Duration(int L) => BuildingData.BuildSeconds(L);
         public static int ReqStars(int L) => BuildingData.RequiredStars(L);
 
-        public static long Now => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        public static long Now => GameClock.UnixMs;
         // ---------- İnşaatçılar (1 bedava, 2. elmasla) ----------
         public const int MaxBuilders = 2, SecondBuilderGems = 350;
         public static int Slots(SaveData d) => Math.Max(1, Math.Min(MaxBuilders, d.builders));

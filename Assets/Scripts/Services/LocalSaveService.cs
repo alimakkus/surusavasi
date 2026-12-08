@@ -7,6 +7,8 @@ namespace SuruSavasi.Services
     {
         public SaveData Data { get; private set; } = new SaveData();
         public void Load(Action<SaveData> done) { Data = SaveSystem.Load(); done?.Invoke(Data); }
-        public void Save() => SaveSystem.Save(Data);
+        /// <summary>Hesap silindikten sonra true: kapanırken eski kayıt yeniden yazılmasın.</summary>
+        public static bool Frozen;
+        public void Save() { if (!Frozen) SaveSystem.Save(Data); }
     }
 }

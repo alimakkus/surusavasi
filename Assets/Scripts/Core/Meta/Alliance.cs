@@ -27,7 +27,7 @@ namespace SuruSavasi.Core.Meta
         };
 
         /// <summary>Saat kaynağı (testlerde değiştirilir). Yerel saat.</summary>
-        public static Func<DateTime> Clock = () => DateTime.Now;
+        public static Func<DateTime> Clock = () => GameClock.Now;
         static DateTime Now => Clock();
         static string Today => Now.ToString("yyyyMMdd");
         static int DayNo(DateTime t) => (int)(t.Date - new DateTime(2026, 1, 1)).TotalDays;

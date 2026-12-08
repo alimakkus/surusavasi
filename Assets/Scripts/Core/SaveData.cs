@@ -12,6 +12,8 @@ namespace SuruSavasi.Core
         public int[] stars = new int[Balance.MaxLevel];
         public List<int> buildingLevels = new List<int>(); // eski alan, kullanılmıyor
         public long lastTick;       // UTC saniye, çevrimdışı üretim için
+        public double clockOffset;  // oyun saati düzeltmesi: internet saati - cihaz saati (sn), bkz. GameClock
+        public long clockLast;      // görülen en büyük oyun zamanı (UTC ms): saat geri alınınca zaman geriye gitmez
 
         // Kahraman ve silah
         public string hero = "ayaz";
@@ -172,6 +174,7 @@ namespace SuruSavasi.Core
             var json = PlayerPrefs.GetString(Key, "");
             var d = string.IsNullOrEmpty(json) ? new SaveData() : JsonUtility.FromJson<SaveData>(json);
             Migrate(d);
+            GameClock.Restore(d.clockOffset, d.clockLast);
             return d;
         }
 
@@ -230,7 +233,8 @@ namespace SuruSavasi.Core
 
         public static void Save(SaveData data)
         {
-            data.savedAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            data.savedAt = GameClock.UnixMs;
+            data.clockOffset = GameClock.Offset; data.clockLast = GameClock.LastMs;
             PlayerPrefs.SetString(Key, JsonUtility.ToJson(data));
             PlayerPrefs.Save();
         }

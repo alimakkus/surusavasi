@@ -40,7 +40,7 @@ namespace SuruSavasi.Core.Meta
                 if (!HeroShards.Owned(d, i) && (best < 0 || d.heroShards[i] > d.heroShards[best])) best = i;
             return best;
         }
-        public static bool HeroPackBought(SaveData d) => d.heroPackWeek == League.WeekKey(DateTime.Now);
+        public static bool HeroPackBought(SaveData d) => d.heroPackWeek == League.WeekKey(GameClock.Now);
 
         /// <summary>Kahramanlar açıksa pakette verilecek görünüm: haftanın görünümü, o varsa sahip olunmayan ilk görünüm (-1: hepsi var).</summary>
         public static (int hero, int skin) HeroPackSkin(SaveData d)
@@ -63,7 +63,7 @@ namespace SuruSavasi.Core.Meta
         /// <summary>İçeriği verir (elmas hariç; elmas ürün tanımından gelir). Dönen yazı ekranda gösterilir.</summary>
         public static string GrantHeroPack(SaveData d)
         {
-            d.heroPackWeek = League.WeekKey(DateTime.Now);
+            d.heroPackWeek = League.WeekKey(GameClock.Now);
             int t = HeroPackTarget(d);
             if (t >= 0) { HeroShards.Give(d, HeroPackShards, t); return $"+{HeroPackShards} {Progress.Heroes[t].name} parçası"; }
             var (h, s) = HeroPackSkin(d);
@@ -83,7 +83,7 @@ namespace SuruSavasi.Core.Meta
 
         /// <summary>Mağaza düğmesinde kırmızı nokta: alınabilir yeni teklif var.</summary>
         public static bool AnyNew(SaveData d) =>
-            d.unlocked >= 3 && ((!HeroPackBought(d) && d.offerSeenWeek != League.WeekKey(DateTime.Now)) || (Weekend(DateTime.Now) && d.offerSeenDay != Daily.Today));
-        public static void MarkSeen(SaveData d) { d.offerSeenWeek = League.WeekKey(DateTime.Now); d.offerSeenDay = Daily.Today; }
+            d.unlocked >= 3 && ((!HeroPackBought(d) && d.offerSeenWeek != League.WeekKey(GameClock.Now)) || (Weekend(GameClock.Now) && d.offerSeenDay != Daily.Today));
+        public static void MarkSeen(SaveData d) { d.offerSeenWeek = League.WeekKey(GameClock.Now); d.offerSeenDay = Daily.Today; }
     }
 }
