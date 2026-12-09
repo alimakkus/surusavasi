@@ -21,6 +21,10 @@ namespace SuruEconomy
         public Dictionary<string, int> Unverified { get; set; } = new(); // gün → doğrulanamayan mağazadan kredi sayısı
         public int Flags { get; set; }                     // şüpheli işlem sayacı (bakiye yetmeden harcama, sahte makbuz)
         public long LastSync { get; set; }
+        public string RefCode { get; set; } = "";        // bu oyuncunun davet kodu
+        public string RefBy { get; set; } = "";          // davet eden oyuncunun kimliği
+        public bool RefDone { get; set; }                 // davetli ödülü alındı
+        public int RefCount { get; set; }                 // davet edip 10. bölümü geçen arkadaş sayısı
     }
 
     /// <summary>İstemciden gelen tek işlem. k: "e" kazanç, "s" harcama, "p" satın alma.</summary>

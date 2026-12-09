@@ -138,6 +138,25 @@ static class TestMain
 
         FlowTest.Run(Check);
 
+        // Arkadaşını davet et
+        {
+            string ca = Referral.Code("playerA"), cb = Referral.Code("playerB");
+            Check(ca.Length == 6 && ca == Referral.Code("playerA") && ca != cb && Referral.Code("playerA", 1) != ca, "davet kodu sabit ve farklı");
+            Check(Referral.Normalize(" " + ca.ToLowerInvariant().Insert(3, "-") + " ") == ca && Referral.Normalize("ABC") == "" && Referral.Normalize("ABCDE0") == "", "kod düzeltme");
+            var inv = new EcoState { Bal = 10 }; var me = new EcoState();
+            Check(Referral.Redeem(me, "playerB", "playerB", 3) == "self" && Referral.Redeem(me, "playerB", "", 3) == "not_found", "kendi kodu / yok");
+            Check(Referral.Redeem(me, "playerB", "playerA", 11) == "too_late" && me.RefBy == "", "10. bölümden sonra girilemez");
+            Check(Referral.Redeem(me, "playerB", "playerA", 4) == "" && me.RefBy == "playerA" && Referral.Redeem(me, "playerB", "playerC", 4) == "already", "kod bir kez girilir");
+            Check(Referral.Complete(me, 10) == "not_yet" && me.Bal == 0, "10. bölüm geçilmeden ödül yok");
+            Check(Referral.Complete(me, 11) == "" && me.Bal == Referral.InviteeGems && Referral.Complete(me, 12) == "done" && me.Bal == Referral.InviteeGems, "davetli ödülü bir kez");
+            Check(Referral.CreditInviter(inv) == Referral.InviterGems && inv.Bal == 10 + Referral.InviterGems && inv.RefCount == 1, "davet eden ödülü");
+            for (int i = 1; i < Referral.MaxInvites; i++) Referral.CreditInviter(inv);
+            Check(Referral.CreditInviter(inv) == 0 && inv.RefCount == Referral.MaxInvites + 1 && inv.Bal == 10 + Referral.InviterGems * Referral.MaxInvites, "davet ödülü sınırı");
+            Check(Referral.Unlocked("{\"gold\":5,\"unlocked\": 14,\"x\":1}") == 14 && Referral.Unlocked("{}") == 0 && Referral.Unlocked("\"{\\\"unlocked\\\":12}\"") == 12, "kayıttan bölüm okunur");
+            var rt = JsonSerializer.Deserialize<EcoState>(JsonSerializer.Serialize(me, o), o);
+            Check(rt.RefBy == "playerA" && rt.RefDone, "davet durumu kaydedilir");
+        }
+
         Console.WriteLine($"Sunucu elmas testleri: {pass} geçti, {fail} hata");
         return fail == 0 ? 0 : 1;
     }

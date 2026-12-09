@@ -91,7 +91,7 @@ namespace SuruSavasi.Game
             f.Show(GameScreen.Base); yield return Shot("01b_us_binalar");
             {
                 var bm = FindObjectOfType<BaseMapView>();
-                if (bm != null) { bm.ShotPopup(1); yield return Shot("01c_ayarlar"); bm.ShotPopup(2); yield return Shot("01d_destek"); bm.ShotPopup(3); yield return Shot("01e_sen_yokken"); bm.ShotPopup(4); yield return Shot("01f_erisilebilirlik"); bm.ShotPopup(5); yield return Shot("01g_duyurular"); bm.ShotPopup(0); yield return Shot("01h_us_duyuru_dugmesi"); bm.ShotPopup(0); }
+                if (bm != null) { bm.ShotPopup(1); yield return Shot("01c_ayarlar"); bm.ShotPopup(2); yield return Shot("01d_destek"); bm.ShotPopup(3); yield return Shot("01e_sen_yokken"); bm.ShotPopup(4); yield return Shot("01f_erisilebilirlik"); bm.ShotPopup(5); yield return Shot("01g_duyurular"); bm.ShotPopup(6); yield return Shot("01i_davet"); bm.ShotPopup(0); yield return Shot("01h_us_duyuru_dugmesi"); bm.ShotPopup(0); }
             }
             d.buildings = oldB; f.Show(GameScreen.Base);
             f.Show(GameScreen.Season); yield return Shot("02_sezon");
@@ -104,6 +104,9 @@ namespace SuruSavasi.Game
             var sat = DateTime.Today; while (sat.DayOfWeek != DayOfWeek.Saturday) sat = sat.AddDays(1);
             SnowEvent.Clock = () => sat.AddHours(14);
             f.Show(GameScreen.Modes); yield return Shot("08_modlar_firtina");
+            d.weeklyWeek = WeeklyChallenge.Week(GameClock.UtcNow); d.weeklyBest = 1350; d.weeklyClaimed = 3;
+            f.PlayMode(new ChallengeMode()); yield return new WaitForSecondsRealtime(5f); yield return Shot("08b_haftalik_savas");
+            { var wbv = FindObjectOfType<BattleView>(); if (wbv != null) wbv.GoMenu(); yield return new WaitForSecondsRealtime(1f); }
             d.allySeed = 4242;
             AllianceScreen.Open(f, 0); yield return Shot("10_ittifak_sec");
             Alliance.Join(d, Alliance.Suggestions(d)[0].id); d.allyXp = 2600; d.allyCoins = 140;

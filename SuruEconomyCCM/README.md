@@ -21,3 +21,7 @@ Anahtar girilmeden önce Google satın almaları ve Samsung/Amazon/Huawei satın
 ## Test
 `powershell -ExecutionPolicy Bypass -File Tools\economy\run_tests.ps1` — .NET SDK gerekmez, Unity'nin derleyicisini kullanır.
 Oyun içi bağlantı testi: Unity menüsü **Sürü Savaşı > Test > Elmas defteri**.
+
+## Arkadaşını davet et (Referral)
+
+Modül `Referral` uç noktası (action: status / redeem / complete) davet kodlarını oyun geneli Cloud Save kaydında (`referrals`, anahtar `c_KOD`) tutar. Kurallar `Referral.cs` dosyasındadır ve `Tools/economy/run_tests.ps1` ile test edilir: davet edilen 10. bölümü geçince +40, davet eden +50 elmas (en çok 20 arkadaş). **Bu özellik için modülün yeniden yüklenmesi (deploy) gerekir.**

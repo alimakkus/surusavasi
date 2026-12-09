@@ -90,7 +90,7 @@ namespace SuruSavasi.Game
 
         void Update()
         {
-            EconomySync.Tick();
+            EconomySync.Tick(); Invite.Tick();
             PlayAchievements.Tick(D);
             if (Busy || Conflict != null || CloudSync.Status != CloudSync.State.Ready || D == null) return;
             if (Time.unscaledTime < nextCheck) return;

@@ -25,6 +25,8 @@ tanımlanmayan olaylar Unity tarafından reddedilir (oyunu bozmaz, sadece veri g
 | review_ask | level (int) | Puan penceresi istenince | Puan isteği sayısı |
 | support_open | — | "Sorun bildir" e-postası açılınca | Destek talebi sıklığı |
 | client_error | message (string), where (string) | Oyunda beklenmedik hata (oturum başına en çok 5) | Hata takibi (çökmeyen hatalar) |
+| weekly_end | twist (string), score (int), win (bool) | Haftalık meydan okuma koşusu bitti | Haftanın kuralı zor mu kolay mı |
+| referral | step (string: share / redeem / complete) | Davet kodu paylaşıldı, girildi, ödül alındı | Davet sistemi işe yarıyor mu |
 
 Gönderilmeyen (yalnızca geliştirmede günlüğe yazılan) olaylar: currency_add, notif_planned.
 

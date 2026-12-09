@@ -413,6 +413,23 @@ static class P
             Check(Bestiary.FirstLevel(8) == 26 && Bestiary.FirstLevel(3) == 10, "türün ilk bölümü");
         }
 
+        // Haftalık meydan okuma
+        {
+            var wk_mon = new DateTime(2026, 12, 7, 0, 0, 1, DateTimeKind.Utc);   // pazartesi
+            Check(WeeklyChallenge.Week(wk_mon) == WeeklyChallenge.Week(wk_mon.AddDays(6.9)) && WeeklyChallenge.Week(wk_mon) + 1 == WeeklyChallenge.Week(wk_mon.AddDays(7)), "hafta pazartesi değişir");
+            Check(WeeklyChallenge.Current(wk_mon).id != WeeklyChallenge.Current(wk_mon.AddDays(7)).id, "her hafta yeni kural");
+            Check(Math.Abs(WeeklyChallenge.Left(wk_mon.AddDays(2)).TotalDays - 5) < .01, "kalan süre");
+            var wk_wd = new SaveData { unlocked = 20 };
+            var wk_g1 = WeeklyChallenge.Submit(wk_wd, 700, wk_mon);
+            Check(wk_g1.Count == 1 && wk_g1[0] == 0 && wk_wd.weeklyBest == 700, "Bronz kademesi");
+            var wk_g2 = WeeklyChallenge.Submit(wk_wd, 500, wk_mon.AddDays(1));
+            Check(wk_g2.Count == 0 && wk_wd.weeklyBest == 700, "düşük puan rekoru bozmaz, ödül tekrarlanmaz");
+            var wk_g3 = WeeklyChallenge.Submit(wk_wd, 2000, wk_mon.AddDays(2));
+            Check(wk_g3.Count == 2 && WeeklyChallenge.TierReached(wk_wd) == 3, "tek koşuda iki kademe");
+            var wk_g4 = WeeklyChallenge.Submit(wk_wd, 650, wk_mon.AddDays(7));
+            Check(wk_g4.Count == 1 && wk_wd.weeklyBest == 650 && wk_wd.weeklyRuns == 1, "yeni haftada sıfırdan");
+            Check(WeeklyChallenge.Score(1, 50, true, 3, 120) == 600 + 200 + 500 + 450 + 120 && WeeklyChallenge.Score(.5f, 10, false, 3, 99) == 340, "puan formülü");
+        }
         // Dil (çeviri)
         {
             Dil.Load("# yorum\nBölüm {0} tamam\tLevel {0} complete\nSatır\\nİki\tLine\\nTwo\n<size=10>Küçük</size>\t<size=10>Small</size>\n");

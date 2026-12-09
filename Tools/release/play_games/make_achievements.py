@@ -190,6 +190,7 @@ LEADERBOARDS = [  # anahtar, İngilizce ad, Türkçe ad, simge
     ('tower', 'Tower Climb', 'Kule Tırmanışı', 'tower'),
     ('surv', 'Survival', 'Hayatta Kalma', 'surv'),
     ('stars', 'Total Stars', 'Toplam Yıldız', 'stars'),
+    ('weekly', 'Weekly Challenge', 'Haftalık Meydan Okuma', 'hunt'),
 ]
 
 if __name__ == '__main__': main()

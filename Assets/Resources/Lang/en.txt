@@ -1986,3 +1986,63 @@ Duyurular	News
 <color=#ff8a80>YENİ</color> · 	<color=#ff8a80>NEW</color> · 
 Git ›	Go ›
 Rekor · Sıralama ›	Record · Ranking ›
+Hızlı Sürü	Fast Horde
+Düşmanlar %35 daha hızlı	Enemies are 35% faster
+Cam Top	Glass Cannon
+Kahraman canı yarı yarıya, mermi hasarı ×1,5	Hero health halved, bullet damage ×1.5
+Dev Sürü	Giant Horde
+Düşmanlar %60 dayanıklı, fıçılardan ×1,5 asker	Enemies 60% tougher, ×1.5 soldiers from barrels
+Kapı Şansı	Lucky Gates
+İyi kapılar çok güçlü, düşmanlar %30 dayanıklı	Good gates are very strong, enemies 30% tougher
+Yeteneksiz	No Skills
+Yetenek kapalı, ateş %30 daha hızlı	Skill disabled, fire rate 30% faster
+Demir Ordu	Iron Army
+Alınan hasar %40 az, mermi hasarı %25 az	40% less damage taken, 25% less bullet damage
+Fıçı Şöleni	Barrel Feast
+Fıçılardan ×2 asker, düşmanlar %40 dayanıklı	×2 soldiers from barrels, enemies 40% tougher
+Ağır Tetik	Heavy Trigger
+Ateş %30 yavaş, mermi hasarı ×1,6	Fire rate 30% slower, bullet damage ×1.6
+Arkadaşını davet et ›  <size=11><color=#7fe7ff>+{0} elmas</color></size>	Invite a friend ›  <size=11><color=#7fe7ff>+{0} diamonds</color></size>
+Arkadaşını davet et	Invite a friend
+<size=13>Arkadaşın senin kodunla başlar ve <b>10. bölümü</b> geçerse: sen <color=#7fe7ff><b>+{0} elmas</b></color>, o <color=#7fe7ff><b>+{1} elmas</b></color> kazanır. En çok {2} arkadaş.</size>	<size=13>If your friend starts with your code and clears <b>level 10</b>: you get <color=#7fe7ff><b>+{0} diamonds</b></color>, they get <color=#7fe7ff><b>+{1} diamonds</b></color>. Up to {2} friends.</size>
+<size=11>Davet kodun</size>	<size=11>Your invite code</size>
+<size=13>Alınıyor…</size>	<size=13>Loading…</size>
+<size=12>İnternete bağlanınca görünür</size>	<size=12>Shown once you're online</size>
+Paylaş	Share
+Kod kopyalandı	Code copied
+<size=13>Gelen arkadaş: <b>{0}</b> / {1}  ·  kazandığın: <b>{2}</b> elmas</size>	<size=13>Friends joined: <b>{0}</b> / {1}  ·  earned: <b>{2}</b> diamonds</size>
+<b>Seni biri mi davet etti?</b>	<b>Did someone invite you?</b>
+<color=#8be39d>✓ Davet ödülün alındı (+{0} elmas).</color>	<color=#8be39d>✓ Invite reward received (+{0} diamonds).</color>
+<color=#8be39d>Kod girildi.</color> 10. bölümü geçince <b>+{0} elmas</b> senin. <size=11>(şu an {1}. bölümdesin)</size>	<color=#8be39d>Code entered.</color> Clear level 10 to get <b>+{0} diamonds</b>. <size=11>(you're at level {1})</size>
+<color=#9aa6b8>Davet kodu sadece 10. bölümü geçmeden girilebilir.</color>	<color=#9aa6b8>An invite code can only be entered before clearing level 10.</color>
+Kullan	Redeem
+<size=11><color=#9aa6b8>Hile koruması: ödüller sunucuda kontrol edilir; aynı kişi kendi kodunu giremez, her oyuncu bir kez kod girebilir.</color></size>	<size=11><color=#9aa6b8>Cheat protection: rewards are checked on the server; you can't enter your own code, and each player can enter a code only once.</color></size>
+Haftalık: {0}	Weekly: {0}
+MEYDAN OKUMA!	CHALLENGE!
+<color=#d7b8ff>{0}</color>   Puan <b>{1}</b>	<color=#d7b8ff>{0}</color>   Score <b>{1}</b>
+<color=#ffd23f><b>{0} kademesi!</b></color> +{1} elmas  +{2} altın	<color=#ffd23f><b>{0} tier!</b></color> +{1} diamonds  +{2} gold
+<color=#d7b8ff>Haftalık meydan okuma</color>	<color=#d7b8ff>Weekly challenge</color>
+Puan: <b><size=24>{0}</size></b>	Score: <b><size=24>{0}</size></b>
+<color=#ffd23f>Haftanın yeni rekoru!</color>  	<color=#ffd23f>New weekly record!</color>  
+En iyin: <b>{0}</b>	Your best: <b>{0}</b>
+Haftalık sıralama ›	Weekly ranking ›
+Kod 6 karakter olmalı.	The code must be 6 characters.
+Kendi kodunu giremezsin.	You can't enter your own code.
+Davet sistemi için internet ve bulut bağlantısı gerekir.	Invites need an internet and cloud connection.
+Kod kabul edildi! 10. bölümü geçince +{0} elmas senin.	Code accepted! Clear level 10 to get +{0} diamonds.
+Davet ödülü: +{0} elmas! Arkadaşına da elmas gitti.	Invite reward: +{0} diamonds! Your friend got diamonds too.
+{0} arkadaşın 10. bölümü geçti! +{1} elmas	{0} of your friends cleared level 10! +{1} diamonds
+Bağlantı hatası	Connection error
+Kod geçersiz.	Invalid code.
+Zaten bir davet kodu girdin.	You've already entered an invite code.
+Bu kod bulunamadı. Harfleri kontrol et.	Code not found. Check the letters.
+Davet kodu sadece 10. bölümü geçmeden girilebilir.	An invite code can only be entered before clearing level 10.
+Şu an yapılamadı, sonra tekrar dene.	Couldn't do that right now, try again later.
+Sürü Savaşı'nda bana katıl! Davet kodum: {0}\nKodu Ayarlar > Arkadaşını davet et ekranına gir, 10. bölümü geçince ikimiz de elmas kazanalım.\n{1}	Join me in Sürü Savaşı! My invite code: {0}\nEnter it in Settings > Invite a friend, and we both get diamonds when you clear level 10.\n{1}
+Davet et	Invite
+Davet mesajı kopyalandı	Invite message copied
+<b><color=#d7b8ff>HAFTALIK MEYDAN OKUMA</color></b>  <size=11>bitişe {0}g {1}sa</size>	<b><color=#d7b8ff>WEEKLY CHALLENGE</color></b>  <size=11>ends in {0}d {1}h</size>
+<size=12>En iyin <b>{0}</b> · {1}</size>	<size=12>Best <b>{0}</b> · {1}</size>
+MEYDAN OKU	PLAY
+<b><color=#d7b8ff>HAFTALIK MEYDAN OKUMA</color></b>	<b><color=#d7b8ff>WEEKLY CHALLENGE</color></b>
+<size=12>En iyin <b>{0}</b>  {1}  · bitişe {2}g {3}sa</size>	<size=12>Best <b>{0}</b>  {1}  · ends in {2}d {3}h</size>

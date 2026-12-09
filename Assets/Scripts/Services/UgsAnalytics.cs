@@ -13,7 +13,7 @@ namespace SuruSavasi.Services
         {
             "level_start", "level_end", "building_upgrade", "diamond_spend", "consent", "account_deleted", "builder_buy",
             "defense_start", "defense_end", "gear_chest", "offer_shown", "story_quest", "theme_buy", "purchase", "ad",
-            "notif_open", "notif_return", "client_error", "welcome_back", "review_ask", "support_open",
+            "notif_open", "notif_return", "client_error", "welcome_back", "review_ask", "support_open", "weekly_end", "referral",
         };
         int errors;
         bool hooked;

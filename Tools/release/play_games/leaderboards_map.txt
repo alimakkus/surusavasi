@@ -2,3 +2,4 @@
 tower	Tower Climb
 surv	Survival
 stars	Total Stars
+weekly	Weekly Challenge

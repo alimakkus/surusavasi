@@ -15,6 +15,11 @@ namespace SuruSavasi.Core
         public double clockOffset;  // oyun saati düzeltmesi: internet saati - cihaz saati (sn), bkz. GameClock
         public long clockLast;      // görülen en büyük oyun zamanı (UTC ms): saat geri alınınca zaman geriye gitmez
         public long welcomeGiftAt;  // son hoş geldin hediyesi (UTC ms), bkz. Away
+        public int weeklyWeek = -1, weeklyBest, weeklyClaimed, weeklyRuns;   // haftalık meydan okuma (bkz. WeeklyChallenge)
+        public string refUsed = "";  // girilen davet kodu (bkz. Invite)
+        public string refCode = "";  // kendi davet kodu (sunucudan)
+        public bool refDone;         // davetli olarak 10. bölüm ödülü alındı
+        public int refSeen;          // davet ettiği ve 10. bölümü geçen arkadaş sayısı (son görülen)
         [NonSerialized] public long loadedSavedAt; // açılışta okunan son kayıt anı: "yokken olanlar" buradan hesaplanır
 
         // Kahraman ve silah

@@ -199,17 +199,18 @@ namespace SuruSavasi.Game
     /// Rekor arttıkça gönderilir (PlayAchievements.Tick ile birlikte). Kimlikler derlemede games-ids.xml'den (suru_lb_tower gibi).</summary>
     public static class PlayLeaderboards
     {
-        public static readonly string[] Keys = { "tower", "surv", "stars" };
+        public static readonly string[] Keys = { "tower", "surv", "stars", "weekly" };
 
         static long Value(SaveData d, string k) =>
-            k == "tower" ? d.towerBest : k == "surv" ? d.survBest : Core.Meta.Progress.TotalStars(d);
+            k == "tower" ? d.towerBest : k == "surv" ? d.survBest : k == "weekly" ? d.weeklyBest : Core.Meta.Progress.TotalStars(d);
 
         public static void SubmitAll(SaveData d)
         {
             foreach (var k in Keys)
             {
                 long v = Value(d, k);
-                string pk = "suru_pgs_lb_" + k;
+                // haftalık skor her hafta sıfırdan gönderilir (Play Games haftalık görünümü pazartesi sıfırlanır)
+                string pk = "suru_pgs_lb_" + k + (k == "weekly" ? "_" + d.weeklyWeek : "");
                 if (v <= 0 || v <= long.Parse(PlayerPrefs.GetString(pk, "0"))) continue;
                 if (Submit(k, v)) { PlayerPrefs.SetString(pk, v.ToString()); PlayerPrefs.Save(); }
             }
@@ -229,7 +230,7 @@ namespace SuruSavasi.Game
         }
 
         /// <summary>Skor tablosunu açar; key null ise hepsinin listesi.</summary>
-        public static async void Show(string key, Action<string> toast)
+        public static async void Show(string key, Action<string> toast, bool weekly = false)
         {
             if (!PlayGames.Available) return;
             if (!await PlayGames.Authenticated(true)) { toast?.Invoke(Dil.T("Google Play Games girişi yapılmadı")); return; }
@@ -239,7 +240,7 @@ namespace SuruSavasi.Game
                 var activity = PlayJava.Activity();
                 var client = new AndroidJavaClass("com.google.android.gms.games.PlayGames").CallStatic<AndroidJavaObject>("getLeaderboardsClient", activity);
                 string id = key != null ? PlayJava.StringRes("suru_lb_" + key) : null;
-                var task = string.IsNullOrEmpty(id) ? client.Call<AndroidJavaObject>("getAllLeaderboardsIntent") : client.Call<AndroidJavaObject>("getLeaderboardIntent", id);
+                var task = string.IsNullOrEmpty(id) ? client.Call<AndroidJavaObject>("getAllLeaderboardsIntent") : (weekly ? client.Call<AndroidJavaObject>("getLeaderboardIntent", id, 1) : client.Call<AndroidJavaObject>("getLeaderboardIntent", id));   // 1 = haftalık
                 var intent = await PlayJava.Await(task);
                 if (intent != null) activity.Call("startActivityForResult", intent, 9004);
             }

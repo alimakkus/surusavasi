@@ -23,14 +23,20 @@ namespace SuruSavasi.Cloud
 #endif
 
         /// <summary>Defteri gönderir, sunucu yanıtını (JSON) döndürür. Bağlantı yoksa ya da modül yüklenmemişse null.</summary>
-        public static async Task<string> SyncAsync(string requestJson)
+        public static Task<string> SyncAsync(string requestJson) =>
+            CallAsync("Sync", new Dictionary<string, object> { { "request", requestJson } });
+
+        /// <summary>Arkadaşını davet et: action "status" / "redeem" / "complete". Yanıt JSON ya da null.</summary>
+        public static Task<string> ReferralAsync(string action, string code = "") =>
+            CallAsync("Referral", new Dictionary<string, object> { { "action", action }, { "code", code ?? "" } });
+
+        static async Task<string> CallAsync(string fn, Dictionary<string, object> args)
         {
 #if SURU_CC && SURU_UGS
             if (!await CloudSync.InitAsync()) { LastError = CloudSync.Message; return null; }
             try
             {
-                var res = await CloudCodeService.Instance.CallModuleEndpointAsync(Module, "Sync",
-                    new Dictionary<string, object> { { "request", requestJson } });
+                var res = await CloudCodeService.Instance.CallModuleEndpointAsync(Module, fn, args);
                 LastError = "";
                 return res;
             }

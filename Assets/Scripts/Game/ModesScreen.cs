@@ -24,11 +24,42 @@ namespace SuruSavasi.Game
             if (GUI.Button(lr, Dil.F("Lig: {0}\n<size=11>{1} puan</size>", League.TierNames[d.leagueTier], d.leaguePts), new GUIStyle(UiSkin.ButtonGold) { fontSize = Access.Fs(14), richText = true }))
             { SoundFx.Play("click"); flow.Show(GameScreen.League); return; }
             if (d.leagueResPending) Dot(lr);
-            float y = 96;
-            y = Storm(flow, x0, y, w);
-            Tower(flow, x0, y, w); y += CH + 8;
-            Hunt(flow, x0, y, w); y += CH + 8;
-            Survival(flow, x0, y, w);
+            // İçerik ekrana sığmazsa kaydırılır (fırtına + haftalık meydan okuma + 3 mod)
+            float contentH = (SnowEvent.Unlocked(d) ? 92 : 0) + (WeeklyChallenge.Open(d) ? 112 : 0) + 3 * (CH + 8);
+            scroll = GUI.BeginScrollView(new Rect(x0, 96, w + 16, 800 - 100), scroll, new Rect(0, 0, w, contentH));
+            float y = 0, cx = 0;   // kaydırma alanının içinde yerel koordinat
+            y = Weekly(flow, cx, y, w);
+            y = Storm(flow, cx, y, w);
+            Tower(flow, cx, y, w); y += CH + 8;
+            Hunt(flow, cx, y, w); y += CH + 8;
+            Survival(flow, cx, y, w);
+            GUI.EndScrollView();
+        }
+        static Vector2 scroll;
+
+        // ---------------- Haftalık meydan okuma ----------------
+        static float Weekly(GameFlow flow, float x0, float y, float w)
+        {
+            var d = D; if (!WeeklyChallenge.Open(d)) return y;
+            var now = GameClock.UtcNow; WeeklyChallenge.Ensure(d, now);
+            var tw = WeeklyChallenge.Current(now);
+            var r = new Rect(x0, y, w, 104);
+            float pu = .5f + .5f * Mathf.Sin(Time.time * 2.2f);
+            GUI.DrawTexture(new Rect(r.x - 2, r.y - 2, r.width + 4, r.height + 4), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(.7f, .5f, 1f, .15f + .15f * pu), 0, 14);
+            GUI.DrawTexture(r, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, ModeUi.C("#2e2150"), 0, 12);
+            var left = WeeklyChallenge.Left(now);
+            GUI.Label(new Rect(r.x + 14, r.y + 6, r.width - 180, 24), Dil.T("<b><color=#d7b8ff>HAFTALIK MEYDAN OKUMA</color></b>"), new GUIStyle(UiSkin.Label) { richText = true, fontSize = Access.Fs(15), wordWrap = false, clipping = TextClipping.Clip });
+            GUI.Label(new Rect(r.x + 14, r.y + 30, r.width - 180, 44), $"<b>{tw.name}</b>: <size=12>{tw.desc}</size>", new GUIStyle(UiSkin.Small) { richText = true, wordWrap = true, fontSize = Access.Fs(13) });
+            // kademeler
+            string tiers = "";
+            for (int t = 0; t < 3; t++) tiers += d.weeklyBest >= WeeklyChallenge.TierScore[t] ? "<color=#ffd23f>★</color>" : "<color=#7d8696>☆</color>";
+            GUI.Label(new Rect(r.x + 14, r.y + 76, r.width - 180, 24), Dil.F("<size=12>En iyin <b>{0}</b>  {1}  · bitişe {2}g {3}sa</size>", d.weeklyBest, tiers, (int)left.TotalDays, left.Hours), new GUIStyle(UiSkin.Small) { richText = true, wordWrap = false, clipping = TextClipping.Clip });
+            var br = new Rect(r.xMax - 156, r.y + 12, 146, 50);
+            if (GUI.Button(br, Dil.T("MEYDAN OKU"), new GUIStyle(UiSkin.ButtonGold) { fontSize = Access.Fs(15) }))
+            { SoundFx.Play("click"); flow.PlayMode(new ChallengeMode()); }
+            if (PlayGames.Available && GUI.Button(new Rect(r.xMax - 156, r.y + 66, 146, 30), Dil.T("Haftalık sıralama ›"), new GUIStyle(UiSkin.Button) { fontSize = Access.Fs(12) }))
+            { SoundFx.Play("click"); PlayLeaderboards.Show("weekly", flow.ShowToast, weekly: true); }
+            return r.yMax + 8;
         }
 
         static void Dot(Rect r)
