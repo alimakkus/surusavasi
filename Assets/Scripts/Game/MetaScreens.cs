@@ -238,7 +238,7 @@ namespace SuruSavasi.Game
                 if (!D.noAds) y = Product(flow, Catalog.NoAds, "Reklamsız", "Bölüm aralarındaki reklamlar kalkar. Ödüllü reklamlar isteğe bağlı kalır.", "shop_noads", y, w, false);
 
                 if (GUI.Button(new Rect(0, y, w, 44), "Satın alımları geri yükle", new GUIStyle(btn) { fontSize = 14 }))
-                    store?.RestorePurchases(ok => flow.ShowToast(ok ? "Satın alımlar kontrol edildi" : "Mağazaya bağlanılamadı"));
+                    Support.RestorePurchases(flow.ShowToast);
                 y += 54;
                 GUI.Label(new Rect(0, y, w, 60), $"<size=12>Mağaza: {store?.Name ?? "yok"}. Fiyatlar mağazadan gelir; Editor'de satın alma sahtedir, para çekilmez.</size>", small);
             }

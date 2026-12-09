@@ -21,7 +21,7 @@ namespace SuruSavasi.Game
         readonly List<SpriteRenderer> pool = new List<SpriteRenderer>();
         int used;
         string rewardText = "";
-        bool rewardGiven, doubled;
+        bool rewardGiven, doubled, firstClear;
         int completedThisSession;
         readonly Dictionary<string, Color> colors = new Dictionary<string, Color>();
         bool ready;
@@ -120,7 +120,7 @@ namespace SuruSavasi.Game
             parts.Clear(); decals.Clear(); rings.Clear(); turretDrop = diceT = 0; shake = 0; flash = 0;
             heroIndex = Progress.HeroIndex(mods.heroId);
             skinId = GameServices.Save != null ? Skins.Current(GameServices.Save.Data, heroIndex) : 0;
-            rewardText = ""; rewardGiven = false; doubled = false;
+            rewardText = ""; rewardGiven = false; doubled = false; firstClear = false;
             GameServices.Analytics?.LogEvent(AnalyticsEvent.LevelStart, new Dictionary<string, object> { { "level", level }, { "mode", m.Id } });
             ResetJuice();
             Banner(m.Intro, m.Title, "#ffd23f");
@@ -152,7 +152,7 @@ namespace SuruSavasi.Game
             parts.Clear(); decals.Clear(); rings.Clear(); turretDrop = diceT = 0; shake = 0; flash = 0;
             heroIndex = Progress.HeroIndex(mods.heroId);
             skinId = GameServices.Save != null ? Skins.Current(GameServices.Save.Data, heroIndex) : 0;
-            rewardText = ""; rewardGiven = false; doubled = false;
+            rewardText = ""; rewardGiven = false; doubled = false; firstClear = false;
             GameServices.Analytics?.LogEvent(AnalyticsEvent.LevelStart, new Dictionary<string, object> { { "level", lv } });
             ResetJuice();
             Banner($"BÖLÜM {lv}", BattleData.Maps[sim.map].nameTr + (Story.Chapter(lv) >= 0 ? " · " + Story.ChapterNames[Mathf.Clamp(Story.Chapter(lv), 0, Story.ChapterNames.Length - 1)] : ""), lv % 10 == 0 ? "#ff8a80" : "#ffffff");
@@ -659,6 +659,13 @@ namespace SuruSavasi.Game
             dropText = "";
             if (sim.state == BattleState.Won)
             {
+                firstClear = first;
+                if (first)
+                {
+                    // İlk zafer kutlaması: konfeti + ses
+                    Burst(Field.W / 2, Field.SQY - 260, 70, new[] { "#ffd23f", "#8be39d", "#ffffff", "#9fe8ff", "#ff6f91" }, 240, 170);
+                    SoundFx.Play("power");
+                }
                 Offers.PiggyAdd(d, first);
                 League.Add(d, first ? League.PtsLevelFirst : League.PtsLevelRepeat);
                 dropText += $"\n<size=13><color=#ffb02e>Kumbara: {d.piggy}/{Offers.PiggyCap} elmas</color></size>";
@@ -694,6 +701,18 @@ namespace SuruSavasi.Game
             if (rwGems > 0) w.Add(Currency.Diamonds, rwGems, "level");
             GameServices.Save.Save();
             rewardText = $"+{rwGold} altın  +{rwIron} demir  +{rwFood} yiyecek" + (rwGems > 0 ? $"  +{rwGems} elmas" : "") + (first ? "" : "  (tekrar)") + dropText;
+        }
+
+        /// <summary>Zafer ekranındaki görev notu: görev bittiyse ödülü üste almaya, ilk bölümlerde sıradaki üs görevine yönlendirir.</summary>
+        string QuestNote(out bool toBase)
+        {
+            toBase = false;
+            var d = GameServices.Save?.Data; if (d == null) return null;
+            var q = Quests.Current(d); if (q == null) return null;
+            if (Quests.Done(d)) { toBase = true; return "<color=#ffd23f><b>Görev tamam!</b></color> Ödülünü üste al"; }
+            if (firstClear && d.storyIndex < 12 && q.kind != "level" && q.kind != "stars")
+            { toBase = true; return "<color=#ffd23f><b>Sıradaki görev:</b></color> " + q.text; }
+            return null;
         }
 
         void DoubleRewards()
@@ -813,8 +832,6 @@ namespace SuruSavasi.Game
             float hpF = sim.hhp / Mathf.Max(1, sim.HeroMax);
             GUI.DrawTexture(new Rect(VW / 2 - 100, 40, 200, 10), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(0, 0, 0, .6f), 0, 0);
             GUI.DrawTexture(new Rect(VW / 2 - 100, 40, 200 * hpF, 10), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, C("#8be39d"), 0, 0);
-            if (GameServices.Wallet != null)
-                Text(new Vector2(VW - 90, 22), "Elmas: " + GameServices.Wallet.Get(Currency.Diamonds), C("#9fe8ff"), label, 170);
             if (sim.boss != null && sim.Live)
             {
                 var B = sim.boss;
@@ -852,13 +869,15 @@ namespace SuruSavasi.Game
             var sd = GameServices.Save?.Data;
             Fails.TryGetValue(level, out int nf);
             bool boostOffer = !won && sd != null && nf >= Offers.BoostOfferFails && !Offers.BoostActive(sd);
-            GUI.Box(new Rect(px, py, pw, boostOffer ? 470 : 330), "", UiSkin.Card);
-            Text(new Vector2(VW / 2, py + 34), won ? $"Bölüm {level} tamam" : "Yenildin", won ? C("#8be39d") : C("#ff8a80"), big, pw);
+            bool toBase = false; string note = won ? QuestNote(out toBase) : null;
+            GUI.Box(new Rect(px, py, pw, (boostOffer ? 470 : 330) + (note != null ? 30 : 0)), "", UiSkin.Card);
+            Text(new Vector2(VW / 2, py + 34), won ? (firstClear && level < Balance.MaxLevel ? $"Bölüm {level} tamam!  {level + 1}. bölüm açıldı" : $"Bölüm {level} tamam") : "Yenildin", won ? C("#8be39d") : C("#ff8a80"), firstClear ? new GUIStyle(big) { fontSize = Mathf.Max(18, big.fontSize - 6) } : big, pw);
             if (won)
             {
                 Text(new Vector2(VW / 2, py + 76), new string('★', sim.stars) + new string('☆', 3 - sim.stars), C("#ffd23f"), big, pw);
                 GUI.Label(new Rect(px + 12, py + 96, pw - 24, 44), rewardText, new GUIStyle(label) { wordWrap = true, fontSize = 13, richText = true });
                 float by = py + 140;
+                if (note != null) { GUI.Label(new Rect(px + 12, by, pw - 24, 26), note, new GUIStyle(label) { alignment = TextAnchor.MiddleCenter, fontSize = 14, richText = true, wordWrap = false, clipping = TextClipping.Clip }); by += 30; }
                 if (!doubled && GUI.Button(new Rect(px + 20, by, pw - 40, 50), "▶ Ödülü 2 katına çıkar (reklam)", UiSkin.ButtonGold)) DoubleRewards();
                 by += 60;
                 if (level < Balance.MaxLevel && GUI.Button(new Rect(px + 20, by, pw - 40, 50), "Sonraki bölüm", btn))
@@ -868,7 +887,7 @@ namespace SuruSavasi.Game
                 }
                 by += 60;
                 if (GUI.Button(new Rect(px + 20, by, (pw - 50) / 2, 50), "Tekrar oyna", btn)) StartLevel(level);
-                if (GUI.Button(new Rect(px + 30 + (pw - 50) / 2, by, (pw - 50) / 2, 50), "Üsse dön", btn)) GoMenu();
+                if (GUI.Button(new Rect(px + 30 + (pw - 50) / 2, by, (pw - 50) / 2, 50), "Üsse dön", toBase ? UiSkin.ButtonGold : btn)) GoMenu();
             }
             else
             {

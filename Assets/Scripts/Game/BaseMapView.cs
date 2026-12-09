@@ -61,7 +61,7 @@ namespace SuruSavasi.Game
         float evTimer = 8, nextTick;
 
         // Seçim ve pencereler
-        enum Popup { None, Upgrade, Info, Trade, Settings, Defense, Train, Builder, Founder, Notif }
+        enum Popup { None, Upgrade, Info, Trade, Settings, Defense, Train, Builder, Founder, Notif, Support }
         BuildingKind? sel;
         Popup popup;
         Rect popupRect;
@@ -244,7 +244,7 @@ namespace SuruSavasi.Game
                 evTimer = raid ? 5 + Random.value * 6 : 14 + Random.value * 14;
                 if (events.Count < (raid ? 5 : 2))
                 {
-                    if (Random.value < (raid ? .2f : .6f)) { var q = RandomInside(); events.Add(new Ev { chest = true, x = q.x, y = q.y, life = 28 }); SoundFx.Play("power"); }
+                    if (Random.value < (raid ? .2f : .6f)) { var q = ChestSpot(); events.Add(new Ev { chest = true, x = q.x, y = q.y, life = 28 }); SoundFx.Play("power"); }
                     else
                     {
                         float zy = CY + WallRY + 130, zx = CX + (raid ? Random.Range(-30f, 30f) : 0);
@@ -315,6 +315,8 @@ namespace SuruSavasi.Game
             else if (k == BuildingKind.Quarry) { q = Mathf.FloorToInt(D.pendIron); D.pendIron -= q; cur = Currency.Iron; nm = "demir"; col = Iron; }
             else { q = Mathf.FloorToInt(D.pendFood); D.pendFood -= q; cur = Currency.Food; nm = "yiyecek"; col = Food; }
             var p = Pos[k];
+            // İlk "Üste üretim topla" görevi: bina yeni kurulduğunda depo boş olur; oyuncu beklemesin diye ilk hasat hazır gelir
+            if (q < 1 && FirstGatherQuest()) q = k == BuildingKind.Mine ? 40 : 30;
             if (q < 1) { AddFloat(p.x, p.y - 50, "Henüz birikmedi", Color.white); return; }
             Wl.Add(cur, q, "production"); Daily.Add(D, "gather"); Quests.Add(D, "gather"); GameServices.Save.Save();
             SoundFx.Play("pickup"); AddFloat(p.x, p.y - 60, $"+{q} {nm}", col); Burst(p.x, p.y - 50, 14, new[] { col, Color.white }, 90, 50);
@@ -598,8 +600,10 @@ namespace SuruSavasi.Game
                 }
                 if (ProdOf(k).HasValue && L > 0 && Pending(k) >= 1 && !busy)
                     Outlined(ToGui(p.x + 34, p.y - 62 + Mathf.Sin(t * 3 + p.x) * 3), Mathf.FloorToInt(Pending(k)).ToString(), Color.white, tiny, 60);
+                else if (ProdOf(k).HasValue && L > 0 && !busy && FirstGatherQuest() && quest == k)
+                    Outlined(ToGui(p.x + 34, p.y - 62 + Mathf.Sin(t * 3 + p.x) * 3), "Topla!", Gold, tiny, 80);
             }
-            foreach (var e in events) if (e.chest) Outlined(ToGui(e.x, e.y - 24), "Dokun!", Gold, tiny);
+            foreach (var e in events) if (e.chest) Outlined(ToGui(e.x, e.y - 34 + Mathf.Sin(t * 4) * 2), "Dokun!", Gold, tiny, 70);
             foreach (var f in floats) { var c = f.c; c.a = Mathf.Clamp01(f.life * 1.5f); Outlined(ToGui(f.x, f.y), f.text, c, center, 260); }
 
             if (ConsentScreen.Needed) { ConsentScreen.Draw(VW); return; }
@@ -627,7 +631,15 @@ namespace SuruSavasi.Game
             var r = new Rect(x, y, w, 58);
             GUI.Box(r, "", card);
             if (done) { float pu = .5f + .5f * Mathf.Sin(t * 6); GUI.DrawTexture(new Rect(x + 3, y + 3, w - 6, 52), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(1, .82f, .25f, .18f + .12f * pu), 0, 8); }
-            GUI.Label(new Rect(x + 10, y + 3, w - 20, 24), $"<color=#ffd23f><b>Görev {D.storyIndex + 1}</b></color>  {q.text}", new GUIStyle(small) { fontSize = 13, wordWrap = false, clipping = TextClipping.Clip });
+            GUI.Label(new Rect(x + 10, y + 3, w - 100, 24), $"<color=#ffd23f><b>Görev {D.storyIndex + 1}</b></color>  {q.text}", new GUIStyle(small) { fontSize = 13, wordWrap = false, clipping = TextClipping.Clip });
+            GUI.Label(new Rect(x + w - 96, y + 3, 86, 24), $"<color=#9fe8ff>+{q.reward.gems} elmas</color>", new GUIStyle(small) { fontSize = 12, alignment = TextAnchor.MiddleRight, richText = true });
+            // İlk görevlerde haritada ok yoksa (bölüm görevleri) kartın kendisi dokunulmayı ister
+            if (!done && D.storyIndex < 6 && QuestTarget() == null)
+            {
+                float pu2 = .5f + .5f * Mathf.Sin(t * 5);
+                GUI.DrawTexture(new Rect(x + 2, y + 2, w - 4, 54), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(.37f, .88f, .42f, .08f + .1f * pu2), 0, 8);
+                var pi = UiSkin.Icon("point"); if (pi != null) GUI.DrawTexture(new Rect(x + w - 34 + pu2 * 6, y + 30, 26, 26), pi);
+            }
             if (done) GUI.Label(new Rect(x + 10, y + 28, w - 20, 26), "<color=#8be39d><b>Tamamlandı! Ödülü al ›</b></color>", new GUIStyle(label) { fontSize = 15 });
             else
             {
@@ -644,7 +656,9 @@ namespace SuruSavasi.Game
                     var rw = Quests.Claim(D, (c, n) => { if (n <= 0) return; Wl.Add(c == "gold" ? Currency.Gold : c == "iron" ? Currency.Iron : c == "food" ? Currency.Food : Currency.Diamonds, n, "story_quest"); });
                     GameServices.Save.Save(); SoundFx.Play("power");
                     var hp = Pos[BuildingKind.Headquarters];
-                    AddFloat(hp.x, hp.y - 90, $"+{rw.gold} altın  +{rw.gems} elmas", Gold);
+                    AddFloat(hp.x, hp.y - 110, $"+{rw.gold} altın  +{rw.iron} demir", Gold);
+                    AddFloat(hp.x, hp.y - 84, $"+{rw.food} yiyecek  +{rw.gems} elmas", Gem);
+                    var nq = Quests.Current(D); if (nq != null) flow.ShowToast("Yeni görev: " + nq.text);
                     Burst(hp.x, hp.y - 60, 30, new[] { Gold, Color.white, Gem }, 140, 70);
                     GameServices.Analytics?.LogEvent("story_quest", new Dictionary<string, object> { { "index", D.storyIndex } });
                 }
@@ -664,6 +678,13 @@ namespace SuruSavasi.Game
                     return BuildingKind.Farm;
                 default: return q.kind == "hq" ? BuildingKind.Headquarters : q.bld;
             }
+        }
+
+        /// <summary>Oyuncu ilk "Üste üretim topla" görevinde ve henüz hiç toplamadı mı?</summary>
+        bool FirstGatherQuest()
+        {
+            var q = Quests.Current(D);
+            return q != null && q.kind == "gather" && D.storyIndex < 6 && !Quests.Done(D);
         }
 
         void QuestGo(StoryQuest q)
@@ -875,7 +896,7 @@ namespace SuruSavasi.Game
         void DrawPopup()
         {
             GUI.DrawTexture(new Rect(0, 0, VW, 800), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(0, 0, 0, .55f), 0, 0);
-            float w = Mathf.Min(400, VW - 24), x = VW / 2 - w / 2, h = popup == Popup.Settings ? 520 : popup == Popup.Notif ? 440 : popup == Popup.Defense ? 340 : popup == Popup.Train ? 380 : popup == Popup.Builder ? 340 : popup == Popup.Founder ? 440 : popup == Popup.Upgrade && BaseLogic.Busy(D, popKind) && Alliance.Joined(D) ? 470 : 420, y = 400 - h / 2;
+            float w = Mathf.Min(400, VW - 24), x = VW / 2 - w / 2, h = popup == Popup.Settings ? 580 : popup == Popup.Support ? 470 : popup == Popup.Notif ? 440 : popup == Popup.Defense ? 340 : popup == Popup.Train ? 380 : popup == Popup.Builder ? 340 : popup == Popup.Founder ? 440 : popup == Popup.Upgrade && BaseLogic.Busy(D, popKind) && Alliance.Joined(D) ? 470 : 420, y = 400 - h / 2;
             popupRect = new Rect(x, y, w, h);
             GUI.Box(popupRect, "", card);
             if (GUI.Button(new Rect(x + w - 48, y + 8, 40, 40), "✕", new GUIStyle(btn) { fontSize = 16 })) { popup = Popup.None; return; }
@@ -887,6 +908,7 @@ namespace SuruSavasi.Game
             if (popup == Popup.Train) { TrainPopup(x, y, w, h, head); return; }
             if (popup == Popup.Builder) { BuilderPopup(x, y, w, h, head); return; }
             if (popup == Popup.Founder) { FounderPopup(x, y, w, h, head); return; }
+            if (popup == Popup.Support) { SupportPopup(x, y, w, h, head); return; }
             if (popup == Popup.Notif)
             {
                 GUI.Label(new Rect(x + 16, y + 10, w - 70, 36), "Bildirim türleri", head);
@@ -917,8 +939,9 @@ namespace SuruSavasi.Game
                 if (GUI.Button(new Rect(x + 20, y + 304, w - 40, 50), pers ? "Kişiselleştirilmiş reklam: Açık" : "Kişiselleştirilmiş reklam: Kapalı", btn)) LocalConsent.SetAnswer(!pers);
                 if (GUI.Button(new Rect(x + 20, y + 364, w - 40, 50), "Hesap ve bulut kayıt ›" + (Cloud.CloudSync.Username == null ? "  <size=11><color=#ffb02e>(korunmuyor)</color></size>" : "  <size=11><color=#8be39d>(korunuyor)</color></size>"), new GUIStyle(UiSkin.ButtonGold) { richText = true, fontSize = 15 }))
                 { popup = Popup.None; flow.Show(GameScreen.Account); return; }
-                if (GUI.Button(new Rect(x + 20, y + 424, w - 40, 30), "<color=#9fe8ff>Gizlilik politikası ›</color>", new GUIStyle(small) { alignment = TextAnchor.MiddleCenter })) Application.OpenURL(ConsentScreen.PrivacyUrl);
-                GUI.Label(new Rect(x, y + 456, w, 30), $"Sürüm {Application.version}", new GUIStyle(small) { alignment = TextAnchor.MiddleCenter });
+                if (GUI.Button(new Rect(x + 20, y + 424, w - 40, 50), "Yardım ve destek ›", btn)) { popup = Popup.Support; SoundFx.Play("click"); return; }
+                if (GUI.Button(new Rect(x + 20, y + 484, w - 40, 30), "<color=#9fe8ff>Gizlilik politikası ›</color>", new GUIStyle(small) { alignment = TextAnchor.MiddleCenter })) Application.OpenURL(ConsentScreen.PrivacyUrl);
+                GUI.Label(new Rect(x, y + 516, w, 30), $"Sürüm {Application.version}", new GUIStyle(small) { alignment = TextAnchor.MiddleCenter });
                 return;
             }
 
