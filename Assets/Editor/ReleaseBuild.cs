@@ -13,7 +13,7 @@ using UnityEngine;
 /// (SURU_KEYSTORE, SURU_KEYSTORE_PASS, SURU_KEY_ALIAS, SURU_KEY_PASS). Anahtar yoksa hata ayıklama anahtarıyla imzalar (mağazaya yüklenemez).</summary>
 public static class ReleaseBuild
 {
-    [Serializable] class Config { public string packageName, companyName, productName; }
+    [Serializable] class Config { public string packageName, companyName, productName, playGamesAppId, playGamesWebClientId; }
 
     public static void Build()
     {
@@ -70,6 +70,7 @@ public static class ReleaseBuild
         }
 
         AppIcons.Apply();
+        PlayServicesSetup.Apply(cfg.playGamesAppId, cfg.playGamesWebClientId);
 
         // Boyut: dokular ASTC ile sıkıştırılır (Android 5+ tüm cihazlar destekler; ETC2'ye göre daha küçük, daha net)
         EditorUserBuildSettings.androidBuildSubtarget = MobileTextureSubtarget.ASTC;

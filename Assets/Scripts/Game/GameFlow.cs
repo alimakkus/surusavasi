@@ -82,7 +82,8 @@ namespace SuruSavasi.Game
         // ---------- Bildirimler: arka plana geçince planla, geri gelince sil ----------
         void OnApplicationPause(bool paused)
         {
-            if (paused) { PlanNotifications(); return; }
+            if (paused) { AwayTracker.OnPause(); PlanNotifications(); return; }
+            AwayTracker.OnResume();
             GameServices.Notifications?.CancelAll();
             if (screen != GameScreen.Splash) CheckOpened();
         }
@@ -164,7 +165,7 @@ namespace SuruSavasi.Game
                 Resources.UnloadUnusedAssets();
                 Show(GameScreen.Base);
                 // Bulut kaydı: arka planda giriş + karşılaştırma (yeniden kurulumda kayıt geri gelir)
-                CloudSaveManager.Begin();
+                PlayGames.Install(); CloudSaveManager.Begin();
                 // İlk açılış: önce gizlilik onayı (üs ekranında), sonra günlük ödül
                 CheckOpened();
                 if (ConsentScreen.Needed) LocalConsent.Answered += AfterConsent;

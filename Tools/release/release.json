@@ -1,5 +1,7 @@
 {
-  "packageName": "com.surusavasi.game",
-  "companyName": "Sürü Savaşı",
-  "productName": "Sürü Savaşı"
+    "packageName":  "com.surusavasi.game",
+    "companyName":  "Sürü Savaşı",
+    "productName":  "Sürü Savaşı",
+    "playGamesAppId":  "",
+    "playGamesWebClientId":  ""
 }

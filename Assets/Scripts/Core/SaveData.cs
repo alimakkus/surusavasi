@@ -14,6 +14,8 @@ namespace SuruSavasi.Core
         public long lastTick;       // UTC saniye, çevrimdışı üretim için
         public double clockOffset;  // oyun saati düzeltmesi: internet saati - cihaz saati (sn), bkz. GameClock
         public long clockLast;      // görülen en büyük oyun zamanı (UTC ms): saat geri alınınca zaman geriye gitmez
+        public long welcomeGiftAt;  // son hoş geldin hediyesi (UTC ms), bkz. Away
+        [NonSerialized] public long loadedSavedAt; // açılışta okunan son kayıt anı: "yokken olanlar" buradan hesaplanır
 
         // Kahraman ve silah
         public string hero = "ayaz";
@@ -175,6 +177,7 @@ namespace SuruSavasi.Core
             var d = string.IsNullOrEmpty(json) ? new SaveData() : JsonUtility.FromJson<SaveData>(json);
             Migrate(d);
             GameClock.Restore(d.clockOffset, d.clockLast);
+            d.loadedSavedAt = d.savedAt;
             return d;
         }
 

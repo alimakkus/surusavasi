@@ -34,11 +34,18 @@ namespace SuruSavasi.Cloud
 #endif
         const string KeySave = "save", KeyMeta = "meta";
 
+        /// <summary>Google Play Games'ten sunucu yetki kodu alır (oyun katmanı bağlar). silent=true: pencere açmadan dener.
+        /// Play Games kurulu/yapılandırılmamışsa null.</summary>
+        public static Func<bool, Task<string>> PlayGamesCode;
+
 #if SURU_UGS
         public static bool SignedIn => UnityServices.State == ServicesInitializationState.Initialized && AuthenticationService.Instance.IsSignedIn;
         public static bool IsAnonymous => !SignedIn || AuthenticationService.Instance.PlayerInfo?.Username == null;
         public static string Username => SignedIn ? AuthenticationService.Instance.PlayerInfo?.Username : null;
         public static string PlayerId => SignedIn ? AuthenticationService.Instance.PlayerId : null;
+        public static bool PlayGamesLinked => SignedIn && !string.IsNullOrEmpty(AuthenticationService.Instance.PlayerInfo?.GetGooglePlayGamesId());
+        /// <summary>Hesap korunuyor mu: kullanıcı adı ya da Google Play Games bağlı.</summary>
+        public static bool Protected => Username != null || PlayGamesLinked;
 
         /// <summary>Servisleri başlatır ve (oturum yoksa) anonim giriş yapar. Proje UGS'ye bağlı değilse Error durumuna geçer.</summary>
         public static async Task<bool> InitAsync()
@@ -50,8 +57,19 @@ namespace SuruSavasi.Cloud
                 if (UnityServices.State != ServicesInitializationState.Initialized) await UnityServices.InitializeAsync();
                 if (!AuthenticationService.Instance.IsSignedIn)
                 {
-                    // Kayıtlı oturum varsa (anonim ya da sonradan kullanıcı adı bağlanmış) onunla, yoksa yeni anonim hesapla girer
-                    await AuthenticationService.Instance.SignInAnonymouslyAsync();
+                    // Kayıtlı oturum varsa (anonim ya da sonradan kullanıcı adı bağlanmış) onunla girer.
+                    // Yoksa (yeni kurulum, yeni telefon): Play Games hesabı açıksa onunla girer; o hesaba bağlı kayıt varsa geri gelir.
+                    bool done = false;
+                    if (!AuthenticationService.Instance.SessionTokenExists && PlayGamesCode != null)
+                    {
+                        try
+                        {
+                            string code = await PlayGamesCode(true);
+                            if (!string.IsNullOrEmpty(code)) { await AuthenticationService.Instance.SignInWithGooglePlayGamesAsync(code); done = true; Debug.Log("[Bulut] Play Games ile giriş"); }
+                        }
+                        catch (Exception e) { Debug.LogWarning("[Bulut] Play Games girişi olmadı: " + e.Message); }
+                    }
+                    if (!done) await AuthenticationService.Instance.SignInAnonymouslyAsync();
                 }
                 try { await AuthenticationService.Instance.GetPlayerInfoAsync(); } catch (Exception) { }
                 Status = State.Ready; Message = "Bağlı";
@@ -131,6 +149,49 @@ namespace SuruSavasi.Cloud
             }
         }
 
+        /// <summary>Bu hesaba Google Play Games bağlar (tek dokunuşla koruma). Play Games hesabı başka bir oyuncuya bağlıysa "already_linked" döner.</summary>
+        public static async Task<string> LinkPlayGamesAsync()
+        {
+            if (!await InitAsync()) return Message;
+            if (PlayGamesCode == null) return "Google Play Games bu sürümde kapalı";
+            try
+            {
+                string code = await PlayGamesCode(false);
+                if (string.IsNullOrEmpty(code)) return "Google Play Games girişi yapılmadı";
+                await AuthenticationService.Instance.LinkWithGooglePlayGamesAsync(code);
+                try { await AuthenticationService.Instance.GetPlayerInfoAsync(); } catch (Exception) { }
+                Debug.Log("[Bulut] Play Games bağlandı");
+                return null;
+            }
+            catch (AuthenticationException e) when (e.ErrorCode == AuthenticationErrorCodes.AccountAlreadyLinked) { return "already_linked"; }
+            catch (AuthenticationException e) { return Explain(e); }
+            catch (RequestFailedException e) { return Explain(e); }
+            catch (Exception e) { return e.Message; }
+        }
+
+        /// <summary>Play Games hesabına bağlı (başka cihazdaki) oyuncuya geçer: bu cihazın oturumu kapanır.</summary>
+        public static async Task<string> SignInPlayGamesAsync()
+        {
+            if (!await InitAsync()) return Message;
+            if (PlayGamesCode == null) return "Google Play Games bu sürümde kapalı";
+            try
+            {
+                string code = await PlayGamesCode(false);
+                if (string.IsNullOrEmpty(code)) return "Google Play Games girişi yapılmadı";
+                if (AuthenticationService.Instance.IsSignedIn) AuthenticationService.Instance.SignOut(true);
+                await AuthenticationService.Instance.SignInWithGooglePlayGamesAsync(code);
+                try { await AuthenticationService.Instance.GetPlayerInfoAsync(); } catch (Exception) { }
+                Status = State.Ready; Message = "Bağlı";
+                return null;
+            }
+            catch (Exception e)
+            {
+                string why = e is RequestFailedException rf ? Explain(rf) : e.Message;
+                try { if (!AuthenticationService.Instance.IsSignedIn) await AuthenticationService.Instance.SignInAnonymouslyAsync(); } catch (Exception) { }
+                return why;
+            }
+        }
+
         /// <summary>Hesabı ve buluttaki bütün verileri siler (Google Play hesap silme kuralı). Hata varsa açıklamasını döndürür.</summary>
         public static async Task<string> DeleteAccountAsync()
         {
@@ -172,6 +233,10 @@ namespace SuruSavasi.Cloud
         public static bool IsAnonymous => true;
         public static string Username => null;
         public static string PlayerId => null;
+        public static bool PlayGamesLinked => false;
+        public static bool Protected => false;
+        public static Task<string> LinkPlayGamesAsync() => Task.FromResult("Bulut paketi kurulu değil");
+        public static Task<string> SignInPlayGamesAsync() => Task.FromResult("Bulut paketi kurulu değil");
         public static Task<bool> InitAsync() { Message = "Bulut paketi kurulu değil"; return Task.FromResult(false); }
         public static Task<CloudSnapshot> DownloadAsync() => Task.FromResult<CloudSnapshot>(null);
         public static Task<bool> UploadAsync(string json, long savedAt, int progress) => Task.FromResult(false);

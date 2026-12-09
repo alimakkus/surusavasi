@@ -660,6 +660,7 @@ namespace SuruSavasi.Game
             if (sim.state == BattleState.Won)
             {
                 firstClear = first;
+                if (first) PlayReview.OnFirstClear(level);
                 if (first)
                 {
                     // İlk zafer kutlaması: konfeti + ses

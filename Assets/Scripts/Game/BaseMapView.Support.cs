@@ -32,7 +32,11 @@ namespace SuruSavasi.Game
         }
 
         /// <summary>Otomatik ekran görüntüsü için: 1 Ayarlar, 2 Destek, 0 kapalı.</summary>
-        internal void ShotPopup(int which) => popup = which == 1 ? Popup.Settings : which == 2 ? Popup.Support : Popup.None;
+        internal void ShotPopup(int which)
+        {
+            if (which == 3) { away = Away.Build(D, BaseLogic.Now - 4L * 24 * 3600 * 1000, BaseLogic.Now); awayShown = true; popup = away != null ? Popup.Away : Popup.None; return; }
+            popup = which == 1 ? Popup.Settings : which == 2 ? Popup.Support : Popup.None;
+        }
 
         /// <summary>Sandık için boş yer: bina, bina adı ve diğer sandıklarla çakışmayan rastgele nokta.</summary>
         Vector2 ChestSpot()

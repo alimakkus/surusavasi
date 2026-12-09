@@ -14,6 +14,10 @@ namespace SuruSavasi.Core.Meta
     public static class NotificationPlan
     {
         public const int PerDay = 2, MaxTotal = 12;
+
+        /// <summary>O gün dönerse hoş geldin hediyesi alabilir mi (bkz. Away)?</summary>
+        static bool GiftWaits(SaveData d, DateTime when) =>
+            d.unlocked >= 3 && new DateTimeOffset(when.ToUniversalTime()).ToUnixTimeMilliseconds() - d.welcomeGiftAt >= Away.GiftEveryMs;
         public static readonly string[] CatNames = { "İnşaat ve üretim", "Sezon ve etkinlikler", "İttifak", "Hatırlatmalar" };
 
         /// <summary>Bildirime dokununca açılacak ekran (GameFlow.Route çözer).</summary>
@@ -147,7 +151,7 @@ namespace SuruSavasi.Core.Meta
             string[] t1 = { "Günlük ödülün hazır", "Giriş ödülün seni bekliyor", "Serini bozma!" };
             Add(40, NoteCat.Return, 35, t1[v % t1.Length], "Bugünün ödülünü al, günlük görevlere bak.", now.Date.AddDays(1).AddHours(10));
             Add(41, NoteCat.Return, 20, "Sürü yaklaşıyor…", "Askerlerin seni bekliyor komutan. Bir bölüm daha?", now.AddDays(2).Date.AddHours(19));
-            Add(42, NoteCat.Return, 20, "Üssün seni özledi", "Kaynakların birikti, zombiler çoğaldı. Geri dön!", now.AddDays(5).Date.AddHours(19));
+            Add(42, NoteCat.Return, 20, "Üssün seni özledi", GiftWaits(d, now.AddDays(5)) ? "Kaynakların birikti ve seni bir hoş geldin hediyesi bekliyor. Geri dön!" : "Kaynakların birikti, zombiler çoğaldı. Geri dön!", now.AddDays(5).Date.AddHours(19));
 
             return Pick(all);
         }

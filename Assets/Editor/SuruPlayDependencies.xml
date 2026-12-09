@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google Play uygulama içi puan penceresi (PlayReview). Play Games bağımlılığı yalnızca yayın derlemesinde,
+     kimlikler doluysa eklenir (PlayServicesSetup). -->
+<dependencies>
+  <androidPackages>
+    <androidPackage spec="com.google.android.play:review:2.0.2" />
+  </androidPackages>
+</dependencies>

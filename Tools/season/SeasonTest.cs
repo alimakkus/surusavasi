@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using SuruSavasi.Core;
 using SuruSavasi.Core.Battle;
 using SuruSavasi.Core.Meta;
@@ -411,6 +411,27 @@ static class P
             var bm2 = Progress.BuildMods(bs);
             Check(bm2.typeDmg != null && Math.Abs(bm2.typeDmg[0] - (1 + 2 * Bestiary.TierDmg)) < 1e-4 && bm2.typeDmg[1] == 1, "ustalık hasarı hemen geçerli");
             Check(Bestiary.FirstLevel(8) == 26 && Bestiary.FirstLevel(3) == 10, "türün ilk bölümü");
+        }
+
+        // Sen yokken (Away)
+        {
+            var dev = new DateTime(2026, 12, 10, 12, 0, 0, DateTimeKind.Utc);
+            GameClock.ResetForTests(); GameClock.DeviceUtc = () => dev;
+            long tnow = GameClock.UnixMs;
+            var ad = new SaveData { unlocked = 10 };
+            Check(Away.Build(ad, tnow - 10 * 60000L, tnow) == null, "kısa arada pencere çıkmaz");
+            ad.buildKind = (int)BuildingKind.Farm; ad.buildFrom = 2; ad.buildEnd = tnow - 1000; ad.build2Kind = -1;
+            var ar = Away.Build(ad, tnow - 3600000L, tnow);
+            Check(ar != null && ar.builds.Count == 1 && ar.builds[0].level == 3 && !ar.HasGift, "biten inşaat özette, kısa yoklukta hediye yok");
+            var ar2 = Away.Build(ad, tnow - 4L * 24 * 3600000, tnow);
+            Check(ar2 != null && ar2.giftGems == Away.GiftGems && ar2.giftGold > 0, "3 gün sonra hoş geldin hediyesi");
+            Away.MarkGift(ad, tnow);
+            var ar3 = Away.Build(ad, tnow - 4L * 24 * 3600000, tnow + 3600000);
+            Check(ar3 != null && !ar3.HasGift, "hediye haftada bir");
+            var low = new SaveData { unlocked = 1, buildKind = -1, build2Kind = -1 };
+            Check(Away.Build(low, tnow - 5L * 24 * 3600000, tnow) == null, "yeni oyuncuya hediye yok, gösterilecek bir şey yoksa pencere yok");
+            Check(Away.Duration(26L * 3600000) == "1 gün 2 saat" && Away.Duration(45 * 60000L) == "45 dakika" && Away.Duration(3 * 3600000L) == "3 saat", "süre metni");
+            GameClock.ResetForTests();
         }
 
         Season.Clock = () => DateTime.UtcNow; Alliance.Clock = () => DateTime.Now;

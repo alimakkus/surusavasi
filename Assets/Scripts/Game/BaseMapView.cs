@@ -61,7 +61,7 @@ namespace SuruSavasi.Game
         float evTimer = 8, nextTick;
 
         // Seçim ve pencereler
-        enum Popup { None, Upgrade, Info, Trade, Settings, Defense, Train, Builder, Founder, Notif, Support }
+        enum Popup { None, Upgrade, Info, Trade, Settings, Defense, Train, Builder, Founder, Notif, Support, Away }
         BuildingKind? sel;
         Popup popup;
         Rect popupRect;
@@ -342,6 +342,7 @@ namespace SuruSavasi.Game
             if (Time.unscaledTime > nextTick)
             {
                 nextTick = Time.unscaledTime + .5f;
+                AwaySnapshot();
                 BaseLogic.TickProduction(D);
                 int tb = D.troops; Troops.Tick(D, BaseLogic.Now);
                 if (D.troops > tb && D.trainQueue == 0) { var bp = Pos[BuildingKind.Barracks]; AddFloat(bp.x, bp.y - 70, "Askerler hazır!", Food); SoundFx.Play("pickup"); GameServices.Save.Save(); }
@@ -896,7 +897,7 @@ namespace SuruSavasi.Game
         void DrawPopup()
         {
             GUI.DrawTexture(new Rect(0, 0, VW, 800), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(0, 0, 0, .55f), 0, 0);
-            float w = Mathf.Min(400, VW - 24), x = VW / 2 - w / 2, h = popup == Popup.Settings ? 580 : popup == Popup.Support ? 470 : popup == Popup.Notif ? 440 : popup == Popup.Defense ? 340 : popup == Popup.Train ? 380 : popup == Popup.Builder ? 340 : popup == Popup.Founder ? 440 : popup == Popup.Upgrade && BaseLogic.Busy(D, popKind) && Alliance.Joined(D) ? 470 : 420, y = 400 - h / 2;
+            float w = Mathf.Min(400, VW - 24), x = VW / 2 - w / 2, h = popup == Popup.Settings ? 580 : popup == Popup.Support ? 470 : popup == Popup.Away ? AwayHeight() : popup == Popup.Notif ? 440 : popup == Popup.Defense ? 340 : popup == Popup.Train ? 380 : popup == Popup.Builder ? 340 : popup == Popup.Founder ? 440 : popup == Popup.Upgrade && BaseLogic.Busy(D, popKind) && Alliance.Joined(D) ? 470 : 420, y = 400 - h / 2;
             popupRect = new Rect(x, y, w, h);
             GUI.Box(popupRect, "", card);
             if (GUI.Button(new Rect(x + w - 48, y + 8, 40, 40), "✕", new GUIStyle(btn) { fontSize = 16 })) { popup = Popup.None; return; }
@@ -909,6 +910,7 @@ namespace SuruSavasi.Game
             if (popup == Popup.Builder) { BuilderPopup(x, y, w, h, head); return; }
             if (popup == Popup.Founder) { FounderPopup(x, y, w, h, head); return; }
             if (popup == Popup.Support) { SupportPopup(x, y, w, h, head); return; }
+            if (popup == Popup.Away) { AwayPopup(x, y, w, h, head); return; }
             if (popup == Popup.Notif)
             {
                 GUI.Label(new Rect(x + 16, y + 10, w - 70, 36), "Bildirim türleri", head);
@@ -937,7 +939,7 @@ namespace SuruSavasi.Game
                 GUI.enabled = true;
                 bool pers = GameServices.Consent != null && GameServices.Consent.PersonalizedAds;
                 if (GUI.Button(new Rect(x + 20, y + 304, w - 40, 50), pers ? "Kişiselleştirilmiş reklam: Açık" : "Kişiselleştirilmiş reklam: Kapalı", btn)) LocalConsent.SetAnswer(!pers);
-                if (GUI.Button(new Rect(x + 20, y + 364, w - 40, 50), "Hesap ve bulut kayıt ›" + (Cloud.CloudSync.Username == null ? "  <size=11><color=#ffb02e>(korunmuyor)</color></size>" : "  <size=11><color=#8be39d>(korunuyor)</color></size>"), new GUIStyle(UiSkin.ButtonGold) { richText = true, fontSize = 15 }))
+                if (GUI.Button(new Rect(x + 20, y + 364, w - 40, 50), "Hesap ve bulut kayıt ›" + (!Cloud.CloudSync.Protected ? "  <size=11><color=#ffb02e>(korunmuyor)</color></size>" : "  <size=11><color=#8be39d>(korunuyor)</color></size>"), new GUIStyle(UiSkin.ButtonGold) { richText = true, fontSize = 15 }))
                 { popup = Popup.None; flow.Show(GameScreen.Account); return; }
                 if (GUI.Button(new Rect(x + 20, y + 424, w - 40, 50), "Yardım ve destek ›", btn)) { popup = Popup.Support; SoundFx.Play("click"); return; }
                 if (GUI.Button(new Rect(x + 20, y + 484, w - 40, 30), "<color=#9fe8ff>Gizlilik politikası ›</color>", new GUIStyle(small) { alignment = TextAnchor.MiddleCenter })) Application.OpenURL(ConsentScreen.PrivacyUrl);

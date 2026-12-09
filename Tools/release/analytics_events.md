@@ -21,6 +21,9 @@ tanımlanmayan olaylar Unity tarafından reddedilir (oyunu bozmaz, sadece veri g
 | notif_open / notif_return | id (string), cat (string), target (string), minutes_since_planned (int) / id (string), minutes_after (int) | Bildirimden dönüş | Hangi bildirim işe yarıyor |
 | consent | personalized (bool) | Onay penceresi | |
 | account_deleted | — | Hesap silinince | |
+| welcome_back | hours (int), gift (bool) | "Sen yokken" penceresi açılınca | Geri dönen oyuncular, hediyenin etkisi |
+| review_ask | level (int) | Puan penceresi istenince | Puan isteği sayısı |
+| support_open | — | "Sorun bildir" e-postası açılınca | Destek talebi sıklığı |
 | client_error | message (string), where (string) | Oyunda beklenmedik hata (oturum başına en çok 5) | Hata takibi (çökmeyen hatalar) |
 
 Gönderilmeyen (yalnızca geliştirmede günlüğe yazılan) olaylar: currency_add, notif_planned.

@@ -12,7 +12,7 @@ namespace SuruSavasi.Game
         static string user = "", pass = "", info = "";
         static int mode;          // 0 durum, 1 hesabı koru, 2 başka hesapla giriş, 3 hesabı sil
         static string confirm = "";
-        static bool working;
+        static bool working, pgsConflict;
         static SaveData D => GameServices.Save.Data;
 
         public static void Draw(GameFlow flow, float x0, float w)
@@ -29,7 +29,9 @@ namespace SuruSavasi.Game
                 : CloudSync.Status == CloudSync.State.Ready ? "<color=#8be39d>Bağlı</color>"
                 : CloudSync.Status == CloudSync.State.Connecting ? "<color=#ffd23f>Bağlanıyor…</color>"
                 : $"<color=#ff8a80>{CloudSync.Message}</color>";
-            string acc = CloudSync.Username != null ? $"<color=#8be39d>Korunuyor</color> · kullanıcı adı: <b>{CloudSync.Username}</b>" : "<color=#ffb02e>Korunmuyor</color> (sadece bu cihaza bağlı)";
+            string acc = CloudSync.Username != null ? $"<color=#8be39d>Korunuyor</color> · kullanıcı adı: <b>{CloudSync.Username}</b>"
+                : CloudSync.PlayGamesLinked ? "<color=#8be39d>Korunuyor</color> · Google Play Games"
+                : "<color=#ffb02e>Korunmuyor</color> (sadece bu cihaza bağlı)";
             string last = CloudSaveManager.LastUpload.HasValue ? CloudSaveManager.LastUpload.Value.ToString("HH:mm") : "—";
             int pend = Core.Meta.GemLedger.Pending(D);
             string gem = !CloudEconomy.Supported ? "<color=#7d8696>sunucu doğrulaması kapalı</color>"
@@ -56,16 +58,51 @@ namespace SuruSavasi.Game
                     GUI.enabled = true;
                 }
                 y += 66;
-                if (CloudSync.Username == null)
+                if (pgsConflict)
                 {
-                    GUI.Label(new Rect(x0, y, w, 60), "<b>Kaydını koru:</b> bir kullanıcı adı ve şifre belirle. Telefonun değişirse ya da oyunu silersen, aynı bilgilerle başka cihazda kaldığın yerden devam edersin.", sm);
+                    // Play Games hesabı başka bir kayda bağlı: oyuncu o kayda geçebilir
+                    GUI.Box(new Rect(x0, y, w, 92), "", UiSkin.CardDark);
+                    GUI.Label(new Rect(x0 + 12, y + 6, w - 24, 84), "<color=#ffb02e><b>Bu Google Play Games hesabında başka bir kayıt var.</b></color>\nO kayda geçersen bu cihazdaki ilerleme onun <b>yerine geçer</b>.", sm);
+                    y += 100;
+                    GUI.enabled = !working;
+                    if (GUI.Button(new Rect(x0, y, w, 56), working ? "Lütfen bekle…" : "O kayda geç", UiSkin.ButtonGold)) SignInPlayGames(flow);
+                    GUI.enabled = true;
                     y += 62;
-                    if (GUI.Button(new Rect(x0, y, w, 56), "Hesabımı koru (kullanıcı adı + şifre)", UiSkin.ButtonGold)) { mode = 1; info = ""; }
-                    y += 66;
+                    if (GUI.Button(new Rect(x0, y, w, 34), "<color=#9fe8ff>Vazgeç</color>", new GUIStyle(sm) { alignment = TextAnchor.MiddleCenter })) { pgsConflict = false; info = ""; }
+                    y += 40;
+                }
+                else if (!CloudSync.Protected)
+                {
+                    if (PlayGames.Available)
+                    {
+                        GUI.Label(new Rect(x0, y, w, 60), "<b>Kaydını koru:</b> Google Play Games hesabına bağla. Telefonun değişirse aynı Google hesabıyla girdiğinde kaldığın yerden devam edersin.", sm);
+                        y += 62;
+                        GUI.enabled = !working;
+                        if (GUI.Button(new Rect(x0, y, w, 56), working ? "Lütfen bekle…" : "Google Play Games ile koru (tek dokunuş)", UiSkin.ButtonGold)) LinkPlayGames(flow);
+                        GUI.enabled = true;
+                        y += 62;
+                        if (GUI.Button(new Rect(x0, y, w, 34), "<color=#9fe8ff>ya da kullanıcı adı + şifre belirle ></color>", new GUIStyle(sm) { alignment = TextAnchor.MiddleCenter })) { mode = 1; info = ""; }
+                        y += 42;
+                    }
+                    else
+                    {
+                        GUI.Label(new Rect(x0, y, w, 60), "<b>Kaydını koru:</b> bir kullanıcı adı ve şifre belirle. Telefonun değişirse ya da oyunu silersen, aynı bilgilerle başka cihazda kaldığın yerden devam edersin.", sm);
+                        y += 62;
+                        if (GUI.Button(new Rect(x0, y, w, 56), "Hesabımı koru (kullanıcı adı + şifre)", UiSkin.ButtonGold)) { mode = 1; info = ""; }
+                        y += 66;
+                    }
                 }
                 GUI.Label(new Rect(x0, y, w, 44), "<b>Başka cihazda oynadın mı?</b> O hesabın bilgileriyle gir, kaydın bu cihaza gelsin.", sm);
                 y += 46;
-                if (GUI.Button(new Rect(x0, y, w, 56), "Başka cihazdaki hesabımla giriş yap", UiSkin.Button)) { mode = 2; info = ""; }
+                if (PlayGames.Available)
+                {
+                    float hw = (w - 10) / 2;
+                    GUI.enabled = !working;
+                    if (GUI.Button(new Rect(x0, y, hw, 56), "Play Games ile gir", UiSkin.Button)) SignInPlayGames(flow);
+                    GUI.enabled = true;
+                    if (GUI.Button(new Rect(x0 + hw + 10, y, hw, 56), "Kullanıcı adıyla gir", UiSkin.Button)) { mode = 2; info = ""; }
+                }
+                else if (GUI.Button(new Rect(x0, y, w, 56), "Başka cihazdaki hesabımla giriş yap", UiSkin.Button)) { mode = 2; info = ""; }
                 y += 66;
                 if (GUI.Button(new Rect(x0, y, w, 34), "<color=#ff8a80>Hesabımı ve verilerimi sil</color>", new GUIStyle(sm) { alignment = TextAnchor.MiddleCenter, fontSize = 14 })) { mode = 3; info = ""; confirm = ""; }
                 y += 40;
@@ -139,6 +176,39 @@ namespace SuruSavasi.Game
             working = false;
             if (err == null) { info = "<color=#8be39d>Hesabın korunuyor! Bu bilgileri unutma.</color>"; pass = ""; mode = 0; CloudSaveManager.UploadNow(); SoundFx.Play("chest"); }
             else info = $"<color=#ff8a80>{err}</color>";
+        }
+
+        static async void LinkPlayGames(GameFlow flow)
+        {
+            working = true; info = "";
+            string err = await CloudSync.LinkPlayGamesAsync();
+            working = false;
+            if (err == null) { info = "<color=#8be39d>Hesabın Google Play Games ile korunuyor!</color>"; CloudSaveManager.UploadNow(); SoundFx.Play("chest"); }
+            else if (err == "already_linked") pgsConflict = true;
+            else info = $"<color=#ff8a80>{err}</color>";
+        }
+
+        static async void SignInPlayGames(GameFlow flow)
+        {
+            working = true; info = "";
+            string err = await CloudSync.SignInPlayGamesAsync();
+            if (err != null) { working = false; info = $"<color=#ff8a80>{err}</color>"; return; }
+            pgsConflict = false;
+            await AfterSignIn(flow);
+        }
+
+        static async System.Threading.Tasks.Task AfterSignIn(GameFlow flow)
+        {
+            var snap = await CloudSync.DownloadAsync();
+            working = false; pass = "";
+            if (snap != null && !string.IsNullOrEmpty(snap.json))
+            {
+                CloudSaveManager.Apply(snap.json);
+                SoundFx.Play("promote");
+                flow.ShowToast($"Hoş geldin! Seviye {D.unlocked} kaydın yüklendi");
+                mode = 0;
+            }
+            else { info = "Bu hesapta kayıt bulunamadı; bu cihazdaki ilerleme bu hesaba yedeklenecek."; mode = 0; CloudSaveManager.UploadNow(); }
         }
 
         static async void SignIn(GameFlow flow)
