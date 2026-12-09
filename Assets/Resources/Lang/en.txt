@@ -1979,3 +1979,5 @@ Dalga dalga zombi! Her öldürme para verir. Dalga arasında asker, hasar, şifa
 SALDIR	ATTACK
 <b><color=#ffd23f>♛ SEZON BİLETİ</color></b>\n<size=12>Görünüm, epik ekipman, parça, 350+ elmas	<b><color=#ffd23f>♛ SEASON PASS</color></b>\n<size=12>Skins, epic gear, shards, 350+ diamonds
 TOPLA	COLLECT
+patron/elit	bosses/elites
+Play Games ›	Play Games ›

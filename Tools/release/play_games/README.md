@@ -1,0 +1,24 @@
+# Google Play Games: giriş ve başarımlar
+
+Oyunda hazır olanlar: Play Games ile giriş (Hesap ekranı), yeni telefonda kaydın kendiliğinden gelmesi ve
+39 başarımın (13 başarım × Bronz/Gümüş/Altın) Play Games'e iletilmesi. Kimlikler girilmeden Play Games oyunda hiç görünmez.
+
+## Senin yapacakların (Play Console)
+1. **Play Games Services projesi:** Play Console > Oyun > Play Games Services > Kurulum ve yönetim > Yapılandırma.
+   - Yeni proje oluştur. **Varsayılan dili İngilizce (en-US)** seç, **Türkçe (tr-TR)** çeviri ekle.
+   - Kimlik bilgileri: "Android" (paket adı com.surusavasi.game + yükleme anahtarının SHA-1'i) ve
+     "Oyun sunucusu" (web istemci kimliği) oluştur.
+2. **Başarımları içe aktar:** Başarımlar > Başarımları içe aktar > `achievements_import.zip` dosyasını yükle > Taslak olarak kaydet.
+   (39 başarım, simgeleriyle, İngilizce + Türkçe; toplam 650 puan.)
+3. **Kimlikleri indir:** Başarımlar sayfasında "Kaynakları al" > Android (XML) çıktısını kopyala ve bu klasöre
+   `games-ids.xml` adıyla kaydet. (İçinde app_id ve achievement_… satırları olur.)
+4. **Web istemci kimliğini** `Tools/release/release.json` içindeki `playGamesWebClientId` alanına yaz
+   (`playGamesAppId` boş kalabilir: games-ids.xml'den okunur).
+5. **Unity Cloud:** Authentication > Identity providers > Google Play Games: web istemci kimliği ve gizli anahtarı gir.
+6. Test kullanıcılarını Play Games Services > Test kullanıcıları'na ekle, sonra yayınla.
+
+Derleme günlüğünde `[PlayGames] açık: APP_ID …, başarım kimliği 39/39` görünmeli.
+
+## Başarımlar değişirse
+`python Tools/release/play_games/make_achievements.py` zip'i, simgeleri (preview.png) ve achievements_map.txt'i yeniden üretir.
+Yayınlanmış başarımların adı değiştirilirse eşleme için Play Console'daki İngilizce adla achievements_map.txt aynı kalmalı.

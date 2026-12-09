@@ -40,7 +40,7 @@ namespace SuruSavasi.Core.Meta
             new Def { id = "kills", name = Dil.T("Zombi Avcısı"), title = Dil.T("Zombi Avcısı"), icon = "✖", unit = Dil.T("zombi"), tiers = new[] { 500, 5000, 50000 }, value = d => Stat(d, "kills") },
             new Def { id = "levels", name = Dil.T("Yolun Sonu"), title = Dil.T("Kurtarıcı"), icon = "▲", unit = Dil.T("seviye"), tiers = new[] { 10, 50, 100 }, value = d => Math.Min(Balance.MaxLevel, d.unlocked - 1 + (d.stars[Balance.MaxLevel - 1] > 0 ? 1 : 0)) },
             new Def { id = "stars", name = Dil.T("Yıldız Toplayıcı"), title = Dil.T("Yıldız Avcısı"), icon = "★", unit = Dil.T("yıldız"), tiers = new[] { 30, 150, 300 }, value = d => Progress.TotalStars(d) },
-            new Def { id = "bosses", name = Dil.T("Patron Devirici"), title = Dil.T("Dev Avcısı"), icon = "☠", unit = "patron/elit", tiers = new[] { 10, 60, 250 }, value = d => Stat(d, "bosses") },
+            new Def { id = "bosses", name = Dil.T("Patron Devirici"), title = Dil.T("Dev Avcısı"), icon = "☠", unit = Dil.T("patron/elit"), tiers = new[] { 10, 60, 250 }, value = d => Stat(d, "bosses") },
             new Def { id = "tower", name = Dil.T("Kule Fatihi"), title = Dil.T("Kule Efendisi"), icon = "♜", unit = Dil.T("kat (rekor)"), tiers = new[] { 10, 25, 50 }, value = d => d.towerBest },
             new Def { id = "hunt", name = Dil.T("Patron Avcısı"), title = Dil.T("Baş Avcı"), icon = "◎", unit = Dil.T("% hasar (rekor)"), tiers = new[] { 50, 75, 100 }, value = d => d.huntBestEver / 10 },
             new Def { id = "surv", name = Dil.T("Hayatta Kalan"), title = Dil.T("Yıkılmaz"), icon = "♥", unit = Dil.T("dalga (rekor)"), tiers = new[] { 10, 20, 30 }, value = d => d.survBest },

@@ -1,5 +1,6 @@
 using System;
 using System.Threading.Tasks;
+using SuruSavasi.Core;
 using SuruSavasi.Services;
 using UnityEngine;
 
@@ -75,6 +76,31 @@ namespace SuruSavasi.Game
             Cloud.CloudSync.PlayGamesCode = GetCode;
         }
 
+#if UNITY_ANDROID && !UNITY_EDITOR
+        internal static AndroidJavaObject SignInClient()
+        {
+            var activity = PlayJava.Activity();
+            if (!inited) { new AndroidJavaClass("com.google.android.gms.games.PlayGamesSdk").CallStatic("initialize", activity); inited = true; }
+            return new AndroidJavaClass("com.google.android.gms.games.PlayGames").CallStatic<AndroidJavaObject>("getGamesSignInClient", activity);
+        }
+#endif
+
+        /// <summary>Play Games oturumu açık mı? interactive: değilse giriş penceresi açar.</summary>
+        public static async Task<bool> Authenticated(bool interactive)
+        {
+            if (!Available) return false;
+#if UNITY_ANDROID && !UNITY_EDITOR
+            try
+            {
+                var auth = await PlayJava.Await(SignInClient().Call<AndroidJavaObject>(interactive ? "signIn" : "isAuthenticated"));
+                return auth != null && auth.Call<bool>("isAuthenticated");
+            }
+            catch (Exception e) { Debug.LogWarning("[PlayGames] " + e.Message); return false; }
+#else
+            await Task.CompletedTask; return false;
+#endif
+        }
+
         /// <summary>silent: yalnızca zaten açık Play Games oturumunu kullanır (açılışta). Değilse giriş penceresi açar.</summary>
         public static async Task<string> GetCode(bool silent)
         {
@@ -82,9 +108,7 @@ namespace SuruSavasi.Game
 #if UNITY_ANDROID && !UNITY_EDITOR
             try
             {
-                var activity = PlayJava.Activity();
-                if (!inited) { new AndroidJavaClass("com.google.android.gms.games.PlayGamesSdk").CallStatic("initialize", activity); inited = true; }
-                var client = new AndroidJavaClass("com.google.android.gms.games.PlayGames").CallStatic<AndroidJavaObject>("getGamesSignInClient", activity);
+                var client = SignInClient();
                 var auth = await PlayJava.Await(client.Call<AndroidJavaObject>(silent ? "isAuthenticated" : "signIn"));
                 bool ok = auth != null && auth.Call<bool>("isAuthenticated");
                 if (!ok) return null;
@@ -95,6 +119,77 @@ namespace SuruSavasi.Game
 #else
             await Task.CompletedTask;
             return null;
+#endif
+        }
+    }
+
+    /// <summary>Oyundaki başarım kademelerini Google Play Games'e iletir (13 başarım × 3 kademe). Kademeye ulaşılınca
+    /// (ödül alınmasa da) Play Games'te açılır. Kimlikler derlemede games-ids.xml'den gelir (suru_ach_kills0 gibi);
+    /// kimlik yoksa o kademe atlanır. Gönderilenler cihazda hatırlanır; oturum yoksa sonra tekrar denenir.</summary>
+    public static class PlayAchievements
+    {
+        const string Key = "suru_pgs_ach_sent";
+        static float next;
+        static bool busy, authed;
+        static System.Collections.Generic.HashSet<string> sent;
+
+        /// <summary>CloudSaveManager her karede çağırır; yarım dakikada bir bakar.</summary>
+        public static async void Tick(SaveData d)
+        {
+            if (d == null || busy || Time.unscaledTime < next || !PlayGames.Available) return;
+            next = Time.unscaledTime + 30f; busy = true;
+            try
+            {
+                if (!authed) { authed = await PlayGames.Authenticated(false); if (!authed) { next = Time.unscaledTime + 180f; return; } }
+                if (sent == null) sent = new System.Collections.Generic.HashSet<string>(PlayerPrefs.GetString(Key, "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries));
+                bool changed = false;
+                foreach (var a in Core.Meta.Achievements.All)
+                {
+                    int t = Core.Meta.Achievements.Reached(d, a);
+                    for (int i = 0; i < t; i++)
+                    {
+                        string k = a.id + i;
+                        if (sent.Contains(k)) continue;
+                        if (Unlock(k)) { sent.Add(k); changed = true; }
+                    }
+                }
+                if (changed) { PlayerPrefs.SetString(Key, string.Join(",", sent)); PlayerPrefs.Save(); }
+            }
+            catch (Exception e) { Debug.LogWarning("[PlayGames] başarım: " + e.Message); }
+            finally { busy = false; }
+        }
+
+        /// <summary>Başarımı açar; kimliği yoksa false.</summary>
+        static bool Unlock(string key)
+        {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            string id = PlayJava.StringRes("suru_ach_" + key);
+            if (string.IsNullOrEmpty(id)) return false;
+            var client = new AndroidJavaClass("com.google.android.gms.games.PlayGames").CallStatic<AndroidJavaObject>("getAchievementsClient", PlayJava.Activity());
+            client.Call("unlock", id);
+            Debug.Log("[PlayGames] başarım açıldı: " + key);
+            return true;
+#else
+            return false;
+#endif
+        }
+
+        /// <summary>Play Games başarım ekranını açar (oturum yoksa önce giriş ister).</summary>
+        public static async void Show(Action<string> toast)
+        {
+            if (!PlayGames.Available) return;
+            if (!authed) authed = await PlayGames.Authenticated(true);
+            if (!authed) { toast?.Invoke(Dil.T("Google Play Games girişi yapılmadı")); return; }
+            next = 0;
+#if UNITY_ANDROID && !UNITY_EDITOR
+            try
+            {
+                var activity = PlayJava.Activity();
+                var client = new AndroidJavaClass("com.google.android.gms.games.PlayGames").CallStatic<AndroidJavaObject>("getAchievementsClient", activity);
+                var intent = await PlayJava.Await(client.Call<AndroidJavaObject>("getAchievementsIntent"));
+                if (intent != null) activity.Call("startActivityForResult", intent, 9003);
+            }
+            catch (Exception e) { Debug.LogWarning("[PlayGames] " + e.Message); }
 #endif
         }
     }

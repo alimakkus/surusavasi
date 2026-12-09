@@ -1,0 +1,40 @@
+# oyun anahtarı (başarım id + kademe 0-2) <TAB> Play Console İngilizce adı
+kills0	Zombie Hunter - Bronze
+kills1	Zombie Hunter - Silver
+kills2	Zombie Hunter - Gold
+levels0	End of the Road - Bronze
+levels1	End of the Road - Silver
+levels2	End of the Road - Gold
+stars0	Star Collector - Bronze
+stars1	Star Collector - Silver
+stars2	Star Collector - Gold
+bosses0	Boss Slayer - Bronze
+bosses1	Boss Slayer - Silver
+bosses2	Boss Slayer - Gold
+tower0	Tower Conqueror - Bronze
+tower1	Tower Conqueror - Silver
+tower2	Tower Conqueror - Gold
+hunt0	Boss Hunter - Bronze
+hunt1	Boss Hunter - Silver
+hunt2	Boss Hunter - Gold
+surv0	Survivor - Bronze
+surv1	Survivor - Silver
+surv2	Survivor - Gold
+gates0	Gate Master - Bronze
+gates1	Gate Master - Silver
+gates2	Gate Master - Gold
+jackpot0	Lucky Dice - Bronze
+jackpot1	Lucky Dice - Silver
+jackpot2	Lucky Dice - Gold
+turret0	Engineering - Bronze
+turret1	Engineering - Silver
+turret2	Engineering - Gold
+league0	League Star - Bronze
+league1	League Star - Silver
+league2	League Star - Gold
+heroes0	Collector - Bronze
+heroes1	Collector - Silver
+heroes2	Collector - Gold
+hq0	Master Builder - Bronze
+hq1	Master Builder - Silver
+hq2	Master Builder - Gold

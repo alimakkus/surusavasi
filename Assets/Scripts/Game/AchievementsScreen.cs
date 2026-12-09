@@ -16,10 +16,13 @@ namespace SuruSavasi.Game
         {
             var d = D;
             if (GUI.Button(new Rect(x0, 48, 90, 40), Dil.T("‹ Geri"), UiSkin.Button)) { flow.Show(GameScreen.Daily); return; }
+            bool pgs = PlayGames.Available;
+            if (pgs && GUI.Button(new Rect(x0 + w - 120, 48, 120, 40), Dil.T("Play Games ›"), new GUIStyle(UiSkin.ButtonGreen) { fontSize = Access.Fs(14) }))
+            { SoundFx.Play("click"); PlayAchievements.Show(flow.ShowToast); }
             int score = Achievements.Score(d), max = Achievements.All.Length * 3;
             string ttl = Achievements.Title(d);
-            GUI.Label(new Rect(x0 + 100, 44, w - 100, 26), Dil.F("<b>Başarımlar</b>   <color=#ffd23f>{0}/{1} rozet</color>", score, max), new GUIStyle(UiSkin.Label) { richText = true });
-            GUI.Label(new Rect(x0 + 100, 68, w - 100, 22), ttl != null ? Dil.F("Unvanın: <color=#ffd23f><b>{0}</b></color>", ttl) : Dil.T("<size=11>Bir başarımın Altın kademesini al, adını unvan yap</size>"), new GUIStyle(UiSkin.Small) { richText = true });
+            GUI.Label(new Rect(x0 + 100, 44, w - (pgs ? 226 : 100), 26), Dil.F("<b>Başarımlar</b>   <color=#ffd23f>{0}/{1} rozet</color>", score, max), new GUIStyle(UiSkin.Label) { richText = true });
+            GUI.Label(new Rect(x0 + 100, 68, w - (pgs ? 226 : 100), 22), ttl != null ? Dil.F("Unvanın: <color=#ffd23f><b>{0}</b></color>", ttl) : Dil.T("<size=11>Bir başarımın Altın kademesini al, adını unvan yap</size>"), new GUIStyle(UiSkin.Small) { richText = true });
 
             pop = Mathf.Max(0, pop - Time.deltaTime * 2.5f);
             float rowH = 92;
