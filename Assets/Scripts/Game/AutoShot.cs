@@ -91,7 +91,7 @@ namespace SuruSavasi.Game
             f.Show(GameScreen.Base); yield return Shot("01b_us_binalar");
             {
                 var bm = FindObjectOfType<BaseMapView>();
-                if (bm != null) { bm.ShotPopup(1); yield return Shot("01c_ayarlar"); bm.ShotPopup(2); yield return Shot("01d_destek"); bm.ShotPopup(3); yield return Shot("01e_sen_yokken"); bm.ShotPopup(0); }
+                if (bm != null) { bm.ShotPopup(1); yield return Shot("01c_ayarlar"); bm.ShotPopup(2); yield return Shot("01d_destek"); bm.ShotPopup(3); yield return Shot("01e_sen_yokken"); bm.ShotPopup(4); yield return Shot("01f_erisilebilirlik"); bm.ShotPopup(0); }
             }
             d.buildings = oldB; f.Show(GameScreen.Base);
             f.Show(GameScreen.Season); yield return Shot("02_sezon");

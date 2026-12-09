@@ -147,15 +147,15 @@ namespace SuruSavasi.Game
             if (sim != null && sim.Live) RecordBestiary();
             sim = new BattleSim(lv, mods, f); bestRecorded = false;
             sim.Fx += OnFx;
-            if (trained > 0) sim.AddFloat(Field.W / 2, Field.SQY - 90, $"+{trained} eğitimli asker", "#8be39d");
-            if (boosted) sim.AddFloat(Field.W / 2, Field.SQY - 130, "Güç takviyesi!", "#ffd23f");
+            if (trained > 0) sim.AddFloat(Field.W / 2, Field.SQY - 90, Dil.F("+{0} eğitimli asker", trained), "#8be39d");
+            if (boosted) sim.AddFloat(Field.W / 2, Field.SQY - 130, Dil.T("Güç takviyesi!"), "#ffd23f");
             parts.Clear(); decals.Clear(); rings.Clear(); turretDrop = diceT = 0; shake = 0; flash = 0;
             heroIndex = Progress.HeroIndex(mods.heroId);
             skinId = GameServices.Save != null ? Skins.Current(GameServices.Save.Data, heroIndex) : 0;
             rewardText = ""; rewardGiven = false; doubled = false; firstClear = false;
             GameServices.Analytics?.LogEvent(AnalyticsEvent.LevelStart, new Dictionary<string, object> { { "level", lv } });
             ResetJuice();
-            Banner($"BÖLÜM {lv}", BattleData.Maps[sim.map].nameTr + (Story.Chapter(lv) >= 0 ? " · " + Story.ChapterNames[Mathf.Clamp(Story.Chapter(lv), 0, Story.ChapterNames.Length - 1)] : ""), lv % 10 == 0 ? "#ff8a80" : "#ffffff");
+            Banner(Dil.F("BÖLÜM {0}", lv), BattleData.Maps[sim.map].nameTr + (Story.Chapter(lv) >= 0 ? " · " + Story.ChapterNames[Mathf.Clamp(Story.Chapter(lv), 0, Story.ChapterNames.Length - 1)] : ""), lv % 10 == 0 ? "#ff8a80" : "#ffffff");
             // Hikâye: bölüm açılışı / patron öncesi sahne
             if (GameServices.Save != null) DialogBox.Play(Story.Before(GameServices.Save.Data, lv), lv, null);
         }
@@ -270,6 +270,7 @@ namespace SuruSavasi.Game
         // ---------- Efektler ----------
         void Burst(float x, float y, int n, string[] cols, float speed, float up)
         {
+            n = Access.Fx(n);
             for (int i = 0; i < n && parts.Count < 400; i++)
             {
                 float a = Random.value * Mathf.PI * 2, sp = speed * (.3f + Random.value * .7f);
@@ -321,17 +322,17 @@ namespace SuruSavasi.Game
                     Burst(Field.W - 26, Field.SQY - 30, 18, new[] { "#ffb02e", "#ffffff", "#9aa4b0" }, 110, 40); break;
                 case "dice": SoundFx.Play("coin"); Burst(x, y - 60, 16, new[] { "#ffd23f", "#ffffff" }, 120, 40); break;
                 case "jackpot":
-                    SoundFx.Play("chest"); shake = Mathf.Max(shake, 6); Banner("BÜYÜK İKRAMİYE!", "Zar 6 geldi", "#ffd23f", 1.4f);
+                    SoundFx.Play("chest"); shake = Mathf.Max(shake, 6); Banner(Dil.T("BÜYÜK İKRAMİYE!"), Dil.T("Zar 6 geldi"), "#ffd23f", 1.4f);
                     for (int cf = 0; cf < 6; cf++) Burst(40 + cf * 56, 60, 12, new[] { "#ffd23f", "#8be39d", "#5ad1ff", "#ff6f91" }, 120, 10);
                     break;
                 case "weak": SoundFx.Play("tick"); Burst(x, y - 60, 10, new[] { "#ffd23f", "#ffffff" }, 90, 20); break;
                 case "weakhit": SoundFx.Play("coin"); shake = Mathf.Max(shake, 3); Burst(x, y, 14, new[] { "#ffd23f", "#ff5a4d", "#ffffff" }, 140, 30); break;
-                case "tired": SoundFx.Play("gate_good"); Banner("YORULDU!", "Patron artık daha çok hasar alıyor", "#8be39d", 1.4f); break;
+                case "tired": SoundFx.Play("gate_good"); Banner(Dil.T("YORULDU!"), Dil.T("Patron artık daha çok hasar alıyor"), "#8be39d", 1.4f); break;
                 case "gate_good":
                     SoundFx.Play("gate_good"); gateFlash = 1; gateFlashCol = C("#5ad1ff");
                     Burst(x, y - 20, 36, new[] { "#5ad1ff", "#ffffff", "#8be39d", "#ffd23f" }, 170, 70); break;
                 case "gate_bad":
-                    SoundFx.Play("gate_bad"); gateFlash = 1; gateFlashCol = C("#ff3b30"); shake = Mathf.Max(shake, 8);
+                    SoundFx.Play("gate_bad"); gateFlash = 1; gateFlashCol = Access.Cb ? C("#ff9a1a") : C("#ff3b30"); shake = Mathf.Max(shake, 8);
                     Burst(x, y - 20, 30, new[] { "#ff5a4d", "#b8322b", "#2b0f0f" }, 140, 40); break;
                 case "bigkill": slowT = Mathf.Max(slowT, .12f); SoundFx.Play("boom"); shake = Mathf.Max(shake, 6); Burst(x, y - 20, 30, new[] { "#ffd23f", "#ffffff", "#ff7a3a" }, 150, 40); Splat(x, y); break;
                 case "boom": SoundFx.Play("boom"); shake = Mathf.Max(shake, 3); Burst(x, y, 16, new[] { "#ff9a3a", "#ffd23f", "#ffffff" }, 110, 30); break;
@@ -352,10 +353,10 @@ namespace SuruSavasi.Game
                     {
                         bossBannerShown = true; shake = Mathf.Max(shake, sim.boss.isBoss ? 12 : 6);
                         SoundFx.Play(sim.boss.isBoss ? "roar" : "boss");
-                        if (sim.boss.isBoss) { Banner("PATRON", sim.boss.name, "#ff5a4d", 2.2f); SoundFx.Music("boss_fight"); }
-                        else Banner("ELİT", sim.boss.name, "#ffb02e", 1.6f);
+                        if (sim.boss.isBoss) { Banner(Dil.T("PATRON"), sim.boss.name, "#ff5a4d", 2.2f); SoundFx.Music("boss_fight"); }
+                        else Banner(Dil.T("ELİT"), sim.boss.name, "#ffb02e", 1.6f);
                     }
-                    else { SoundFx.Play("roar"); shake = Mathf.Max(shake, 10); Banner("ÖFKELENDİ!", "Zırhı çatladı: şimdi vur!", "#ffb02e", 1.5f); }
+                    else { SoundFx.Play("roar"); shake = Mathf.Max(shake, 10); Banner(Dil.T("ÖFKELENDİ!"), Dil.T("Zırhı çatladı: şimdi vur!"), "#ffb02e", 1.5f); }
                     break;
                 case "bossdead": slowT = .45f; shake = 9; SoundFx.Play("boom"); Burst(x, y - 20, 60, new[] { "#ffd23f", "#ffffff", "#8be39d", "#cbb8ff" }, 160, 60); break;
                 case "win":
@@ -497,7 +498,7 @@ namespace SuruSavasi.Game
                     {
                         // Enerji kapısı: iki taş direk arasında renkli alan; ordunun bulunduğu taraf parlar
                         bool good = LevelGen.GateGood(o), mine = (o.x < Field.W / 2) == (sim.x < Field.W / 2);
-                        var gc = good ? (o.gk == GateFx.Add || o.gk == GateFx.Mul ? C("#3aa0ff") : C("#2fd08a")) : C("#ff4d4d");
+                        var gc = good ? (o.gk == GateFx.Add || o.gk == GateFx.Mul || Access.Cb ? C("#3aa0ff") : C("#2fd08a")) : Access.Cb ? C("#ff9a1a") : C("#ff4d4d");
                         float pulse = .5f + .5f * Mathf.Sin(Time.time * 5 + o.x), gw = Field.W * .46f;
                         if (gatePanel != null)
                         {
@@ -669,20 +670,20 @@ namespace SuruSavasi.Game
                 }
                 Offers.PiggyAdd(d, first);
                 League.Add(d, first ? League.PtsLevelFirst : League.PtsLevelRepeat);
-                dropText += $"\n<size=13><color=#ffb02e>Kumbara: {d.piggy}/{Offers.PiggyCap} elmas</color></size>";
+                dropText += Dil.F("\n<size=13><color=#ffb02e>Kumbara: {0}/{1} elmas</color></size>", d.piggy, Offers.PiggyCap);
                 var drop = Gear.BattleDrop(d, level, new System.Random());
-                if (drop != null) dropText += $"\n<color={Gear.RarityColors[drop.rarity]}><b>Yeni ekipman: {Gear.Name(drop)} ({Gear.RarityNames[drop.rarity]})</b></color>";
+                if (drop != null) dropText += Dil.F("\n<color={0}><b>Yeni ekipman: {1} ({2})</b></color>", Gear.RarityColors[drop.rarity], Gear.Name(drop), Gear.RarityNames[drop.rarity]);
                 // Patron sandığı: patron bölümünde ek altın; öfkelenen patrondan ek Epik şansı; son patron ilk zaferde Efsanevi verir
                 if (level % 10 == 0)
                 {
                     var rnd = new System.Random();
                     int chestGold = (int)(rwGold * (first ? 1f : .3f));
                     rwGold += chestGold;
-                    dropText += $"\n<color=#ffd23f><b>Patron sandığı: +{chestGold} altın</b></color>";
+                    dropText += Dil.F("\n<color=#ffd23f><b>Patron sandığı: +{0} altın</b></color>", chestGold);
                     var relic = BossRelics.OnBossWin(d, BossRelics.BossOfLevel(level));
                     if (relic != null)
                     {
-                        dropText += $"\n<color=#ffb02e><b>Patron rozeti + ganimet: {Gear.Name(relic)}</b></color>\n<size=12>{BossRelics.All[relic.relic - 1].perk}</size>";
+                        dropText += Dil.F("\n<color=#ffb02e><b>Patron rozeti + ganimet: {0}</b></color>\n<size=12>{1}</size>", Gear.Name(relic), BossRelics.All[relic.relic - 1].perk);
                         SoundFx.Play("chest");
                     }
                     GearItem extra = null;
@@ -691,7 +692,7 @@ namespace SuruSavasi.Game
                     if (extra != null)
                     {
                         Gear.AddToBag(d, extra);
-                        dropText += $"\n<color={Gear.RarityColors[extra.rarity]}><b>Ek ganimet: {Gear.Name(extra)} ({Gear.RarityNames[extra.rarity]})</b></color>";
+                        dropText += Dil.F("\n<color={0}><b>Ek ganimet: {1} ({2})</b></color>", Gear.RarityColors[extra.rarity], Gear.Name(extra), Gear.RarityNames[extra.rarity]);
                     }
                 }
             }
@@ -701,7 +702,7 @@ namespace SuruSavasi.Game
             w.Add(Currency.Gold, rwGold, "level"); w.Add(Currency.Iron, rwIron, "level"); w.Add(Currency.Food, rwFood, "level");
             if (rwGems > 0) w.Add(Currency.Diamonds, rwGems, "level");
             GameServices.Save.Save();
-            rewardText = $"+{rwGold} altın  +{rwIron} demir  +{rwFood} yiyecek" + (rwGems > 0 ? $"  +{rwGems} elmas" : "") + (first ? "" : "  (tekrar)") + dropText;
+            rewardText = Dil.F("+{0} altın  +{1} demir  +{2} yiyecek", rwGold, rwIron, rwFood) + (rwGems > 0 ? Dil.F("  +{0} elmas", rwGems) : "") + (first ? "" : Dil.T("  (tekrar)")) + dropText;
         }
 
         /// <summary>Zafer ekranındaki görev notu: görev bittiyse ödülü üste almaya, ilk bölümlerde sıradaki üs görevine yönlendirir.</summary>
@@ -710,9 +711,9 @@ namespace SuruSavasi.Game
             toBase = false;
             var d = GameServices.Save?.Data; if (d == null) return null;
             var q = Quests.Current(d); if (q == null) return null;
-            if (Quests.Done(d)) { toBase = true; return "<color=#ffd23f><b>Görev tamam!</b></color> Ödülünü üste al"; }
+            if (Quests.Done(d)) { toBase = true; return Dil.T("<color=#ffd23f><b>Görev tamam!</b></color> Ödülünü üste al"); }
             if (firstClear && d.storyIndex < 12 && q.kind != "level" && q.kind != "stars")
-            { toBase = true; return "<color=#ffd23f><b>Sıradaki görev:</b></color> " + q.text; }
+            { toBase = true; return Dil.T("<color=#ffd23f><b>Sıradaki görev:</b></color> ") + q.text; }
             return null;
         }
 
@@ -723,7 +724,7 @@ namespace SuruSavasi.Game
                 doubled = true;
                 var w = GameServices.Wallet;
                 w.Add(Currency.Gold, rwGold, "ad_double"); w.Add(Currency.Iron, rwIron, "ad_double"); w.Add(Currency.Food, rwFood, "ad_double");
-                rewardText = $"+{rwGold * 2} altın  +{rwIron * 2} demir  +{rwFood * 2} yiyecek" + (rwGems > 0 ? $"  +{rwGems} elmas" : "") + "  (2 kat)" + dropText;
+                rewardText = Dil.F("+{0} altın  +{1} demir  +{2} yiyecek", rwGold * 2, rwIron * 2, rwFood * 2) + (rwGems > 0 ? Dil.F("  +{0} elmas", rwGems) : "") + Dil.T("  (2 kat)") + dropText;
             });
         }
 
@@ -759,8 +760,8 @@ namespace SuruSavasi.Game
         {
             if (gateFlash > 0) GUI.DrawTexture(new Rect(0, 0, VW, 800), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(gateFlashCol.r, gateFlashCol.g, gateFlashCol.b, gateFlash * .22f), 0, 0);
             if (bannerText == null || bannerT > bannerDur) return;
-            bannerSt ??= new GUIStyle(UiSkin.Big) { alignment = TextAnchor.MiddleCenter, fontSize = 40, richText = true };
-            bannerSubSt ??= new GUIStyle(UiSkin.Label) { alignment = TextAnchor.MiddleCenter, fontSize = 16, richText = true };
+            bannerSt ??= new GUIStyle(UiSkin.Big) { alignment = TextAnchor.MiddleCenter, fontSize = Access.Fs(40), richText = true };
+            bannerSubSt ??= new GUIStyle(UiSkin.Label) { alignment = TextAnchor.MiddleCenter, fontSize = Access.Fs(16), richText = true };
             // Giriş: soldan kayar, ortada durur, sağa kayıp çıkar
             float t = bannerT, inT = .28f, outT = bannerDur - .3f;
             float ox = t < inT ? Mathf.Lerp(-VW, 0, 1 - Mathf.Pow(1 - t / inT, 3)) : t > outT ? Mathf.Lerp(0, VW, Mathf.Pow((t - outT) / .3f, 2)) : 0;
@@ -790,7 +791,7 @@ namespace SuruSavasi.Game
             if (DialogBox.Draw(VW)) return;
             if (label == null)
             {
-                label = new GUIStyle(UiSkin.Label) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold, fontSize = 16, wordWrap = false };
+                label = new GUIStyle(UiSkin.Label) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold, fontSize = Access.Fs(16), wordWrap = false };
                 big = new GUIStyle(UiSkin.Big);
                 btn = UiSkin.Button;
             }
@@ -801,12 +802,12 @@ namespace SuruSavasi.Game
                 if (o.done) continue;
                 float sy = sim.Osy(o); if (sy < -40 || sy > Field.H) continue;
                 if (o.kind == ObjKind.Barrel) Text(ToGui(o.x, sy + 7), "+" + Mathf.CeilToInt(o.v - o.rel), Color.white, big);
-                else if (o.kind == ObjKind.Power) Text(ToGui(o.x, sy + 15), o.pk == Power.Double ? "ÇİFT" : o.pk == Power.Rapid ? "HIZ" : "PATLA", Color.white, label);
+                else if (o.kind == ObjKind.Power) Text(ToGui(o.x, sy + 15), o.pk == Power.Double ? Dil.T("ÇİFT") : o.pk == Power.Rapid ? Dil.T("HIZ") : Dil.T("PATLA"), Color.white, label);
                 else if (o.kind == ObjKind.Board) Text(ToGui(o.x, sy - 4), "−" + Mathf.CeilToInt(o.v), Color.white, big);
                 else if (o.kind == ObjKind.Gate)
                 {
                     string gt = LevelGen.GateText(o);
-                    Text(ToGui(o.x, sy), gt, LevelGen.GateGood(o) ? Color.white : C("#ffd0d0"), gt.Length <= 5 ? big : label, 170);
+                    Text(ToGui(o.x, sy), gt, LevelGen.GateGood(o) ? Color.white : Access.Cb ? C("#ffe0b8") : C("#ffd0d0"), gt.Length <= 5 ? big : label, 170);
                 }
             }
             foreach (var f in sim.floats)
@@ -824,7 +825,7 @@ namespace SuruSavasi.Game
 
             // Üst bilgi
             var M = BattleData.Maps[sim.map];
-            Text(new Vector2(VW / 2, 22), mode != null ? mode.Title : $"Bölüm {level} · {M.nameTr}", mode != null ? C("#ffd23f") : Color.white, label, 400);
+            Text(new Vector2(VW / 2, 22), mode != null ? mode.Title : Dil.F("Bölüm {0} · {1}", level, M.nameTr), mode != null ? C("#ffd23f") : Color.white, label, 400);
             if (mode != null && sim.Live)
             {
                 string hud = mode.Hud(sim);
@@ -836,14 +837,14 @@ namespace SuruSavasi.Game
             if (sim.boss != null && sim.Live)
             {
                 var B = sim.boss;
-                Text(new Vector2(VW / 2, 66), (B.isBoss ? "PATRON: " : "") + B.name + (B.tired > 1.01f ? $"  <color=#8be39d>Yorgun ×{B.tired:0.0}</color>" : ""), C("#ffd23f"), label, 400);
+                Text(new Vector2(VW / 2, 66), (B.isBoss ? Dil.T("PATRON: ") : "") + B.name + (B.tired > 1.01f ? Dil.F("  <color=#8be39d>Yorgun ×{0:0.0}</color>", B.tired) : ""), C("#ffd23f"), label, 400);
                 GUI.DrawTexture(new Rect(VW / 2 - 140, 82, 280, 12), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(0, 0, 0, .6f), 0, 0);
                 GUI.DrawTexture(new Rect(VW / 2 - 140, 82, 280 * Mathf.Clamp01(B.hp / B.max), 12), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, C("#ff5a4d"), 0, 0);
             }
             DrawBanner(VW);
             if (sim.Live) Tutorial.DrawBattle(sim, VW, (px, py) => ToGui(px, py));
 
-            if (sim.Live && GUI.Button(new Rect(8, 8, 70, 36), mode != null ? "Pes et" : "Üs", btn))
+            if (sim.Live && GUI.Button(new Rect(8, 8, 70, 36), mode != null ? Dil.T("Pes et") : Dil.T("Üs"), btn))
             {
                 // Modda çıkış = yenilgi (kat/deneme hile ile tekrarlanmasın); sonuç ekranı açılır
                 if (mode != null) { sim.ForceEnd(false); OnBattleEnd(); } else GoMenu();
@@ -855,7 +856,7 @@ namespace SuruSavasi.Game
             if (sim.Live)
             {
                 GUI.enabled = sim.SkillReady;
-                string sk = sim.SkillReady ? "YETENEK" : sim.cd.ToString("0.0") + " sn";
+                string sk = sim.SkillReady ? Dil.T("YETENEK") : sim.cd.ToString("0.0") + Dil.T(" sn");
                 if (GUI.Button(new Rect(VW / 2 - 90, 800 - 90, 180, 64), sk, btn)) sim.UseSkill();
                 GUI.enabled = true;
             }
@@ -872,50 +873,50 @@ namespace SuruSavasi.Game
             bool boostOffer = !won && sd != null && nf >= Offers.BoostOfferFails && !Offers.BoostActive(sd);
             bool toBase = false; string note = won ? QuestNote(out toBase) : null;
             GUI.Box(new Rect(px, py, pw, (boostOffer ? 470 : 330) + (note != null ? 30 : 0)), "", UiSkin.Card);
-            Text(new Vector2(VW / 2, py + 34), won ? (firstClear && level < Balance.MaxLevel ? $"Bölüm {level} tamam!  {level + 1}. bölüm açıldı" : $"Bölüm {level} tamam") : "Yenildin", won ? C("#8be39d") : C("#ff8a80"), firstClear ? new GUIStyle(big) { fontSize = Mathf.Max(18, big.fontSize - 6) } : big, pw);
+            Text(new Vector2(VW / 2, py + 34), won ? (firstClear && level < Balance.MaxLevel ? Dil.F("Bölüm {0} tamam!  {1}. bölüm açıldı", level, level + 1) : Dil.F("Bölüm {0} tamam", level)) : Dil.T("Yenildin"), won ? C("#8be39d") : C("#ff8a80"), firstClear ? new GUIStyle(big) { fontSize = Mathf.Max(18, big.fontSize - 6) } : big, pw);
             if (won)
             {
                 Text(new Vector2(VW / 2, py + 76), new string('★', sim.stars) + new string('☆', 3 - sim.stars), C("#ffd23f"), big, pw);
-                GUI.Label(new Rect(px + 12, py + 96, pw - 24, 44), rewardText, new GUIStyle(label) { wordWrap = true, fontSize = 13, richText = true });
+                GUI.Label(new Rect(px + 12, py + 96, pw - 24, 44), rewardText, new GUIStyle(label) { wordWrap = true, fontSize = Access.Fs(13), richText = true });
                 float by = py + 140;
-                if (note != null) { GUI.Label(new Rect(px + 12, by, pw - 24, 26), note, new GUIStyle(label) { alignment = TextAnchor.MiddleCenter, fontSize = 14, richText = true, wordWrap = false, clipping = TextClipping.Clip }); by += 30; }
-                if (!doubled && GUI.Button(new Rect(px + 20, by, pw - 40, 50), "▶ Ödülü 2 katına çıkar (reklam)", UiSkin.ButtonGold)) DoubleRewards();
+                if (note != null) { GUI.Label(new Rect(px + 12, by, pw - 24, 26), note, new GUIStyle(label) { alignment = TextAnchor.MiddleCenter, fontSize = Access.Fs(14), richText = true, wordWrap = false, clipping = TextClipping.Clip }); by += 30; }
+                if (!doubled && GUI.Button(new Rect(px + 20, by, pw - 40, 50), Dil.T("▶ Ödülü 2 katına çıkar (reklam)"), UiSkin.ButtonGold)) DoubleRewards();
                 by += 60;
-                if (level < Balance.MaxLevel && GUI.Button(new Rect(px + 20, by, pw - 40, 50), "Sonraki bölüm", btn))
+                if (level < Balance.MaxLevel && GUI.Button(new Rect(px + 20, by, pw - 40, 50), Dil.T("Sonraki bölüm"), btn))
                 {
                     if (completedThisSession % 3 == 0) Shop.MaybeShowInterstitial(AdPlacement.LevelEnd);
                     StartLevel(level + 1);
                 }
                 by += 60;
-                if (GUI.Button(new Rect(px + 20, by, (pw - 50) / 2, 50), "Tekrar oyna", btn)) StartLevel(level);
-                if (GUI.Button(new Rect(px + 30 + (pw - 50) / 2, by, (pw - 50) / 2, 50), "Üsse dön", toBase ? UiSkin.ButtonGold : btn)) GoMenu();
+                if (GUI.Button(new Rect(px + 20, by, (pw - 50) / 2, 50), Dil.T("Tekrar oyna"), btn)) StartLevel(level);
+                if (GUI.Button(new Rect(px + 30 + (pw - 50) / 2, by, (pw - 50) / 2, 50), Dil.T("Üsse dön"), toBase ? UiSkin.ButtonGold : btn)) GoMenu();
             }
             else
             {
-                Text(new Vector2(VW / 2, py + 80), "Kahramanın düştü.", Color.white, label, pw);
+                Text(new Vector2(VW / 2, py + 80), Dil.T("Kahramanın düştü."), Color.white, label, pw);
                 float by = py + 120;
-                if (sim.CanRevive && GUI.Button(new Rect(px + 20, by, pw - 40, 56), "▶ İkinci şans (reklam izle)", UiSkin.ButtonGold))
+                if (sim.CanRevive && GUI.Button(new Rect(px + 20, by, pw - 40, 56), Dil.T("▶ İkinci şans (reklam izle)"), UiSkin.ButtonGold))
                     Shop.WatchAd(AdPlacement.SecondChance, () => sim.Revive());
                 by += 70;
-                if (GUI.Button(new Rect(px + 20, by, (pw - 50) / 2, 50), "Tekrar dene", btn)) StartLevel(level);
-                if (GUI.Button(new Rect(px + 30 + (pw - 50) / 2, by, (pw - 50) / 2, 50), "Üsse dön", btn)) GoMenu();
+                if (GUI.Button(new Rect(px + 20, by, (pw - 50) / 2, 50), Dil.T("Tekrar dene"), btn)) StartLevel(level);
+                if (GUI.Button(new Rect(px + 30 + (pw - 50) / 2, by, (pw - 50) / 2, 50), Dil.T("Üsse dön"), btn)) GoMenu();
                 if (boostOffer)
                 {
                     // Takıldı: güç takviyesi öner (reklamla küçük, elmasla büyük)
                     by += 64;
-                    Text(new Vector2(VW / 2, by + 8), "Zorlanıyor musun? Güç takviyesi al:", C("#ffd23f"), label, pw);
+                    Text(new Vector2(VW / 2, by + 8), Dil.T("Zorlanıyor musun? Güç takviyesi al:"), C("#ffd23f"), label, pw);
                     by += 26;
                     int adLeft = Offers.AdLeft(sd, "boost");
                     GUI.enabled = adLeft > 0;
-                    if (GUI.Button(new Rect(px + 20, by, pw - 40, 50), adLeft > 0 ? $"▶ Reklam izle: +%{Offers.AdBoostDmg * 100:0} hasar, +{Offers.AdBoostSoldiers} asker (1 savaş)" : "Bugünkü reklam hakkı bitti", new GUIStyle(UiSkin.ButtonGold) { fontSize = 13 }))
+                    if (GUI.Button(new Rect(px + 20, by, pw - 40, 50), adLeft > 0 ? Dil.F("▶ Reklam izle: +%{0:0} hasar, +{1} asker (1 savaş)", Offers.AdBoostDmg * 100, Offers.AdBoostSoldiers) : Dil.T("Bugünkü reklam hakkı bitti"), new GUIStyle(UiSkin.ButtonGold) { fontSize = Access.Fs(13) }))
                         Shop.WatchAd(AdPlacement.PowerBoost, () => { Offers.AdUsed(sd, "boost"); Offers.GiveBoost(sd, Offers.AdBoostDmg, Offers.AdBoostSoldiers, 1); GameServices.Save.Save(); StartLevel(level); });
                     GUI.enabled = true;
                     by += 58;
-                    if (GUI.Button(new Rect(px + 20, by, pw - 40, 50), $"{Offers.BoostGems} elmas: +%{Offers.GemBoostDmg * 100:0} hasar, +{Offers.GemBoostSoldiers} asker ({Offers.GemBoostBattles} savaş)", new GUIStyle(btn) { fontSize = 13 }))
+                    if (GUI.Button(new Rect(px + 20, by, pw - 40, 50), Dil.F("{0} elmas: +%{1:0} hasar, +{2} asker ({3} savaş)", Offers.BoostGems, Offers.GemBoostDmg * 100, Offers.GemBoostSoldiers, Offers.GemBoostBattles), new GUIStyle(btn) { fontSize = Access.Fs(13) }))
                     {
                         if (GameServices.Wallet.Spend(Currency.Diamonds, Offers.BoostGems, "power_boost"))
                         { Offers.GiveBoost(sd, Offers.GemBoostDmg, Offers.GemBoostSoldiers, Offers.GemBoostBattles); GameServices.Save.Save(); StartLevel(level); }
-                        else sim.AddFloat(Field.W / 2, Field.SQY - 60, "Yeterli elmas yok", "#ff8a80");
+                        else sim.AddFloat(Field.W / 2, Field.SQY - 60, Dil.T("Yeterli elmas yok"), "#ff8a80");
                     }
                 }
             }

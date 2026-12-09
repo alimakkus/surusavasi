@@ -15,11 +15,11 @@ namespace SuruSavasi.Game
         public static void Draw(GameFlow flow, float x0, float w)
         {
             var d = D;
-            if (GUI.Button(new Rect(x0, 48, 90, 40), "‹ Geri", UiSkin.Button)) { flow.Show(GameScreen.Daily); return; }
+            if (GUI.Button(new Rect(x0, 48, 90, 40), Dil.T("‹ Geri"), UiSkin.Button)) { flow.Show(GameScreen.Daily); return; }
             int score = Achievements.Score(d), max = Achievements.All.Length * 3;
             string ttl = Achievements.Title(d);
-            GUI.Label(new Rect(x0 + 100, 44, w - 100, 26), $"<b>Başarımlar</b>   <color=#ffd23f>{score}/{max} rozet</color>", new GUIStyle(UiSkin.Label) { richText = true });
-            GUI.Label(new Rect(x0 + 100, 68, w - 100, 22), ttl != null ? $"Unvanın: <color=#ffd23f><b>{ttl}</b></color>" : "<size=11>Bir başarımın Altın kademesini al, adını unvan yap</size>", new GUIStyle(UiSkin.Small) { richText = true });
+            GUI.Label(new Rect(x0 + 100, 44, w - 100, 26), Dil.F("<b>Başarımlar</b>   <color=#ffd23f>{0}/{1} rozet</color>", score, max), new GUIStyle(UiSkin.Label) { richText = true });
+            GUI.Label(new Rect(x0 + 100, 68, w - 100, 22), ttl != null ? Dil.F("Unvanın: <color=#ffd23f><b>{0}</b></color>", ttl) : Dil.T("<size=11>Bir başarımın Altın kademesini al, adını unvan yap</size>"), new GUIStyle(UiSkin.Small) { richText = true });
 
             pop = Mathf.Max(0, pop - Time.deltaTime * 2.5f);
             float rowH = 92;
@@ -45,7 +45,7 @@ namespace SuruSavasi.Game
                 GUI.Label(new Rect(tx, r.y + 8, tw, 24), $"<b>{a.name}</b>", new GUIStyle(UiSkin.Label) { richText = true });
                 int next = Mathf.Min(2, reached);
                 long goal = a.tiers[next];
-                GUI.Label(new Rect(tx, r.y + 32, tw, 20), reached >= 3 ? $"<size=12>Tamamlandı · {v} {a.unit}</size>" : $"<size=12>{v} / {goal} {a.unit}</size>", new GUIStyle(UiSkin.Small) { richText = true });
+                GUI.Label(new Rect(tx, r.y + 32, tw, 20), reached >= 3 ? Dil.F("<size=12>Tamamlandı · {0} {1}</size>", v, a.unit) : $"<size=12>{v} / {goal} {a.unit}</size>", new GUIStyle(UiSkin.Small) { richText = true });
                 // İlerleme ve 3 kademe noktası
                 var pb = new Rect(tx, r.y + 56, tw, 10);
                 GUI.DrawTexture(pb, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(0, 0, 0, .5f), 0, 5);
@@ -61,21 +61,21 @@ namespace SuruSavasi.Game
                 var ab = new Rect(r.xMax - 112, r.y + 18, 100, 56);
                 if (can)
                 {
-                    if (GUI.Button(ab, $"AL\n<size=12>+{Achievements.TierGems[claimed]} elmas</size>", new GUIStyle(UiSkin.ButtonGold) { fontSize = 16, richText = true }))
+                    if (GUI.Button(ab, Dil.F("AL\n<size=12>+{0} elmas</size>", Achievements.TierGems[claimed]), new GUIStyle(UiSkin.ButtonGold) { fontSize = Access.Fs(16), richText = true }))
                     {
                         int g = Achievements.Claim(d, a);
                         GameServices.Wallet.Add(Currency.Diamonds, g, "achievement:" + a.id);
                         GameServices.Save.Save(); SoundFx.Play(claimed + 1 >= 3 ? "promote" : "chest"); pop = 1; popId = a.id;
-                        flow.Toast($"{a.name}: {Achievements.TierNames[claimed]} rozet! +{g} elmas");
+                        flow.Toast(Dil.F("{0}: {1} rozet! +{2} elmas", a.name, Achievements.TierNames[claimed], g));
                     }
                 }
                 else if (claimed >= 3)
                 {
                     bool on = d.title == a.id;
-                    if (GUI.Button(ab, on ? "Unvan\n<size=11>seçili</size>" : $"Unvan yap\n<size=10>{a.title}</size>", new GUIStyle(on ? UiSkin.ButtonGreen : UiSkin.Button) { fontSize = 13, richText = true }))
+                    if (GUI.Button(ab, on ? Dil.T("Unvan\n<size=11>seçili</size>") : Dil.F("Unvan yap\n<size=10>{0}</size>", a.title), new GUIStyle(on ? UiSkin.ButtonGreen : UiSkin.Button) { fontSize = Access.Fs(13), richText = true }))
                     { d.title = on ? "" : a.id; GameServices.Save.Save(); SoundFx.Play("click"); }
                 }
-                else GUI.Label(ab, $"<size=11>Sıradaki:\n{Achievements.TierNames[next]}  +{Achievements.TierGems[next]} elmas</size>", ModeUi.Small);
+                else GUI.Label(ab, Dil.F("<size=11>Sıradaki:\n{0}  +{1} elmas</size>", Achievements.TierNames[next], Achievements.TierGems[next]), ModeUi.Small);
             }
             GUI.EndScrollView();
         }

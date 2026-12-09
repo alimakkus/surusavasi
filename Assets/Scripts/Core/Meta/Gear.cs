@@ -11,21 +11,21 @@ namespace SuruSavasi.Core.Meta
     /// Savaş ve savunma zaferlerinden düşer, sandıktan çıkar. Fazlası parçalanır, parçalarla yükseltilir.</summary>
     public static class Gear
     {
-        public static readonly string[] SlotNames = { "Silah", "Zırh", "Muska" };
-        public static readonly string[] RarityNames = { "Sıradan", "Nadir", "Epik", "Efsanevi" };
+        public static readonly string[] SlotNames = { Dil.T("Silah"), Dil.T("Zırh"), Dil.T("Muska") };
+        public static readonly string[] RarityNames = { Dil.T("Sıradan"), Dil.T("Nadir"), Dil.T("Epik"), Dil.T("Efsanevi") };
         public static readonly string[] RarityColors = { "#c3ccd4", "#5aa8ff", "#c07bff", "#ffb02e" };
         static readonly float[] RarityMul = { 1f, 2f, 3.5f, 6f };
         public const int MaxLevel = 10, BagSize = 24, ChestGems = 60;
 
         static readonly string[][] Names =
         {
-            new[] { "Paslı Bıçak", "Çelik Kılıç", "Gök Mızrağı", "Ejder Dişi" },
-            new[] { "Deri Yelek", "Zincir Zırh", "Kale Zırhı", "Titan Kalkanı" },
-            new[] { "Kemik Kolye", "Ay Taşı", "Ruh Kristali", "Güneş Mührü" },
+            new[] { Dil.T("Paslı Bıçak"), Dil.T("Çelik Kılıç"), Dil.T("Gök Mızrağı"), Dil.T("Ejder Dişi") },
+            new[] { Dil.T("Deri Yelek"), Dil.T("Zincir Zırh"), Dil.T("Kale Zırhı"), Dil.T("Titan Kalkanı") },
+            new[] { Dil.T("Kemik Kolye"), Dil.T("Ay Taşı"), Dil.T("Ruh Kristali"), Dil.T("Güneş Mührü") },
         };
         public static string Name(GearItem g) => g.relic > 0 && g.relic <= BossRelics.Count ? BossRelics.All[g.relic - 1].name : Names[g.slot][g.rarity];
         public static string Color(GearItem g) => g.relic > 0 ? "#ffb02e" : RarityColors[g.rarity];
-        public static string Kind(GearItem g) => g.relic > 0 ? (g.rarity >= 3 ? "Kâbus ganimeti" : "Patron ganimeti") : RarityNames[g.rarity];
+        public static string Kind(GearItem g) => g.relic > 0 ? (g.rarity >= 3 ? Dil.T("Kâbus ganimeti") : Dil.T("Patron ganimeti")) : RarityNames[g.rarity];
 
         // Seviye başına +%10 güç
         static float Pow(GearItem g) => RarityMul[g.rarity] * (1 + .1f * (g.lvl - 1));
@@ -38,7 +38,7 @@ namespace SuruSavasi.Core.Meta
         public static string Describe(GearItem g)
         {
             string P(float v) => "%" + Math.Round(v * 100);
-            string s = g.slot == 0 ? $"Hasar +{P(DmgBonus(g))}" : g.slot == 1 ? $"Alınan hasar −{P(GuardBonus(g))}, can +{P(HpBonus(g))}" : $"Yetenek +{P(SkillBonus(g))}, bekleme −{P(CdBonus(g))}";
+            string s = g.slot == 0 ? Dil.F("Hasar +{0}", P(DmgBonus(g))) : g.slot == 1 ? Dil.F("Alınan hasar −{0}, can +{1}", P(GuardBonus(g)), P(HpBonus(g))) : Dil.F("Yetenek +{0}, bekleme −{1}", P(SkillBonus(g)), P(CdBonus(g)));
             return g.relic > 0 && g.relic <= BossRelics.Count ? s + ". " + BossRelics.All[g.relic - 1].perk : s;
         }
 

@@ -24,8 +24,8 @@ namespace SuruSavasi.Game
         public SurvivalMode() { lv = Modes.SurvLevel(D); }
 
         public string Id => "survival";
-        public string Title => "Hayatta Kalma";
-        public string Intro => "DALGALAR GELİYOR!";
+        public string Title => Dil.T("Hayatta Kalma");
+        public string Intro => Dil.T("DALGALAR GELİYOR!");
         public int Level => lv;
         public float HardMul => 1;
         public float TimeLimit => 0;
@@ -42,7 +42,7 @@ namespace SuruSavasi.Game
             s.turretDmg = Balance.StartSoldiers(lv) * Balance.DmgPer(lv) * .3f;
         }
 
-        public string Hud(BattleSim s) => $"Dalga <b>{Mathf.Max(1, wave)}</b>   <color=#ffd23f>Para {coins}</color>" + (s.turretL + s.turretR > 0 ? $"   Kule {s.turretL + s.turretR}" : "");
+        public string Hud(BattleSim s) => Dil.F("Dalga <b>{0}</b>   <color=#ffd23f>Para {1}</color>", Mathf.Max(1, wave), coins) + (s.turretL + s.turretR > 0 ? Dil.F("   Kule {0}", s.turretL + s.turretR) : "");
 
         public void Tick(BattleSim s, float dt)
         {
@@ -61,7 +61,7 @@ namespace SuruSavasi.Game
                 waveOn = false;
                 int bonus = Modes.WaveBonus(wave);
                 coins += bonus;
-                s.AddFloat(Field.W / 2, Field.SQY - 120, $"Dalga {wave} temizlendi! +{bonus} para", "#ffd23f");
+                s.AddFloat(Field.W / 2, Field.SQY - 120, Dil.F("Dalga {0} temizlendi! +{1} para", wave, bonus), "#ffd23f");
                 // Toplanmamış fıçılar kaybolur, mağaza açılır
                 foreach (var o in s.objs) if (o.kind == ObjKind.Barrel) o.done = true;
                 shop = true; SoundFx.Play("coin");
@@ -98,7 +98,7 @@ namespace SuruSavasi.Game
             }
             s.turretDmg = Balance.StartSoldiers(lv) * Balance.DmgPer(lv) * .3f * Mathf.Pow(1.06f, w - 1);
             SoundFx.Play("wave");
-            BattleView.Current?.Banner($"DALGA {w}", w % 5 == 0 ? "Dev zombi geliyor!" : $"{cnt} zombi yaklaşıyor", w % 5 == 0 ? "#ff8a80" : "#ffffff", 1.6f);
+            BattleView.Current?.Banner(Dil.F("DALGA {0}", w), w % 5 == 0 ? Dil.T("Dev zombi geliyor!") : Dil.F("{0} zombi yaklaşıyor", cnt), w % 5 == 0 ? "#ff8a80" : "#ffffff", 1.6f);
         }
 
         // ---------------- Dalga arası mağaza ----------------
@@ -108,25 +108,25 @@ namespace SuruSavasi.Game
             var s = v.Sim;
             float pw = Mathf.Min(380, VW - 20), px = VW / 2 - pw / 2, py = 170;
             GUI.Box(new Rect(px, py, pw, 440), "", UiSkin.CardGold);
-            GUI.Label(new Rect(px, py + 10, pw, 40), $"<color=#8be39d>Dalga {wave} temizlendi!</color>", ModeUi.CenterBig);
-            GUI.Label(new Rect(px, py + 48, pw, 26), $"Para: <b><color=#ffd23f>{coins}</color></b>    Ordu: <b>{BattleSim.Fmt(s.n)}</b>    Can: %{s.hhp / Mathf.Max(1, s.HeroMax) * 100:0}", ModeUi.Center);
+            GUI.Label(new Rect(px, py + 10, pw, 40), Dil.F("<color=#8be39d>Dalga {0} temizlendi!</color>", wave), ModeUi.CenterBig);
+            GUI.Label(new Rect(px, py + 48, pw, 26), Dil.F("Para: <b><color=#ffd23f>{0}</color></b>    Ordu: <b>{1}</b>    Can: %{2:0}", coins, BattleSim.Fmt(s.n), s.hhp / Mathf.Max(1, s.HeroMax) * 100), ModeUi.Center);
             float y = py + 82;
             for (int i = 0; i < 4; i++)
             {
                 int price = Modes.ShopPrice(i, bought[i]);
                 bool maxed = i == 2 && s.turretL + s.turretR >= 8;
                 bool can = coins >= price && !maxed && !(i == 3 && s.hhp >= s.HeroMax);
-                string desc = i == 0 ? $"+{Modes.ArmyGain(lv, wave)} asker" : i == 1 ? "+%15 mermi hasarı" : i == 2 ? (maxed ? "En üst seviye" : (s.turretL + s.turretR == 0 ? "Yol kenarına kule kur" : "Kuleyi güçlendir")) : "Kahraman canı tamamen dolar";
+                string desc = i == 0 ? Dil.F("+{0} asker", Modes.ArmyGain(lv, wave)) : i == 1 ? Dil.T("+%15 mermi hasarı") : i == 2 ? (maxed ? Dil.T("En üst seviye") : (s.turretL + s.turretR == 0 ? Dil.T("Yol kenarına kule kur") : Dil.T("Kuleyi güçlendir"))) : Dil.T("Kahraman canı tamamen dolar");
                 var r = new Rect(px + 16, y, pw - 32, 60);
                 GUI.enabled = can;
                 if (GUI.Button(r, "", can ? UiSkin.ButtonGray : UiSkin.ButtonGray)) Buy(s, i, price);
                 GUI.enabled = true;
                 GUI.Label(new Rect(r.x + 14, r.y + 6, r.width - 110, 26), $"<b>{Modes.ShopNames[i]}</b>" + (bought[i] > 0 ? $"  <size=12>(x{bought[i]})</size>" : ""), new GUIStyle(UiSkin.Label) { richText = true });
                 GUI.Label(new Rect(r.x + 14, r.y + 30, r.width - 110, 24), desc, new GUIStyle(UiSkin.Small) { richText = true });
-                GUI.Label(new Rect(r.xMax - 96, r.y + 6, 86, 46), maxed ? "—" : $"<b><color={(coins >= price ? "#ffd23f" : "#ff8a80")}>{price}</color></b>\n<size=11>para</size>", ModeUi.Center);
+                GUI.Label(new Rect(r.xMax - 96, r.y + 6, 86, 46), maxed ? "—" : Dil.F("<b><color={0}>{1}</color></b>\n<size=11>para</size>", (coins >= price ? "#ffd23f" : "#ff8a80"), price), ModeUi.Center);
                 y += 68;
             }
-            if (GUI.Button(new Rect(px + 16, py + 360, pw - 32, 62), $"▶ DALGA {wave + 1}", UiSkin.ButtonGreen))
+            if (GUI.Button(new Rect(px + 16, py + 360, pw - 32, 62), Dil.F("▶ DALGA {0}", wave + 1), UiSkin.ButtonGreen))
             { SoundFx.Play("click"); shop = false; gap = .6f; }
             return true;
         }
@@ -160,11 +160,11 @@ namespace SuruSavasi.Game
                 string shard = all.gems > 0 ? HeroShards.GiveText(d, 5) : "";
                 League.Add(d, (waves - granted) * League.PtsSurvWave);
                 Daily.Add(d, "surv_wave", waves - granted);
-                endText = $"Ulaşılan dalga: <b>{waves}</b>   Rekor: <b>{d.survBest}</b>" + (waves > prevBest ? "  <color=#ffd23f>Yeni rekor!</color>" : "") + "\n" + ModeUi.RewardLine(rw) + shard;
+                endText = Dil.F("Ulaşılan dalga: <b>{0}</b>   Rekor: <b>{1}</b>", waves, d.survBest) + (waves > prevBest ? Dil.T("  <color=#ffd23f>Yeni rekor!</color>") : "") + "\n" + ModeUi.RewardLine(rw) + shard;
                 granted = waves;
                 Daily.Add(d, "clear");
             }
-            else if (string.IsNullOrEmpty(endText)) endText = "İlk dalgayı geçemedin. Asker toplamak için fıçıları vur!";
+            else if (string.IsNullOrEmpty(endText)) endText = Dil.T("İlk dalgayı geçemedin. Asker toplamak için fıçıları vur!");
             GameServices.Save.Save();
         }
 
@@ -173,22 +173,22 @@ namespace SuruSavasi.Game
             var d = D;
             float pw = Mathf.Min(380, VW - 20), px = VW / 2 - pw / 2, py = 210;
             GUI.Box(new Rect(px, py, pw, 330), "", UiSkin.Card);
-            GUI.Label(new Rect(px, py + 12, pw, 40), "<color=#ff8a80>Ordun düştü</color>", ModeUi.CenterBig);
+            GUI.Label(new Rect(px, py + 12, pw, 40), Dil.T("<color=#ff8a80>Ordun düştü</color>"), ModeUi.CenterBig);
             GUI.Label(new Rect(px + 12, py + 56, pw - 24, 70), endText, ModeUi.Small);
             float by = py + 132;
             var s = v.Sim;
-            if (!reviving && s.CanRevive && GUI.Button(new Rect(px + 20, by, pw - 40, 54), "▶ İkinci şans (reklam)", UiSkin.ButtonGold))
+            if (!reviving && s.CanRevive && GUI.Button(new Rect(px + 20, by, pw - 40, 54), Dil.T("▶ İkinci şans (reklam)"), UiSkin.ButtonGold))
             {
                 reviving = true;
                 Shop.WatchAd(AdPlacement.SecondChance, () => { reviving = false; s.Revive(); }, () => reviving = false);
             }
             by += 64;
             int free = Modes.SurvFreeLeft(d);
-            if (free > 0 && GUI.Button(new Rect(px + 20, by, pw - 40, 50), $"Yeni koşu  <size=13>({free} ücretsiz)</size>", UiSkin.ButtonGreen))
+            if (free > 0 && GUI.Button(new Rect(px + 20, by, pw - 40, 50), Dil.F("Yeni koşu  <size=13>({0} ücretsiz)</size>", free), UiSkin.ButtonGreen))
             { Modes.SurvStart(d, "free"); GameServices.Save.Save(); v.StartMode(new SurvivalMode()); return; }
             by += 60;
-            if (GUI.Button(new Rect(px + 20, by, (pw - 50) / 2, 50), "Modlar", UiSkin.Button)) ModeUi.ToModes(v);
-            if (GUI.Button(new Rect(px + 30 + (pw - 50) / 2, by, (pw - 50) / 2, 50), "Üsse dön", UiSkin.Button)) v.GoMenu();
+            if (GUI.Button(new Rect(px + 20, by, (pw - 50) / 2, 50), Dil.T("Modlar"), UiSkin.Button)) ModeUi.ToModes(v);
+            if (GUI.Button(new Rect(px + 30 + (pw - 50) / 2, by, (pw - 50) / 2, 50), Dil.T("Üsse dön"), UiSkin.Button)) v.GoMenu();
         }
     }
 }

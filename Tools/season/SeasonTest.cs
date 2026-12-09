@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using SuruSavasi.Core;
 using SuruSavasi.Core.Battle;
 using SuruSavasi.Core.Meta;
@@ -413,6 +413,17 @@ static class P
             Check(Bestiary.FirstLevel(8) == 26 && Bestiary.FirstLevel(3) == 10, "türün ilk bölümü");
         }
 
+        // Dil (çeviri)
+        {
+            Dil.Load("# yorum\nBölüm {0} tamam\tLevel {0} complete\nSatır\\nİki\tLine\\nTwo\n<size=10>Küçük</size>\t<size=10>Small</size>\n");
+            Check(Dil.T("Bölüm {0} tamam") == "Bölüm {0} tamam" && Dil.F("Bölüm {0} tamam", 3) == "Bölüm 3 tamam", "Türkçede metin aynen kalır");
+            Dil.Set(Dil.Lang.En);
+            Check(Dil.F("Bölüm {0} tamam", 3) == "Level 3 complete" && Dil.T("Satır\nİki") == "Line\nTwo", "İngilizce çeviri ve satır sonu");
+            Check(Dil.T("Tabloda yok") == "Tabloda yok", "çevirisi olmayan Türkçe kalır");
+            Dil.SizeScale = 1.2f;
+            Check(Dil.T("<size=10>Küçük</size>") == "<size=12>Small</size>" && Dil.F("{0}", Dil.T("<size=10>Küçük</size>")) == "<size=12>Small</size>", "büyük yazı etiketleri bir kez büyütür");
+            Dil.SizeScale = 1f; Dil.Set(Dil.Lang.Tr); Dil.Load(null);
+        }
         // Sen yokken (Away)
         {
             var dev = new DateTime(2026, 12, 10, 12, 0, 0, DateTimeKind.Utc);

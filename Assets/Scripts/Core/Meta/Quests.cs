@@ -32,37 +32,37 @@ namespace SuruSavasi.Core.Meta
             }
             string N(BuildingKind b) => BaseLogic.Def(b).name;
             // Başlangıç: oyunu tanıtan sıra
-            Q("level", 1, "1. bölümü geç");
-            Q("bld", 1, $"{N(BuildingKind.Farm)} kur", BuildingKind.Farm);
-            Q("gather", 1, "Üste üretim topla");
-            Q("level", 3, "3. bölümü geç");
-            Q("bld", 1, $"{N(BuildingKind.Mine)} kur", BuildingKind.Mine);
-            Q("bld", 1, $"{N(BuildingKind.Barracks)} kur", BuildingKind.Barracks);
-            Q("level", 5, "5. bölümü geç");
-            Q("bld", 1, $"{N(BuildingKind.Quarry)} kur", BuildingKind.Quarry);
-            Q("bld", 1, $"{N(BuildingKind.Armory)} kur", BuildingKind.Armory);
-            Q("hq", 2, "Karargâh'ı 2. seviyeye çıkar", BuildingKind.Headquarters);
-            Q("defense", 1, "Bir üs savunmasını kazan");
-            Q("level", 10, "10. bölümün patronunu yen");
-            Q("hero", 2, "Kahramanını 2. seviyeye çıkar");
-            Q("bld", 1, $"{N(BuildingKind.Tower)} kur", BuildingKind.Tower);
-            Q("bld", 1, $"{N(BuildingKind.Hospital)} kur", BuildingKind.Hospital);
-            Q("bld", 1, $"{N(BuildingKind.Market)} kur", BuildingKind.Market);
-            Q("raid", 3, "Gece baskınında 3 zombi yen");
-            Q("stars", 30, "Toplam 30 yıldız topla");
+            Q("level", 1, Dil.T("1. bölümü geç"));
+            Q("bld", 1, Dil.F("{0} kur", N(BuildingKind.Farm)), BuildingKind.Farm);
+            Q("gather", 1, Dil.T("Üste üretim topla"));
+            Q("level", 3, Dil.T("3. bölümü geç"));
+            Q("bld", 1, Dil.F("{0} kur", N(BuildingKind.Mine)), BuildingKind.Mine);
+            Q("bld", 1, Dil.F("{0} kur", N(BuildingKind.Barracks)), BuildingKind.Barracks);
+            Q("level", 5, Dil.T("5. bölümü geç"));
+            Q("bld", 1, Dil.F("{0} kur", N(BuildingKind.Quarry)), BuildingKind.Quarry);
+            Q("bld", 1, Dil.F("{0} kur", N(BuildingKind.Armory)), BuildingKind.Armory);
+            Q("hq", 2, Dil.T("Karargâh'ı 2. seviyeye çıkar"), BuildingKind.Headquarters);
+            Q("defense", 1, Dil.T("Bir üs savunmasını kazan"));
+            Q("level", 10, Dil.T("10. bölümün patronunu yen"));
+            Q("hero", 2, Dil.T("Kahramanını 2. seviyeye çıkar"));
+            Q("bld", 1, Dil.F("{0} kur", N(BuildingKind.Tower)), BuildingKind.Tower);
+            Q("bld", 1, Dil.F("{0} kur", N(BuildingKind.Hospital)), BuildingKind.Hospital);
+            Q("bld", 1, Dil.F("{0} kur", N(BuildingKind.Market)), BuildingKind.Market);
+            Q("raid", 3, Dil.T("Gece baskınında 3 zombi yen"));
+            Q("stars", 30, Dil.T("Toplam 30 yıldız topla"));
             // Sonrası: dönen bir düzenle 100. bölüme kadar
             var rot = new[] { BuildingKind.Barracks, BuildingKind.Armory, BuildingKind.Mine, BuildingKind.Wall, BuildingKind.Farm, BuildingKind.Tower, BuildingKind.Quarry, BuildingKind.Hospital, BuildingKind.Market };
             int ri = 0, bl = 2, hq = 3, st = 45, def = 2, raid = 8, hero = 3, wpn = 1;
             for (int lv = 15; lv <= Balance.MaxLevel; lv += 5)
             {
-                Q("level", lv, lv % 10 == 0 ? $"{lv}. bölümün patronunu yen" : $"{lv}. bölümü geç");
-                var b = rot[ri++ % rot.Length]; Q("bld", bl, $"{N(b)} binasını {bl}. seviyeye çıkar", b);
-                if (lv % 10 == 0) { Q("hq", hq, $"Karargâh'ı {hq}. seviyeye çıkar", BuildingKind.Headquarters); hq = Math.Min(Progress.HqMax, hq + 1); }
-                if (lv % 10 == 5) { Q("stars", st, $"Toplam {st} yıldız topla"); st += 30; }
-                if (lv % 15 == 0) { Q("defense", def, $"{def} üs savunması kazan"); def += 2; }
-                if (lv % 20 == 0) { Q("raid", raid, $"Gece baskınında {raid} zombi yen"); raid += 10; }
-                if (lv % 10 == 0 && hero < Progress.HeroMax) { Q("hero", hero, $"Kahramanını {hero}. seviyeye çıkar"); hero++; }
-                if (lv % 20 == 5 && wpn < Progress.WeaponMax) { Q("weapon", wpn, $"Bir silahı {wpn}. seviyeye çıkar"); wpn++; }
+                Q("level", lv, lv % 10 == 0 ? Dil.F("{0}. bölümün patronunu yen", lv) : Dil.F("{0}. bölümü geç", lv));
+                var b = rot[ri++ % rot.Length]; Q("bld", bl, Dil.F("{0} binasını {1}. seviyeye çıkar", N(b), bl), b);
+                if (lv % 10 == 0) { Q("hq", hq, Dil.F("Karargâh'ı {0}. seviyeye çıkar", hq), BuildingKind.Headquarters); hq = Math.Min(Progress.HqMax, hq + 1); }
+                if (lv % 10 == 5) { Q("stars", st, Dil.F("Toplam {0} yıldız topla", st)); st += 30; }
+                if (lv % 15 == 0) { Q("defense", def, Dil.F("{0} üs savunması kazan", def)); def += 2; }
+                if (lv % 20 == 0) { Q("raid", raid, Dil.F("Gece baskınında {0} zombi yen", raid)); raid += 10; }
+                if (lv % 10 == 0 && hero < Progress.HeroMax) { Q("hero", hero, Dil.F("Kahramanını {0}. seviyeye çıkar", hero)); hero++; }
+                if (lv % 20 == 5 && wpn < Progress.WeaponMax) { Q("weapon", wpn, Dil.F("Bir silahı {0}. seviyeye çıkar", wpn)); wpn++; }
                 if (ri % rot.Length == 0) bl = Math.Min(Progress.BuildingMax, bl + 2);
             }
             return L;

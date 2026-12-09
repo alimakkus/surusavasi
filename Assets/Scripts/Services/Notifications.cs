@@ -1,3 +1,4 @@
+using SuruSavasi.Core;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -74,7 +75,7 @@ namespace SuruSavasi.Services
         const string Channel = "surusavasi_main";
         public void Init()
         {
-            AndroidNotificationCenter.RegisterNotificationChannel(new AndroidNotificationChannel(Channel, "Sürü Savaşı", "İnşaat, üretim ve ödül hatırlatmaları", Importance.Default));
+            AndroidNotificationCenter.RegisterNotificationChannel(new AndroidNotificationChannel(Channel, Dil.T("Sürü Savaşı"), Dil.T("İnşaat, üretim ve ödül hatırlatmaları"), Importance.Default));
             if (AndroidNotificationCenter.UserPermissionToPost != PermissionStatus.Allowed) new PermissionRequest(); // Android 13+
         }
         public void CancelAll() { AndroidNotificationCenter.CancelAllScheduledNotifications(); AndroidNotificationCenter.CancelAllDisplayedNotifications(); }

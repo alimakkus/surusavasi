@@ -16,14 +16,14 @@ namespace SuruSavasi.Core.Meta
         public const float BossTime = 60f, BossRunPct = 5f; // tek savaşta patronun en çok %5'i
         public static readonly int[] BossMilestones = { 25, 50, 75, 100 };
 
-        static readonly string[] Prefix = { "Demir", "Kızıl", "Gece", "Kurt", "Çelik", "Fırtına", "Yıldız", "Kara", "Gök", "Ateş", "Buz", "Aslan" };
-        static readonly string[] Suffix = { "Muhafızlar", "Kalkan", "Sürüsü", "Lejyonu", "Kardeşliği", "Bekçileri", "Kartalları", "Ordusu", "Akıncıları", "Kalesi" };
+        static readonly string[] Prefix = { Dil.T("Demir"), Dil.T("Kızıl"), Dil.T("Gece"), Dil.T("Kurt"), Dil.T("Çelik"), Dil.T("Fırtına"), Dil.T("Yıldız"), Dil.T("Kara"), Dil.T("Gök"), Dil.T("Ateş"), Dil.T("Buz"), Dil.T("Aslan") };
+        static readonly string[] Suffix = { Dil.T("Muhafızlar"), Dil.T("Kalkan"), Dil.T("Sürüsü"), Dil.T("Lejyonu"), Dil.T("Kardeşliği"), Dil.T("Bekçileri"), Dil.T("Kartalları"), Dil.T("Ordusu"), Dil.T("Akıncıları"), Dil.T("Kalesi") };
         static readonly string[] Colors = { "#ff8a65", "#7fd6ff", "#8be39d", "#ffd23f", "#c98bff", "#ff6f91", "#b0bec5", "#ffb02e" };
         static readonly string[] Bots =
         {
-            "KurtAvcı", "Zeynep_K", "Barbaros34", "GeceBekçisi", "Mert.Usta", "AyşeSavaşçı", "Kılıç_Arslan", "Efe1903", "Derya", "Serdar_TR",
-            "ZombiKıran", "Yağız", "Elif.88", "Komutan_Ali", "Selin", "KaraŞahin", "Burak07", "Defne", "Tolga_K", "ÇelikYumruk",
-            "Emre", "Nisan", "Atlas", "Kaan_35", "Ece", "DemirKale", "Ozan", "Melis", "Batu", "SürüLideri", "İpek", "Arda_06", "Ceren", "Yiğit", "Onur"
+            Dil.T("KurtAvcı"), "Zeynep_K", "Barbaros34", Dil.T("GeceBekçisi"), "Mert.Usta", Dil.T("AyşeSavaşçı"), Dil.T("Kılıç_Arslan"), "Efe1903", Dil.T("Derya"), "Serdar_TR",
+            Dil.T("ZombiKıran"), Dil.T("Yağız"), "Elif.88", "Komutan_Ali", Dil.T("Selin"), Dil.T("KaraŞahin"), "Burak07", Dil.T("Defne"), "Tolga_K", Dil.T("ÇelikYumruk"),
+            Dil.T("Emre"), Dil.T("Nisan"), Dil.T("Atlas"), "Kaan_35", Dil.T("Ece"), "DemirKale", Dil.T("Ozan"), Dil.T("Melis"), Dil.T("Batu"), Dil.T("SürüLideri"), Dil.T("İpek"), "Arda_06", Dil.T("Ceren"), Dil.T("Yiğit"), Dil.T("Onur")
         };
 
         /// <summary>Saat kaynağı (testlerde değiştirilir). Yerel saat.</summary>
@@ -69,17 +69,18 @@ namespace SuruSavasi.Core.Meta
         // ---------------- Kendi ittifakını kurma ----------------
         public const int CreateGems = 100, MaxOfficers = 4, MaxApps = 8;
         public static readonly string[] ColorChoices = Colors;
-        public const string RuleFree = "Serbest katılım", RuleApprove = "Onaylı katılım";
+        public static string RuleFree => Dil.T("Serbest katılım");
+        public static string RuleApprove => Dil.T("Onaylı katılım");
 
         /// <summary>Ad 3–20 karakter (harf, rakam, boşluk), etiket 2–4 harf/rakam. Hata metni ya da null döndürür.</summary>
         public static string Validate(string name, string tag)
         {
             name = (name ?? "").Trim(); tag = (tag ?? "").Trim();
-            if (name.Length < 3 || name.Length > 20) return "Ad 3–20 karakter olmalı";
-            foreach (var c in name) if (!char.IsLetterOrDigit(c) && c != ' ') return "Adda yalnızca harf, rakam ve boşluk olabilir";
-            if (tag.Length < 2 || tag.Length > 4) return "Etiket 2–4 karakter olmalı";
-            foreach (var c in tag) if (!char.IsLetterOrDigit(c)) return "Etikette yalnızca harf ve rakam olabilir";
-            foreach (var p in Prefix) if (string.Equals(name, p, StringComparison.OrdinalIgnoreCase)) return "Bu ad kullanılıyor";
+            if (name.Length < 3 || name.Length > 20) return Dil.T("Ad 3–20 karakter olmalı");
+            foreach (var c in name) if (!char.IsLetterOrDigit(c) && c != ' ') return Dil.T("Adda yalnızca harf, rakam ve boşluk olabilir");
+            if (tag.Length < 2 || tag.Length > 4) return Dil.T("Etiket 2–4 karakter olmalı");
+            foreach (var c in tag) if (!char.IsLetterOrDigit(c)) return Dil.T("Etikette yalnızca harf ve rakam olabilir");
+            foreach (var p in Prefix) if (string.Equals(name, p, StringComparison.OrdinalIgnoreCase)) return Dil.T("Bu ad kullanılıyor");
             return null;
         }
 
@@ -93,7 +94,7 @@ namespace SuruSavasi.Core.Meta
             d.allyCx = WorldMap.Mid; d.allyCy = WorldMap.Mid;   // karargâh, kurduğun yerdeki üssün
             d.allyId = 100000 + d.allySeed; d.allyJoinDay = DayNo(Now); d.allyXp = 0; d.allyBotDay = DayNo(Now); d.allyAppDay = DayNo(Now);
             d.allyMsgs = new List<string>();
-            Say(d, "Sistem", $"[{d.allyTag}] {d.allyName} kuruldu. Lider sensin!");
+            Say(d, Dil.T("Sistem"), Dil.F("[{0}] {1} kuruldu. Lider sensin!", d.allyTag, d.allyName));
             NewApplicants(d, 3, DayNo(Now));
         }
 
@@ -142,13 +143,13 @@ namespace SuruSavasi.Core.Meta
             if (d.allyRoster.Count >= Members - 1) return false;
             var p = app.Split('|'); if (p.Length < 3 || Taken(d, p[0])) return false;
             d.allyRoster.Add($"{p[0]}|0|{p[1]}|{p[2]}");
-            Say(d, p[0], auto ? "ittifaka katıldı. Merhaba!" : "başvurusu kabul edildi. Teşekkürler lider!", true);
+            Say(d, p[0], auto ? Dil.T("ittifaka katıldı. Merhaba!") : Dil.T("başvurusu kabul edildi. Teşekkürler lider!"), true);
             return true;
         }
         public static void Reject(SaveData d, string app) => d.allyApps.Remove(app);
 
         static int RosterIndex(SaveData d, string nm) { for (int i = 0; i < d.allyRoster.Count; i++) if (RosterName(d.allyRoster[i]) == nm) return i; return -1; }
-        public static void Kick(SaveData d, string nm) { int i = RosterIndex(d, nm); if (i >= 0) { d.allyRoster.RemoveAt(i); Say(d, "Sistem", $"{nm} ittifaktan çıkarıldı."); } }
+        public static void Kick(SaveData d, string nm) { int i = RosterIndex(d, nm); if (i >= 0) { d.allyRoster.RemoveAt(i); Say(d, Dil.T("Sistem"), Dil.F("{0} ittifaktan çıkarıldı.", nm)); } }
         public static int Officers(SaveData d) { int n = 0; foreach (var s in d.allyRoster) if (s.Split('|')[1] == "1") n++; return n; }
         /// <summary>Üye ↔ subay. Subay sınırı 4.</summary>
         public static bool ToggleOfficer(SaveData d, string nm)
@@ -157,7 +158,7 @@ namespace SuruSavasi.Core.Meta
             var p = d.allyRoster[i].Split('|');
             if (p[1] == "0" && Officers(d) >= MaxOfficers) return false;
             p[1] = p[1] == "1" ? "0" : "1"; d.allyRoster[i] = string.Join("|", p);
-            Say(d, "Sistem", p[1] == "1" ? $"{nm} subay yapıldı." : $"{nm} artık üye.");
+            Say(d, Dil.T("Sistem"), p[1] == "1" ? Dil.F("{0} subay yapıldı.", nm) : Dil.F("{0} artık üye.", nm));
             return true;
         }
 
@@ -171,7 +172,7 @@ namespace SuruSavasi.Core.Meta
                     var p = s.Split('|'); if (p.Length < 4) continue;
                     own.Add(new Member { name = p[0], role = p[1] == "1" ? 1 : 0, power = Math.Max(50, my * int.Parse(p[2]) / 100), activity = int.Parse(p[3]) / 100f });
                 }
-                own.Add(new Member { name = "Sen", power = my, role = 2, activity = 1, me = true });
+                own.Add(new Member { name = Dil.T("Sen"), power = my, role = 2, activity = 1, me = true });
                 own.Sort((x, y) => y.role != x.role ? y.role.CompareTo(x.role) : y.power.CompareTo(x.power));
                 return own;
             }
@@ -186,7 +187,7 @@ namespace SuruSavasi.Core.Meta
                 int pw = (int)(myPower * (.45 + r.NextDouble() * 1.2));
                 list.Add(new Member { name = nm, power = Math.Max(50, pw), role = i == 0 ? 2 : i < 3 ? 1 : 0, activity = act });
             }
-            list.Add(new Member { name = "Sen", power = myPower, role = 0, activity = 1, me = true });
+            list.Add(new Member { name = Dil.T("Sen"), power = myPower, role = 0, activity = 1, me = true });
             list.Sort((x, y) => y.role != x.role ? y.role.CompareTo(x.role) : y.power.CompareTo(x.power));
             return list;
         }
@@ -213,8 +214,8 @@ namespace SuruSavasi.Core.Meta
         {
             d.allyId = id; d.allyOwn = false; d.allyRoster = new List<string>(); d.allyApps = new List<string>(); d.allyFlags = new List<string>(); AllianceTech.Reset(d, false, Describe(id).baseLevel, id); d.allyJoinDay = DayNo(Now); d.allyXp = 0; d.allyBotDay = DayNo(Now);
             d.allyMsgs = new List<string>();
-            Say(d, "Sistem", "İttifaka katıldın. Hoş geldin!");
-            var m = AnyBot(MembersOf(d), new Random(id)); if (m != null) Say(d, m.name, "Hoş geldin! Günlük bağışları unutma, patronu hafta bitmeden düşürelim.");
+            Say(d, Dil.T("Sistem"), Dil.T("İttifaka katıldın. Hoş geldin!"));
+            var m = AnyBot(MembersOf(d), new Random(id)); if (m != null) Say(d, m.name, Dil.T("Hoş geldin! Günlük bağışları unutma, patronu hafta bitmeden düşürelim."));
         }
 
         // ---------------- Seviye ----------------
@@ -267,7 +268,7 @@ namespace SuruSavasi.Core.Meta
             AllianceTech.Add(d, tech >= 0 ? tech : AllianceTech.Recommended(d), AllianceTech.DonatePts);
             if (d.allyDonDay != Today) { d.allyDonDay = Today; d.allyDonCount = 0; }
             d.allyDonCount++; d.allyCoins += DonateCoins; d.allyXp += DonateXp;
-            Say(d, "Sen", $"{DonateCost(d, r)} {(r == Res.Gold ? "altın" : r == Res.Iron ? "demir" : "yiyecek")} bağışladı.", true);
+            Say(d, Dil.T("Sen"), Dil.F("{0} {1} bağışladı.", DonateCost(d, r), (r == Res.Gold ? Dil.T("altın") : r == Res.Iron ? Dil.T("demir") : Dil.T("yiyecek"))), true);
         }
 
         // ---------------- Yardım: başkalarına ----------------
@@ -277,11 +278,11 @@ namespace SuruSavasi.Core.Meta
             var list = new List<Request>();
             if (!Joined(d)) return list;
             var mem = MembersOf(d); var r = new Random(DayNo(Now) * 53 + d.allyId);
-            string[] b = { "Kışla", "Çiftlik", "Altın Madeni", "Demir Ocağı", "Hastane", "Kale Duvarı", "Silahhane", "Karargâh" };
+            string[] b = { Dil.T("Kışla"), Dil.T("Çiftlik"), Dil.T("Altın Madeni"), Dil.T("Demir Ocağı"), Dil.T("Hastane"), Dil.T("Kale Duvarı"), Dil.T("Silahhane"), Dil.T("Karargâh") };
             for (int i = 0; i < HelpsOthersPerDay; i++)
             {
                 var m = AnyBot(mem, r); if (m == null) break;
-                list.Add(new Request { who = m.name, what = $"{b[r.Next(b.Length)]} Sv. {3 + r.Next(10)}", idx = i });
+                list.Add(new Request { who = m.name, what = Dil.F("{0} Sv. {1}", b[r.Next(b.Length)], 3 + r.Next(10)), idx = i });
             }
             return list;
         }
@@ -309,7 +310,7 @@ namespace SuruSavasi.Core.Meta
             if (!CanAskHelp(d, k)) return;
             d.allyReqKind = (int)k; d.allyReqAt = BaseLogic.Now; d.allyReqGot = 0; d.allyReqMax = HelpsPerBuild(d);
             d.allyReqEnd = BuildTag(d, k);
-            Say(d, "Sen", "inşaatı için yardım istedi.", true);
+            Say(d, Dil.T("Sen"), Dil.T("inşaatı için yardım istedi."), true);
         }
 
         /// <summary>Gelen yardımlar: her yardım kalan sürenin %1'ini (en az 60 sn) kısaltır. Yardımlar istekten sonra birkaç dakikaya yayılır.</summary>
@@ -331,7 +332,7 @@ namespace SuruSavasi.Core.Meta
             if (got > 0)
             {
                 var mem = MembersOf(d); var r = new Random(d.allyReqGot * 31 + (int)(d.allyReqAt % 10000));
-                var who = AnyBot(mem, r); if (who != null) Say(d, who.name, got > 1 ? $"ve {got - 1} kişi inşaatına yardım etti." : "inşaatına yardım etti.", true);
+                var who = AnyBot(mem, r); if (who != null) Say(d, who.name, got > 1 ? Dil.F("ve {0} kişi inşaatına yardım etti.", got - 1) : Dil.T("inşaatına yardım etti."), true);
             }
             return got;
         }
@@ -371,7 +372,7 @@ namespace SuruSavasi.Core.Meta
             pct = Math.Min(pct, 100 - TotalPct(d));
             d.allyBossMine += (int)Math.Round(pct * 100);
             d.allyCoins += (int)Math.Round(frac * 20);
-            if (pct > 0) Say(d, "Sen", $"patrona %{pct:0.0} hasar verdi.", true);
+            if (pct > 0) Say(d, Dil.T("Sen"), Dil.F("patrona %{0:0.0} hasar verdi.", pct), true);
             return pct;
         }
         public static bool MilestoneReady(SaveData d, int i) => (d.allyBossClaim & (1 << i)) == 0 && TotalPct(d) >= BossMilestones[i];
@@ -392,7 +393,7 @@ namespace SuruSavasi.Core.Meta
             var mem = MembersOf(d); float bots = BotsPct(d); float sum = 0;
             foreach (var m in mem) if (!m.me) sum += m.activity * (.5f + m.power / 1000f);
             var list = new List<(string, float, bool)>();
-            foreach (var m in mem) list.Add(m.me ? ("Sen", MinePct(d), true) : (m.name, sum <= 0 ? 0 : bots * m.activity * (.5f + m.power / 1000f) / sum, false));
+            foreach (var m in mem) list.Add(m.me ? (Dil.T("Sen"), MinePct(d), true) : (m.name, sum <= 0 ? 0 : bots * m.activity * (.5f + m.power / 1000f) / sum, false));
             list.Sort((a, b) => b.Item2.CompareTo(a.Item2));
             return list;
         }
@@ -401,11 +402,11 @@ namespace SuruSavasi.Core.Meta
         public class ShopItem { public string id, name, desc; public int price, weekly; }
         public static readonly ShopItem[] Shop =
         {
-            new ShopItem { id = "token", name = "Hızlandırıcı", desc = "İnşaatı 1 saat kısaltır", price = 60, weekly = 3 },
-            new ShopItem { id = "shards", name = "5 kahraman parçası", desc = "Kilitli kahramana", price = 80, weekly = 4 },
-            new ShopItem { id = "res", name = "Kaynak sandığı", desc = "Altın, demir, yiyecek", price = 30, weekly = 5 },
-            new ShopItem { id = "gear", name = "Nadir ekipman", desc = "Rastgele yuva", price = 150, weekly = 1 },
-            new ShopItem { id = "energy", name = "+50 enerji", desc = "Harita: canavar ve bekçiler için", price = 50, weekly = 2 },
+            new ShopItem { id = "token", name = Dil.T("Hızlandırıcı"), desc = Dil.T("İnşaatı 1 saat kısaltır"), price = 60, weekly = 3 },
+            new ShopItem { id = "shards", name = Dil.T("5 kahraman parçası"), desc = Dil.T("Kilitli kahramana"), price = 80, weekly = 4 },
+            new ShopItem { id = "res", name = Dil.T("Kaynak sandığı"), desc = Dil.T("Altın, demir, yiyecek"), price = 30, weekly = 5 },
+            new ShopItem { id = "gear", name = Dil.T("Nadir ekipman"), desc = Dil.T("Rastgele yuva"), price = 150, weekly = 1 },
+            new ShopItem { id = "energy", name = Dil.T("+50 enerji"), desc = Dil.T("Harita: canavar ve bekçiler için"), price = 50, weekly = 2 },
             // name = "İttifak ışınlanması", desc = "Üssünü ittifak toprağına taşır", price = 100, weekly = 1 },
         };
         public static int PriceOf(SaveData d, ShopItem it) => (int)Math.Ceiling(it.price * (100 - ShopDiscount(d)) / 100f);
@@ -422,17 +423,17 @@ namespace SuruSavasi.Core.Meta
             float m = 1 + Math.Min(100, d.unlocked) / 20f;
             switch (Shop[i].id)
             {
-                case "token": d.speedTokens++; return "+1 hızlandırıcı";
-                case "shards": { int h = HeroShards.Give(d, 5); if (h >= 0) return $"+5 {Progress.Heroes[h].name} parçası"; int g = (int)(800 * m); grant("gold", g); return $"+{g} altın"; }
-                case "res": { int g = (int)(500 * m); grant("gold", g); grant("iron", g / 3); grant("food", g / 2); return $"+{g} altın, +{g / 3} demir, +{g / 2} yiyecek"; }
-                case "energy": WorldMap.AddEnergy(d, 50); return "+50 enerji";
-                case "gear": { var it = new GearItem { id = ++d.gearSeq, slot = rnd.Next(3), rarity = 1 }; Gear.AddToBag(d, it); return $"{Gear.Name(it)} (Nadir)"; }
+                case "token": d.speedTokens++; return Dil.T("+1 hızlandırıcı");
+                case "shards": { int h = HeroShards.Give(d, 5); if (h >= 0) return Dil.F("+5 {0} parçası", Progress.Heroes[h].name); int g = (int)(800 * m); grant("gold", g); return Dil.F("+{0} altın", g); }
+                case "res": { int g = (int)(500 * m); grant("gold", g); grant("iron", g / 3); grant("food", g / 2); return Dil.F("+{0} altın, +{1} demir, +{2} yiyecek", g, g / 3, g / 2); }
+                case "energy": WorldMap.AddEnergy(d, 50); return Dil.T("+50 enerji");
+                case "gear": { var it = new GearItem { id = ++d.gearSeq, slot = rnd.Next(3), rarity = 1 }; Gear.AddToBag(d, it); return Dil.F("{0} (Nadir)", Gear.Name(it)); }
             }
             return "";
         }
 
         // ---------------- Sohbet / etkinlik akışı ----------------
-        public static readonly string[] Quick = { "Merhaba herkese!", "Yardım lazım!", "Teşekkürler!", "Patrona saldırıyorum!", "Bağışımı yaptım.", "Harika iş çıkardınız!" };
+        public static readonly string[] Quick = { Dil.T("Merhaba herkese!"), Dil.T("Yardım lazım!"), Dil.T("Teşekkürler!"), Dil.T("Patrona saldırıyorum!"), Dil.T("Bağışımı yaptım."), Dil.T("Harika iş çıkardınız!") };
         public static void Say(SaveData d, string who, string text, bool action = false)
         {
             if (d.allyMsgs == null) d.allyMsgs = new List<string>();
@@ -445,8 +446,8 @@ namespace SuruSavasi.Core.Meta
         {
             var list = new List<(string, string, string, bool, bool, int)>();
             var now = Now; var mem = MembersOf(d); var r = new Random(DayNo(now) * 97 + d.allyId);
-            string[] acts = { "{0} altın bağışladı.", "patrona %{1} hasar verdi.", "{2} kişinin inşaatına yardım etti.", "Kışla'yı Sv. {3} yaptı.", "kahramanını yükseltti." };
-            string[] chat = { "Günaydın ittifak!", "Patron bu hafta düşer bence", "Bağışları unutmayın", "Kim kulede kaçıncı katta?", "Hayatta kalmada 20. dalgayı geçtim!", "Yardımlar için teşekkürler", "İyi geceler herkese" };
+            string[] acts = { Dil.T("{0} altın bağışladı."), Dil.T("patrona %{1} hasar verdi."), Dil.T("{2} kişinin inşaatına yardım etti."), Dil.T("Kışla'yı Sv. {3} yaptı."), Dil.T("kahramanını yükseltti.") };
+            string[] chat = { Dil.T("Günaydın ittifak!"), Dil.T("Patron bu hafta düşer bence"), Dil.T("Bağışları unutmayın"), Dil.T("Kim kulede kaçıncı katta?"), Dil.T("Hayatta kalmada 20. dalgayı geçtim!"), Dil.T("Yardımlar için teşekkürler"), Dil.T("İyi geceler herkese") };
             for (int i = 0; i < 24; i++)
             {
                 int minute = r.Next(24 * 60); var m = AnyBot(mem, r); if (m == null) break;
@@ -460,7 +461,7 @@ namespace SuruSavasi.Core.Meta
                     var p = s.Split('|'); if (p.Length < 3) continue;
                     var hm = p[0].Split(':'); int min = hm.Length == 2 && int.TryParse(hm[0], out int h) && int.TryParse(hm[1], out int mi) ? h * 60 + mi : 0;
                     bool act = p[1].StartsWith("*"); string who = act ? p[1].Substring(1) : p[1];
-                    list.Add((p[0], who, p[2], act, who == "Sen", min + 100000)); // kendi mesajların en sonda (bugün)
+                    list.Add((p[0], who, p[2], act, who == "Sen" || who == "You", min + 100000)); // l10n:skip · kendi mesajların en sonda (bugün)
                 }
             list.Sort((a, b) => a.Item6.CompareTo(b.Item6));
             var outp = new List<(string, string, string, bool, bool)>();

@@ -62,9 +62,9 @@ namespace SuruSavasi.Core.Meta
         public static string Duration(long ms)
         {
             long m = Math.Max(0, ms) / 60000, h = m / 60, g = h / 24;
-            if (g > 0) return h % 24 > 0 ? $"{g} gün {h % 24} saat" : $"{g} gün";
-            if (h > 0) return m % 60 > 0 ? $"{h} saat {m % 60} dakika" : $"{h} saat";
-            return $"{m} dakika";
+            if (g > 0) return h % 24 > 0 ? Dil.F("{0} gün {1} saat", g, h % 24) : Dil.F("{0} gün", g);
+            if (h > 0) return m % 60 > 0 ? Dil.F("{0} saat {1} dakika", h, m % 60) : Dil.F("{0} saat", h);
+            return Dil.F("{0} dakika", m);
         }
     }
 }

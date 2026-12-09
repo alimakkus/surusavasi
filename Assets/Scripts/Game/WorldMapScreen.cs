@@ -24,11 +24,11 @@ namespace SuruSavasi.Game
         const float VY = 96, PanelH = 196;
 
         static GUIStyle sm, lb, tiny, center, plate;
-        static GUIStyle Sm => sm ??= new GUIStyle(UiSkin.Small) { richText = true, wordWrap = true, fontSize = 13 };
+        static GUIStyle Sm => sm ??= new GUIStyle(UiSkin.Small) { richText = true, wordWrap = true, fontSize = Access.Fs(13) };
         static GUIStyle Lb => lb ??= new GUIStyle(UiSkin.Label) { richText = true, wordWrap = true };
-        static GUIStyle Tiny => tiny ??= new GUIStyle(UiSkin.Small) { richText = true, alignment = TextAnchor.MiddleCenter, fontSize = 10, normal = { textColor = Color.white } };
-        static GUIStyle Center => center ??= new GUIStyle(UiSkin.Small) { richText = true, alignment = TextAnchor.MiddleCenter, fontSize = 12, normal = { textColor = Color.white } };
-        static GUIStyle Plate => plate ??= new GUIStyle(UiSkin.Small) { richText = true, alignment = TextAnchor.MiddleCenter, fontSize = 11, fontStyle = FontStyle.Bold, normal = { textColor = Color.white }, clipping = TextClipping.Overflow };
+        static GUIStyle Tiny => tiny ??= new GUIStyle(UiSkin.Small) { richText = true, alignment = TextAnchor.MiddleCenter, fontSize = Access.Fs(10), normal = { textColor = Color.white } };
+        static GUIStyle Center => center ??= new GUIStyle(UiSkin.Small) { richText = true, alignment = TextAnchor.MiddleCenter, fontSize = Access.Fs(12), normal = { textColor = Color.white } };
+        static GUIStyle Plate => plate ??= new GUIStyle(UiSkin.Small) { richText = true, alignment = TextAnchor.MiddleCenter, fontSize = Access.Fs(11), fontStyle = FontStyle.Bold, normal = { textColor = Color.white }, clipping = TextClipping.Overflow };
 
         /// <summary>Haritayı açar; x,y verilirse oraya odaklanır ve o kareyi seçer.</summary>
         public static void Open(GameFlow flow, int x = -1, int y = -1)
@@ -174,18 +174,18 @@ namespace SuruSavasi.Game
 
             // --- Üst satır ---
             Fill(new Rect(0, 40, VW, VY - 40), new Color(.06f, .08f, .12f, .92f));
-            if (GUI.Button(new Rect(x0, 48, 90, 40), "‹ Geri", UiSkin.Button)) { popup = 0; flow.Show(GameScreen.Base); return; }
+            if (GUI.Button(new Rect(x0, 48, 90, 40), Dil.T("‹ Geri"), UiSkin.Button)) { popup = 0; flow.Show(GameScreen.Base); return; }
             bool joined = Alliance.Joined(d);
             var info = joined ? Alliance.Mine(d) : null;
-            GUI.Label(new Rect(x0 + 98, 46, w - 250, 22), joined ? $"<b><color={info.color}>[{info.tag}]</color> İttifak Bölgesi</b>" : "<b>Bölgen</b>", Lb);
-            GUI.Label(new Rect(x0 + 98, 68, w - 250, 20), $"<size=11>X:{Mathf.RoundToInt(camX)} Y:{Mathf.RoundToInt(camY)} · yeni madenler {Expedition.RefreshIn / 3600}sa {Expedition.RefreshIn / 60 % 60}dk</size>", Sm);
+            GUI.Label(new Rect(x0 + 98, 46, w - 250, 22), joined ? Dil.F("<b><color={0}>[{1}]</color> İttifak Bölgesi</b>", info.color, info.tag) : Dil.T("<b>Bölgen</b>"), Lb);
+            GUI.Label(new Rect(x0 + 98, 68, w - 250, 20), Dil.F("<size=11>X:{0} Y:{1} · yeni madenler {2}sa {3}dk</size>", Mathf.RoundToInt(camX), Mathf.RoundToInt(camY), Expedition.RefreshIn / 3600, Expedition.RefreshIn / 60 % 60), Sm);
             int en = WorldMap.Energy(d), emax = WorldMap.EnergyMax(d);
             var er = new Rect(x0 + w - 146, 50, 146, 36);
             Fill(er, new Color(0, 0, 0, .55f), 18);
             Fill(new Rect(er.x + 4, er.y + 4, (er.width - 44) * Mathf.Clamp01(en / (float)emax), er.height - 8), ModeUi.C("#ffb02e"), 14);
             var eic = UiSkin.Icon("energy"); if (eic != null) GUI.DrawTexture(new Rect(er.x + 2, er.y + 2, 32, 32), eic);
             GUI.Label(new Rect(er.x + 20, er.y, er.width - 56, er.height), $"<b>{en}/{emax}</b>", Center);
-            if (GUI.Button(new Rect(er.xMax - 36, er.y + 2, 32, 32), "+", new GUIStyle(UiSkin.ButtonGreen) { fontSize = 18 })) { popup = 2; SoundFx.Play("click"); }
+            if (GUI.Button(new Rect(er.xMax - 36, er.y + 2, 32, 32), "+", new GUIStyle(UiSkin.ButtonGreen) { fontSize = Access.Fs(18) })) { popup = 2; SoundFx.Play("click"); }
 
             // --- Sağ sütun ---
             float bx = VW - 54, by = VY + 8;
@@ -194,7 +194,7 @@ namespace SuruSavasi.Game
             if (GUI.Button(new Rect(bx, by + 92, 46, 40), "◎", UiSkin.Button)) { camX = d.mapX; camY = d.mapY; selX = d.mapX; selY = d.mapY; }
             if (joined && GUI.Button(new Rect(bx, by + 138, 46, 40), "♛", UiSkin.Button)) { camX = WorldMap.Mid; camY = WorldMap.Mid; selX = WorldMap.Mid; selY = WorldMap.Mid; }
             var evr = new Rect(bx, by + 184, 46, 40);
-            if (GUI.Button(evr, "İstila", new GUIStyle(Invasion.Active ? UiSkin.ButtonGold : UiSkin.Button) { fontSize = 10 })) popup = 4;
+            if (GUI.Button(evr, Dil.T("İstila"), new GUIStyle(Invasion.Active ? UiSkin.ButtonGold : UiSkin.Button) { fontSize = Access.Fs(10) })) popup = 4;
             if (Invasion.AnyMilestone(d) || Invasion.Active && Invasion.Total(d) == 0) { float pu = 1 + .15f * Mathf.Sin(Time.time * 6); Fill(new Rect(evr.xMax - 8 - 5 * pu, evr.y - 4 - 5 * pu, 12 * pu, 12 * pu), new Color(.88f, .27f, .23f), 6 * pu); }
 
             // --- Şeritler ---
@@ -205,14 +205,14 @@ namespace SuruSavasi.Game
             {
                 var r = new Rect(8, stripY, sw, 46); var em = WorldMap.MonsterOf(d, ended[0]);
                 GUI.Box(r, "", UiSkin.CardGold);
-                GUI.Label(new Rect(r.x + 10, r.y, r.width - 100, r.height), $"<b>Ganimet hazır</b> <size=11>{em?.name} · hasarın {WorldMap.MyDmg(d, ended[0]):N0}</size>", Sm);
-                if (GUI.Button(new Rect(r.xMax - 84, r.y + 6, 76, r.height - 12), "AL", new GUIStyle(UiSkin.ButtonGold) { fontSize = 14 }))
+                GUI.Label(new Rect(r.x + 10, r.y, r.width - 100, r.height), Dil.F("<b>Ganimet hazır</b> <size=11>{0} · hasarın {1:N0}</size>", em?.name, WorldMap.MyDmg(d, ended[0])), Sm);
+                if (GUI.Button(new Rect(r.xMax - 84, r.y + 6, 76, r.height - 12), "AL", new GUIStyle(UiSkin.ButtonGold) { fontSize = Access.Fs(14) }))
                 {
                     var rw = WorldMap.Claim(d, ended[0], out float share, out bool killed, out int rank);
                     if (rw.HasValue)
                     {
                         ModeUi.Grant(rw.Value, "alliance"); GameServices.Save.Save(); SoundFx.Play("chest");
-                        flow.ShowToast((killed ? $"Canavar devrildi! Pay %{share * 100:0}, {rank}. sıra: " : "Canavar kaçtı, teselli: ") + ModeUi.RewardLine(rw.Value).Replace("<color=#9fe8ff>", "").Replace("</color>", ""));
+                        flow.ShowToast((killed ? Dil.F("Canavar devrildi! Pay %{0:0}, {1}. sıra: ", share * 100, rank) : Dil.T("Canavar kaçtı, teselli: ")) + ModeUi.RewardLine(rw.Value).Replace("<color=#9fe8ff>", "").Replace("</color>", ""));
                     }
                 }
                 stripY += 52;
@@ -222,8 +222,8 @@ namespace SuruSavasi.Game
             {
                 var r = new Rect(8, stripY, sw, 46);
                 GUI.Box(r, "", UiSkin.CardGold);
-                GUI.Label(new Rect(r.x + 10, r.y, r.width - 100, r.height), $"<b>{backN} sefer döndü</b> <size=11>kaynaklar kapıda</size>", Sm);
-                if (GUI.Button(new Rect(r.xMax - 84, r.y + 6, 76, r.height - 12), "TOPLA", new GUIStyle(UiSkin.ButtonGold) { fontSize = 13 }))
+                GUI.Label(new Rect(r.x + 10, r.y, r.width - 100, r.height), Dil.F("<b>{0} sefer döndü</b> <size=11>kaynaklar kapıda</size>", backN), Sm);
+                if (GUI.Button(new Rect(r.xMax - 84, r.y + 6, 76, r.height - 12), Dil.T("TOPLA"), new GUIStyle(UiSkin.ButtonGold) { fontSize = Access.Fs(13) }))
                 {
                     var rw = Expedition.Collect(d, out int cnt); ModeUi.Grant(rw, "map_gather"); Daily.Add(d, "map_gather", cnt); Daily.Add(d, "gather", cnt);
                     GameServices.Save.Save(); SoundFx.Play("coin"); Invalidate(); flow.ShowToast(ModeUi.RewardLine(rw).Replace("<color=#9fe8ff>", "").Replace("</color>", ""));
@@ -412,7 +412,7 @@ namespace SuruSavasi.Game
                             Shadow(cx, fy, ts * 1.9f);
                             int L = Mathf.Max(1, Progress.Level(d, BuildingKind.Headquarters));
                             Spr(Art.Building(BuildingKind.Headquarters, L), cx, fy, ts * 2.3f, Color.white);
-                            NamePlate(cx, fy + 2, "<color=#ffd23f>SEN</color>", new Color(1, .82f, .25f));
+                            NamePlate(cx, fy + 2, Dil.T("<color=#ffd23f>SEN</color>"), new Color(1, .82f, .25f));
                             break;
                         }
                     case K.Node: DrawNode(d, nodes[it.a], cx, fy, ts, frame); break;
@@ -465,7 +465,7 @@ namespace SuruSavasi.Game
                 Badge(cx + ts * .7f, fy - ts * 1.1f, Expedition.GuardLevel(d, n).ToString(), gold ? new Color(.95f, .7f, .15f) : new Color(.85f, .22f, .2f), Mathf.Max(18, ts * .5f));
             }
             else Badge(cx + ts * .7f, fy - ts * 1.1f, "✓", new Color(.25f, .7f, .35f), Mathf.Max(18, ts * .5f));
-            if (Close) NamePlate(cx, fy + ts * .55f, $"<color={Expedition.KindColors[n.kind]}>{Expedition.KindNames[n.kind]}</color> Sv.{n.lvl}", kc);
+            if (Close) NamePlate(cx, fy + ts * .55f, Dil.F("<color={0}>{1}</color> Sv.{2}", Expedition.KindColors[n.kind], Expedition.KindNames[n.kind], n.lvl), kc);
         }
 
         static int BossArt(int lvl) => Mathf.Clamp((lvl - 1) / 3, 0, BattleData.BossNames.Length - 1);
@@ -478,8 +478,8 @@ namespace SuruSavasi.Game
             Spr(Art.Boss(BossArt(m.lvl), alive ? frame : 0), cx, fy, ts * 3.4f, alive ? (m.gold ? new Color(1, .88f, .45f) : Color.white) : new Color(.45f, .45f, .5f, .7f));
             float hpF = WorldMap.HpFrac(d, m);
             Bar(new Rect(cx - ts * 1.1f, fy - ts * 3.1f, ts * 2.2f, 8), hpF, m.gold ? ModeUi.C("#ffd23f") : ModeUi.C("#ff5a4d"));
-            NamePlate(cx, fy - ts * 3.1f - 22, $"{m.name} Sv.{m.lvl}", m.gold ? new Color(1, .8f, .2f) : new Color(1, .35f, .3f));
-            if (!alive) GUI.Label(new Rect(cx - 60, fy - ts * 1.5f, 120, 20), "<b>DEVRİLDİ</b>", new GUIStyle(Center) { fontSize = 14 });
+            NamePlate(cx, fy - ts * 3.1f - 22, Dil.F("{0} Sv.{1}", m.name, m.lvl), m.gold ? new Color(1, .8f, .2f) : new Color(1, .35f, .3f));
+            if (!alive) GUI.Label(new Rect(cx - 60, fy - ts * 1.5f, 120, 20), Dil.T("<b>DEVRİLDİ</b>"), new GUIStyle(Center) { fontSize = Access.Fs(14) });
         }
 
         // ---------------- Canavar şeridi ----------------
@@ -490,14 +490,14 @@ namespace SuruSavasi.Game
             if (m != null && WorldMap.Alive(d, m))
             {
                 var left = System.TimeSpan.FromMilliseconds(System.Math.Max(0, m.end - WorldMap.Clock()));
-                GUI.Label(new Rect(r.x + 10, r.y, r.width - 100, r.height), $"<b>{m.name}</b> <size=11>can %{WorldMap.HpFrac(d, m) * 100:0} · {left.Hours}sa {left.Minutes}dk · vuruşun {WorldMap.MyHits(d, m.key)}/{WorldMap.MonsterHits}</size>", Sm);
-                if (GUI.Button(new Rect(r.xMax - 84, r.y + 6, 76, r.height - 12), "Git", new GUIStyle(UiSkin.ButtonRed) { fontSize = 14 }))
+                GUI.Label(new Rect(r.x + 10, r.y, r.width - 100, r.height), Dil.F("<b>{0}</b> <size=11>can %{1:0} · {2}sa {3}dk · vuruşun {4}/{5}</size>", m.name, WorldMap.HpFrac(d, m) * 100, left.Hours, left.Minutes, WorldMap.MyHits(d, m.key), WorldMap.MonsterHits), Sm);
+                if (GUI.Button(new Rect(r.xMax - 84, r.y + 6, 76, r.height - 12), Dil.T("Git"), new GUIStyle(UiSkin.ButtonRed) { fontSize = Access.Fs(14) }))
                 { camX = m.x; camY = m.y; selX = m.x; selY = m.y; }
             }
             else
             {
                 var nx = WorldMap.NextMonster(WorldMap.LocalNow);
-                GUI.Label(new Rect(r.x + 10, r.y, r.width - 20, r.height), $"<b>İttifak canavarı</b> <size=11>sonraki: {(nx.Date == WorldMap.LocalNow.Date ? "bugün" : "yarın")} {nx:HH:mm} · her gün 13:00, 19:00, 22:00</size>", Sm);
+                GUI.Label(new Rect(r.x + 10, r.y, r.width - 20, r.height), Dil.F("<b>İttifak canavarı</b> <size=11>sonraki: {0} {1:HH:mm} · her gün 13:00, 19:00, 22:00</size>", (nx.Date == WorldMap.LocalNow.Date ? Dil.T("bugün") : Dil.T("yarın")), nx), Sm);
             }
         }
 
@@ -508,12 +508,12 @@ namespace SuruSavasi.Game
             bool joined = Alliance.Joined(d);
             if (selX < 0)
             {
-                GUI.Label(new Rect(x, y, w, 26), joined ? "<b>İttifak bölgen</b>" : "<b>Bölgen</b>", Lb);
-                GUI.Label(new Rect(x, y + 28, w, 80), (joined ? "Ortada karargâh, çevrede üyelerin. Günde 3 kez canavar çıkar: herkes vurur, ganimet hasar payına göre bölünür. " : "İttifaka katılınca üyelerin ve ittifak canavarı burada görünür. ") +
-                    $"Madenlere dokun: önce bekçiyi yen ({WorldMap.CostZombie} enerji), sonra sefer gönder. Seferler: {Expedition.Active(d)}/{Expedition.MaxMarches(d)}.", Sm);
+                GUI.Label(new Rect(x, y, w, 26), joined ? Dil.T("<b>İttifak bölgen</b>") : Dil.T("<b>Bölgen</b>"), Lb);
+                GUI.Label(new Rect(x, y + 28, w, 80), (joined ? Dil.T("Ortada karargâh, çevrede üyelerin. Günde 3 kez canavar çıkar: herkes vurur, ganimet hasar payına göre bölünür. ") : Dil.T("İttifaka katılınca üyelerin ve ittifak canavarı burada görünür. ")) +
+                    Dil.F("Madenlere dokun: önce bekçiyi yen ({0} enerji), sonra sefer gönder. Seferler: {1}/{2}.", WorldMap.CostZombie, Expedition.Active(d), Expedition.MaxMarches(d)), Sm);
                 var near = Nearest(d);
-                if (near != null && GUI.Button(new Rect(x, by, bw, bh), "En yakın maden", UiSkin.ButtonGreen)) { camX = near.x; camY = near.y; selX = near.x; selY = near.y; }
-                if (GUI.Button(new Rect(x + bw + 8, by, bw, bh), "Üsse gir", UiSkin.ButtonGold)) flow.Show(GameScreen.Base);
+                if (near != null && GUI.Button(new Rect(x, by, bw, bh), Dil.T("En yakın maden"), UiSkin.ButtonGreen)) { camX = near.x; camY = near.y; selX = near.x; selY = near.y; }
+                if (GUI.Button(new Rect(x + bw + 8, by, bw, bh), Dil.T("Üsse gir"), UiSkin.ButtonGold)) flow.Show(GameScreen.Base);
                 return;
             }
             int sx = selX, sy = selY;
@@ -523,17 +523,17 @@ namespace SuruSavasi.Game
             if (joined && Cheb(sx, sy) <= 1)
             {
                 var inf = Alliance.Mine(d);
-                GUI.Label(new Rect(x, y, w, 26), $"<b><color={inf.color}>[{inf.tag}]</color> {inf.name}</b>  <size=12>Karargâh · Sv. {Alliance.Level(d)}</size>", Lb);
-                GUI.Label(new Rect(x, y + 28, w, 60), $"<size=12>{inf.members} üye. Toprağımız karargâhın {WorldMap.HqRadius} kare çevresi: içindeki üsler +%5 üretir, madenleri %20 hızlı toplanır.</size>", Sm);
-                if (GUI.Button(new Rect(x, by, w, bh), "İttifak ekranı", UiSkin.ButtonGold)) flow.Route("alliance");
+                GUI.Label(new Rect(x, y, w, 26), Dil.F("<b><color={0}>[{1}]</color> {2}</b>  <size=12>Karargâh · Sv. {3}</size>", inf.color, inf.tag, inf.name, Alliance.Level(d)), Lb);
+                GUI.Label(new Rect(x, y + 28, w, 60), Dil.F("<size=12>{0} üye. Toprağımız karargâhın {1} kare çevresi: içindeki üsler +%5 üretir, madenleri %20 hızlı toplanır.</size>", inf.members, WorldMap.HqRadius), Sm);
+                if (GUI.Button(new Rect(x, by, w, bh), Dil.T("İttifak ekranı"), UiSkin.ButtonGold)) flow.Route("alliance");
                 return;
             }
             // Benim üssüm
             if (sx == d.mapX && sy == d.mapY)
             {
-                GUI.Label(new Rect(x, y, w, 26), $"<b>Üssün</b>  <size=12>X:{sx} Y:{sy} · güç {Alliance.Power(d):N0}</size>", Lb);
-                GUI.Label(new Rect(x, y + 28, w, 50), joined ? (WorldMap.HomeInTerritory(d) ? "<size=12><color=#8be39d>İttifak toprağındasın: +%5 üretim.</color> Toprakta boş bir kareye dokunup üssünü ücretsiz taşıyabilirsin.</size>" : "<size=12><color=#ffb02e>Toprak dışındasın.</color> Toprakta boş bir kareye dokun, ücretsiz taşın.</size>") : "<size=12>Boş bir kareye dokunup üssünü taşıyabilirsin.</size>", Sm);
-                if (GUI.Button(new Rect(x, by, w, bh), "Üsse gir", UiSkin.ButtonGold)) flow.Show(GameScreen.Base);
+                GUI.Label(new Rect(x, y, w, 26), Dil.F("<b>Üssün</b>  <size=12>X:{0} Y:{1} · güç {2:N0}</size>", sx, sy, Alliance.Power(d)), Lb);
+                GUI.Label(new Rect(x, y + 28, w, 50), joined ? (WorldMap.HomeInTerritory(d) ? Dil.T("<size=12><color=#8be39d>İttifak toprağındasın: +%5 üretim.</color> Toprakta boş bir kareye dokunup üssünü ücretsiz taşıyabilirsin.</size>") : Dil.T("<size=12><color=#ffb02e>Toprak dışındasın.</color> Toprakta boş bir kareye dokun, ücretsiz taşın.</size>")) : Dil.T("<size=12>Boş bir kareye dokunup üssünü taşıyabilirsin.</size>"), Sm);
+                if (GUI.Button(new Rect(x, by, w, bh), Dil.T("Üsse gir"), UiSkin.ButtonGold)) flow.Show(GameScreen.Base);
                 return;
             }
             // Sefer
@@ -541,11 +541,11 @@ namespace SuruSavasi.Game
             if (mh != null)
             {
                 var st = Expedition.StateOf(mh); int sl = Expedition.SecondsLeft(mh);
-                string sn = st == Expedition.State.Outbound ? "yolda" : st == Expedition.State.Gathering ? "topluyor" : "dönüyor";
-                GUI.Label(new Rect(x, y, w, 26), $"<b><color={Expedition.KindColors[mh.kind]}>{Expedition.KindNames[mh.kind]} madeni</color> Sv. {mh.lvl}</b>  <size=12>X:{sx} Y:{sy}</size>", Lb);
-                GUI.Label(new Rect(x, y + 28, w, 50), $"<size=12>Seferin {sn} · eve dönüşe {sl / 3600}sa {sl / 60 % 60}dk {sl % 60}sn\nGetireceği: {mh.amount:N0} {Expedition.KindNames[mh.kind].ToLowerInvariant()}</size>", Sm);
+                string sn = st == Expedition.State.Outbound ? Dil.T("yolda") : st == Expedition.State.Gathering ? Dil.T("topluyor") : Dil.T("dönüyor");
+                GUI.Label(new Rect(x, y, w, 26), Dil.F("<b><color={0}>{1} madeni</color> Sv. {2}</b>  <size=12>X:{3} Y:{4}</size>", Expedition.KindColors[mh.kind], Expedition.KindNames[mh.kind], mh.lvl, sx, sy), Lb);
+                GUI.Label(new Rect(x, y + 28, w, 50), Dil.F("<size=12>Seferin {0} · eve dönüşe {1}sa {2}dk {3}sn\nGetireceği: {4:N0} {5}</size>", sn, sl / 3600, sl / 60 % 60, sl % 60, mh.amount, Expedition.KindNames[mh.kind].ToLowerInvariant()), Sm);
                 GUI.enabled = st == Expedition.State.Outbound || st == Expedition.State.Gathering;
-                if (GUI.Button(new Rect(x, by, w, bh), "Geri çağır  <size=12>(o ana kadar toplananla döner)</size>", new GUIStyle(UiSkin.ButtonGray) { richText = true }))
+                if (GUI.Button(new Rect(x, by, w, bh), Dil.T("Geri çağır  <size=12>(o ana kadar toplananla döner)</size>"), new GUIStyle(UiSkin.ButtonGray) { richText = true }))
                 { Expedition.Recall(d, mh); GameServices.Save.Save(); SoundFx.Play("click"); }
                 GUI.enabled = true;
                 return;
@@ -556,42 +556,42 @@ namespace SuruSavasi.Game
             {
                 int tr = Expedition.TravelSec(d, node.x, node.y), gs = Expedition.GatherSec(d, node), am = Expedition.Amount(d, node.lvl);
                 bool terr = WorldMap.InMyTerritory(d, node.x, node.y);
-                GUI.Label(new Rect(x, y, w, 26), $"<b><color={Expedition.KindColors[node.kind]}>{Expedition.KindNames[node.kind]} madeni</color> Sv. {node.lvl}</b>  <size=12>kapasite {am:N0}</size>", Lb);
+                GUI.Label(new Rect(x, y, w, 26), Dil.F("<b><color={0}>{1} madeni</color> Sv. {2}</b>  <size=12>kapasite {3:N0}</size>", Expedition.KindColors[node.kind], Expedition.KindNames[node.kind], node.lvl, am), Lb);
                 if (!Expedition.Cleared(d, node))
                 {
                     int gl = Expedition.GuardLevel(d, node); var rw = WorldMap.ZombieReward(gl);
-                    GUI.Label(new Rect(x, y + 28, w, 60), $"<size=12>Bekçi: <b>{Expedition.GuardName(d, node)} Sv. {gl}</b>. Yenersen {ModeUi.RewardLine(rw)}{(Invasion.Active ? $" <color=#ffd23f>+{Invasion.ZombieMedals(gl)} madalya</color>" : "")} ve maden açılır.\nYol {tr / 60}dk {tr % 60}sn · toplama {gs / 60}dk{(terr ? " (toprak: %20 hızlı)" : "")}</size>", Sm);
-                    if (GUI.Button(new Rect(x, by, w, bh), $"BEKÇİYE SALDIR  <size=13>({WorldMap.CostZombie} enerji)</size>", new GUIStyle(UiSkin.ButtonRed) { richText = true }))
+                    GUI.Label(new Rect(x, y + 28, w, 60), Dil.F("<size=12>Bekçi: <b>{0} Sv. {1}</b>. Yenersen {2}{3} ve maden açılır.\nYol {4}dk {5}sn · toplama {6}dk{7}</size>", Expedition.GuardName(d, node), gl, ModeUi.RewardLine(rw), (Invasion.Active ? Dil.F(" <color=#ffd23f>+{0} madalya</color>", Invasion.ZombieMedals(gl)) : ""), tr / 60, tr % 60, gs / 60, (terr ? Dil.T(" (toprak: %20 hızlı)") : "")), Sm);
+                    if (GUI.Button(new Rect(x, by, w, bh), Dil.F("BEKÇİYE SALDIR  <size=13>({0} enerji)</size>", WorldMap.CostZombie), new GUIStyle(UiSkin.ButtonRed) { richText = true }))
                     {
                         string err = Expedition.StartGuard(d, node);
                         if (err == null) { GameServices.Save.Save(); SoundFx.Play("click"); flow.PlayMode(new MapZombieMode(node)); }
-                        else { if (err.Contains("enerji")) popup = 2; flow.ShowToast(err); }
+                        else { if (err.Contains("enerji") || err.Contains("energy")) popup = 2; flow.ShowToast(err); }
                     }
                     return;
                 }
-                GUI.Label(new Rect(x, y + 28, w, 60), $"<size=12><color=#8be39d>Bekçi yenildi, maden açık.</color> Yol {tr / 60}dk {tr % 60}sn · toplama {gs / 60}dk{(terr ? " <color=#8be39d>(toprak: %20 hızlı)</color>" : "")}\nSeferler: {Expedition.Active(d)}/{Expedition.MaxMarches(d)}</size>", Sm);
-                if (GUI.Button(new Rect(x, by, w, bh), "SEFER GÖNDER", UiSkin.ButtonGreen)) SendMarch(flow, d, node);
+                GUI.Label(new Rect(x, y + 28, w, 60), Dil.F("<size=12><color=#8be39d>Bekçi yenildi, maden açık.</color> Yol {0}dk {1}sn · toplama {2}dk{3}\nSeferler: {4}/{5}</size>", tr / 60, tr % 60, gs / 60, (terr ? Dil.T(" <color=#8be39d>(toprak: %20 hızlı)</color>") : ""), Expedition.Active(d), Expedition.MaxMarches(d)), Sm);
+                if (GUI.Button(new Rect(x, by, w, bh), Dil.T("SEFER GÖNDER"), UiSkin.ButtonGreen)) SendMarch(flow, d, node);
                 return;
             }
             // Üye üssü
             var mb = members.Find(m => m.x == sx && m.y == sy);
             if (mb != null)
             {
-                GUI.Label(new Rect(x, y, w, 26), $"<b><color={mb.color}>[{mb.tag}]</color> {mb.name}</b>  <size=12>{(mb.lvl == 2 ? "Lider" : mb.lvl == 1 ? "Subay" : "Üye")}</size>", Lb);
-                GUI.Label(new Rect(x, y + 28, w, 50), "<size=12>İttifak üyen. Canavara birlikte vurursunuz; yardım ve bağışlar İttifak ekranında.</size>", Sm);
-                if (GUI.Button(new Rect(x, by, w, bh), "İttifak üyeleri", UiSkin.Button)) flow.Route("alliance:3");
+                GUI.Label(new Rect(x, y, w, 26), $"<b><color={mb.color}>[{mb.tag}]</color> {mb.name}</b>  <size=12>{(mb.lvl == 2 ? Dil.T("Lider") : mb.lvl == 1 ? Dil.T("Subay") : Dil.T("Üye"))}</size>", Lb);
+                GUI.Label(new Rect(x, y + 28, w, 50), Dil.T("<size=12>İttifak üyen. Canavara birlikte vurursunuz; yardım ve bağışlar İttifak ekranında.</size>"), Sm);
+                if (GUI.Button(new Rect(x, by, w, bh), Dil.T("İttifak üyeleri"), UiSkin.Button)) flow.Route("alliance:3");
                 return;
             }
             // Boş kare
             GUI.Label(new Rect(x, y, w, 26), $"<b>X:{sx} Y:{sy}</b>", Lb);
             bool inT = WorldMap.InMyTerritory(d, sx, sy);
-            GUI.Label(new Rect(x, y + 28, w, 40), $"<size=12>{(inT ? "<color=#8be39d>İttifak toprağı</color>" : joined ? "Toprak dışı" : "Boş arazi")}</size>", Sm);
+            GUI.Label(new Rect(x, y + 28, w, 40), $"<size=12>{(inT ? Dil.T("<color=#8be39d>İttifak toprağı</color>") : joined ? Dil.T("Toprak dışı") : Dil.T("Boş arazi"))}</size>", Sm);
             bool canMove = WorldMap.IsFree(d, sx, sy, false) && (!joined || inT);
             GUI.enabled = canMove;
-            if (GUI.Button(new Rect(x, by, w, bh), canMove ? "Üssünü buraya taşı  <size=12>(ücretsiz)</size>" : joined && !inT ? "Yalnızca ittifak toprağına taşınabilirsin" : "Bu kare dolu", new GUIStyle(UiSkin.Button) { richText = true }))
+            if (GUI.Button(new Rect(x, by, w, bh), canMove ? Dil.T("Üssünü buraya taşı  <size=12>(ücretsiz)</size>") : joined && !inT ? Dil.T("Yalnızca ittifak toprağına taşınabilirsin") : Dil.T("Bu kare dolu"), new GUIStyle(UiSkin.Button) { richText = true }))
             {
                 string err = WorldMap.MoveBase(d, sx, sy);
-                if (err == null) { GameServices.Save.Save(); Invalidate(); SoundFx.Play("power"); flow.ShowToast($"Üssün X:{sx} Y:{sy} noktasına taşındı"); }
+                if (err == null) { GameServices.Save.Save(); Invalidate(); SoundFx.Play("power"); flow.ShowToast(Dil.F("Üssün X:{0} Y:{1} noktasına taşındı", sx, sy)); }
                 else flow.ShowToast(err);
             }
             GUI.enabled = true;
@@ -607,7 +607,7 @@ namespace SuruSavasi.Game
         public static void SendMarch(GameFlow flow, SaveData d, Expedition.Node node)
         {
             string err = Expedition.Send(d, node);
-            if (err == null) { int tr = Expedition.TravelSec(d, node.x, node.y), gs = Expedition.GatherSec(d, node); GameServices.Save.Save(); Invalidate(); SoundFx.Play("board"); flow.ShowToast($"Sefer yola çıktı: {(2 * tr + gs) / 60} dk sonra döner"); }
+            if (err == null) { int tr = Expedition.TravelSec(d, node.x, node.y), gs = Expedition.GatherSec(d, node); GameServices.Save.Save(); Invalidate(); SoundFx.Play("board"); flow.ShowToast(Dil.F("Sefer yola çıktı: {0} dk sonra döner", (2 * tr + gs) / 60)); }
             else flow.ShowToast(err);
         }
 
@@ -616,23 +616,23 @@ namespace SuruSavasi.Game
             var m = monster; float x = p.x + 12, y = p.y + 8, w = p.width - 24, bh = 46, by = p.yMax - bh - 10;
             bool alive = WorldMap.Alive(d, m);
             var left = System.TimeSpan.FromMilliseconds(System.Math.Max(0, m.end - WorldMap.Clock()));
-            GUI.Label(new Rect(x, y, w, 24), $"<b><color={(m.gold ? "#ffd23f" : "#ff8a65")}>{m.name}</color> Sv. {m.lvl}</b>  <size=12>{(alive ? $"{left.Hours}sa {left.Minutes}dk kaldı" : "devrildi")}</size>", Lb);
+            GUI.Label(new Rect(x, y, w, 24), Dil.F("<b><color={0}>{1}</color> Sv. {2}</b>  <size=12>{3}</size>", (m.gold ? "#ffd23f" : "#ff8a65"), m.name, m.lvl, (alive ? Dil.F("{0}sa {1}dk kaldı", left.Hours, left.Minutes) : Dil.T("devrildi"))), Lb);
             Bar(new Rect(x, y + 28, w, 10), WorldMap.HpFrac(d, m), m.gold ? ModeUi.C("#ffd23f") : ModeUi.C("#ff5a4d"));
             var tb = WorldMap.Table(d, m); int myRank = tb.FindIndex(t => t.me) + 1; long tot = 0; foreach (var t in tb) tot += t.dmg;
-            GUI.Label(new Rect(x, y + 42, w, 20), $"<size=12>Hasarın <b>{WorldMap.MyDmg(d, m.key):N0}</b>{(myRank > 0 ? $" · {myRank}. sıra · pay %{WorldMap.MyDmg(d, m.key) * 100f / Mathf.Max(1, tot):0}" : "")} · vuruş {WorldMap.MyHits(d, m.key)}/{WorldMap.MonsterHits}</size>", Sm);
+            GUI.Label(new Rect(x, y + 42, w, 20), Dil.F("<size=12>Hasarın <b>{0:N0}</b>{1} · vuruş {2}/{3}</size>", WorldMap.MyDmg(d, m.key), (myRank > 0 ? Dil.F(" · {0}. sıra · pay %{1:0}", myRank, WorldMap.MyDmg(d, m.key) * 100f / Mathf.Max(1, tot)) : ""), WorldMap.MyHits(d, m.key), WorldMap.MonsterHits), Sm);
             for (int i = 0; i < Mathf.Min(3, tb.Count); i++)
-                GUI.Label(new Rect(x, y + 62 + i * 17, w, 18), $"<size=11>{i + 1}. {(tb[i].me ? "<color=#ffd23f>Sen</color>" : tb[i].name)}  <color=#ff8a65>{tb[i].dmg:N0}</color></size>", Sm);
+                GUI.Label(new Rect(x, y + 62 + i * 17, w, 18), $"<size=11>{i + 1}. {(tb[i].me ? Dil.T("<color=#ffd23f>Sen</color>") : tb[i].name)}  <color=#ff8a65>{tb[i].dmg:N0}</color></size>", Sm);
             float bw2 = (w - 8) * .62f;
             string err = WorldMap.CanHit(d, m);
-            GUI.enabled = alive && (err == null || err.Contains("enerji"));
-            if (GUI.Button(new Rect(x, by, bw2, bh), alive ? (WorldMap.MyHits(d, m.key) >= WorldMap.MonsterHits ? "Vuruşların bitti" : $"SALDIR  <size=13>({WorldMap.CostMonster} enerji)</size>") : "Devrildi", new GUIStyle(UiSkin.ButtonRed) { richText = true }))
+            GUI.enabled = alive && (err == null || err.Contains("enerji") || err.Contains("energy"));
+            if (GUI.Button(new Rect(x, by, bw2, bh), alive ? (WorldMap.MyHits(d, m.key) >= WorldMap.MonsterHits ? Dil.T("Vuruşların bitti") : Dil.F("SALDIR  <size=13>({0} enerji)</size>", WorldMap.CostMonster)) : Dil.T("Devrildi"), new GUIStyle(UiSkin.ButtonRed) { richText = true }))
             {
                 int cap = WorldMap.HitCap(d, m);
                 if (WorldMap.StartHit(d, m)) { GameServices.Save.Save(); SoundFx.Play("promote"); flow.PlayMode(new MapMonsterMode(m, cap)); }
-                else { popup = 2; flow.ShowToast(err ?? "Yeterli enerji yok"); }
+                else { popup = 2; flow.ShowToast(err ?? Dil.T("Yeterli enerji yok")); }
             }
             GUI.enabled = true;
-            if (GUI.Button(new Rect(x + bw2 + 8, by, w - bw2 - 8, bh), "Hasar tablosu", new GUIStyle(UiSkin.Button) { fontSize = 13 })) popup = 6;
+            if (GUI.Button(new Rect(x + bw2 + 8, by, w - bw2 - 8, bh), Dil.T("Hasar tablosu"), new GUIStyle(UiSkin.Button) { fontSize = Access.Fs(13) })) popup = 6;
         }
 
         // ---------------- Açılır pencereler ----------------
@@ -645,23 +645,23 @@ namespace SuruSavasi.Game
             float x = px + 16, w = pw - 32, y = py + 14;
             if (popup == 2)
             {
-                GUI.Label(new Rect(x, y, w, 26), $"<b>Enerji: {WorldMap.Energy(d)}/{WorldMap.EnergyMax(d)}</b>", Lb); y += 28;
+                GUI.Label(new Rect(x, y, w, 26), Dil.F("<b>Enerji: {0}/{1}</b>", WorldMap.Energy(d), WorldMap.EnergyMax(d)), Lb); y += 28;
                 int nx = WorldMap.NextEnergyIn(d);
-                GUI.Label(new Rect(x, y, w, 44), $"<size=12>5 dakikada 1 dolar{(nx > 0 ? $" · sonraki {nx / 60}:{nx % 60:00}" : "")}. Bekçi {WorldMap.CostZombie}, canavar vuruşu {WorldMap.CostMonster}.</size>", Sm); y += 50;
+                GUI.Label(new Rect(x, y, w, 44), Dil.F("<size=12>5 dakikada 1 dolar{0}. Bekçi {1}, canavar vuruşu {2}.</size>", (nx > 0 ? Dil.F(" · sonraki {0}:{1:00}", nx / 60, nx % 60) : ""), WorldMap.CostZombie, WorldMap.CostMonster), Sm); y += 50;
                 int ads = WorldMap.AdsLeft(d);
                 GUI.enabled = ads > 0;
-                if (GUI.Button(new Rect(x, y, w, 52), $"Reklam izle: +{WorldMap.AdEnergy} enerji  <size=12>({ads}/{WorldMap.AdPerDay})</size>", new GUIStyle(UiSkin.ButtonGreen) { richText = true }))
-                    Shop.WatchAd(AdPlacement.PowerBoost, () => { WorldMap.AdWatched(d); GameServices.Save.Save(); flow.ShowToast($"+{WorldMap.AdEnergy} enerji"); });
+                if (GUI.Button(new Rect(x, y, w, 52), Dil.F("Reklam izle: +{0} enerji  <size=12>({1}/{2})</size>", WorldMap.AdEnergy, ads, WorldMap.AdPerDay), new GUIStyle(UiSkin.ButtonGreen) { richText = true }))
+                    Shop.WatchAd(AdPlacement.PowerBoost, () => { WorldMap.AdWatched(d); GameServices.Save.Save(); flow.ShowToast(Dil.F("+{0} enerji", WorldMap.AdEnergy)); });
                 GUI.enabled = true; y += 60;
-                if (GUI.Button(new Rect(x, y, w, 52), $"{WorldMap.GemEnergyCost} elmas: +{WorldMap.GemEnergy} enerji", UiSkin.ButtonGold))
+                if (GUI.Button(new Rect(x, y, w, 52), Dil.F("{0} elmas: +{1} enerji", WorldMap.GemEnergyCost, WorldMap.GemEnergy), UiSkin.ButtonGold))
                 {
                     if (Wl.Spend(Currency.Diamonds, WorldMap.GemEnergyCost, "map_energy")) { WorldMap.AddEnergy(d, WorldMap.GemEnergy); GameServices.Save.Save(); SoundFx.Play("power"); popup = 0; }
-                    else flow.ShowToast("Yeterli elmas yok");
+                    else flow.ShowToast(Dil.T("Yeterli elmas yok"));
                 }
             }
             else if (popup == 4) EventPopup(flow, d, x, y, w, py + ph);
             else if (popup == 6) TablePopup(d, x, y, w, py + ph);
-            if (GUI.Button(new Rect(px + pw - 46, py + 8, 38, 34), "✕", new GUIStyle(UiSkin.ButtonGray) { fontSize = 14 })) popup = 0;
+            if (GUI.Button(new Rect(px + pw - 46, py + 8, 38, 34), "✕", new GUIStyle(UiSkin.ButtonGray) { fontSize = Access.Fs(14) })) popup = 0;
             if (GUI.Button(new Rect(0, 0, VW, 800), "", GUIStyle.none)) popup = 0;
         }
 
@@ -672,31 +672,31 @@ namespace SuruSavasi.Game
         static void TablePopup(SaveData d, float x, float y, float w, float yMax)
         {
             var m = monster;
-            GUI.Label(new Rect(x, y, w - 50, 26), "<b>Hasar tablosu</b>", Lb); y += 28;
-            if (m == null) { GUI.Label(new Rect(x, y, w, 60), "Şu an canavar yok.", Sm); return; }
-            GUI.Label(new Rect(x, y, w, 36), $"<size=11>{m.name} · ganimet, verilen hasarın payına göre bölünür. 1. olana +10 elmas.</size>", Sm); y += 40;
+            GUI.Label(new Rect(x, y, w - 50, 26), Dil.T("<b>Hasar tablosu</b>"), Lb); y += 28;
+            if (m == null) { GUI.Label(new Rect(x, y, w, 60), Dil.T("Şu an canavar yok."), Sm); return; }
+            GUI.Label(new Rect(x, y, w, 36), Dil.F("<size=11>{0} · ganimet, verilen hasarın payına göre bölünür. 1. olana +10 elmas.</size>", m.name), Sm); y += 40;
             var tb = WorldMap.Table(d, m); long tot = 0; foreach (var t in tb) tot += t.dmg;
             for (int i = 0; i < tb.Count && y < yMax - 40; i++)
             {
                 var r = new Rect(x, y, w, 30);
                 if (tb[i].me) Fill(r, new Color(1, .82f, .25f, .18f), 6);
                 GUI.Label(new Rect(r.x + 6, r.y, 30, r.height), $"<b>{i + 1}</b>", Sm);
-                GUI.Label(new Rect(r.x + 36, r.y, w * .5f, r.height), tb[i].me ? "<b><color=#ffd23f>Sen</color></b>" : tb[i].name, Sm);
+                GUI.Label(new Rect(r.x + 36, r.y, w * .5f, r.height), tb[i].me ? Dil.T("<b><color=#ffd23f>Sen</color></b>") : tb[i].name, Sm);
                 var br = new Rect(r.x + w * .5f + 10, r.y + 10, w * .3f, 10);
                 Bar(br, tb[i].dmg / (float)Mathf.Max(1, tb[0].dmg), tb[i].me ? ModeUi.C("#ffd23f") : ModeUi.C("#ff8a65"));
                 GUI.Label(new Rect(r.xMax - 60, r.y, 60, r.height), $"<size=11>%{tb[i].dmg * 100f / Mathf.Max(1, tot):0}</size>", new GUIStyle(Sm) { alignment = TextAnchor.MiddleRight });
                 y += 32;
             }
-            if (tb.Count == 0) GUI.Label(new Rect(x, y, w, 40), "Henüz kimse vurmadı. İlk sen vur!", Sm);
+            if (tb.Count == 0) GUI.Label(new Rect(x, y, w, 40), Dil.T("Henüz kimse vurmadı. İlk sen vur!"), Sm);
         }
 
         static void EventPopup(GameFlow flow, SaveData d, float x, float y, float w, float yMax)
         {
-            GUI.Label(new Rect(x, y, w - 50, 26), "<b>Zombi İstilası</b>", Lb); y += 28;
-            string when = Invasion.Active ? $"<color=#8be39d>Sürüyor</color> · bitişe {(int)Invasion.LeftActive.TotalDays}g {Invasion.LeftActive.Hours}sa" : Invasion.ShopOpen ? $"Bitti · mağaza {Invasion.ShopEnd:dd.MM} tarihine kadar açık" : $"Sonraki: {Invasion.NextStart:dd.MM ddd} (cuma–pazar)";
+            GUI.Label(new Rect(x, y, w - 50, 26), Dil.T("<b>Zombi İstilası</b>"), Lb); y += 28;
+            string when = Invasion.Active ? Dil.F("<color=#8be39d>Sürüyor</color> · bitişe {0}g {1}sa", (int)Invasion.LeftActive.TotalDays, Invasion.LeftActive.Hours) : Invasion.ShopOpen ? Dil.F("Bitti · mağaza {0:dd.MM} tarihine kadar açık", Invasion.ShopEnd) : Dil.F("Sonraki: {0:dd.MM ddd} (cuma–pazar)", Invasion.NextStart);
             GUI.Label(new Rect(x, y, w, 22), $"<size=12>{when}</size>", Sm); y += 22;
-            GUI.Label(new Rect(x, y, w, 40), "<size=11>Bekçiler altına döner: yen, altın canavara vur ve devir. Madalya topla.</size>", Sm); y += 40;
-            GUI.Label(new Rect(x, y, w, 24), $"<b>Madalyan: <color=#ffd23f>{Invasion.Medals(d)}</color></b>  <size=11>bu istilada toplam {Invasion.Total(d)}</size>", Lb); y += 30;
+            GUI.Label(new Rect(x, y, w, 40), Dil.T("<size=11>Bekçiler altına döner: yen, altın canavara vur ve devir. Madalya topla.</size>"), Sm); y += 40;
+            GUI.Label(new Rect(x, y, w, 24), Dil.F("<b>Madalyan: <color=#ffd23f>{0}</color></b>  <size=11>bu istilada toplam {1}</size>", Invasion.Medals(d), Invasion.Total(d)), Lb); y += 30;
             float cw = (w - 18) / 4;
             for (int i = 0; i < Invasion.Milestones.Length; i++)
             {
@@ -704,22 +704,22 @@ namespace SuruSavasi.Game
                 bool ready = Invasion.MilestoneReady(d, i), got = Invasion.MilestoneClaimed(d, i);
                 GUI.Box(r, "", ready ? UiSkin.CardGold : UiSkin.Card);
                 var rw = Invasion.MilestoneReward(d, i);
-                string extra = i == 1 ? "+hız" : i == 2 ? "+parça" : i == 3 ? "+2 hız" : "";
+                string extra = i == 1 ? Dil.T("+hız") : i == 2 ? Dil.T("+parça") : i == 3 ? Dil.T("+2 hız") : "";
                 GUI.Label(new Rect(r.x, r.y + 2, r.width, 20), $"<b>{Invasion.Milestones[i]}</b>", ModeUi.Center);
-                GUI.Label(new Rect(r.x + 2, r.y + 22, r.width - 4, 34), $"<size=10>{UiSkin.Short(rw.gold)} altın\n{extra}{(rw.gems > 0 ? $" <color=#9fe8ff>{rw.gems}♦</color>" : "")}</size>", ModeUi.Small);
-                if (got) GUI.Label(new Rect(r.x, r.yMax - 24, r.width, 20), "<size=11><color=#8be39d>Alındı</color></size>", ModeUi.Small);
-                else if (ready && GUI.Button(new Rect(r.x + 4, r.yMax - 28, r.width - 8, 24), "AL", new GUIStyle(UiSkin.ButtonGold) { fontSize = 12 }))
+                GUI.Label(new Rect(r.x + 2, r.y + 22, r.width - 4, 34), Dil.F("<size=10>{0} altın\n{1}{2}</size>", UiSkin.Short(rw.gold), extra, (rw.gems > 0 ? $" <color=#9fe8ff>{rw.gems}♦</color>" : "")), ModeUi.Small);
+                if (got) GUI.Label(new Rect(r.x, r.yMax - 24, r.width, 20), Dil.T("<size=11><color=#8be39d>Alındı</color></size>"), ModeUi.Small);
+                else if (ready && GUI.Button(new Rect(r.x + 4, r.yMax - 28, r.width - 8, 24), "AL", new GUIStyle(UiSkin.ButtonGold) { fontSize = Access.Fs(12) }))
                 { string ex = Invasion.ClaimMilestone(d, i); ModeUi.Grant(rw, "event"); GameServices.Save.Save(); SoundFx.Play("chest"); flow.ShowToast(ModeUi.RewardLine(rw).Replace("<color=#9fe8ff>", "").Replace("</color>", "") + (string.IsNullOrEmpty(ex) ? "" : "  " + ex)); }
             }
             y += 94;
-            GUI.Label(new Rect(x, y, w, 24), $"<b>İstila Mağazası</b> <size=11>{(Invasion.ShopOpen ? "madalyayla" : "istila sırasında açılır")}</size>", Lb); y += 28;
+            GUI.Label(new Rect(x, y, w, 24), Dil.F("<b>İstila Mağazası</b> <size=11>{0}</size>", (Invasion.ShopOpen ? Dil.T("madalyayla") : Dil.T("istila sırasında açılır"))), Lb); y += 28;
             for (int i = 0; i < Invasion.Shop.Length && y < yMax - 50; i++)
             {
                 var it = Invasion.Shop[i]; var r = new Rect(x, y, w, 50);
                 GUI.Box(r, "", UiSkin.Card);
                 GUI.Label(new Rect(r.x + 10, r.y, r.width - 140, r.height), $"<b>{it.name}</b> <size=11>{Invasion.Bought(d, i)}/{it.limit}</size>", Sm);
                 GUI.enabled = Invasion.CanBuy(d, i);
-                if (GUI.Button(new Rect(r.xMax - 124, r.y + 6, 116, r.height - 12), Invasion.Bought(d, i) >= it.limit ? "Tükendi" : $"{it.price} madalya", new GUIStyle(UiSkin.ButtonGold) { fontSize = 13 }))
+                if (GUI.Button(new Rect(r.xMax - 124, r.y + 6, 116, r.height - 12), Invasion.Bought(d, i) >= it.limit ? Dil.T("Tükendi") : Dil.F("{0} madalya", it.price), new GUIStyle(UiSkin.ButtonGold) { fontSize = Access.Fs(13) }))
                 { var s = Invasion.Buy(d, i, rnd); if (s != null) { GameServices.Save.Save(); SoundFx.Play("chest"); flow.ShowToast(s); } }
                 GUI.enabled = true;
                 y += 56;
@@ -739,7 +739,7 @@ namespace SuruSavasi.Game
         public MapZombieMode(Expedition.Node n) { this.n = n; lvl = Expedition.GuardLevel(D, n); name = Expedition.GuardName(D, n); }
         public string Id => "map_zombie";
         public string Title => name;
-        public string Intro => "BEKÇİYİ YEN!";
+        public string Intro => Dil.T("BEKÇİYİ YEN!");
         public int Level => WorldMap.CampaignLevel(lvl);
         public float HardMul => 1;
         public float TimeLimit => WorldMap.ZombieTime;
@@ -748,7 +748,7 @@ namespace SuruSavasi.Game
         public void Tick(BattleSim s, float dt) { }
         public bool Paused => false;
         public bool DrawOverlay(BattleView v, float VW) => false;
-        public string Hud(BattleSim s) => $"{name} Sv. {lvl}";   // geri sayımı BattleView çiziyor
+        public string Hud(BattleSim s) => Dil.F("{0} Sv. {1}", name, lvl);   // geri sayımı BattleView çiziyor
         public void OnEnd(BattleSim s)
         {
             var d = D; won = s.state == BattleState.Won;
@@ -759,18 +759,18 @@ namespace SuruSavasi.Game
         {
             float pw = Mathf.Min(380, VW - 20), px = VW / 2 - pw / 2, py = 220;
             GUI.Box(new Rect(px, py, pw, 300), "", won ? UiSkin.CardGold : UiSkin.Card);
-            GUI.Label(new Rect(px, py + 12, pw, 40), won ? "Maden açıldı!" : "Bekçi kazandı", ModeUi.CenterBig);
-            string t = won ? ModeUi.RewardLine(reward) + $"\n\n<b>{Expedition.KindNames[n.kind]} madeni Sv. {n.lvl}</b> artık senin: askerlerini sefere gönder." : "Süre doldu. Biraz daha güçlenip tekrar dene.";
+            GUI.Label(new Rect(px, py + 12, pw, 40), won ? Dil.T("Maden açıldı!") : Dil.T("Bekçi kazandı"), ModeUi.CenterBig);
+            string t = won ? ModeUi.RewardLine(reward) + Dil.F("\n\n<b>{0} madeni Sv. {1}</b> artık senin: askerlerini sefere gönder.", Expedition.KindNames[n.kind], n.lvl) : Dil.T("Süre doldu. Biraz daha güçlenip tekrar dene.");
             GUI.Label(new Rect(px + 12, py + 58, pw - 24, 130), t, ModeUi.Small);
             float by = py + 200, bw = (pw - 50) / 2;
             if (won)
             {
-                if (GUI.Button(new Rect(px + 20, by, bw, 50), "Sefer gönder", UiSkin.ButtonGreen)) { v.GoMenu(); WorldMapScreen.Open(GameFlow.I, n.x, n.y); WorldMapScreen.SendMarch(GameFlow.I, D, n); }
-                if (GUI.Button(new Rect(px + 30 + bw, by, bw, 50), "Haritaya dön", UiSkin.ButtonGold)) { v.GoMenu(); WorldMapScreen.Open(GameFlow.I, n.x, n.y); }
+                if (GUI.Button(new Rect(px + 20, by, bw, 50), Dil.T("Sefer gönder"), UiSkin.ButtonGreen)) { v.GoMenu(); WorldMapScreen.Open(GameFlow.I, n.x, n.y); WorldMapScreen.SendMarch(GameFlow.I, D, n); }
+                if (GUI.Button(new Rect(px + 30 + bw, by, bw, 50), Dil.T("Haritaya dön"), UiSkin.ButtonGold)) { v.GoMenu(); WorldMapScreen.Open(GameFlow.I, n.x, n.y); }
                 return;
             }
-            if (GUI.Button(new Rect(px + 20, by, bw, 50), "Haritaya dön", UiSkin.ButtonGold)) { v.GoMenu(); WorldMapScreen.Open(GameFlow.I, n.x, n.y); }
-            if (GUI.Button(new Rect(px + 30 + bw, by, bw, 50), "Üsse dön", UiSkin.Button)) v.GoMenu();
+            if (GUI.Button(new Rect(px + 20, by, bw, 50), Dil.T("Haritaya dön"), UiSkin.ButtonGold)) { v.GoMenu(); WorldMapScreen.Open(GameFlow.I, n.x, n.y); }
+            if (GUI.Button(new Rect(px + 30 + bw, by, bw, 50), Dil.T("Üsse dön"), UiSkin.Button)) v.GoMenu();
         }
     }
 
@@ -782,7 +782,7 @@ namespace SuruSavasi.Game
         public MapMonsterMode(WorldMap.Monster m, int cap) { this.m = m; this.cap = cap; }
         public string Id => "map_rally";
         public string Title => m.name;
-        public string Intro => "CANAVARA VUR!";
+        public string Intro => Dil.T("CANAVARA VUR!");
         public int Level => WorldMap.CampaignLevel(m.lvl);
         public float HardMul => 1;
         public float TimeLimit => WorldMap.RallyTime;
@@ -791,7 +791,7 @@ namespace SuruSavasi.Game
         public void Tick(BattleSim s, float dt) { }
         public bool Paused => false;
         public bool DrawOverlay(BattleView v, float VW) => false;
-        public string Hud(BattleSim s) => $"{m.name} · vuruş {WorldMap.MyHits(D, m.key) + 1}/{WorldMap.MonsterHits}";
+        public string Hud(BattleSim s) => Dil.F("{0} · vuruş {1}/{2}", m.name, WorldMap.MyHits(D, m.key) + 1, WorldMap.MonsterHits);
         public void OnEnd(BattleSim s)
         {
             var d = D;
@@ -805,13 +805,13 @@ namespace SuruSavasi.Game
             var d = D;
             float pw = Mathf.Min(380, VW - 20), px = VW / 2 - pw / 2, py = 220;
             GUI.Box(new Rect(px, py, pw, 300), "", UiSkin.CardGold);
-            GUI.Label(new Rect(px, py + 12, pw, 40), $"{dmg:N0} hasar!", ModeUi.CenterBig);
+            GUI.Label(new Rect(px, py + 12, pw, 40), Dil.F("{0:N0} hasar!", dmg), ModeUi.CenterBig);
             var tb = WorldMap.Table(d, m); int rank = tb.FindIndex(t => t.me) + 1;
-            string t = $"Toplam hasarın: <b>{WorldMap.MyDmg(d, m.key):N0}</b> · {rank}. sıradasın\nVuruş hakkın: {WorldMap.MonsterHits - WorldMap.MyHits(d, m.key)}\n\n<size=12>Canavar ölünce ya da süresi bitince ganimet hasar payına göre gelir.</size>";
+            string t = Dil.F("Toplam hasarın: <b>{0:N0}</b> · {1}. sıradasın\nVuruş hakkın: {2}\n\n<size=12>Canavar ölünce ya da süresi bitince ganimet hasar payına göre gelir.</size>", WorldMap.MyDmg(d, m.key), rank, WorldMap.MonsterHits - WorldMap.MyHits(d, m.key));
             GUI.Label(new Rect(px + 12, py + 58, pw - 24, 130), t, ModeUi.Small);
             float by = py + 200, bw = (pw - 50) / 2;
-            if (GUI.Button(new Rect(px + 20, by, bw, 50), "Haritaya dön", UiSkin.ButtonGold)) { v.GoMenu(); WorldMapScreen.Open(GameFlow.I, m.x, m.y); }
-            if (GUI.Button(new Rect(px + 30 + bw, by, bw, 50), "Üsse dön", UiSkin.Button)) v.GoMenu();
+            if (GUI.Button(new Rect(px + 20, by, bw, 50), Dil.T("Haritaya dön"), UiSkin.ButtonGold)) { v.GoMenu(); WorldMapScreen.Open(GameFlow.I, m.x, m.y); }
+            if (GUI.Button(new Rect(px + 30 + bw, by, bw, 50), Dil.T("Üsse dön"), UiSkin.Button)) v.GoMenu();
         }
     }
 }

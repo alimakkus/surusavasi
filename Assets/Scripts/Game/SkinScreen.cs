@@ -18,9 +18,9 @@ namespace SuruSavasi.Game
         public static void Draw(GameFlow flow, float x0, float w)
         {
             var d = D; var H = Progress.Heroes[hero];
-            if (GUI.Button(new Rect(x0, 48, 90, 40), "‹ Geri", UiSkin.Button)) { flow.Show(GameScreen.Heroes); return; }
-            GUI.Label(new Rect(x0 + 100, 44, w - 100, 26), $"<b>{H.name} · Görünümler</b>", new GUIStyle(UiSkin.Label) { richText = true });
-            GUI.Label(new Rect(x0 + 100, 68, w - 100, 22), $"{Skins.OwnedCount(d, hero)}/{Skins.Ids.Length} görünüm  ·  <size=11>yalnızca görsel, güç vermez</size>", new GUIStyle(UiSkin.Small) { richText = true });
+            if (GUI.Button(new Rect(x0, 48, 90, 40), Dil.T("‹ Geri"), UiSkin.Button)) { flow.Show(GameScreen.Heroes); return; }
+            GUI.Label(new Rect(x0 + 100, 44, w - 100, 26), Dil.F("<b>{0} · Görünümler</b>", H.name), new GUIStyle(UiSkin.Label) { richText = true });
+            GUI.Label(new Rect(x0 + 100, 68, w - 100, 22), Dil.F("{0}/{1} görünüm  ·  <size=11>yalnızca görsel, güç vermez</size>", Skins.OwnedCount(d, hero), Skins.Ids.Length), new GUIStyle(UiSkin.Small) { richText = true });
 
             // Büyük önizleme
             buyPop = Mathf.Max(0, buyPop - Time.deltaTime * 2);
@@ -33,7 +33,7 @@ namespace SuruSavasi.Game
             if (port != null) GUI.DrawTexture(new Rect(pv.center.x - ps / 2, pv.y + 2 + bob - (ps - 270) / 2, ps, ps), port, ScaleMode.ScaleToFit);
             GUI.Label(new Rect(pv.x, pv.yMax - 48, pv.width, 24), $"<b><size=20>{Skins.Names[preview]}</size></b>", ModeUi.Center);
             GUI.Label(new Rect(pv.x + 10, pv.yMax - 26, pv.width - 20, 20), $"<size=12>{Skins.Descs[preview]}</size>", ModeUi.Small);
-            if (preview > 0) GUI.Label(new Rect(pv.x + 16, pv.y + 16, 160, 40), $"<size=11>Savaşta:\n{(preview == 1 ? "altın mermi, parıltı" : preview == 2 ? "mavi mermi, yıldız tozu" : preview == Skins.Ice ? "buz mermi, kar fırtınası" : "renkli mermi, konfeti")}</size>", new GUIStyle(UiSkin.Small) { richText = true });
+            if (preview > 0) GUI.Label(new Rect(pv.x + 16, pv.y + 16, 160, 40), Dil.F("<size=11>Savaşta:\n{0}</size>", (preview == 1 ? Dil.T("altın mermi, parıltı") : preview == 2 ? Dil.T("mavi mermi, yıldız tozu") : preview == Skins.Ice ? Dil.T("buz mermi, kar fırtınası") : Dil.T("renkli mermi, konfeti"))), new GUIStyle(UiSkin.Small) { richText = true });
 
             // Görünüm kartları (2 sütun)
             float tw = (w - 10) / 2, th = 78, ty = 402;
@@ -46,10 +46,10 @@ namespace SuruSavasi.Game
                 var mini = Art.HeroPortrait(hero, 0, s);
                 if (mini != null) GUI.DrawTexture(new Rect(r.x + 2, r.y + 1, 76, 76), mini, ScaleMode.ScaleToFit);
                 GUI.Label(new Rect(r.x + 80, r.y + 6, r.width - 84, 24), $"<b>{Skins.Names[s]}</b>", new GUIStyle(UiSkin.Label) { richText = true });
-                string st = on ? "<color=#8be39d>Kuşanıldı</color>" : owned ? "<color=#c9d3e0>Sahipsin</color>"
-                    : Skins.Exclusive(s) ? "<color=#9fe4ff>Sezon Bileti ödülü</color>\n<size=10>satılmaz</size>"
-                    : Skins.IsDeal(hero, s) ? $"<color=#ff8a80>{Skins.Price[s]} →</color> <color=#9fe8ff><b>{Skins.PriceFor(hero, s)} elmas</b></color>\n<size=10><color=#ffd23f>Haftanın görünümü %40</color></size>"
-                    : $"<color=#9fe8ff>{Skins.Price[s]} elmas</color>" + (s == 3 ? "\n<size=10>ya da lig ödülü</size>" : "");
+                string st = on ? Dil.T("<color=#8be39d>Kuşanıldı</color>") : owned ? Dil.T("<color=#c9d3e0>Sahipsin</color>")
+                    : Skins.Exclusive(s) ? Dil.T("<color=#9fe4ff>Sezon Bileti ödülü</color>\n<size=10>satılmaz</size>")
+                    : Skins.IsDeal(hero, s) ? Dil.F("<color=#ff8a80>{0} →</color> <color=#9fe8ff><b>{1} elmas</b></color>\n<size=10><color=#ffd23f>Haftanın görünümü %40</color></size>", Skins.Price[s], Skins.PriceFor(hero, s))
+                    : Dil.F("<color=#9fe8ff>{0} elmas</color>", Skins.Price[s]) + (s == 3 ? Dil.T("\n<size=10>ya da lig ödülü</size>") : "");
                 GUI.Label(new Rect(r.x + 80, r.y + 30, r.width - 84, 46), st, new GUIStyle(UiSkin.Small) { richText = true, wordWrap = true });
                 if (GUI.Button(r, "", GUIStyle.none)) { preview = s; SoundFx.Play("click"); }
             }
@@ -57,21 +57,21 @@ namespace SuruSavasi.Game
             // Eylem düğmesi
             var br = new Rect(x0 + 20, 664, w - 40, 60);
             bool pOwned = Skins.Owned(d, hero, preview), pOn = Skins.Current(d, hero) == preview;
-            if (pOn) { GUI.enabled = false; GUI.Button(br, "Kuşanıldı", UiSkin.ButtonGray); GUI.enabled = true; }
+            if (pOn) { GUI.enabled = false; GUI.Button(br, Dil.T("Kuşanıldı"), UiSkin.ButtonGray); GUI.enabled = true; }
             else if (pOwned)
             {
-                if (GUI.Button(br, "KUŞAN", UiSkin.ButtonGreen)) { Skins.Equip(d, hero, preview); GameServices.Save.Save(); SoundFx.Play("power"); buyPop = 1; }
+                if (GUI.Button(br, Dil.T("KUŞAN"), UiSkin.ButtonGreen)) { Skins.Equip(d, hero, preview); GameServices.Save.Save(); SoundFx.Play("power"); buyPop = 1; }
             }
             else if (Skins.Exclusive(preview))
             {
-                if (GUI.Button(br, Season.Open(d) ? "SEZON BİLETİ'NDE KAZAN ›" : "Sezon Bileti 4. bölümden sonra açılır", UiSkin.ButtonGold) && Season.Open(d))
+                if (GUI.Button(br, Season.Open(d) ? Dil.T("SEZON BİLETİ'NDE KAZAN ›") : Dil.T("Sezon Bileti 4. bölümden sonra açılır"), UiSkin.ButtonGold) && Season.Open(d))
                 { SoundFx.Play("click"); flow.Show(GameScreen.Season); }
             }
-            else if (GUI.Button(br, $"SATIN AL  <size=14>({Skins.PriceFor(hero, preview)} elmas)</size>", UiSkin.ButtonGold))
+            else if (GUI.Button(br, Dil.F("SATIN AL  <size=14>({0} elmas)</size>", Skins.PriceFor(hero, preview)), UiSkin.ButtonGold))
             {
                 if (GameServices.Wallet.Spend(Currency.Diamonds, Skins.PriceFor(hero, preview), $"skin:{H.id}_{Skins.Ids[preview]}"))
-                { Skins.Give(d, hero, preview); Skins.Equip(d, hero, preview); GameServices.Save.Save(); SoundFx.Play("chest"); buyPop = 1; flow.Toast($"{H.name}: {Skins.Names[preview]} görünümü!"); }
-                else flow.Toast("Yeterli elmas yok");
+                { Skins.Give(d, hero, preview); Skins.Equip(d, hero, preview); GameServices.Save.Save(); SoundFx.Play("chest"); buyPop = 1; flow.Toast(Dil.F("{0}: {1} görünümü!", H.name, Skins.Names[preview])); }
+                else flow.Toast(Dil.T("Yeterli elmas yok"));
             }
         }
     }

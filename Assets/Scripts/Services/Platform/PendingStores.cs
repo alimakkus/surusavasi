@@ -1,3 +1,4 @@
+using SuruSavasi.Core;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -18,15 +19,15 @@ namespace SuruSavasi.Services.Platform
         public void RestorePurchases(Action<bool> done) => done?.Invoke(false);
     }
 
-    public class GooglePlayStore : PendingStore { public override string Name => "Google Play"; }   // Unity IAP
-    public class AppleStore : PendingStore { public override string Name => "App Store"; }          // Unity IAP
-    public class SamsungStore : PendingStore { public override string Name => "Samsung Galaxy Store"; }
-    public class AmazonStore : PendingStore { public override string Name => "Amazon Appstore"; }
-    public class HuaweiStore : PendingStore { public override string Name => "Huawei AppGallery"; } // HMS IAP
+    public class GooglePlayStore : PendingStore { public override string Name => Dil.T("Google Play"); }   // Unity IAP
+    public class AppleStore : PendingStore { public override string Name => Dil.T("App Store"); }          // Unity IAP
+    public class SamsungStore : PendingStore { public override string Name => Dil.T("Samsung Galaxy Store"); }
+    public class AmazonStore : PendingStore { public override string Name => Dil.T("Amazon Appstore"); }
+    public class HuaweiStore : PendingStore { public override string Name => Dil.T("Huawei AppGallery"); } // HMS IAP
 
     public class PendingAds : IAdService
     {
-        public PendingAds(string name) { Name = name + " (eklenmedi)"; }
+        public PendingAds(string name) { Name = name + Dil.T(" (eklenmedi)"); }
         public string Name { get; }
         public bool InterstitialsDisabled { get; set; }
         public void Initialize(bool personalizedAds, Action<bool> done) => done?.Invoke(false);

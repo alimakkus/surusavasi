@@ -16,12 +16,12 @@ namespace SuruSavasi.Game
 
         public static void Draw(GameFlow flow, float x0, float w)
         {
-            if (GUI.Button(new Rect(x0, 48, 90, 40), "‹ Geri", UiSkin.Button)) { flow.Show(GameScreen.Base); return; }
-            GUI.Label(new Rect(x0 + 100, 48, w - 250, 40), "<b>Oyun Modları</b>", UiSkin.Label);
+            if (GUI.Button(new Rect(x0, 48, 90, 40), Dil.T("‹ Geri"), UiSkin.Button)) { flow.Show(GameScreen.Base); return; }
+            GUI.Label(new Rect(x0 + 100, 48, w - 250, 40), Dil.T("<b>Oyun Modları</b>"), UiSkin.Label);
             // Lig düğmesi: lig rengi + sonuç bekliyorsa kırmızı nokta
             var d = D; League.Check(d);
             var lr = new Rect(x0 + w - 146, 46, 146, 44);
-            if (GUI.Button(lr, $"Lig: {League.TierNames[d.leagueTier]}\n<size=11>{d.leaguePts} puan</size>", new GUIStyle(UiSkin.ButtonGold) { fontSize = 14, richText = true }))
+            if (GUI.Button(lr, Dil.F("Lig: {0}\n<size=11>{1} puan</size>", League.TierNames[d.leagueTier], d.leaguePts), new GUIStyle(UiSkin.ButtonGold) { fontSize = Access.Fs(14), richText = true }))
             { SoundFx.Play("click"); flow.Show(GameScreen.League); return; }
             if (d.leagueResPending) Dot(lr);
             float y = 96;
@@ -42,13 +42,13 @@ namespace SuruSavasi.Game
             var rib = new Rect(r.x + ART_W + 20, r.y + 8, r.width - ART_W - 30, 32);
             GUI.Box(rib, "", UiSkin.Ribbon);
             GUI.Label(rib, $"<b>{title}</b>", ModeUi.Center);
-            GUI.Label(new Rect(rib.x + 2, r.y + 42, rib.width - 4, 52), sub, new GUIStyle(UiSkin.Small) { wordWrap = true, richText = true, fontSize = 12 });
+            GUI.Label(new Rect(rib.x + 2, r.y + 42, rib.width - 4, 52), sub, new GUIStyle(UiSkin.Small) { wordWrap = true, richText = true, fontSize = Access.Fs(12) });
         }
 
         static void Locked(Rect r, int need)
         {
             GUI.DrawTexture(r, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(0, 0, 0, .55f), 0, 14);
-            GUI.Label(r, $"<b>KİLİTLİ</b>\n<size=13>{need - 1}. bölümü geç</size>", ModeUi.CenterBig);
+            GUI.Label(r, Dil.F("<b>KİLİTLİ</b>\n<size=13>{0}. bölümü geç</size>", need - 1), ModeUi.CenterBig);
         }
 
         static Rect ArtBox(Rect r, string bg)
@@ -62,7 +62,7 @@ namespace SuruSavasi.Game
             GUI.Label(new Rect(art.x - 6, art.yMax + 2, art.width + 12, 44), $"<size=11>{top}</size>\n<b>{main}</b>", ModeUi.Small);
 
         static GUIStyle info;
-        static GUIStyle Info => info ??= new GUIStyle(UiSkin.Small) { richText = true, wordWrap = true, fontSize = 12 };
+        static GUIStyle Info => info ??= new GUIStyle(UiSkin.Small) { richText = true, wordWrap = true, fontSize = Access.Fs(12) };
 
         // ---------------- Kar Fırtınası (hafta sonu etkinliği) ----------------
         static float Storm(GameFlow flow, float x0, float y, float w)
@@ -81,13 +81,13 @@ namespace SuruSavasi.Game
                 GUI.DrawTexture(new Rect(fx, fy, 3, 3), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(1, 1, 1, open ? .7f : .25f), 0, 1.5f);
             }
             var tl = SnowEvent.Until(now);
-            string when = open ? $"bitişe {(int)tl.TotalHours}sa {tl.Minutes}dk" : $"cumartesi açılır · {(int)tl.TotalDays}g {tl.Hours}sa";
-            GUI.Label(new Rect(r.x + 14, r.y + 6, r.width - 180, 26), $"<b><color=#bff4ff>KAR FIRTINASI</color></b>  <size=11>hafta sonu etkinliği</size>", new GUIStyle(UiSkin.Label) { richText = true, fontSize = 16 });
-            GUI.Label(new Rect(r.x + 14, r.y + 32, r.width - 180, 48), $"<size=12>Düşmanlar yavaş ama dayanıklı, kapılar güçlü. Zafer: +{SnowEvent.WinSP} SP, {SnowEvent.WinGems} elmas · {when}</size>", new GUIStyle(UiSkin.Small) { richText = true, wordWrap = true });
+            string when = open ? Dil.F("bitişe {0}sa {1}dk", (int)tl.TotalHours, tl.Minutes) : Dil.F("cumartesi açılır · {0}g {1}sa", (int)tl.TotalDays, tl.Hours);
+            GUI.Label(new Rect(r.x + 14, r.y + 6, r.width - 180, 26), Dil.T("<b><color=#bff4ff>KAR FIRTINASI</color></b>  <size=11>hafta sonu etkinliği</size>"), new GUIStyle(UiSkin.Label) { richText = true, fontSize = Access.Fs(16) });
+            GUI.Label(new Rect(r.x + 14, r.y + 32, r.width - 180, 48), Dil.F("<size=12>Düşmanlar yavaş ama dayanıklı, kapılar güçlü. Zafer: +{0} SP, {1} elmas · {2}</size>", SnowEvent.WinSP, SnowEvent.WinGems, when), new GUIStyle(UiSkin.Small) { richText = true, wordWrap = true });
             var br = new Rect(r.xMax - 156, r.y + 14, 146, 56);
             int left = SnowEvent.TriesLeft(d, now);
             GUI.enabled = open && left > 0;
-            if (GUI.Button(br, open ? (left > 0 ? $"FIRTINAYA GİR\n<size=12>{left}/{SnowEvent.TriesPerDay} hak</size>" : "Haklar bitti") : "Kapalı", new GUIStyle(open ? UiSkin.ButtonGold : UiSkin.ButtonGray) { fontSize = 14, richText = true }))
+            if (GUI.Button(br, open ? (left > 0 ? Dil.F("FIRTINAYA GİR\n<size=12>{0}/{1} hak</size>", left, SnowEvent.TriesPerDay) : Dil.T("Haklar bitti")) : Dil.T("Kapalı"), new GUIStyle(open ? UiSkin.ButtonGold : UiSkin.ButtonGray) { fontSize = Access.Fs(14), richText = true }))
             { SoundFx.Play("click"); SnowEvent.UseTry(d, now); GameServices.Save.Save(); flow.PlayMode(new EventMode()); }
             GUI.enabled = true;
             return r.yMax + 8;
@@ -109,38 +109,38 @@ namespace SuruSavasi.Game
             }
             GUI.DrawTexture(new Rect(art.center.x - 2, art.y + 6, 3, 14), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, Color.white, 0, 0);
             GUI.DrawTexture(new Rect(art.center.x + 1, art.y + 6 + Mathf.Sin(t * 4), 15, 8), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, ModeUi.C("#ff5a4d"), 0, 2);
-            Caption(art, "Rekor", $"Kat {d.towerBest}");
+            Caption(art, Dil.T("Rekor"), Dil.F("Kat {0}", d.towerBest));
 
-            Header(r, "KULE TIRMANIŞI", "Tek can, sonsuz kat. Her kattan sonra 3 güçlendirmeden birini seç. 5, 10, 20. katlarda ekipman sandığı!");
+            Header(r, Dil.T("KULE TIRMANIŞI"), Dil.T("Tek can, sonsuz kat. Her kattan sonra 3 güçlendirmeden birini seç. 5, 10, 20. katlarda ekipman sandığı!"));
             if (!Modes.TowerOpen(d)) { Locked(r, Modes.TowerUnlock); return; }
 
             float bx = r.x + ART_W + 20, bw = r.width - ART_W - 30, by = r.y + 96;
             if (Modes.TowerInRun(d))
             {
-                GUI.Label(new Rect(bx, by, bw, 22), $"Devam eden koşu: <b>Kat {d.towerFloor}</b> · {d.towerBoons.Count} güçlendirme", Info);
-                if (GUI.Button(new Rect(bx, by + 26, bw - 72, 58), $"DEVAM ET  <size=13>Kat {d.towerFloor}</size>", UiSkin.ButtonGreen))
+                GUI.Label(new Rect(bx, by, bw, 22), Dil.F("Devam eden koşu: <b>Kat {0}</b> · {1} güçlendirme", d.towerFloor, d.towerBoons.Count), Info);
+                if (GUI.Button(new Rect(bx, by + 26, bw - 72, 58), Dil.F("DEVAM ET  <size=13>Kat {0}</size>", d.towerFloor), UiSkin.ButtonGreen))
                 { SoundFx.Play("click"); flow.PlayMode(new TowerMode(d.towerFloor)); }
-                if (GUI.Button(new Rect(bx + bw - 66, by + 26, 66, 58), "<size=12>Bırak</size>", UiSkin.ButtonGray)) { Modes.TowerEnd(d); GameServices.Save.Save(); }
+                if (GUI.Button(new Rect(bx + bw - 66, by + 26, 66, 58), Dil.T("<size=12>Bırak</size>"), UiSkin.ButtonGray)) { Modes.TowerEnd(d); GameServices.Save.Save(); }
                 return;
             }
             int free = Modes.TowerFreeLeft(d);
-            GUI.Label(new Rect(bx, by, bw, 22), $"Bugünkü ücretsiz koşu: <b>{free}/{Modes.TowerFreePerDay}</b>", Info);
+            GUI.Label(new Rect(bx, by, bw, 22), Dil.F("Bugünkü ücretsiz koşu: <b>{0}/{1}</b>", free, Modes.TowerFreePerDay), Info);
             if (free > 0)
             {
-                if (GUI.Button(new Rect(bx, by + 26, bw, 58), "TIRMANIŞA BAŞLA", UiSkin.ButtonGold))
+                if (GUI.Button(new Rect(bx, by + 26, bw, 58), Dil.T("TIRMANIŞA BAŞLA"), UiSkin.ButtonGold))
                 { SoundFx.Play("click"); Modes.TowerStart(d, "free"); GameServices.Save.Save(); flow.PlayMode(new TowerMode(1)); }
             }
             else
             {
                 float hw = (bw - 8) / 2;
                 GUI.enabled = Modes.TowerAdLeft(d) > 0;
-                if (GUI.Button(new Rect(bx, by + 26, hw, 58), "▶ Reklamla\nyeni koşu", new GUIStyle(UiSkin.ButtonGold) { fontSize = 13 }))
+                if (GUI.Button(new Rect(bx, by + 26, hw, 58), Dil.T("▶ Reklamla\nyeni koşu"), new GUIStyle(UiSkin.ButtonGold) { fontSize = Access.Fs(13) }))
                     Shop.WatchAd(AdPlacement.PowerBoost, () => { Modes.TowerStart(d, "ad"); GameServices.Save.Save(); flow.PlayMode(new TowerMode(1)); });
                 GUI.enabled = true;
-                if (GUI.Button(new Rect(bx + hw + 8, by + 26, hw, 58), $"{Modes.TowerGemCost} elmas\nyeni koşu", new GUIStyle(UiSkin.Button) { fontSize = 13 }))
+                if (GUI.Button(new Rect(bx + hw + 8, by + 26, hw, 58), Dil.F("{0} elmas\nyeni koşu", Modes.TowerGemCost), new GUIStyle(UiSkin.Button) { fontSize = Access.Fs(13) }))
                 {
                     if (Wl.Spend(Currency.Diamonds, Modes.TowerGemCost, "tower_run")) { Modes.TowerStart(d, "gem"); GameServices.Save.Save(); flow.PlayMode(new TowerMode(1)); }
-                    else flow.Toast("Yeterli elmas yok");
+                    else flow.Toast(Dil.T("Yeterli elmas yok"));
                 }
             }
         }
@@ -154,9 +154,9 @@ namespace SuruSavasi.Game
             var art = ArtBox(r, "#5a1f24");
             var sp = Art.Boss(bi, (int)(Time.time * 2.5f));
             if (sp != null) DialogBox.DrawSprite(new Rect(art.x - 36, art.y - 18, art.width + 72, art.height + 14), sp);
-            Caption(art, "Bugünün patronu", BattleData.BossNames[bi]);
+            Caption(art, Dil.T("Bugünün patronu"), BattleData.BossNames[bi]);
 
-            Header(r, "PATRON AVI", $"Koşu yok, ordun hazır! {Modes.HuntTime:0} saniyede patrona en çok hasarı ver. Canı 10 kat, kademe ödülleri her gün yenilenir.");
+            Header(r, Dil.T("PATRON AVI"), Dil.F("Koşu yok, ordun hazır! {0:0} saniyede patrona en çok hasarı ver. Canı 10 kat, kademe ödülleri her gün yenilenir.", Modes.HuntTime));
             if (!Modes.HuntOpen(d)) { Locked(r, Modes.HuntUnlock); return; }
 
             float bx = r.x + ART_W + 20, bw = r.width - ART_W - 30, by = r.y + 92;
@@ -164,13 +164,13 @@ namespace SuruSavasi.Game
             int left = Modes.HuntTriesLeft(d);
             if (left > 0)
             {
-                if (GUI.Button(new Rect(bx, by + 36, bw, 54), $"AVA ÇIK  <size=13>({left} hak · en iyi %{d.huntBest / 10f:0})</size>", UiSkin.ButtonRed))
+                if (GUI.Button(new Rect(bx, by + 36, bw, 54), Dil.F("AVA ÇIK  <size=13>({0} hak · en iyi %{1:0})</size>", left, d.huntBest / 10f), UiSkin.ButtonRed))
                 { SoundFx.Play("click"); Modes.HuntUseTry(d); GameServices.Save.Save(); flow.PlayMode(new HuntMode()); }
             }
             else
             {
                 GUI.enabled = Modes.HuntAdLeft(d) > 0;
-                if (GUI.Button(new Rect(bx, by + 36, bw, 54), GUI.enabled ? "▶ Reklam izle: +1 deneme" : "Haklar bitti, yarın yeni patron", new GUIStyle(UiSkin.ButtonGold) { fontSize = 14 }))
+                if (GUI.Button(new Rect(bx, by + 36, bw, 54), GUI.enabled ? Dil.T("▶ Reklam izle: +1 deneme") : Dil.T("Haklar bitti, yarın yeni patron"), new GUIStyle(UiSkin.ButtonGold) { fontSize = Access.Fs(14) }))
                     Shop.WatchAd(AdPlacement.SecondChance, () => { Modes.HuntAddAdTry(d); GameServices.Save.Save(); });
                 GUI.enabled = true;
             }
@@ -192,23 +192,23 @@ namespace SuruSavasi.Game
                     float zx = art.x + Mathf.Repeat(Time.time * 14 + i * 48, art.width - 20);
                     DialogBox.DrawSprite(new Rect(zx - 8, art.yMax - 46, 36, 44), z);
                 }
-            Caption(art, "Rekor", $"Dalga {d.survBest}");
+            Caption(art, Dil.T("Rekor"), Dil.F("Dalga {0}", d.survBest));
 
-            Header(r, "HAYATTA KALMA", "Dalga dalga zombi! Her öldürme para verir. Dalga arasında asker, hasar, şifa ve yol kenarına savunma kulesi al.");
+            Header(r, Dil.T("HAYATTA KALMA"), Dil.T("Dalga dalga zombi! Her öldürme para verir. Dalga arasında asker, hasar, şifa ve yol kenarına savunma kulesi al."));
             if (!Modes.SurvOpen(d)) { Locked(r, Modes.SurvUnlock); return; }
 
             float bx = r.x + ART_W + 20, bw = r.width - ART_W - 30, by = r.y + 96;
             int free = Modes.SurvFreeLeft(d);
-            GUI.Label(new Rect(bx, by, bw, 22), $"Bugünkü ücretsiz koşu: <b>{free}/{Modes.SurvFreePerDay}</b>   Lig: +{League.PtsSurvWave}/dalga", Info);
+            GUI.Label(new Rect(bx, by, bw, 22), Dil.F("Bugünkü ücretsiz koşu: <b>{0}/{1}</b>   Lig: +{2}/dalga", free, Modes.SurvFreePerDay, League.PtsSurvWave), Info);
             if (free > 0)
             {
-                if (GUI.Button(new Rect(bx, by + 26, bw, 58), "SAVUNMAYA GEÇ", UiSkin.ButtonGreen))
+                if (GUI.Button(new Rect(bx, by + 26, bw, 58), Dil.T("SAVUNMAYA GEÇ"), UiSkin.ButtonGreen))
                 { SoundFx.Play("click"); Modes.SurvStart(d, "free"); GameServices.Save.Save(); flow.PlayMode(new SurvivalMode()); }
             }
             else
             {
                 GUI.enabled = Modes.SurvAdLeft(d) > 0;
-                if (GUI.Button(new Rect(bx, by + 26, bw, 58), GUI.enabled ? "▶ Reklam izle: yeni koşu" : "Haklar bitti, yarın tekrar", new GUIStyle(UiSkin.ButtonGold) { fontSize = 14 }))
+                if (GUI.Button(new Rect(bx, by + 26, bw, 58), GUI.enabled ? Dil.T("▶ Reklam izle: yeni koşu") : Dil.T("Haklar bitti, yarın tekrar"), new GUIStyle(UiSkin.ButtonGold) { fontSize = Access.Fs(14) }))
                     Shop.WatchAd(AdPlacement.PowerBoost, () => { Modes.SurvStart(d, "ad"); GameServices.Save.Save(); flow.PlayMode(new SurvivalMode()); });
                 GUI.enabled = true;
             }

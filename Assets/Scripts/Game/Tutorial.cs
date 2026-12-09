@@ -71,13 +71,13 @@ namespace SuruSavasi.Game
         {
             switch (id)
             {
-                case "move": return "Parmağını <b>sağa sola sürükle</b>: ordun seni takip eder";
-                case "barrel": return "<b>Fıçıyı vur!</b> İçindeki askerler ordunun olur";
-                case "board": return "<b>Kırmızı tabela</b> asker götürür: kaç ya da vurarak yık";
-                case "power": return "<b>Güç kutusunu vur:</b> çift, hızlı ya da patlayıcı ateş kazan";
-                case "gate": return "<b>Kapı seçimi!</b> Hangi yarıdan geçersen o etkiyi alırsın";
-                case "skill": return "<b>Yeteneğin hazır!</b> Kalabalık gelince düğmeye dokun";
-                case "weak": return "<b>Sarı hedefe nişan al:</b> zayıf noktaya ×3 hasar!";
+                case "move": return Dil.T("Parmağını <b>sağa sola sürükle</b>: ordun seni takip eder");
+                case "barrel": return Dil.T("<b>Fıçıyı vur!</b> İçindeki askerler ordunun olur");
+                case "board": return Dil.T("<b>Kırmızı tabela</b> asker götürür: kaç ya da vurarak yık");
+                case "power": return Dil.T("<b>Güç kutusunu vur:</b> çift, hızlı ya da patlayıcı ateş kazan");
+                case "gate": return Dil.T("<b>Kapı seçimi!</b> Hangi yarıdan geçersen o etkiyi alırsın");
+                case "skill": return Dil.T("<b>Yeteneğin hazır!</b> Kalabalık gelince düğmeye dokun");
+                case "weak": return Dil.T("<b>Sarı hedefe nişan al:</b> zayıf noktaya ×3 hasar!");
             }
             return "";
         }
@@ -105,14 +105,14 @@ namespace SuruSavasi.Game
                 float hx = VW / 2 + Mathf.Sin(t * 2.4f) * 90;
                 GUI.DrawTexture(new Rect(hx - 22, 470, 44, 44), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(1, 1, 1, .85f * a), 0, 22);
                 GUI.DrawTexture(new Rect(hx - 12, 480, 24, 24), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(1, .82f, .25f, a), 0, 12);
-                GUI.Label(new Rect(VW / 2 - 140, 516, 280, 24), "<b>◄   ►</b>", new GUIStyle(ModeUi.Center) { fontSize = 20 });
+                GUI.Label(new Rect(VW / 2 - 140, 516, 280, 24), "<b>◄   ►</b>", new GUIStyle(ModeUi.Center) { fontSize = Access.Fs(20) });
             }
             // Bant
             // Bant üstte: ordu ve yetenek düğmesi altta görünür kalsın
             var r = new Rect(14, 118, VW - 28, 62);
             GUI.color = new Color(1, 1, 1, a);
             GUI.Box(r, "", UiSkin.CardGold);
-            GUI.Label(new Rect(r.x + 12, r.y + 4, r.width - 24, r.height - 8), Text(active), new GUIStyle(ModeUi.Center) { fontSize = 16 });
+            GUI.Label(new Rect(r.x + 12, r.y + 4, r.width - 24, r.height - 8), Text(active), new GUIStyle(ModeUi.Center) { fontSize = Access.Fs(16) });
             GUI.color = Color.white;
         }
 
@@ -120,15 +120,15 @@ namespace SuruSavasi.Game
         class Intro { public string title, body; public Intro(string t, string b) { title = t; body = b; } }
         static readonly Dictionary<GameScreen, Intro> Intros = new Dictionary<GameScreen, Intro>
         {
-            { GameScreen.Levels, new Intro("Bölüm Haritası", "Yolu takip et, her seviyeden <b>3 yıldız</b> almaya çalış.\n\nBölüm başlıklarındaki <b>15★ ve 30★ sandıklarını</b> aç. Patron düğümüne dokunarak hikâyeyi yeniden izleyebilirsin.") },
-            { GameScreen.Heroes, new Intro("Kahramanlar", "Her kahramanın farklı bir <b>yeteneği</b> ve özelliği var.\n\nKahramanı yükselttikçe <b>yetenek puanı</b> kazanırsın: Yetenek Ağacı'nda kendi tarzını seç. Deniz ve Cem <b>parçayla</b> açılır.") },
-            { GameScreen.Talents, new Intro("Yetenek Ağacı", "3 dal var; her dalın sonunda güçlü bir <b>zirve yeteneği</b> bulunur. Zirveyi açmak için o dala önce 3 puan ver.\n\nPuanlar sınırlı: tarzını seç. İlk sıfırlama ücretsiz.") },
-            { GameScreen.Modes, new Intro("Oyun Modları", "<b>Kule Tırmanışı:</b> tek can, her kattan sonra güçlendirme seç.\n<b>Patron Avı:</b> 75 saniyede en çok hasarı ver.\n<b>Hayatta Kalma:</b> dalgalara dayan, aralarda mağazadan güçlen.\n\nHepsi lig puanı ve kahraman parçası verir.") },
-            { GameScreen.League, new Intro("Haftalık Lig", "30 kişilik grupta yarışırsın. Hafta sonunda <b>ilk 5 yükselir</b>, son 5 düşer.\n\nPuanlar kampanyadan ve bütün modlardan gelir. Sıralamana göre sandık kazanırsın.") },
-            { GameScreen.Achievements, new Intro("Başarımlar", "Her başarımın Bronz, Gümüş ve Altın kademesi var. Kademe dolunca <b>elmasını al</b>.\n\nAltın kademeyi aldığın başarımın adını <b>unvan</b> yapabilirsin; ligde adının yanında görünür.") },
-            { GameScreen.Season, new Intro("Sezon Bileti", "Her sezon <b>4 hafta</b> sürer. Savaştıkça, bina geliştirdikçe ve görev bitirdikçe <b>sezon puanı (SP)</b> toplarsın; her 200 SP bir kademe.\n\n30 kademede iki ödül yolu var: <b>ücretsiz</b> ve <b>Sezon Bileti</b>. Her hafta 3 sezon görevi büyük SP verir.") },
-            { GameScreen.Alliance, new Intro("İttifak", "Günde 5 kez <b>bağış</b> yap: katkı puanı kazanırsın, ittifak seviye atlar.\n\nİnşaatlarında <b>yardım iste</b>, üyeler süreyi kısaltsın. Her hafta birlikte <b>ittifak patronunu</b> devirin; katkı puanını İttifak Mağazası'nda harca.") },
-            { GameScreen.Daily, new Intro("Günlük", "Her gün <b>giriş ödülü</b> al, 4 görevi tamamla, hepsini bitirince bonus kazan.\n\nGörevlerin ikisi oyun modlarından gelir: her gün farklı bir tarz dene.") },
+            { GameScreen.Levels, new Intro(Dil.T("Bölüm Haritası"), Dil.T("Yolu takip et, her seviyeden <b>3 yıldız</b> almaya çalış.\n\nBölüm başlıklarındaki <b>15★ ve 30★ sandıklarını</b> aç. Patron düğümüne dokunarak hikâyeyi yeniden izleyebilirsin.")) },
+            { GameScreen.Heroes, new Intro(Dil.T("Kahramanlar"), Dil.T("Her kahramanın farklı bir <b>yeteneği</b> ve özelliği var.\n\nKahramanı yükselttikçe <b>yetenek puanı</b> kazanırsın: Yetenek Ağacı'nda kendi tarzını seç. Deniz ve Cem <b>parçayla</b> açılır.")) },
+            { GameScreen.Talents, new Intro(Dil.T("Yetenek Ağacı"), Dil.T("3 dal var; her dalın sonunda güçlü bir <b>zirve yeteneği</b> bulunur. Zirveyi açmak için o dala önce 3 puan ver.\n\nPuanlar sınırlı: tarzını seç. İlk sıfırlama ücretsiz.")) },
+            { GameScreen.Modes, new Intro(Dil.T("Oyun Modları"), Dil.T("<b>Kule Tırmanışı:</b> tek can, her kattan sonra güçlendirme seç.\n<b>Patron Avı:</b> 75 saniyede en çok hasarı ver.\n<b>Hayatta Kalma:</b> dalgalara dayan, aralarda mağazadan güçlen.\n\nHepsi lig puanı ve kahraman parçası verir.")) },
+            { GameScreen.League, new Intro(Dil.T("Haftalık Lig"), Dil.T("30 kişilik grupta yarışırsın. Hafta sonunda <b>ilk 5 yükselir</b>, son 5 düşer.\n\nPuanlar kampanyadan ve bütün modlardan gelir. Sıralamana göre sandık kazanırsın.")) },
+            { GameScreen.Achievements, new Intro(Dil.T("Başarımlar"), Dil.T("Her başarımın Bronz, Gümüş ve Altın kademesi var. Kademe dolunca <b>elmasını al</b>.\n\nAltın kademeyi aldığın başarımın adını <b>unvan</b> yapabilirsin; ligde adının yanında görünür.")) },
+            { GameScreen.Season, new Intro(Dil.T("Sezon Bileti"), Dil.T("Her sezon <b>4 hafta</b> sürer. Savaştıkça, bina geliştirdikçe ve görev bitirdikçe <b>sezon puanı (SP)</b> toplarsın; her 200 SP bir kademe.\n\n30 kademede iki ödül yolu var: <b>ücretsiz</b> ve <b>Sezon Bileti</b>. Her hafta 3 sezon görevi büyük SP verir.")) },
+            { GameScreen.Alliance, new Intro(Dil.T("İttifak"), Dil.T("Günde 5 kez <b>bağış</b> yap: katkı puanı kazanırsın, ittifak seviye atlar.\n\nİnşaatlarında <b>yardım iste</b>, üyeler süreyi kısaltsın. Her hafta birlikte <b>ittifak patronunu</b> devirin; katkı puanını İttifak Mağazası'nda harca.")) },
+            { GameScreen.Daily, new Intro(Dil.T("Günlük"), Dil.T("Her gün <b>giriş ödülü</b> al, 4 görevi tamamla, hepsini bitirince bonus kazan.\n\nGörevlerin ikisi oyun modlarından gelir: her gün farklı bir tarz dene.")) },
         };
 
         public static bool HasIntro(GameScreen s) => D != null && Intros.ContainsKey(s) && !Seen("intro_" + s);
@@ -138,21 +138,21 @@ namespace SuruSavasi.Game
         {
             if (!HasIntro(s)) return;
             var it = Intros[s];
-            Modal(VW, it.title, it.body, "Anladım", () => Mark("intro_" + s), null, null);
+            Modal(VW, it.title, it.body, Dil.T("Anladım"), () => Mark("intro_" + s), null, null);
         }
 
         // ======================= Yeni sistem duyuruları (üste) =======================
         class Unlock { public string id, title, body; public GameScreen to; public System.Func<SaveData, bool> cond; }
         static readonly Unlock[] Unlocks =
         {
-            new Unlock { id = "unlock_season", title = "Sezon Bileti açıldı!", body = "Oynadıkça <b>sezon puanı</b> topla, 30 kademede ödülleri al. Her hafta yeni sezon görevleri var!", to = GameScreen.Season, cond = d => Season.Open(d) },
-            new Unlock { id = "unlock_alliance", title = "İttifak açıldı!", body = "Bir ittifaka katıl: üyeler <b>inşaatına yardım</b> eder, birlikte <b>haftalık patronu</b> devirirsiniz.", to = GameScreen.Alliance, cond = d => Alliance.Open(d) },
-            new Unlock { id = "unlock_league", title = "Haftalık Lig açıldı!", body = "Artık her savaş ve mod <b>lig puanı</b> veriyor. Haftanın sonunda sıralamana göre sandık kazan, üst lige çık!", to = GameScreen.League, cond = d => d.unlocked >= 6 },
-            new Unlock { id = "unlock_tower", title = "Yeni mod: Kule Tırmanışı", body = "Tek canla kat kat tırman, her kattan sonra <b>3 güçlendirmeden birini seç</b>. Günde 1 koşu ücretsiz!", to = GameScreen.Modes, cond = d => Modes.TowerOpen(d) },
-            new Unlock { id = "unlock_surv", title = "Yeni mod: Hayatta Kalma", body = "Dalga dalga gelen zombilere dayan; aralarda <b>asker, hasar ve savunma kulesi</b> al.", to = GameScreen.Modes, cond = d => Modes.SurvOpen(d) },
-            new Unlock { id = "unlock_hunt", title = "Yeni mod: Patron Avı", body = "Her gün farklı bir patron! 75 saniyede en çok hasarı ver, <b>Bronz'dan Elmas'a</b> kademe ödülleri topla.", to = GameScreen.Modes, cond = d => Modes.HuntOpen(d) },
-            new Unlock { id = "unlock_raid", title = "Köy Yağması açıldı!", body = "Kışla'da eğittiğin askerlerle başka köylere saldır: <b>ganimet</b> ve <b>kupa</b> topla, arena atla. Dikkat: sen de yağmalanabilirsin!", to = GameScreen.Raid, cond = d => Raid.Open(d) },
-            new Unlock { id = "unlock_talent", title = "Yetenek Ağacı", body = "Kahramanın yetenek puanı kazandı! Kahramanlar ekranındaki <b>Yetenek Ağacı</b>'ndan tarzını seç.", to = GameScreen.Heroes, cond = d => Talents.Free(d, Progress.HeroIndex(d.hero)) > 0 && d.unlocked >= 3 },
+            new Unlock { id = "unlock_season", title = Dil.T("Sezon Bileti açıldı!"), body = Dil.T("Oynadıkça <b>sezon puanı</b> topla, 30 kademede ödülleri al. Her hafta yeni sezon görevleri var!"), to = GameScreen.Season, cond = d => Season.Open(d) },
+            new Unlock { id = "unlock_alliance", title = Dil.T("İttifak açıldı!"), body = Dil.T("Bir ittifaka katıl: üyeler <b>inşaatına yardım</b> eder, birlikte <b>haftalık patronu</b> devirirsiniz."), to = GameScreen.Alliance, cond = d => Alliance.Open(d) },
+            new Unlock { id = "unlock_league", title = Dil.T("Haftalık Lig açıldı!"), body = Dil.T("Artık her savaş ve mod <b>lig puanı</b> veriyor. Haftanın sonunda sıralamana göre sandık kazan, üst lige çık!"), to = GameScreen.League, cond = d => d.unlocked >= 6 },
+            new Unlock { id = "unlock_tower", title = Dil.T("Yeni mod: Kule Tırmanışı"), body = Dil.T("Tek canla kat kat tırman, her kattan sonra <b>3 güçlendirmeden birini seç</b>. Günde 1 koşu ücretsiz!"), to = GameScreen.Modes, cond = d => Modes.TowerOpen(d) },
+            new Unlock { id = "unlock_surv", title = Dil.T("Yeni mod: Hayatta Kalma"), body = Dil.T("Dalga dalga gelen zombilere dayan; aralarda <b>asker, hasar ve savunma kulesi</b> al."), to = GameScreen.Modes, cond = d => Modes.SurvOpen(d) },
+            new Unlock { id = "unlock_hunt", title = Dil.T("Yeni mod: Patron Avı"), body = Dil.T("Her gün farklı bir patron! 75 saniyede en çok hasarı ver, <b>Bronz'dan Elmas'a</b> kademe ödülleri topla."), to = GameScreen.Modes, cond = d => Modes.HuntOpen(d) },
+            new Unlock { id = "unlock_raid", title = Dil.T("Köy Yağması açıldı!"), body = Dil.T("Kışla'da eğittiğin askerlerle başka köylere saldır: <b>ganimet</b> ve <b>kupa</b> topla, arena atla. Dikkat: sen de yağmalanabilirsin!"), to = GameScreen.Raid, cond = d => Raid.Open(d) },
+            new Unlock { id = "unlock_talent", title = Dil.T("Yetenek Ağacı"), body = Dil.T("Kahramanın yetenek puanı kazandı! Kahramanlar ekranındaki <b>Yetenek Ağacı</b>'ndan tarzını seç."), to = GameScreen.Heroes, cond = d => Talents.Free(d, Progress.HeroIndex(d.hero)) > 0 && d.unlocked >= 3 },
         };
 
         /// <summary>Üsteyken: açılmış ama duyurulmamış ilk sistemi gösterir. true dönerse bir pencere açık.</summary>
@@ -162,7 +162,7 @@ namespace SuruSavasi.Game
             foreach (var u in Unlocks)
             {
                 if (Seen(u.id) || !u.cond(d)) continue;
-                Modal(VW, u.title, u.body, "Göster", () => { Mark(u.id); flow.Show(u.to); }, "Sonra", () => Mark(u.id));
+                Modal(VW, u.title, u.body, Dil.T("Göster"), () => { Mark(u.id); flow.Show(u.to); }, Dil.T("Sonra"), () => Mark(u.id));
                 return true;
             }
             return false;
@@ -175,8 +175,8 @@ namespace SuruSavasi.Game
             float w = Mathf.Min(380, VW - 30), x = VW / 2 - w / 2, y = 230, h = 330;
             GUI.Box(new Rect(x, y, w, h), "", UiSkin.CardGold);
             var rib = new Rect(x + 20, y - 16, w - 40, 40); GUI.Box(rib, "", UiSkin.Ribbon);
-            GUI.Label(rib, $"<b>{title}</b>", new GUIStyle(ModeUi.Center) { fontSize = 17 });
-            GUI.Label(new Rect(x + 22, y + 36, w - 44, h - 120), body, new GUIStyle(UiSkin.Label) { richText = true, wordWrap = true, fontSize = 15 });
+            GUI.Label(rib, $"<b>{title}</b>", new GUIStyle(ModeUi.Center) { fontSize = Access.Fs(17) });
+            GUI.Label(new Rect(x + 22, y + 36, w - 44, h - 120), body, new GUIStyle(UiSkin.Label) { richText = true, wordWrap = true, fontSize = Access.Fs(15) });
             float by = y + h - 72;
             if (later != null)
             {

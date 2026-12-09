@@ -32,16 +32,16 @@ namespace SuruSavasi.Core.Meta
 
         public static readonly Boon[] Boons =
         {
-            new Boon { id = "dmg",    name = "Keskin Mermi", desc = "+%20 mermi hasarı",            color = "#ff8a5a", max = 9, apply = m => m.dmgMul += .2f },
-            new Boon { id = "army",   name = "Takviye",      desc = "+%25 başlangıç askeri",        color = "#8be39d", max = 9, apply = m => m.startMul += .25f },
-            new Boon { id = "fire",   name = "Hızlı Tetik",  desc = "%12 daha hızlı ateş",          color = "#ffd23f", max = 6, apply = m => m.fireMul *= .88f },
-            new Boon { id = "guard",  name = "Kalkan",       desc = "%15 daha az hasar al",         color = "#9fe8ff", max = 6, apply = m => m.guard *= .85f },
-            new Boon { id = "focus",  name = "Odak",         desc = "Yetenek %20 daha sık",         color = "#c9b8ff", max = 5, apply = m => m.skillCd *= .8f },
-            new Boon { id = "skill",  name = "Yıkım",        desc = "Yetenek hasarı +%50",          color = "#c07bff", max = 6, apply = m => m.skillMul += .75f },
-            new Boon { id = "life",   name = "Can Pınarı",   desc = "+%20 kahraman canı, can yenilenir", color = "#ff6f91", max = 5, apply = m => { m.heroHpMul += .2f; m.regen += .01f; } },
-            new Boon { id = "pierce", name = "Delici Mermi", desc = "Mermiler +1 düşmanı deler",    color = "#ffb02e", max = 2, apply = m => m.pierce += 1 },
-            new Boon { id = "blast",  name = "Patlayıcı",    desc = "Mermiler çevreye patlar",      color = "#ff5a4d", max = 1, apply = m => m.blast = true },
-            new Boon { id = "loot",   name = "Ganimetçi",    desc = "Kat ödülleri +%30",            color = "#ffe27a", max = 4, apply = m => m.goldMul += .3f },
+            new Boon { id = "dmg",    name = Dil.T("Keskin Mermi"), desc = Dil.T("+%20 mermi hasarı"),            color = "#ff8a5a", max = 9, apply = m => m.dmgMul += .2f },
+            new Boon { id = "army",   name = Dil.T("Takviye"),      desc = Dil.T("+%25 başlangıç askeri"),        color = "#8be39d", max = 9, apply = m => m.startMul += .25f },
+            new Boon { id = "fire",   name = Dil.T("Hızlı Tetik"),  desc = Dil.T("%12 daha hızlı ateş"),          color = "#ffd23f", max = 6, apply = m => m.fireMul *= .88f },
+            new Boon { id = "guard",  name = Dil.T("Kalkan"),       desc = Dil.T("%15 daha az hasar al"),         color = "#9fe8ff", max = 6, apply = m => m.guard *= .85f },
+            new Boon { id = "focus",  name = Dil.T("Odak"),         desc = Dil.T("Yetenek %20 daha sık"),         color = "#c9b8ff", max = 5, apply = m => m.skillCd *= .8f },
+            new Boon { id = "skill",  name = Dil.T("Yıkım"),        desc = Dil.T("Yetenek hasarı +%50"),          color = "#c07bff", max = 6, apply = m => m.skillMul += .75f },
+            new Boon { id = "life",   name = Dil.T("Can Pınarı"),   desc = Dil.T("+%20 kahraman canı, can yenilenir"), color = "#ff6f91", max = 5, apply = m => { m.heroHpMul += .2f; m.regen += .01f; } },
+            new Boon { id = "pierce", name = Dil.T("Delici Mermi"), desc = Dil.T("Mermiler +1 düşmanı deler"),    color = "#ffb02e", max = 2, apply = m => m.pierce += 1 },
+            new Boon { id = "blast",  name = Dil.T("Patlayıcı"),    desc = Dil.T("Mermiler çevreye patlar"),      color = "#ff5a4d", max = 1, apply = m => m.blast = true },
+            new Boon { id = "loot",   name = Dil.T("Ganimetçi"),    desc = Dil.T("Kat ödülleri +%30"),            color = "#ffe27a", max = 4, apply = m => m.goldMul += .3f },
         };
 
         public static Boon FindBoon(string id) { foreach (var b in Boons) if (b.id == id) return b; return null; }
@@ -110,7 +110,7 @@ namespace SuruSavasi.Core.Meta
         public const int HuntUnlock = 11;              // ilk patron yenilmiş olmalı
         public const int HuntTriesPerDay = 3, HuntAdPerDay = 1;
         public const float HuntTime = 75f, HuntHpMul = 10f;
-        public static readonly string[] TierNames = { "Bronz", "Gümüş", "Altın", "Elmas" };
+        public static readonly string[] TierNames = { Dil.T("Bronz"), Dil.T("Gümüş"), Dil.T("Altın"), Dil.T("Elmas") };
         public static readonly string[] TierColors = { "#d08a4a", "#cfd8dc", "#ffd23f", "#7fe8ff" };
         public static readonly float[] TierAt = { .25f, .5f, .75f, 1f };
 
@@ -173,7 +173,7 @@ namespace SuruSavasi.Core.Meta
         public const int SurvUnlock = 8;               // 7. bölüm geçilmiş olmalı
         public const int SurvFreePerDay = 2, SurvAdPerDay = 1;
         public static readonly string[] ShopIds = { "army", "dmg", "tower", "heal" };
-        public static readonly string[] ShopNames = { "Takviye", "Keskin Mermi", "Savunma Kulesi", "Şifa" };
+        public static readonly string[] ShopNames = { Dil.T("Takviye"), Dil.T("Keskin Mermi"), Dil.T("Savunma Kulesi"), Dil.T("Şifa") };
         static readonly int[] ShopBase = { 20, 25, 30, 12 };
 
         public static bool SurvOpen(SaveData d) => d.unlocked >= SurvUnlock;

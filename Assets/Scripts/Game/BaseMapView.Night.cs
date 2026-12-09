@@ -23,7 +23,7 @@ namespace SuruSavasi.Game
         bool NightRaid => nightNow > .7f && previewTheme == null;
 #if UNITY_EDITOR
         int nightDebug; // Editor testi: N tuşu → 0 saate göre, 1 gündüz, 2 akşam, 3 gece
-        static readonly string[] NightDebugNames = { "saate göre", "gündüz", "akşam", "gece" };
+        static readonly string[] NightDebugNames = { Dil.T("saate göre"), Dil.T("gündüz"), Dil.T("akşam"), Dil.T("gece") };
 #endif
 
         /// <summary>0 gündüz, 1 gece. Akşam 18:30-20:30 kararır, sabah 05:30-07:00 aydınlanır.</summary>
@@ -123,28 +123,28 @@ namespace SuruSavasi.Game
             GUI.Box(new Rect(x0, 8, w, 58), "", card);
             var eye = UiSkin.Eye;
             if (eye != null) GUI.DrawTexture(new Rect(x0 + 12, 15, 44, 44), eye, ScaleMode.ScaleToFit);
-            GUI.Label(new Rect(x0 + 64, 8, w - 140, 58), $"<b>Önizleme: {th.name}</b>", new GUIStyle(label) { alignment = TextAnchor.MiddleLeft, fontSize = 17 });
+            GUI.Label(new Rect(x0 + 64, 8, w - 140, 58), Dil.F("<b>Önizleme: {0}</b>", th.name), new GUIStyle(label) { alignment = TextAnchor.MiddleLeft, fontSize = Access.Fs(17) });
             int left = Mathf.CeilToInt(Mathf.Max(0, previewUntil - Time.unscaledTime));
-            GUI.Label(new Rect(x0 + w - 74, 8, 64, 58), $"<color=#ffd23f><b>{left} sn</b></color>", new GUIStyle(label) { alignment = TextAnchor.MiddleRight, fontSize = 17 });
+            GUI.Label(new Rect(x0 + w - 74, 8, 64, 58), Dil.F("<color=#ffd23f><b>{0} sn</b></color>", left), new GUIStyle(label) { alignment = TextAnchor.MiddleRight, fontSize = Access.Fs(17) });
 
             float bh = 58, by = 800 - bh - 10;
             GUI.Box(new Rect(x0 - 4, by - 8, w + 8, bh + 16), "", card);
             float bw = (w - 16) / 3;
-            var sb = new GUIStyle(btn) { fontSize = 15 };
-            if (GUI.Button(new Rect(x0, by, bw, bh), previewNight ? "Gündüz" : "Gece", sb)) { previewNight = !previewNight; previewUntil = Mathf.Max(previewUntil, Time.unscaledTime + 5); SoundFx.Play("click"); }
-            if (GUI.Button(new Rect(x0 + bw + 8, by, bw, bh), "Kapat", sb)) { SoundFx.Play("click"); EndPreview(true); return; }
+            var sb = new GUIStyle(btn) { fontSize = Access.Fs(15) };
+            if (GUI.Button(new Rect(x0, by, bw, bh), previewNight ? Dil.T("Gündüz") : Dil.T("Gece"), sb)) { previewNight = !previewNight; previewUntil = Mathf.Max(previewUntil, Time.unscaledTime + 5); SoundFx.Play("click"); }
+            if (GUI.Button(new Rect(x0 + bw + 8, by, bw, bh), Dil.T("Kapat"), sb)) { SoundFx.Play("click"); EndPreview(true); return; }
             bool owned = Themes.Owned(D, th.id);
-            if (GUI.Button(new Rect(x0 + 2 * bw + 16, by, bw, bh), owned ? "Seç" : $"Satın al\n<size=13>{th.price} elmas</size>", UiSkin.ButtonGold))
+            if (GUI.Button(new Rect(x0 + 2 * bw + 16, by, bw, bh), owned ? Dil.T("Seç") : Dil.F("Satın al\n<size=13>{0} elmas</size>", th.price), UiSkin.ButtonGold))
             {
                 if (owned || Wl.Spend(Currency.Diamonds, th.price, "buy_theme_" + th.id))
                 {
                     if (!D.ownedThemes.Contains(th.id)) D.ownedThemes.Add(th.id);
                     D.theme = th.id; GameServices.Save.Save();
-                    SoundFx.Play("power"); flow.ShowToast(owned ? $"{th.name} seçildi" : $"{th.name} açıldı!");
+                    SoundFx.Play("power"); flow.ShowToast(owned ? Dil.F("{0} seçildi", th.name) : Dil.F("{0} açıldı!", th.name));
                     if (!owned) GameServices.Analytics?.LogEvent("theme_buy", new System.Collections.Generic.Dictionary<string, object> { { "theme", th.id }, { "price", th.price }, { "from", "preview" } });
                     EndPreview(false);
                 }
-                else flow.ShowToast("Yeterli elmas yok");
+                else flow.ShowToast(Dil.T("Yeterli elmas yok"));
             }
         }
     }

@@ -19,18 +19,18 @@ namespace SuruSavasi.Core.Meta
         /// <summary>Nasıl yenilir: türün sırasıyla.</summary>
         public static readonly string[] Tips =
         {
-            "Uzaktan vur, canı yarıya inince hızlanır: önce zayıflayanı bitir.",
-            "Atılmadan önce kısa durur. Yakına gelmeden vurmak için orduyu önüne çek.",
-            "Asit önüne düşer ve yolla birlikte kayar: birikintiye girmeden yana geç.",
-            "Zırh çubuğu bitene kadar hasarın yarısı gider. Yeteneği zırhlılara sakla.",
-            "Öldürünce iki küçük zombi çıkar: hemen arkasından ateşe devam et.",
-            "Kayası 3 kurşunla düşer: kayanın hizasında kal ve vur, kaçmak zorunda kalmazsın.",
-            "Silikleşince kurşun geçer. Görünür olduğu anı bekle ya da yeteneği kullan.",
-            "Dalgası durdurulamaz ama yavaştır: geldiğini görünce şerit değiştir.",
-            "İlk ölümde ayağa kalkar ama dirilirken hareketsizdir: ikinci kez çabuk bitir.",
-            "Buz mermisini kurşunla düşür; değerse ateşin yavaşlar.",
-            "Yakında ölürse patlar: alev zombisini ordudan uzaktayken bitir.",
-            "Yanındakileri iyileştirir: kalabalıkta önce onu hedefle.",
+            Dil.T("Uzaktan vur, canı yarıya inince hızlanır: önce zayıflayanı bitir."),
+            Dil.T("Atılmadan önce kısa durur. Yakına gelmeden vurmak için orduyu önüne çek."),
+            Dil.T("Asit önüne düşer ve yolla birlikte kayar: birikintiye girmeden yana geç."),
+            Dil.T("Zırh çubuğu bitene kadar hasarın yarısı gider. Yeteneği zırhlılara sakla."),
+            Dil.T("Öldürünce iki küçük zombi çıkar: hemen arkasından ateşe devam et."),
+            Dil.T("Kayası 3 kurşunla düşer: kayanın hizasında kal ve vur, kaçmak zorunda kalmazsın."),
+            Dil.T("Silikleşince kurşun geçer. Görünür olduğu anı bekle ya da yeteneği kullan."),
+            Dil.T("Dalgası durdurulamaz ama yavaştır: geldiğini görünce şerit değiştir."),
+            Dil.T("İlk ölümde ayağa kalkar ama dirilirken hareketsizdir: ikinci kez çabuk bitir."),
+            Dil.T("Buz mermisini kurşunla düşür; değerse ateşin yavaşlar."),
+            Dil.T("Yakında ölürse patlar: alev zombisini ordudan uzaktayken bitir."),
+            Dil.T("Yanındakileri iyileştirir: kalabalıkta önce onu hedefle."),
         };
 
         public static int Index(string id) => Array.IndexOf(BattleData.TypeOrder, id);
@@ -114,7 +114,7 @@ namespace SuruSavasi.Core.Meta
         {
             var F = s.L.fin;
             if (!F.boss) F.hp *= Balance.BossHp * Balance.BossEase(s.lv);
-            F.boss = true; F.bossIndex = b; F.name = "Kâbus " + BattleData.BossNames[b]; F.color = BattleData.BossColors[b];
+            F.boss = true; F.bossIndex = b; F.name = Dil.T("Kâbus ") + BattleData.BossNames[b]; F.color = BattleData.BossColors[b];
             F.sc = 3.6f + s.lv / 100f * .8f; F.typeId = null;
             F.hp = (float)Math.Ceiling(F.hp * HpMul[Math.Max(0, Math.Min(9, b))]);
             s.SkipToFinal(1f);

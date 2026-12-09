@@ -1,3 +1,4 @@
+using SuruSavasi.Core;
 using System.Collections.Generic;
 using SuruSavasi.Core.Battle;
 using SuruSavasi.Services;
@@ -68,7 +69,7 @@ namespace SuruSavasi.Game
                 case "bs3": SoundFx.Play("spit"); Burst(x, y, 30, Ice, 140, 10); return true;
                 case "bs4": SoundFx.Play("roar"); return true;
                 case "grave": Burst(x, y, 16, new[] { "#6a5a44", "#3a3024", "#b6ff5a" }, 90, 60); AddRing(x, y, 6, 40, .4f, "#b6ff5a"); return true;
-                case "bs5": SoundFx.Play("boom"); shake = Mathf.Max(shake, 5); Burst(x, y + 20, 40, Fire, 180, 20); Banner("ATEŞ DUVARI", "Boşluğa kaç!", "#ff9a3a", 1.2f); return true;
+                case "bs5": SoundFx.Play("boom"); shake = Mathf.Max(shake, 5); Burst(x, y + 20, 40, Fire, 180, 20); Banner(Dil.T("ATEŞ DUVARI"), Dil.T("Boşluğa kaç!"), "#ff9a3a", 1.2f); return true;
                 case "bs6": SoundFx.Play("hit"); Burst(x, y, 20, new[] { "#ff5a4d", "#ffffff" }, 120, 10); return true;
                 case "bs7": SoundFx.Play("spit"); Burst(x, y + 10, 30, Acid, 120, 10); return true;
                 case "bs8": return true;

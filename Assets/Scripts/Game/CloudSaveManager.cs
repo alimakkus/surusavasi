@@ -48,7 +48,7 @@ namespace SuruSavasi.Game
                 if (Fresh(d) && snap.progress > Progress(d))
                 {
                     Apply(snap.json);
-                    GameFlow.I?.ShowToast("Bulut kaydın yüklendi!");
+                    GameFlow.I?.ShowToast(Dil.T("Bulut kaydın yüklendi!"));
                     return;
                 }
                 if (snap.savedAt > d.savedAt && snap.progress != Progress(d)) { Conflict = snap; return; }
@@ -74,8 +74,8 @@ namespace SuruSavasi.Game
         {
             var c = Conflict; Conflict = null;
             if (c == null) return;
-            if (useCloud) { Apply(c.json); GameFlow.I?.ShowToast("Buluttaki kayıt yüklendi"); }
-            else if (I != null) { await I.Upload(); GameFlow.I?.ShowToast("Bu cihazdaki kayıt buluta yazıldı"); }
+            if (useCloud) { Apply(c.json); GameFlow.I?.ShowToast(Dil.T("Buluttaki kayıt yüklendi")); }
+            else if (I != null) { await I.Upload(); GameFlow.I?.ShowToast(Dil.T("Bu cihazdaki kayıt buluta yazıldı")); }
         }
 
         public async System.Threading.Tasks.Task Upload()
@@ -111,14 +111,14 @@ namespace SuruSavasi.Game
             float w = Mathf.Min(390, VW - 24), x = VW / 2 - w / 2, y = 200;
             GUI.Box(new Rect(x, y, w, 380), "", UiSkin.CardGold);
             var rib = new Rect(x + 20, y - 16, w - 40, 40); GUI.Box(rib, "", UiSkin.Ribbon);
-            GUI.Label(rib, "<b>Bulutta başka bir kayıt var</b>", new GUIStyle(ModeUi.Center) { fontSize = 16 });
+            GUI.Label(rib, Dil.T("<b>Bulutta başka bir kayıt var</b>"), new GUIStyle(ModeUi.Center) { fontSize = Access.Fs(16) });
             var cd = DateTimeOffset.FromUnixTimeMilliseconds(c.savedAt).LocalDateTime;
             var ld = DateTimeOffset.FromUnixTimeMilliseconds(D.savedAt).LocalDateTime;
-            GUI.Label(new Rect(x + 20, y + 40, w - 40, 60), "Hesabındaki bulut kaydı bu cihazdakinden farklı. Hangisiyle devam etmek istersin? Seçmediğin kayıt silinir.", new GUIStyle(UiSkin.Small) { wordWrap = true, fontSize = 14 });
-            Box(new Rect(x + 20, y + 106, (w - 50) / 2, 110), "BULUTTAKİ", c.progress, cd, c.device);
-            Box(new Rect(x + 30 + (w - 50) / 2, y + 106, (w - 50) / 2, 110), "BU CİHAZDAKİ", Progress(D), ld, SystemInfo.deviceModel);
-            if (GUI.Button(new Rect(x + 20, y + 230, w - 40, 56), "Buluttakini yükle", UiSkin.ButtonGold)) { SoundFx.Play("click"); ResolveConflict(true); }
-            if (GUI.Button(new Rect(x + 20, y + 296, w - 40, 56), "Bu cihazdakiyle devam et", UiSkin.Button)) { SoundFx.Play("click"); ResolveConflict(false); }
+            GUI.Label(new Rect(x + 20, y + 40, w - 40, 60), Dil.T("Hesabındaki bulut kaydı bu cihazdakinden farklı. Hangisiyle devam etmek istersin? Seçmediğin kayıt silinir."), new GUIStyle(UiSkin.Small) { wordWrap = true, fontSize = Access.Fs(14) });
+            Box(new Rect(x + 20, y + 106, (w - 50) / 2, 110), Dil.T("BULUTTAKİ"), c.progress, cd, c.device);
+            Box(new Rect(x + 30 + (w - 50) / 2, y + 106, (w - 50) / 2, 110), Dil.T("BU CİHAZDAKİ"), Progress(D), ld, SystemInfo.deviceModel);
+            if (GUI.Button(new Rect(x + 20, y + 230, w - 40, 56), Dil.T("Buluttakini yükle"), UiSkin.ButtonGold)) { SoundFx.Play("click"); ResolveConflict(true); }
+            if (GUI.Button(new Rect(x + 20, y + 296, w - 40, 56), Dil.T("Bu cihazdakiyle devam et"), UiSkin.Button)) { SoundFx.Play("click"); ResolveConflict(false); }
             GUI.Button(new Rect(0, 0, VW, 800), "", GUIStyle.none);
             return true;
         }
@@ -128,7 +128,7 @@ namespace SuruSavasi.Game
             GUI.Box(r, "", UiSkin.CardDark);
             GUI.Label(new Rect(r.x, r.y + 6, r.width, 20), $"<b><size=12>{title}</size></b>", ModeUi.Center);
             GUI.Label(new Rect(r.x + 6, r.y + 28, r.width - 12, 80),
-                $"<b>Bölüm {Mathf.Max(1, progress / 1000)}</b>\n★ {progress % 1000}\n<size=11>{when:dd.MM HH:mm}\n{device}</size>", ModeUi.Small);
+                Dil.F("<b>Bölüm {0}</b>\n★ {1}\n<size=11>{2:dd.MM HH:mm}\n{3}</size>", Mathf.Max(1, progress / 1000), progress % 1000, when, device), ModeUi.Small);
         }
     }
 }

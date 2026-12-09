@@ -27,25 +27,25 @@ namespace SuruSavasi.Core.Meta
 
         public static readonly HeroDef[] Heroes =
         {
-            new HeroDef { id = "ayaz", name = "Ayaz", role = "Boşluk Büyücüsü", reqStars = 0, sk = 1.5f, cd = .85f, fire = 1, guard = 1,
-                skill = "Boşluk Dalgası", skillDesc = "Ekrandaki herkese ateş gücünün 1,5 saniyesi kadar hasar verir", perk = "Yetenek %15 daha hızlı dolar", lv5 = "Yetenek ayrıca 4 sn hızlı ateş verir" },
-            new HeroDef { id = "kaya", name = "Kaya", role = "Zırhlı Komutan", reqStars = 12, sk = 1, cd = 1, fire = 1, guard = .8f, heal = .15f, g5 = .9f,
-                skill = "Siper Çağrısı", skillDesc = "Ekrana hasar verir ve askerlerinin %15'ini geri getirir", perk = "Düşman ve tabela hasarı %20 azalır", lv5 = "Alınan hasar ayrıca %10 azalır" },
-            new HeroDef { id = "mira", name = "Mira", role = "Keskin Nişancı", reqStars = 36, sk = .8f, cd = 1, fire = .86f, guard = 1, buffs = 8,
-                skill = "Kurşun Fırtınası", skillDesc = "Hafif hasar verir, 8 sn çift ve hızlı ateş açar", perk = "Ateş hızı %14 artar", lv5 = "Çift ve hızlı ateş 12 sn sürer" },
+            new HeroDef { id = "ayaz", name = Dil.T("Ayaz"), role = Dil.T("Boşluk Büyücüsü"), reqStars = 0, sk = 1.5f, cd = .85f, fire = 1, guard = 1,
+                skill = Dil.T("Boşluk Dalgası"), skillDesc = Dil.T("Ekrandaki herkese ateş gücünün 1,5 saniyesi kadar hasar verir"), perk = Dil.T("Yetenek %15 daha hızlı dolar"), lv5 = Dil.T("Yetenek ayrıca 4 sn hızlı ateş verir") },
+            new HeroDef { id = "kaya", name = Dil.T("Kaya"), role = Dil.T("Zırhlı Komutan"), reqStars = 12, sk = 1, cd = 1, fire = 1, guard = .8f, heal = .15f, g5 = .9f,
+                skill = Dil.T("Siper Çağrısı"), skillDesc = Dil.T("Ekrana hasar verir ve askerlerinin %15'ini geri getirir"), perk = Dil.T("Düşman ve tabela hasarı %20 azalır"), lv5 = Dil.T("Alınan hasar ayrıca %10 azalır") },
+            new HeroDef { id = "mira", name = Dil.T("Mira"), role = Dil.T("Keskin Nişancı"), reqStars = 36, sk = .8f, cd = 1, fire = .86f, guard = 1, buffs = 8,
+                skill = Dil.T("Kurşun Fırtınası"), skillDesc = Dil.T("Hafif hasar verir, 8 sn çift ve hızlı ateş açar"), perk = Dil.T("Ateş hızı %14 artar"), lv5 = Dil.T("Çift ve hızlı ateş 12 sn sürer") },
             // Parçayla açılanlar (reqStars kullanılmaz, bkz. HeroShards)
-            new HeroDef { id = "deniz", name = "Deniz", role = "Mühendis", reqStars = 0, sk = .9f, cd = .95f, fire = 1, guard = .95f,
-                skill = "Taret Kur", skillDesc = "Hasar verir ve 10 sn yolun iki yanına ateş eden taret kurar", perk = "Kule/taret %50 güçlü, kuleyle başlar", lv5 = "Taretler 15 sn kalır" },
-            new HeroDef { id = "cem", name = "Cem", role = "Kumarbaz", reqStars = 0, sk = 1.1f, cd = 1, fire = 1, guard = 1,
-                skill = "Zar At", skillDesc = "Hasar verir ve zar atar: asker, çift/hızlı ateş, patlayıcı ya da büyük ikramiye", perk = "İyi kapılar %25 daha güçlü", lv5 = "Kötü kapıların zararı yarıya iner" },
+            new HeroDef { id = "deniz", name = Dil.T("Deniz"), role = Dil.T("Mühendis"), reqStars = 0, sk = .9f, cd = .95f, fire = 1, guard = .95f,
+                skill = Dil.T("Taret Kur"), skillDesc = Dil.T("Hasar verir ve 10 sn yolun iki yanına ateş eden taret kurar"), perk = Dil.T("Kule/taret %50 güçlü, kuleyle başlar"), lv5 = Dil.T("Taretler 15 sn kalır") },
+            new HeroDef { id = "cem", name = Dil.T("Cem"), role = Dil.T("Kumarbaz"), reqStars = 0, sk = 1.1f, cd = 1, fire = 1, guard = 1,
+                skill = Dil.T("Zar At"), skillDesc = Dil.T("Hasar verir ve zar atar: asker, çift/hızlı ateş, patlayıcı ya da büyük ikramiye"), perk = Dil.T("İyi kapılar %25 daha güçlü"), lv5 = Dil.T("Kötü kapıların zararı yarıya iner") },
         };
 
         public static readonly WeaponDef[] Weapons =
         {
-            new WeaponDef { id = "pistol", name = "Tabanca", reqArmory = 0, rate = 1, dmg = 1, desc = "Dengeli, her işe yarar", color = "#ffe27a" },
-            new WeaponDef { id = "pierce", name = "Delici Tüfek", reqArmory = 1, rate = 1, dmg = .8f, pierce = 1, desc = "Mermi bir düşmanı delip arkasındakine de vurur", color = "#9fd6ff" },
-            new WeaponDef { id = "flame", name = "Alev Atar", reqArmory = 3, rate = .55f, dmg = .75f, life = .75f, desc = "Çok hızlı, orta menzilli alev", color = "#ff8a3a" },
-            new WeaponDef { id = "rocket", name = "Roketatar", reqArmory = 5, rate = 1.7f, dmg = 2.1f, blast = true, vy = -420, desc = "Yavaş ama her mermi patlar", color = "#ffb070" },
+            new WeaponDef { id = "pistol", name = Dil.T("Tabanca"), reqArmory = 0, rate = 1, dmg = 1, desc = Dil.T("Dengeli, her işe yarar"), color = "#ffe27a" },
+            new WeaponDef { id = "pierce", name = Dil.T("Delici Tüfek"), reqArmory = 1, rate = 1, dmg = .8f, pierce = 1, desc = Dil.T("Mermi bir düşmanı delip arkasındakine de vurur"), color = "#9fd6ff" },
+            new WeaponDef { id = "flame", name = Dil.T("Alev Atar"), reqArmory = 3, rate = .55f, dmg = .75f, life = .75f, desc = Dil.T("Çok hızlı, orta menzilli alev"), color = "#ff8a3a" },
+            new WeaponDef { id = "rocket", name = Dil.T("Roketatar"), reqArmory = 5, rate = 1.7f, dmg = 2.1f, blast = true, vy = -420, desc = Dil.T("Yavaş ama her mermi patlar"), color = "#ffb070" },
         };
 
         public static int HeroIndex(string id) { for (int i = 0; i < Heroes.Length; i++) if (Heroes[i].id == id) return i; return 0; }

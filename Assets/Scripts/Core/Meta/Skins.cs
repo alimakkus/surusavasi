@@ -8,17 +8,17 @@ namespace SuruSavasi.Core.Meta
     public static class Skins
     {
         public static readonly string[] Ids = { "default", "gold", "night", "fest", "ice" };
-        public static readonly string[] Names = { "Klasik", "Altın", "Gece", "Bayram", "Buz" };
+        public static readonly string[] Names = { Dil.T("Klasik"), Dil.T("Altın"), Dil.T("Gece"), Dil.T("Bayram"), Dil.T("Buz") };
         public const int Ice = 4;
         /// <summary>Sezona özel görünüm: mağazada satılmaz, indirime ve kahraman paketine girmez.</summary>
         public static bool Exclusive(int skin) => skin == Ice;
         public static readonly string[] Descs =
         {
-            "Kahramanın ilk görünümü.",
-            "Altın zırh ve pelerin, etrafında parıltılar.",
-            "Gece mavisi pelerin, parlayan gözler, yıldız tozu.",
-            "Kırmızı-beyaz pelerin ve uçuşan konfeti. Ligden de kazanılır.",
-            "Buz tacı, dönen kristaller, kar taneleri. 1. sezona özel.",
+            Dil.T("Kahramanın ilk görünümü."),
+            Dil.T("Altın zırh ve pelerin, etrafında parıltılar."),
+            Dil.T("Gece mavisi pelerin, parlayan gözler, yıldız tozu."),
+            Dil.T("Kırmızı-beyaz pelerin ve uçuşan konfeti. Ligden de kazanılır."),
+            Dil.T("Buz tacı, dönen kristaller, kar taneleri. 1. sezona özel."),
         };
         public static readonly int[] Price = { 0, 300, 200, 250, 0 };
 

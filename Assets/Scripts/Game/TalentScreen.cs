@@ -19,10 +19,10 @@ namespace SuruSavasi.Game
         public static void Draw(GameFlow flow, float x0, float w)
         {
             var d = D; var H = Progress.Heroes[hero]; var T = Talents.Trees[hero];
-            if (GUI.Button(new Rect(x0, 48, 90, 40), "‹ Geri", UiSkin.Button)) { flow.Show(GameScreen.Heroes); return; }
+            if (GUI.Button(new Rect(x0, 48, 90, 40), Dil.T("‹ Geri"), UiSkin.Button)) { flow.Show(GameScreen.Heroes); return; }
             int free = Talents.Free(d, hero), total = Talents.Total(d, hero);
-            GUI.Label(new Rect(x0 + 100, 44, w - 100, 26), $"<b>{H.name} · Yetenek Ağacı</b>", new GUIStyle(UiSkin.Label) { richText = true });
-            GUI.Label(new Rect(x0 + 100, 68, w - 100, 22), $"Boş puan: <b><color={(free > 0 ? "#8be39d" : "#c9d3e0")}>{free}</color></b> / {total}   <size=11>(kahraman seviyesi başına 1, 5. ve 10. seviyede +1)</size>", new GUIStyle(UiSkin.Small) { richText = true });
+            GUI.Label(new Rect(x0 + 100, 44, w - 100, 26), Dil.F("<b>{0} · Yetenek Ağacı</b>", H.name), new GUIStyle(UiSkin.Label) { richText = true });
+            GUI.Label(new Rect(x0 + 100, 68, w - 100, 22), Dil.F("Boş puan: <b><color={0}>{1}</color></b> / {2}   <size=11>(kahraman seviyesi başına 1, 5. ve 10. seviyede +1)</size>", (free > 0 ? "#8be39d" : "#c9d3e0"), free, total), new GUIStyle(UiSkin.Small) { richText = true });
 
             // Dallar
             float colW = (w - 16) / 3, top = 98;
@@ -66,11 +66,11 @@ namespace SuruSavasi.Game
             var sn = T.nodes[sel]; int sr = Talents.Rank(d, hero, sel);
             var dp = new Rect(x0, top + 368, w, 190);
             GUI.Box(dp, "", UiSkin.Card);
-            GUI.Label(new Rect(dp.x + 16, dp.y + 10, dp.width - 32, 28), $"<b><color={T.colors[sel / 3]}>{sn.name}</color></b>" + (Talents.IsCap(sel) ? "  <size=12><color=#ffd23f>ZİRVE</color></size>" : ""), new GUIStyle(UiSkin.Label) { richText = true, fontSize = 19 });
-            GUI.Label(new Rect(dp.x + 16, dp.y + 40, dp.width - 32, 40), sn.desc + $"\n<size=12>Kademe: {sr}/{sn.max}</size>", new GUIStyle(UiSkin.Small) { richText = true, wordWrap = true, fontSize = 14 });
+            GUI.Label(new Rect(dp.x + 16, dp.y + 10, dp.width - 32, 28), $"<b><color={T.colors[sel / 3]}>{sn.name}</color></b>" + (Talents.IsCap(sel) ? Dil.T("  <size=12><color=#ffd23f>ZİRVE</color></size>") : ""), new GUIStyle(UiSkin.Label) { richText = true, fontSize = Access.Fs(19) });
+            GUI.Label(new Rect(dp.x + 16, dp.y + 40, dp.width - 32, 40), sn.desc + Dil.F("\n<size=12>Kademe: {0}/{1}</size>", sr, sn.max), new GUIStyle(UiSkin.Small) { richText = true, wordWrap = true, fontSize = Access.Fs(14) });
             bool ok = Talents.CanUp(d, hero, sel, out string why);
             GUI.enabled = ok;
-            if (GUI.Button(new Rect(dp.x + 16, dp.y + 100, dp.width - 32, 70), ok ? "GELİŞTİR  <size=13>(1 puan)</size>" : why, ok ? UiSkin.ButtonGreen : UiSkin.ButtonGray))
+            if (GUI.Button(new Rect(dp.x + 16, dp.y + 100, dp.width - 32, 70), ok ? Dil.T("GELİŞTİR  <size=13>(1 puan)</size>") : why, ok ? UiSkin.ButtonGreen : UiSkin.ButtonGray))
             {
                 if (Talents.Up(d, hero, sel)) { Daily.Add(d, "talent"); GameServices.Save.Save(); SoundFx.Play("levelup"); pop = 1; popNode = sel; }
             }
@@ -79,11 +79,11 @@ namespace SuruSavasi.Game
             // Sıfırla
             bool rf = Talents.ResetFree(d); int spentAll = Talents.Spent(d, hero);
             GUI.enabled = spentAll > 0;
-            if (GUI.Button(new Rect(x0 + w / 2 - 110, top + 568, 220, 44), rf ? "Puanları sıfırla (ücretsiz)" : $"Puanları sıfırla ({Talents.ResetGems} elmas)", new GUIStyle(UiSkin.ButtonGray) { fontSize = 13 }))
+            if (GUI.Button(new Rect(x0 + w / 2 - 110, top + 568, 220, 44), rf ? Dil.T("Puanları sıfırla (ücretsiz)") : Dil.F("Puanları sıfırla ({0} elmas)", Talents.ResetGems), new GUIStyle(UiSkin.ButtonGray) { fontSize = Access.Fs(13) }))
             {
                 if (rf || GameServices.Wallet.Spend(Currency.Diamonds, Talents.ResetGems, "talent_reset"))
-                { Talents.Reset(d, hero); GameServices.Save.Save(); SoundFx.Play("whoosh"); flow.Toast("Puanlar geri verildi"); }
-                else flow.Toast("Yeterli elmas yok");
+                { Talents.Reset(d, hero); GameServices.Save.Save(); SoundFx.Play("whoosh"); flow.Toast(Dil.T("Puanlar geri verildi")); }
+                else flow.Toast(Dil.T("Yeterli elmas yok"));
             }
             GUI.enabled = true;
         }

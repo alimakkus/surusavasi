@@ -34,7 +34,7 @@ namespace SuruSavasi.Game
         void Awake()
         {
             I = this;
-            Application.targetFrameRate = 60;
+            Access.Apply();
             UnityEngine.Screen.orientation = ScreenOrientation.Portrait;
             var go = new GameObject("Battle"); go.transform.SetParent(transform);
             battle = go.AddComponent<BattleView>();
@@ -282,15 +282,15 @@ namespace SuruSavasi.Game
                 GUI.DrawTexture(new Rect(VW / 2 - lw * pop / 2, 46 - (lh * pop - lh) / 2, lw * pop, lh * pop), logo);
             }
             var c = new GUIStyle(small) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
-            GUI.Label(new Rect(0, 232 + Mathf.Min(VW - 30, 400) * .1f, VW, 24), "<color=#e8dcff>100 BÖLÜM · ZOMBİ SÜRÜSÜNE KARŞI</color>", c);
+            GUI.Label(new Rect(0, 232 + Mathf.Min(VW - 30, 400) * .1f, VW, 24), Dil.T("<color=#e8dcff>100 BÖLÜM · ZOMBİ SÜRÜSÜNE KARŞI</color>"), c);
 
             // Yükleme göstergesi
             float bw = Mathf.Min(320, VW - 60), bx0 = VW / 2 - bw / 2, by = 706, p = Mathf.Clamp01(Progress01);
             GUI.DrawTexture(new Rect(bx0 - 3, by - 3, bw + 6, 20), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(0, 0, 0, .65f), 0, 10);
             GUI.DrawTexture(new Rect(bx0, by, Mathf.Max(14, bw * p), 14), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(1f, .78f, .25f), 0, 7);
             string dots = new string('.', 1 + Mathf.FloorToInt(splashT * 3) % 3);
-            GUI.Label(new Rect(0, by + 20, VW, 24), $"Yükleniyor{dots}  %{Mathf.RoundToInt(p * 100)}", c);
-            GUI.Label(new Rect(0, 770, VW, 22), $"<color=#ffffff99>Sürüm {Application.version}</color>", new GUIStyle(small) { alignment = TextAnchor.MiddleCenter, fontSize = 12 });
+            GUI.Label(new Rect(0, by + 20, VW, 24), Dil.F("Yükleniyor{0}  %{1}", dots, Mathf.RoundToInt(p * 100)), c);
+            GUI.Label(new Rect(0, 770, VW, 22), Dil.F("<color=#ffffff99>Sürüm {0}</color>", Application.version), new GUIStyle(small) { alignment = TextAnchor.MiddleCenter, fontSize = Access.Fs(12) });
         }
 
         public void ShowToast(string s) => Toast(s);
@@ -302,7 +302,7 @@ namespace SuruSavasi.Game
 
         bool Back(float x0)
         {
-            return GUI.Button(new Rect(x0, 48, 90, 40), "‹ Geri", btn);
+            return GUI.Button(new Rect(x0, 48, 90, 40), Dil.T("‹ Geri"), btn);
         }
 
         void LevelsScreen(float x0, float w) => LevelMapScreen.Draw(this, x0, w);
@@ -311,9 +311,9 @@ namespace SuruSavasi.Game
         void HeroesScreen(float x0, float w)
         {
             if (Back(x0)) { Show(GameScreen.Base); return; }
-            GUI.Label(new Rect(x0 + 100, 48, w - 300, 40), $"<b>Kahramanlar</b>\n<size=12>★ {Progress.TotalStars(D)}</size>", label);
-            if (GUI.Button(new Rect(x0 + w - 196, 48, 76, 40), "Silah", UiSkin.Button)) { SoundFx.Play("click"); Show(GameScreen.Weapons); return; }
-            if (GUI.Button(new Rect(x0 + w - 116, 48, 116, 40), BossRelics.AnyClaim(D) || Bestiary.AnyClaim(D) ? "Ekipman <color=#ff5a4d><b>!</b></color>" : "Ekipman", UiSkin.ButtonGold)) { SoundFx.Play("click"); GearScreen.tab = BossRelics.AnyClaim(D) ? 1 : Bestiary.AnyClaim(D) ? 2 : 0; Show(GameScreen.Gear); return; }
+            GUI.Label(new Rect(x0 + 100, 48, w - 300, 40), Dil.F("<b>Kahramanlar</b>\n<size=12>★ {0}</size>", Progress.TotalStars(D)), label);
+            if (GUI.Button(new Rect(x0 + w - 196, 48, 76, 40), Dil.T("Silah"), UiSkin.Button)) { SoundFx.Play("click"); Show(GameScreen.Weapons); return; }
+            if (GUI.Button(new Rect(x0 + w - 116, 48, 116, 40), BossRelics.AnyClaim(D) || Bestiary.AnyClaim(D) ? Dil.T("Ekipman <color=#ff5a4d><b>!</b></color>") : Dil.T("Ekipman"), UiSkin.ButtonGold)) { SoundFx.Play("click"); GearScreen.tab = BossRelics.AnyClaim(D) ? 1 : Bestiary.AnyClaim(D) ? 2 : 0; Show(GameScreen.Gear); return; }
             string[] tint = { "#7a5cff", "#ff6a3a", "#2ad6b0", "#ffb02e", "#3fd16a" };
             // 5 kahraman: kaydırılabilir liste
             float sx0 = x0; x0 = 0;
@@ -337,15 +337,15 @@ namespace SuruSavasi.Game
                     GUI.DrawTexture(new Rect(pr.x - 14, pr.y - 6 + bob, pr.width + 28, pr.width + 28), port, ScaleMode.ScaleToFit);
                     GUI.color = old;
                 }
-                if (!open) GUI.Label(new Rect(pr.x, pr.y + pr.height / 2 - 20, pr.width, 40), "<b>KİLİTLİ</b>", new GUIStyle(label) { alignment = TextAnchor.MiddleCenter });
-                GUI.Box(new Rect(pr.x + 6, pr.yMax - 34, pr.width - 12, 28), $"Sv. {L}/{Progress.HeroMax}", new GUIStyle(UiSkin.Ribbon) { fontSize = 14 });
-                if (open && GUI.Button(new Rect(pr.x + 6, pr.y + 6, pr.width - 12, 26), $"Görünüm ›  <size=10>{Skins.OwnedCount(D, i)}/{Skins.Ids.Length}</size>", new GUIStyle(UiSkin.ButtonGray) { fontSize = 12, richText = true }))
+                if (!open) GUI.Label(new Rect(pr.x, pr.y + pr.height / 2 - 20, pr.width, 40), Dil.T("<b>KİLİTLİ</b>"), new GUIStyle(label) { alignment = TextAnchor.MiddleCenter });
+                GUI.Box(new Rect(pr.x + 6, pr.yMax - 34, pr.width - 12, 28), Dil.F("Sv. {0}/{1}", L, Progress.HeroMax), new GUIStyle(UiSkin.Ribbon) { fontSize = Access.Fs(14) });
+                if (open && GUI.Button(new Rect(pr.x + 6, pr.y + 6, pr.width - 12, 26), Dil.F("Görünüm ›  <size=10>{0}/{1}</size>", Skins.OwnedCount(D, i), Skins.Ids.Length), new GUIStyle(UiSkin.ButtonGray) { fontSize = Access.Fs(12), richText = true }))
                 { SoundFx.Play("click"); SkinScreen.Open(this, i); }
 
                 float tx = x0 + 152, tw = w - 164;
                 GUI.Label(new Rect(tx, y + 8, tw, 28), $"<b><size=20>{H.name}</size></b>  <color=#c9d3e0>{H.role}</color>", label);
-                GUI.Label(new Rect(tx, y + 36, tw, 48), $"<color=#ffd23f><b>{H.skill}:</b></color> {H.skillDesc}", new GUIStyle(small) { fontSize = 13 });
-                GUI.Label(new Rect(tx, y + 84, tw, 40), $"<color=#8be39d>●</color> {H.perk}\n<color=#9fe8ff>●</color> 5. seviye: {H.lv5}", new GUIStyle(small) { fontSize = 12 });
+                GUI.Label(new Rect(tx, y + 36, tw, 48), $"<color=#ffd23f><b>{H.skill}:</b></color> {H.skillDesc}", new GUIStyle(small) { fontSize = Access.Fs(13) });
+                GUI.Label(new Rect(tx, y + 84, tw, 40), Dil.F("<color=#8be39d>●</color> {0}\n<color=#9fe8ff>●</color> 5. seviye: {1}", H.perk, H.lv5), new GUIStyle(small) { fontSize = Access.Fs(12) });
                 float by = y + ch - 62, bw = (tw - 8) / 2;
                 if (!open && HeroShards.IsShardHero(i))
                 {
@@ -354,47 +354,47 @@ namespace SuruSavasi.Game
                     var bar = new Rect(tx, y + 126, tw, 22);
                     GUI.DrawTexture(bar, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(0, 0, 0, .55f), 0, 11);
                     GUI.DrawTexture(new Rect(bar.x, bar.y, bar.width * sh / (float)HeroShards.Need, bar.height), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(tc.r, tc.g, tc.b, .9f), 0, 11);
-                    GUI.Label(bar, $"<b>Parça {sh}/{HeroShards.Need}</b>", new GUIStyle(small) { alignment = TextAnchor.MiddleCenter, fontSize = 12 });
+                    GUI.Label(bar, Dil.F("<b>Parça {0}/{1}</b>", sh, HeroShards.Need), new GUIStyle(small) { alignment = TextAnchor.MiddleCenter, fontSize = Access.Fs(12) });
                     if (HeroShards.CanUnlock(D, i))
                     {
                         float pu = 1 + .04f * Mathf.Sin(Time.time * 6);
-                        if (GUI.Button(new Rect(tx - (pu - 1) * tw / 2, by, tw * pu, 50), "KAHRAMANI AÇ", UiSkin.ButtonGold))
-                        { HeroShards.Unlock(D, i); GameServices.Save.Save(); SoundFx.Play("promote"); Toast($"{H.name} katıldı!"); }
+                        if (GUI.Button(new Rect(tx - (pu - 1) * tw / 2, by, tw * pu, 50), Dil.T("KAHRAMANI AÇ"), UiSkin.ButtonGold))
+                        { HeroShards.Unlock(D, i); GameServices.Save.Save(); SoundFx.Play("promote"); Toast(Dil.F("{0} katıldı!", H.name)); }
                     }
                     else
                     {
-                        GUI.Label(new Rect(tx, by - 4, bw, 54), "<size=11>Parçalar: Kule sandıkları, Patron Avı, Hayatta Kalma, lig ve bölüm sandıkları</size>", new GUIStyle(small) { wordWrap = true });
-                        if (GUI.Button(new Rect(tx + bw + 8, by, bw, 50), $"+{HeroShards.PackShards} parça\n<size=11>{HeroShards.PackGems} elmas</size>", new GUIStyle(UiSkin.ButtonGold) { fontSize = 15 }))
+                        GUI.Label(new Rect(tx, by - 4, bw, 54), Dil.T("<size=11>Parçalar: Kule sandıkları, Patron Avı, Hayatta Kalma, lig ve bölüm sandıkları</size>"), new GUIStyle(small) { wordWrap = true });
+                        if (GUI.Button(new Rect(tx + bw + 8, by, bw, 50), Dil.F("+{0} parça\n<size=11>{1} elmas</size>", HeroShards.PackShards, HeroShards.PackGems), new GUIStyle(UiSkin.ButtonGold) { fontSize = Access.Fs(15) }))
                         {
                             if (Wl.Spend(Currency.Diamonds, HeroShards.PackGems, "hero_shards:" + H.id)) { HeroShards.Give(D, HeroShards.PackShards, i); GameServices.Save.Save(); SoundFx.Play("coin"); }
-                            else Toast("Yeterli elmas yok");
+                            else Toast(Dil.T("Yeterli elmas yok"));
                         }
                     }
                 }
                 else if (!open)
                 {
-                    GUI.enabled = false; GUI.Button(new Rect(tx, by, tw, 50), $"{H.reqStars} yıldızla açılır", UiSkin.ButtonGray); GUI.enabled = true;
+                    GUI.enabled = false; GUI.Button(new Rect(tx, by, tw, 50), Dil.F("{0} yıldızla açılır", H.reqStars), UiSkin.ButtonGray); GUI.enabled = true;
                 }
                 else
                 {
                     // Yetenek ağacı: boş puan varsa nabız atan işaret
                     int tfree = Talents.Free(D, i);
                     var trr = new Rect(tx, y + 124, tw, 26);
-                    if (GUI.Button(trr, tfree > 0 ? $"<b>Yetenek Ağacı · {tfree} boş puan</b>" : "Yetenek Ağacı", new GUIStyle(tfree > 0 ? UiSkin.ButtonGreen : UiSkin.Button) { fontSize = 13, richText = true }))
+                    if (GUI.Button(trr, tfree > 0 ? Dil.F("<b>Yetenek Ağacı · {0} boş puan</b>", tfree) : Dil.T("Yetenek Ağacı"), new GUIStyle(tfree > 0 ? UiSkin.ButtonGreen : UiSkin.Button) { fontSize = Access.Fs(13), richText = true }))
                     { SoundFx.Play("click"); TalentScreen.Open(this, i); }
                     if (tfree > 0) { float pu = 1 + .15f * Mathf.Sin(Time.time * 6); GUI.DrawTexture(new Rect(trr.xMax - 8 - 5 * pu, trr.y - 4 - 5 * pu, 12 * pu, 12 * pu), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(.88f, .27f, .23f), 0, 6 * pu); }
                     GUI.enabled = !sel;
-                    if (GUI.Button(new Rect(tx, by, bw, 50), sel ? "Seçili" : "Seç", sel ? UiSkin.ButtonGray : UiSkin.ButtonGreen)) { D.hero = H.id; GameServices.Save.Save(); SoundFx.Play("power"); }
+                    if (GUI.Button(new Rect(tx, by, bw, 50), sel ? Dil.T("Seçili") : Dil.T("Seç"), sel ? UiSkin.ButtonGray : UiSkin.ButtonGreen)) { D.hero = H.id; GameServices.Save.Save(); SoundFx.Play("power"); }
                     GUI.enabled = L < Progress.HeroMax;
                     int cg = Progress.HeroCostGold(L), ce = Progress.HeroCostGems(L);
-                    if (GUI.Button(new Rect(tx + bw + 8, by, bw, 50), L < Progress.HeroMax ? $"Yükselt\n<size=11>{UiSkin.Short(cg)} altın + {ce} elmas</size>" : "En üst", new GUIStyle(UiSkin.ButtonGold) { fontSize = 16 }))
+                    if (GUI.Button(new Rect(tx + bw + 8, by, bw, 50), L < Progress.HeroMax ? Dil.F("Yükselt\n<size=11>{0} altın + {1} elmas</size>", UiSkin.Short(cg), ce) : Dil.T("En üst"), new GUIStyle(UiSkin.ButtonGold) { fontSize = Access.Fs(16) }))
                     {
                         if (Wl.CanAfford(Currency.Gold, cg) && Wl.CanAfford(Currency.Diamonds, ce))
                         {
                             Wl.Spend(Currency.Gold, cg, "hero_up"); Wl.Spend(Currency.Diamonds, ce, "hero_up:" + H.id);
-                            D.heroLevels[i] = L + 1; GameServices.Save.Save(); Toast($"{H.name} seviye {L + 1}! +{(L + 1 == 5 || L + 1 == 10 ? 2 : 1)} yetenek puanı"); SoundFx.Play("levelup");
+                            D.heroLevels[i] = L + 1; GameServices.Save.Save(); Toast(Dil.F("{0} seviye {1}! +{2} yetenek puanı", H.name, L + 1, (L + 1 == 5 || L + 1 == 10 ? 2 : 1))); SoundFx.Play("levelup");
                         }
-                        else Toast("Yeterli kaynak yok");
+                        else Toast(Dil.T("Yeterli kaynak yok"));
                     }
                     GUI.enabled = true;
                 }
@@ -406,34 +406,34 @@ namespace SuruSavasi.Game
         void WeaponsScreen(float x0, float w)
         {
             if (Back(x0)) { Show(GameScreen.Heroes); return; }
-            GUI.Label(new Rect(x0 + 100, 48, w - 100, 40), $"<b>Silahlar</b>  (Silahhane Sv. {Progress.Level(D, BuildingKind.Armory)})", label);
+            GUI.Label(new Rect(x0 + 100, 48, w - 100, 40), Dil.F("<b>Silahlar</b>  (Silahhane Sv. {0})", Progress.Level(D, BuildingKind.Armory)), label);
             float y = 100;
             for (int i = 0; i < Progress.Weapons.Length; i++)
             {
                 var Wp = Progress.Weapons[i]; int L = Progress.WeaponLevel(D, i); bool open = Progress.WeaponOpen(D, i), sel = D.weapon == Wp.id;
                 GUI.Box(new Rect(x0, y, w, 150), "", card);
-                GUI.Label(new Rect(x0 + 12, y + 6, w - 24, 28), $"<b>{Wp.name}</b>   <color=#ffd23f>Sv. {L}/{Progress.WeaponMax}</color>{(sel ? "  <color=#8be39d>(seçili)</color>" : "")}", label);
+                GUI.Label(new Rect(x0 + 12, y + 6, w - 24, 28), Dil.F("<b>{0}</b>   <color=#ffd23f>Sv. {1}/{2}</color>{3}", Wp.name, L, Progress.WeaponMax, (sel ? Dil.T("  <color=#8be39d>(seçili)</color>") : "")), label);
                 GUI.Label(new Rect(x0 + 12, y + 34, w - 24, 26), Wp.desc, small);
-                GUI.Label(new Rect(x0 + 12, y + 58, w - 24, 26), $"Hasar x{Wp.dmg:0.##} · Ateş aralığı x{Wp.rate:0.##} · Her seviye hasar +%8", small);
+                GUI.Label(new Rect(x0 + 12, y + 58, w - 24, 26), Dil.F("Hasar x{0:0.##} · Ateş aralığı x{1:0.##} · Her seviye hasar +%8", Wp.dmg, Wp.rate), small);
                 float by = y + 96, bw = (w - 36) / 2;
                 if (!open)
                 {
-                    GUI.enabled = false; GUI.Button(new Rect(x0 + 12, by, w - 24, 42), $"Kilitli: Silahhane seviye {Wp.reqArmory}", btn); GUI.enabled = true;
+                    GUI.enabled = false; GUI.Button(new Rect(x0 + 12, by, w - 24, 42), Dil.F("Kilitli: Silahhane seviye {0}", Wp.reqArmory), btn); GUI.enabled = true;
                 }
                 else
                 {
                     GUI.enabled = !sel;
-                    if (GUI.Button(new Rect(x0 + 12, by, bw, 42), sel ? "Seçili" : "Seç", btn)) { D.weapon = Wp.id; GameServices.Save.Save(); }
+                    if (GUI.Button(new Rect(x0 + 12, by, bw, 42), sel ? Dil.T("Seçili") : Dil.T("Seç"), btn)) { D.weapon = Wp.id; GameServices.Save.Save(); }
                     GUI.enabled = L < Progress.WeaponMax;
                     int cg = Progress.WeaponCostGold(L), ci = Progress.WeaponCostIron(L);
-                    if (GUI.Button(new Rect(x0 + 24 + bw, by, bw, 42), L < Progress.WeaponMax ? $"Yükselt: {cg} altın + {ci} demir" : "En üst seviye", new GUIStyle(btn) { fontSize = 14 }))
+                    if (GUI.Button(new Rect(x0 + 24 + bw, by, bw, 42), L < Progress.WeaponMax ? Dil.F("Yükselt: {0} altın + {1} demir", cg, ci) : Dil.T("En üst seviye"), new GUIStyle(btn) { fontSize = Access.Fs(14) }))
                     {
                         if (Wl.CanAfford(Currency.Gold, cg) && Wl.CanAfford(Currency.Iron, ci))
                         {
                             Wl.Spend(Currency.Gold, cg, "weapon_up"); Wl.Spend(Currency.Iron, ci, "weapon_up");
-                            D.weaponLevels[i] = L + 1; GameServices.Save.Save(); Toast($"{Wp.name} seviye {L + 1}!");
+                            D.weaponLevels[i] = L + 1; GameServices.Save.Save(); Toast(Dil.F("{0} seviye {1}!", Wp.name, L + 1));
                         }
-                        else Toast("Yeterli kaynak yok");
+                        else Toast(Dil.T("Yeterli kaynak yok"));
                     }
                     GUI.enabled = true;
                 }

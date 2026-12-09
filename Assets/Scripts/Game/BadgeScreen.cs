@@ -29,7 +29,7 @@ namespace SuruSavasi.Game
             var small = UiSkin.Small; var card = UiSkin.Card;
             int have = BossRelics.Badges(D);
             if (sel < 0) { sel = 0; for (int i = 0; i < BossRelics.Count; i++) if (BossRelics.CanClaim(D, i)) { sel = i; break; } }
-            GUI.Label(new Rect(x0, y, w, 40), $"<b>Patron Rozetleri {have}/{BossRelics.Count}</b>\n<size=12><color=#c3ccd4>Her rozet kalıcı +%1 hasar. İlk zafer patrona özel ganimet verir.</color></size>", new GUIStyle(small) { fontSize = 15 });
+            GUI.Label(new Rect(x0, y, w, 40), Dil.F("<b>Patron Rozetleri {0}/{1}</b>\n<size=12><color=#c3ccd4>Her rozet kalıcı +%1 hasar. İlk zafer patrona özel ganimet verir.</color></size>", have, BossRelics.Count), new GUIStyle(small) { fontSize = Access.Fs(15) });
             y += 46;
 
             int cols = 5; float cw = (w - (cols - 1) * 8) / cols, chh = cw * 1.25f;
@@ -42,9 +42,9 @@ namespace SuruSavasi.Game
                 if (i == sel) GUI.DrawTexture(r, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(1, .85f, .3f, .22f), 0, 8);
                 if (has) GUI.DrawTexture(new Rect(r.x + 3, r.y + 3, r.width - 6, r.height - 6), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(1, .75f, .2f, .9f), 2.5f, 8);
                 DrawSprite(new Rect(r.x + 2, r.y + 2, r.width - 4, r.width - 4), Art.Boss(i, 0), has ? Color.white : new Color(.08f, .08f, .12f, .9f));
-                if (!has) GUI.Label(new Rect(r.x, r.y + r.width * .3f, r.width, 30), "<b>?</b>", new GUIStyle(small) { alignment = TextAnchor.MiddleCenter, fontSize = 22 });
-                GUI.Label(new Rect(r.x, r.y + r.width - 2, r.width, chh - r.width), claim ? $"<color=#ffd23f><b>GANİMET</b></color>" : $"<size=11>Bölüm {(i + 1) * 10}</size>",
-                    new GUIStyle(small) { alignment = TextAnchor.MiddleCenter, fontSize = 12 });
+                if (!has) GUI.Label(new Rect(r.x, r.y + r.width * .3f, r.width, 30), "<b>?</b>", new GUIStyle(small) { alignment = TextAnchor.MiddleCenter, fontSize = Access.Fs(22) });
+                GUI.Label(new Rect(r.x, r.y + r.width - 2, r.width, chh - r.width), claim ? Dil.T("<color=#ffd23f><b>GANİMET</b></color>") : Dil.F("<size=11>Bölüm {0}</size>", (i + 1) * 10),
+                    new GUIStyle(small) { alignment = TextAnchor.MiddleCenter, fontSize = Access.Fs(12) });
                 if (claim) GUI.DrawTexture(new Rect(r.xMax - 16, r.y + 4, 12, 12), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(1, .3f, .25f, .6f + .4f * pulse), 0, 6);
                 if (GUI.Button(r, "", GUIStyle.none)) { sel = i; SoundFx.Play("click"); }
             }
@@ -58,37 +58,37 @@ namespace SuruSavasi.Game
             DrawSprite(new Rect(x0 + 6, y + 8, 110, 110), Art.Boss(b, Mathf.FloorToInt(Time.unscaledTime * 3) & 1), hb ? Color.white : new Color(.08f, .08f, .12f, .9f));
             string bossName = hb ? BattleData.BossNames[b] : "???";
             GUI.Label(new Rect(x0 + 124, y + 8, w - 132, 112),
-                $"<b><color={BattleData.BossColors[b]}>{bossName}</color></b>\n<size=12>Bölüm {(b + 1) * 10} patronu</size>\n<size=13><color=#ffb02e>Özel saldırı:</color> {Specials[b]}</size>",
-                new GUIStyle(small) { fontSize = 15, wordWrap = true });
+                Dil.F("<b><color={0}>{1}</color></b>\n<size=12>Bölüm {2} patronu</size>\n<size=13><color=#ffb02e>Özel saldırı:</color> {3}</size>", BattleData.BossColors[b], bossName, (b + 1) * 10, Specials[b]),
+                new GUIStyle(small) { fontSize = Access.Fs(15), wordWrap = true });
             GUI.Label(new Rect(x0 + 12, y + 122, w - 24, 50),
-                $"<color=#ffb02e><b>Ganimet: {rel.name}</b></color> <size=11>({Gear.SlotNames[rel.slot]}, Epik)</size>\n<size=12>{rel.perk}</size>",
-                new GUIStyle(small) { fontSize = 14, wordWrap = true });
+                Dil.F("<color=#ffb02e><b>Ganimet: {0}</b></color> <size=11>({1}, Epik)</size>\n<size=12>{2}</size>", rel.name, Gear.SlotNames[rel.slot], rel.perk),
+                new GUIStyle(small) { fontSize = Access.Fs(14), wordWrap = true });
             var br = new Rect(x0 + 12, y + 174, w - 24, 38);
             if (hb)
             {
                 // Kâbus: aynı patron daha zor; sınırsız deneme, ilk zafer ganimeti Efsanevi yapar
                 bool nw = Nightmare.Won(D, b);
                 var kr = new Rect(x0 + 12, y + ch - 50, w - 24, 44);
-                string kl = nw ? "<color=#ffd23f>Kâbus yenildi</color>  <size=11>(tekrar oyna)</size>" : $"Kâbus Savaşı  <size=11>İlk zafer: ganimet Efsanevi + {Nightmare.WinGems} elmas</size>";
-                if (GUI.Button(kr, kl, new GUIStyle(UiSkin.Button) { richText = true, fontSize = 15 })) { SoundFx.Play("click"); flow.PlayMode(new NightmareMode(b)); return; }
+                string kl = nw ? Dil.T("<color=#ffd23f>Kâbus yenildi</color>  <size=11>(tekrar oyna)</size>") : Dil.F("Kâbus Savaşı  <size=11>İlk zafer: ganimet Efsanevi + {0} elmas</size>", Nightmare.WinGems);
+                if (GUI.Button(kr, kl, new GUIStyle(UiSkin.Button) { richText = true, fontSize = Access.Fs(15) })) { SoundFx.Play("click"); flow.PlayMode(new NightmareMode(b)); return; }
             }
             if (cl)
             {
-                if (GUI.Button(br, "Ganimeti al", UiSkin.ButtonGold))
+                if (GUI.Button(br, Dil.T("Ganimeti al"), UiSkin.ButtonGold))
                 {
                     var g = BossRelics.Claim(D, b);
-                    if (g != null) { GameServices.Save.Save(); SoundFx.Play("chest"); flow.ShowToast($"{Gear.Name(g)} çantada!"); }
+                    if (g != null) { GameServices.Save.Save(); SoundFx.Play("chest"); flow.ShowToast(Dil.F("{0} çantada!", Gear.Name(g))); }
                 }
             }
-            else GUI.Label(br, hb ? "<color=#8be39d><b>Rozet ve ganimet alındı</b></color>  <size=11>(Ekipman'dan kuşan)</size>" : $"<color=#c3ccd4>Bölüm {(b + 1) * 10}'u geçince rozet ve ganimet senin</color>",
-                new GUIStyle(small) { alignment = TextAnchor.MiddleCenter, fontSize = 13 });
+            else GUI.Label(br, hb ? Dil.T("<color=#8be39d><b>Rozet ve ganimet alındı</b></color>  <size=11>(Ekipman'dan kuşan)</size>") : Dil.F("<color=#c3ccd4>Bölüm {0}'u geçince rozet ve ganimet senin</color>", (b + 1) * 10),
+                new GUIStyle(small) { alignment = TextAnchor.MiddleCenter, fontSize = Access.Fs(13) });
         }
 
         static readonly string[] Specials =
         {
-            "Şapka Bumerangı: döner gelir, iki kez vurabilir", "Yer Yarığı: kırmızı şeritten çık", "Zehir Yağmuru: dairelerden uzak dur",
-            "Buz Nefesi: buz parçaları ateşini yavaşlatır", "Ölüleri Çağır: mezarlardan zombi kalkar", "Ateş Duvarı: tek boşluktan geç",
-            "Kara Kılıç: durdurulamaz kılıç dalgaları", "Kusma: asit birikintileri bırakır", "Gölge Adımı: ışınlanır, hançer atar", "Kara Delik: orduyu içine çeker"
+            Dil.T("Şapka Bumerangı: döner gelir, iki kez vurabilir"), Dil.T("Yer Yarığı: kırmızı şeritten çık"), Dil.T("Zehir Yağmuru: dairelerden uzak dur"),
+            Dil.T("Buz Nefesi: buz parçaları ateşini yavaşlatır"), Dil.T("Ölüleri Çağır: mezarlardan zombi kalkar"), Dil.T("Ateş Duvarı: tek boşluktan geç"),
+            Dil.T("Kara Kılıç: durdurulamaz kılıç dalgaları"), Dil.T("Kusma: asit birikintileri bırakır"), Dil.T("Gölge Adımı: ışınlanır, hançer atar"), Dil.T("Kara Delik: orduyu içine çeker")
         };
     }
 }

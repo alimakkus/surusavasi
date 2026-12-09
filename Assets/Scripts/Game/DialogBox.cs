@@ -1,3 +1,4 @@
+using SuruSavasi.Core;
 using System;
 using SuruSavasi.Core.Meta;
 using SuruSavasi.Services;
@@ -52,7 +53,7 @@ namespace SuruSavasi.Game
 
             // Başlık
             if (idx == 0 || Time.unscaledTime - t0 < 2.5f)
-                GUI.Box(new Rect(VW / 2 - 170, 90, 340, 46), scene.title, new GUIStyle(UiSkin.Ribbon) { fontSize = 18 });
+                GUI.Box(new Rect(VW / 2 - 170, 90, 340, 46), scene.title, new GUIStyle(UiSkin.Ribbon) { fontSize = Access.Fs(18) });
 
             // Portre
             float ph = 330, pw = 260, py = 800 - 250 - ph + 40;
@@ -75,14 +76,14 @@ namespace SuruSavasi.Game
             float bw = Mathf.Min(460, VW - 16), bx = VW / 2 - bw / 2, by = 800 - 250, bh = 200;
             GUI.Box(new Rect(bx, by, bw, bh), "", UiSkin.Card);
             string name = Story.SpeakerName(line.who, level);
-            var nameSt = new GUIStyle(UiSkin.Ribbon) { fontSize = 16 };
+            var nameSt = new GUIStyle(UiSkin.Ribbon) { fontSize = Access.Fs(16) };
             GUI.Box(left ? new Rect(bx + 12, by - 22, 190, 40) : new Rect(bx + bw - 202, by - 22, 190, 40), name, nameSt);
             shown += Time.unscaledDeltaTime * 45;
             int n = Mathf.Min(line.text.Length, Mathf.FloorToInt(shown));
-            GUI.Label(new Rect(bx + 22, by + 26, bw - 44, bh - 60), line.text.Substring(0, n), new GUIStyle(UiSkin.Label) { fontSize = 18, alignment = TextAnchor.UpperLeft });
-            GUI.Label(new Rect(bx + 22, by + bh - 34, bw - 44, 26), $"<color=#9aa6b8>{idx + 1}/{scene.lines.Count}   Devam için dokun ›</color>", new GUIStyle(UiSkin.Small) { alignment = TextAnchor.MiddleRight, fontSize = 13 });
+            GUI.Label(new Rect(bx + 22, by + 26, bw - 44, bh - 60), line.text.Substring(0, n), new GUIStyle(UiSkin.Label) { fontSize = Access.Fs(18), alignment = TextAnchor.UpperLeft });
+            GUI.Label(new Rect(bx + 22, by + bh - 34, bw - 44, 26), Dil.F("<color=#9aa6b8>{0}/{1}   Devam için dokun ›</color>", idx + 1, scene.lines.Count), new GUIStyle(UiSkin.Small) { alignment = TextAnchor.MiddleRight, fontSize = Access.Fs(13) });
 
-            if (GUI.Button(new Rect(VW - 96, 20, 84, 40), "Atla", new GUIStyle(UiSkin.ButtonGray) { fontSize = 15 })) { Finish(); return true; }
+            if (GUI.Button(new Rect(VW - 96, 20, 84, 40), Dil.T("Atla"), new GUIStyle(UiSkin.ButtonGray) { fontSize = Access.Fs(15) })) { Finish(); return true; }
             // Ekranın kalanına dokunma: önce yazıyı tamamla, sonra sıradaki satır
             if (GUI.Button(new Rect(0, 0, VW, 800), "", GUIStyle.none))
             {

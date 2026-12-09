@@ -13,12 +13,12 @@ namespace SuruSavasi.Core.Meta
         public class Def { public string name, effect, icon; public float per; public string unit; public int max; }
         public static readonly Def[] Defs =
         {
-            new Def { name = "Bereket", effect = "Üretim", icon = "♣", per = 2, unit = "%", max = 5 },
-            new Def { name = "Canavar Avcısı", effect = "İttifak canavarına hasar", icon = "♜", per = 5, unit = "%", max = 5 },
-            new Def { name = "Dayanıklılık", effect = "Enerji sınırı", icon = "♥", per = 5, unit = "", max = 5 },
-            new Def { name = "Düello Ustalığı", effect = "Düello puanı", icon = "★", per = 4, unit = "%", max = 5 },
-            new Def { name = "Yardımlaşma", effect = "İnşaat başına yardım", icon = "♦", per = 1, unit = "", max = 3 },
-            new Def { name = "Maden Ustalığı", effect = "Madenden gelen kaynak", icon = "▲", per = 5, unit = "%", max = 3 },
+            new Def { name = Dil.T("Bereket"), effect = Dil.T("Üretim"), icon = "♣", per = 2, unit = "%", max = 5 },
+            new Def { name = Dil.T("Canavar Avcısı"), effect = Dil.T("İttifak canavarına hasar"), icon = "♜", per = 5, unit = "%", max = 5 },
+            new Def { name = Dil.T("Dayanıklılık"), effect = Dil.T("Enerji sınırı"), icon = "♥", per = 5, unit = "", max = 5 },
+            new Def { name = Dil.T("Düello Ustalığı"), effect = Dil.T("Düello puanı"), icon = "★", per = 4, unit = "%", max = 5 },
+            new Def { name = Dil.T("Yardımlaşma"), effect = Dil.T("İnşaat başına yardım"), icon = "♦", per = 1, unit = "", max = 3 },
+            new Def { name = Dil.T("Maden Ustalığı"), effect = Dil.T("Madenden gelen kaynak"), icon = "▲", per = 5, unit = "%", max = 3 },
         };
 
         /// <summary>lv → lv+1 için gereken puan.</summary>
@@ -46,7 +46,7 @@ namespace SuruSavasi.Core.Meta
             while (!Capped(d, i) && d.allyTechPts[i] >= Need(d.allyTechLv[i]))
             {
                 d.allyTechPts[i] -= Need(d.allyTechLv[i]); d.allyTechLv[i]++; up++;
-                Alliance.Say(d, "Sistem", $"Ar-Ge: {Defs[i].name} {d.allyTechLv[i]}. seviyeye çıktı ({Effect(i, d.allyTechLv[i])} {Defs[i].effect.ToLowerInvariant()}).");
+                Alliance.Say(d, Dil.T("Sistem"), Dil.F("Ar-Ge: {0} {1}. seviyeye çıktı ({2} {3}).", Defs[i].name, d.allyTechLv[i], Effect(i, d.allyTechLv[i]), Defs[i].effect.ToLowerInvariant()));
             }
             if (Capped(d, i)) d.allyTechPts[i] = Math.Min(d.allyTechPts[i], Need(d.allyTechLv[i]) - 1);
             return up;

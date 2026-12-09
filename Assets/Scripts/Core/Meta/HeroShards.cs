@@ -29,7 +29,7 @@ namespace SuruSavasi.Core.Meta
         public static string GiveText(SaveData d, int amount)
         {
             int h = Give(d, amount);
-            return h < 0 ? "" : $"\n<color=#ffb02e><b>+{amount} {Progress.Heroes[h].name} parçası</b> ({d.heroShards[h]}/{Need})</color>";
+            return h < 0 ? "" : Dil.F("\n<color=#ffb02e><b>+{0} {1} parçası</b> ({2}/{3})</color>", amount, Progress.Heroes[h].name, d.heroShards[h], Need);
         }
 
         public static bool Unlock(SaveData d, int i)

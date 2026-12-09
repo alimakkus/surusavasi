@@ -49,13 +49,13 @@ namespace SuruSavasi.Game
                 string json = await CloudEconomy.SyncAsync(JsonUtility.ToJson(req));
                 if (json == null) { Status = CloudEconomy.LastError; return; }
                 var res = JsonUtility.FromJson<Res>(json);
-                if (res == null) { Status = "Sunucu yanıtı okunamadı"; return; }
+                if (res == null) { Status = Dil.T("Sunucu yanıtı okunamadı"); return; }
                 if (GameServices.Save.Data != d) return; // bu arada başka kayıt yüklendi
                 GemLedger.ApplyServer(d, res.bal, res.acked);
                 GameServices.Save.Save();
                 LastOk = DateTime.Now; Status = "";
                 Debug.Log($"[Elmas] Sunucu bakiyesi {res.bal}, onaylanan {res.acked.Count}, bekleyen {GemLedger.Pending(d)}, sınır {res.capped}, red harcama {res.rejSpend} satın alma {res.rejBuy}");
-                if (res.rejBuy > 0) GameFlow.I?.ShowToast("Bir satın alma doğrulanamadı; elmaslar eklenmedi.");
+                if (res.rejBuy > 0) GameFlow.I?.ShowToast(Dil.T("Bir satın alma doğrulanamadı; elmaslar eklenmedi."));
                 else if (res.capped > 0) Debug.Log($"[Elmas] Sınırlar nedeniyle {res.capped} elmas verilmedi");
                 if (GemLedger.Pending(d) > 0) next = Time.unscaledTime + 5f; // kalanlar varsa kısa sürede devam
             }

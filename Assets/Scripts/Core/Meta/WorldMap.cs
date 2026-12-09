@@ -124,14 +124,14 @@ namespace SuruSavasi.Core.Meta
         /// <summary>Üssü taşı (ücretsiz): ittifaktaysan yalnızca ittifak toprağına. Hata metni ya da null.</summary>
         public static string MoveBase(SaveData d, int x, int y)
         {
-            if (Alliance.Joined(d) && !InMyTerritory(d, x, y)) return "Üssünü yalnızca ittifak toprağına taşıyabilirsin";
-            if (!IsFree(d, x, y, false)) return "Bu kare dolu ya da bir üsse çok yakın";
+            if (Alliance.Joined(d) && !InMyTerritory(d, x, y)) return Dil.T("Üssünü yalnızca ittifak toprağına taşıyabilirsin");
+            if (!IsFree(d, x, y, false)) return Dil.T("Bu kare dolu ya da bir üsse çok yakın");
             d.mapX = x; d.mapY = y;
             return null;
         }
 
         // ---------------- Bekçi sürüler ----------------
-        static readonly string[] ZNames = { "Aylak Sürü", "Çürük Sürü", "Kemirgen Sürü", "Zırhlı Sürü", "Uluyan Sürü", "Kızıl Sürü" };
+        static readonly string[] ZNames = { Dil.T("Aylak Sürü"), Dil.T("Çürük Sürü"), Dil.T("Kemirgen Sürü"), Dil.T("Zırhlı Sürü"), Dil.T("Uluyan Sürü"), Dil.T("Kızıl Sürü") };
         public static string ZombieName(int lvl) => ZNames[Math.Min(ZNames.Length - 1, (lvl - 1) / 5)];
         public static LevelReward ZombieReward(int lvl)
         {
@@ -169,7 +169,7 @@ namespace SuruSavasi.Core.Meta
         }
 
         // ---------------- İttifak Canavarı ----------------
-        static readonly string[] BNames = { "Çürük Dev", "Kemik Kral", "Zehir Ana", "Demir Kasap", "Kızıl Behemot", "Kıyamet Ayısı" };
+        static readonly string[] BNames = { Dil.T("Çürük Dev"), Dil.T("Kemik Kral"), Dil.T("Zehir Ana"), Dil.T("Demir Kasap"), Dil.T("Kızıl Behemot"), Dil.T("Kıyamet Ayısı") };
         public static string BossName(int lvl) => BNames[Math.Min(BNames.Length - 1, (lvl - 1) / 5)];
         public class Monster { public string key, name; public int x, y, lvl, hp; public long start, end; public bool gold; }
         public struct BotHit { public string who; public long t; public int dmg; }
@@ -196,7 +196,7 @@ namespace SuruSavasi.Core.Meta
             var row = Row(d, key);
             int lvl = row != null && row.Length > 5 ? int.Parse(row[5]) : Math.Max(1, Math.Min(30, MaxAttack(d) + 2));
             bool gold = Invasion.ActiveAt(st);
-            var m = new Monster { key = key, x = x, y = y, lvl = lvl, start = ToMs(st), end = ToMs(st.AddMinutes(MonsterMinutes)), gold = gold, name = (gold ? "Altın " : "") + BossName(lvl) };
+            var m = new Monster { key = key, x = x, y = y, lvl = lvl, start = ToMs(st), end = ToMs(st.AddMinutes(MonsterMinutes)), gold = gold, name = (gold ? Dil.T("Altın ") : "") + BossName(lvl) };
             m.hp = Plan(d, m, out _);
             return m;
         }
@@ -293,7 +293,7 @@ namespace SuruSavasi.Core.Meta
             foreach (var h in hits) if (h.t <= until) { sum.TryGetValue(h.who, out int v); sum[h.who] = v + h.dmg; }
             var l = new List<(string, int, bool)>();
             foreach (var kv in sum) l.Add((kv.Key, kv.Value, false));
-            int my = MyDmg(d, m.key); if (my > 0) l.Add(("Sen", my, true));
+            int my = MyDmg(d, m.key); if (my > 0) l.Add((Dil.T("Sen"), my, true));
             l.Sort((a, b) => b.Item2.CompareTo(a.Item2));
             return l;
         }
@@ -304,9 +304,9 @@ namespace SuruSavasi.Core.Meta
         /// <summary>Saldırabilir misin? Hata metni ya da null.</summary>
         public static string CanHit(SaveData d, Monster m)
         {
-            if (!Alive(d, m)) return "Canavar artık yok";
-            if (MyHits(d, m.key) >= MonsterHits) return $"Bir canavara en çok {MonsterHits} kez saldırabilirsin";
-            if (Energy(d) < CostMonster) return "Yeterli enerji yok";
+            if (!Alive(d, m)) return Dil.T("Canavar artık yok");
+            if (MyHits(d, m.key) >= MonsterHits) return Dil.F("Bir canavara en çok {0} kez saldırabilirsin", MonsterHits);
+            if (Energy(d) < CostMonster) return Dil.T("Yeterli enerji yok");
             return null;
         }
         /// <summary>Bu vuruşta canavarın canından düşebilecek en çok hasar (bir vuruş = 1000, kalan azsa o kadar).</summary>
@@ -321,7 +321,7 @@ namespace SuruSavasi.Core.Meta
             if (r[4] == "0") r[4] = Now.ToString();
             SetRow(d, r);
             Invasion.Add(d, Invasion.RallyMedals);
-            if (dmg > 0 && MyHits(d, m.key) == 1) Alliance.Say(d, "Sen", $"{m.name} canavarına {dmg} hasar verdi!", true);
+            if (dmg > 0 && MyHits(d, m.key) == 1) Alliance.Say(d, Dil.T("Sen"), Dil.F("{0} canavarına {1} hasar verdi!", m.name, dmg), true);
             return dmg;
         }
 

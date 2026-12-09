@@ -13,7 +13,7 @@ namespace SuruSavasi.Core.Meta
     {
         public const int Unlock = 10, Slots = 3, ShieldHours = 12, LogMax = 10;
         public const float LootShare = .25f, RevengeMul = 1.5f;
-        public static readonly string[] ArenaNames = { "Bronz Arena", "Gümüş Arena", "Altın Arena", "Kristal Arena", "Şampiyon Arena", "Efsane Arena" };
+        public static readonly string[] ArenaNames = { Dil.T("Bronz Arena"), Dil.T("Gümüş Arena"), Dil.T("Altın Arena"), Dil.T("Kristal Arena"), Dil.T("Şampiyon Arena"), Dil.T("Efsane Arena") };
         public static readonly string[] ArenaColors = { "#d08a4a", "#cfd8dc", "#ffd23f", "#7fe8ff", "#ff8a65", "#c07bff" };
         public static readonly int[] ArenaAt = { 0, 400, 800, 1400, 2000, 3000 };
 
@@ -38,11 +38,11 @@ namespace SuruSavasi.Core.Meta
         // ---------------- Köyler ----------------
         static readonly string[] Names =
         {
-            "Kurt Kalesi", "Demir Köy", "Kızılyurt", "Karakaya", "Sisli Vadi", "Yanık Ova", "Taşhisar", "Kuzgun Yuvası", "Ayazköy", "Boz Tepe",
-            "Çakal Obası", "Gökbayır", "Kara Orman", "Yıldızlı Köy", "Selvi Köyü", "Eski Kale", "Kuru Dere", "Kartal Yuvası", "Paslı Değirmen",
-            "Kayıp Kasaba", "Sarıtaş", "Uzun Yayla", "Gümüşsu", "Ateş Ocağı"
+            Dil.T("Kurt Kalesi"), Dil.T("Demir Köy"), Dil.T("Kızılyurt"), Dil.T("Karakaya"), Dil.T("Sisli Vadi"), Dil.T("Yanık Ova"), Dil.T("Taşhisar"), Dil.T("Kuzgun Yuvası"), Dil.T("Ayazköy"), Dil.T("Boz Tepe"),
+            Dil.T("Çakal Obası"), Dil.T("Gökbayır"), Dil.T("Kara Orman"), Dil.T("Yıldızlı Köy"), Dil.T("Selvi Köyü"), Dil.T("Eski Kale"), Dil.T("Kuru Dere"), Dil.T("Kartal Yuvası"), Dil.T("Paslı Değirmen"),
+            Dil.T("Kayıp Kasaba"), Dil.T("Sarıtaş"), Dil.T("Uzun Yayla"), Dil.T("Gümüşsu"), Dil.T("Ateş Ocağı")
         };
-        static readonly string[] Tags = { "KRT", "DMR", "AK", "YLD", "BZK", "SİS", "ATŞ", "GÖK", "KZL", "TAŞ" };
+        static readonly string[] Tags = { "KRT", "DMR", "AK", "YLD", "BZK", Dil.T("SİS"), Dil.T("ATŞ"), Dil.T("GÖK"), "KZL", Dil.T("TAŞ") };
 
         public class Village
         {
@@ -103,9 +103,9 @@ namespace SuruSavasi.Core.Meta
         /// <summary>Saldırabilir misin? Hata metni ya da null.</summary>
         public static string CanAttack(SaveData d)
         {
-            if (!Open(d)) return $"Yağma {Unlock}. bölümde açılır";
-            if (Troops.Capacity(d) <= 0) return "Önce Kışla kur";
-            if (d.troops < MinTroops(d)) return $"En az {MinTroops(d)} eğitimli asker gerekli (Kışla'da eğit)";
+            if (!Open(d)) return Dil.F("Yağma {0}. bölümde açılır", Unlock);
+            if (Troops.Capacity(d) <= 0) return Dil.T("Önce Kışla kur");
+            if (d.troops < MinTroops(d)) return Dil.F("En az {0} eğitimli asker gerekli (Kışla'da eğit)", MinTroops(d));
             return null;
         }
 
@@ -134,7 +134,7 @@ namespace SuruSavasi.Core.Meta
             var F = s.L.fin;
             int bi = Math.Abs(v.seed) % BattleData.BossNames.Length;
             if (!F.boss) F.hp *= Balance.BossHp * Balance.BossEase(s.lv);
-            F.boss = true; F.bossIndex = bi; F.name = v.name + " Muhafızı"; F.color = BattleData.BossColors[bi];
+            F.boss = true; F.bossIndex = bi; F.name = v.name + Dil.T(" Muhafızı"); F.color = BattleData.BossColors[bi];
             F.sc = 3.2f + s.lv / 100f * .8f; F.typeId = null;
             F.hp = (float)Math.Ceiling(F.hp * BossHpMul * StageMul(s.lv + 3) * WorldMap.LateEase(s.lv));
         }

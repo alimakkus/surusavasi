@@ -27,14 +27,14 @@ namespace SuruSavasi.Game
         public static void Draw(GameFlow flow, float x0, float w)
         {
             var d = D;
-            num ??= new GUIStyle(UiSkin.Label) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold, fontSize = 18, richText = true };
-            numBig ??= new GUIStyle(num) { fontSize = 22 };
-            tag ??= new GUIStyle(UiSkin.Small) { alignment = TextAnchor.MiddleLeft, richText = true, fontSize = 12 };
+            num ??= new GUIStyle(UiSkin.Label) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold, fontSize = Access.Fs(18), richText = true };
+            numBig ??= new GUIStyle(num) { fontSize = Access.Fs(22) };
+            tag ??= new GUIStyle(UiSkin.Small) { alignment = TextAnchor.MiddleLeft, richText = true, fontSize = Access.Fs(12) };
 
-            if (GUI.Button(new Rect(x0, 48, 90, 40), "‹ Geri", UiSkin.Button)) { flow.Show(GameScreen.Base); return; }
+            if (GUI.Button(new Rect(x0, 48, 90, 40), Dil.T("‹ Geri"), UiSkin.Button)) { flow.Show(GameScreen.Base); return; }
             int cur = Mathf.Clamp(d.unlocked, 1, Balance.MaxLevel), cc = Story.Chapter(cur);
-            GUI.Label(new Rect(x0 + 100, 44, w - 100, 26), $"<b>Bölüm {cc + 1}: {Story.ChapterNames[cc]}</b>", new GUIStyle(UiSkin.Label) { richText = true });
-            GUI.Label(new Rect(x0 + 100, 68, w - 100, 22), $"Toplam ★ {Progress.TotalStars(d)} / {Balance.MaxLevel * 3}   ·   Sıradaki: {cur}. seviye", new GUIStyle(UiSkin.Small) { richText = true });
+            GUI.Label(new Rect(x0 + 100, 44, w - 100, 26), Dil.F("<b>Bölüm {0}: {1}</b>", cc + 1, Story.ChapterNames[cc]), new GUIStyle(UiSkin.Label) { richText = true });
+            GUI.Label(new Rect(x0 + 100, 68, w - 100, 22), Dil.F("Toplam ★ {0} / {1}   ·   Sıradaki: {2}. seviye", Progress.TotalStars(d), Balance.MaxLevel * 3, cur), new GUIStyle(UiSkin.Small) { richText = true });
 
             var view = new Rect(x0, 96, w + 16, 700);
             if (focus) { focus = false; scroll.y = Mathf.Clamp(NodeY(cur) - view.height * .6f, 0, TotalH - view.height); }
@@ -112,9 +112,9 @@ namespace SuruSavasi.Game
                 GUI.color = old;
             }
             int st = 0; for (int i = 0; i < 10; i++) st += d.stars[c * 10 + i];
-            GUI.Label(new Rect(14, hy + 8, w - 140, 26), $"<size=13><color=#ffd23f>BÖLÜM {c + 1}</color></size>", new GUIStyle(UiSkin.Label) { richText = true });
+            GUI.Label(new Rect(14, hy + 8, w - 140, 26), Dil.F("<size=13><color=#ffd23f>BÖLÜM {0}</color></size>", c + 1), new GUIStyle(UiSkin.Label) { richText = true });
             GUI.Label(new Rect(14, hy + 30, w - 140, 30), $"<b><size=21>{(open ? Story.ChapterNames[c] : "???")}</size></b>", new GUIStyle(UiSkin.Label) { richText = true });
-            GUI.Label(new Rect(14, hy + 62, w - 140, 22), open ? $"Patron: {BattleData.BossNames[c]}   ·   ★ {st}/30" : $"{c * 10}. seviyeyi geç", new GUIStyle(UiSkin.Small) { richText = true });
+            GUI.Label(new Rect(14, hy + 62, w - 140, 22), open ? Dil.F("Patron: {0}   ·   ★ {1}/30", BattleData.BossNames[c], st) : Dil.F("{0}. seviyeyi geç", c * 10), new GUIStyle(UiSkin.Small) { richText = true });
             if (open) ChestRow(c, new Rect(14, hy + 92, w - 150, 30), st);
         }
 
@@ -136,8 +136,8 @@ namespace SuruSavasi.Game
                 GUI.DrawTexture(new Rect(cr.x, cr.y + s * .38f, s, s * .62f), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, body, 0, 4);
                 GUI.DrawTexture(new Rect(cr.x - 1, cr.y + (claimed ? -s * .05f : s * .12f), s + 2, s * .3f), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, body * 1.25f, 0, 5);
                 GUI.DrawTexture(new Rect(cr.center.x - 3, cr.y + s * .4f, 6, 8), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, ModeUi.C("#ffd23f"), 0, 2);
-                if (claimed) GUI.Label(cr, "<b><color=#8be39d>✓</color></b>", new GUIStyle(num) { fontSize = 16 });
-                GUI.Label(new Rect(cx - 30 - (k == 1 ? 14 : 0), r.y + 26, 60, 16), $"<size=10>{ChapterChests.Need[k]}★</size>", new GUIStyle(num) { fontSize = 10 });
+                if (claimed) GUI.Label(cr, "<b><color=#8be39d>✓</color></b>", new GUIStyle(num) { fontSize = Access.Fs(16) });
+                GUI.Label(new Rect(cx - 30 - (k == 1 ? 14 : 0), r.y + 26, 60, 16), $"<size=10>{ChapterChests.Need[k]}★</size>", new GUIStyle(num) { fontSize = Access.Fs(10) });
                 if (ready && GUI.Button(cr, "", GUIStyle.none)) Claim(c, k);
             }
         }
@@ -151,7 +151,7 @@ namespace SuruSavasi.Game
             string shard = k == 1 ? HeroShards.GiveText(d, 8) : "";
             GameServices.Save.Save();
             SoundFx.Play("chest");
-            chestMsg = $"<b>Bölüm {c + 1} · {ChapterChests.Need[k]}★ sandığı</b>\n{ModeUi.RewardLine(rw)}" + (g != null ? $"\n<color={Gear.RarityColors[g.rarity]}><b>{Gear.Name(g)} ({Gear.RarityNames[g.rarity]})</b></color>" : "") + shard;
+            chestMsg = Dil.F("<b>Bölüm {0} · {1}★ sandığı</b>\n{2}", c + 1, ChapterChests.Need[k], ModeUi.RewardLine(rw)) + (g != null ? $"\n<color={Gear.RarityColors[g.rarity]}><b>{Gear.Name(g)} ({Gear.RarityNames[g.rarity]})</b></color>" : "") + shard;
             chestT = 3.2f;
         }
 
@@ -168,10 +168,10 @@ namespace SuruSavasi.Game
             var bs = Art.Boss(c, (int)(Time.time * 2.5f));
             if (bs != null) DialogBox.DrawSprite(new Rect(r.center.x - 80, r.y - 60, 160, 150), bs);
             GUI.Label(new Rect(r.x, r.y + 92, r.width, 30), $"<b>{BattleData.BossNames[c]}</b>", ModeUi.CenterBig);
-            GUI.Label(new Rect(r.x, r.y + 124, r.width, 24), $"Bölüm {c + 1}: {Story.ChapterNames[c]}  ·  Seviye {lv}", ModeUi.Center);
+            GUI.Label(new Rect(r.x, r.y + 124, r.width, 24), Dil.F("Bölüm {0}: {1}  ·  Seviye {2}", c + 1, Story.ChapterNames[c], lv), ModeUi.Center);
             bool open = lv <= d.unlocked;
             GUI.enabled = open;
-            if (GUI.Button(new Rect(r.x + 24, r.y + 160, r.width - 48, 60), d.stars[lv - 1] > 0 ? "TEKRAR SAVAŞ" : "PATRONA SALDIR", UiSkin.ButtonRed)) { popupCh = -1; flow.Play(lv); return; }
+            if (GUI.Button(new Rect(r.x + 24, r.y + 160, r.width - 48, 60), d.stars[lv - 1] > 0 ? Dil.T("TEKRAR SAVAŞ") : Dil.T("PATRONA SALDIR"), UiSkin.ButtonRed)) { popupCh = -1; flow.Play(lv); return; }
             // Hikâye: bu bölümde görülen sahneler sırayla
             var ids = new System.Collections.Generic.List<string>();
             // Görülen ya da ilerlemeyle açılmış sahneler (hikâye sonradan eklendiyse eski oyuncular da izleyebilsin)
@@ -179,10 +179,10 @@ namespace SuruSavasi.Game
             string[] sc = { $"intro{c}", $"boss{c}", $"win{c}" };
             for (int i = 0; i < 3; i++) if (Story.Get(sc[i]) != null && (avail[i] || Story.Seen(d, sc[i]))) ids.Add(sc[i]);
             GUI.enabled = ids.Count > 0;
-            if (GUI.Button(new Rect(r.x + 24, r.y + 230, r.width - 48, 54), ids.Count > 0 ? $"▶ Hikâyeyi yeniden izle  <size=12>({ids.Count} sahne)</size>" : "Hikâye henüz görülmedi", UiSkin.Button))
+            if (GUI.Button(new Rect(r.x + 24, r.y + 230, r.width - 48, 54), ids.Count > 0 ? Dil.F("▶ Hikâyeyi yeniden izle  <size=12>({0} sahne)</size>", ids.Count) : Dil.T("Hikâye henüz görülmedi"), UiSkin.Button))
             { popupCh = -1; PlayChain(ids, 0, lv); return; }
             GUI.enabled = true;
-            if (GUI.Button(new Rect(r.x + 24, r.y + 300, r.width - 48, 50), "Kapat", UiSkin.ButtonGray)) popupCh = -1;
+            if (GUI.Button(new Rect(r.x + 24, r.y + 300, r.width - 48, 50), Dil.T("Kapat"), UiSkin.ButtonGray)) popupCh = -1;
         }
 
         static void PlayChain(System.Collections.Generic.List<string> ids, int i, int lv)
@@ -230,9 +230,9 @@ namespace SuruSavasi.Game
             var old = GUI.color; GUI.color = new Color(k, k, k, a);
             if (bs != null) DialogBox.DrawSprite(new Rect(VW / 2 - 110 * sc, 330 - 150 * sc, 220 * sc, 220 * sc), bs);
             GUI.color = new Color(1, 1, 1, a);
-            GUI.Label(new Rect(0, 420, VW, 30), "<color=#ffd23f><b>YENİ BÖLGE AÇILDI</b></color>", ModeUi.Center);
-            GUI.Label(new Rect(0, 450, VW, 46), $"<b><size=30>Bölüm {revealCh + 1}: {Story.ChapterNames[revealCh]}</size></b>", ModeUi.CenterBig);
-            GUI.Label(new Rect(0, 500, VW, 26), $"Seni bekleyen patron: <b>{BattleData.BossNames[revealCh]}</b>", ModeUi.Center);
+            GUI.Label(new Rect(0, 420, VW, 30), Dil.T("<color=#ffd23f><b>YENİ BÖLGE AÇILDI</b></color>"), ModeUi.Center);
+            GUI.Label(new Rect(0, 450, VW, 46), Dil.F("<b><size=30>Bölüm {0}: {1}</size></b>", revealCh + 1, Story.ChapterNames[revealCh]), ModeUi.CenterBig);
+            GUI.Label(new Rect(0, 500, VW, 26), Dil.F("Seni bekleyen patron: <b>{0}</b>", BattleData.BossNames[revealCh]), ModeUi.Center);
             GUI.color = old;
             if (t > .8f && GUI.Button(new Rect(0, 0, VW, 800), "", GUIStyle.none)) revealT = 3.3f;   // dokun: geç
         }
@@ -264,7 +264,7 @@ namespace SuruSavasi.Game
                     DialogBox.DrawSprite(new Rect(r.x - 6, r.y - 14, sz + 12, sz + 8), bs);
                     GUI.color = old;
                 }
-                GUI.Label(new Rect(x - 40, r.yMax - 4, 80, 22), $"<b>{lv}</b>", new GUIStyle(num) { fontSize = 15 });
+                GUI.Label(new Rect(x - 40, r.yMax - 4, 80, 22), $"<b>{lv}</b>", new GUIStyle(num) { fontSize = Access.Fs(15) });
             }
             else GUI.Label(r, open ? $"{lv}" : $"<color=#7d8696>{lv}</color>", num);
 
@@ -275,7 +275,7 @@ namespace SuruSavasi.Game
                 for (int i = 0; i < 3; i++)
                 {
                     float sx = x - 22 + i * 22, sy = r.y - 14 - (i == 1 ? 5 : 0);
-                    GUI.Label(new Rect(sx - 12, sy - 12, 24, 24), i < s ? "<color=#ffd23f>★</color>" : "<color=#00000088>★</color>", new GUIStyle(num) { fontSize = 20 });
+                    GUI.Label(new Rect(sx - 12, sy - 12, 24, 24), i < s ? "<color=#ffd23f>★</color>" : "<color=#00000088>★</color>", new GUIStyle(num) { fontSize = Access.Fs(20) });
                 }
             }
             // Kahraman: sıradaki bölümün üstünde zıplar
@@ -287,7 +287,7 @@ namespace SuruSavasi.Game
                 if (port != null) GUI.DrawTexture(new Rect(x - 34, r.y - 74 - bob, 68, 68), port, ScaleMode.ScaleToFit);
                 var pr = new Rect(x > 210 ? x - sz / 2 - 78 : x + sz / 2 + 4, y - 14, 74, 28);
                 GUI.Box(pr, "", UiSkin.ButtonGold);
-                GUI.Label(pr, "<b><size=13>OYNA ›</size></b>", new GUIStyle(num) { normal = { textColor = new Color(.25f, .14f, .02f) } });
+                GUI.Label(pr, Dil.T("<b><size=13>OYNA ›</size></b>"), new GUIStyle(num) { normal = { textColor = new Color(.25f, .14f, .02f) } });
                 if (GUI.Button(pr, "", GUIStyle.none)) { SoundFx.Play("click"); flow.Play(lv); }
             }
             if ((open || boss) && GUI.Button(r, "", GUIStyle.none))

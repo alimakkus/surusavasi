@@ -13,15 +13,15 @@ namespace SuruSavasi.Core.Meta
     {
         public static readonly DefTier[] Tiers =
         {
-            new DefTier { name = "Kolay", waves = 5, hp = .8f, rw = 1f, req = 0 },
-            new DefTier { name = "Normal", waves = 7, hp = 1.15f, rw = 1.7f, req = 30 },
-            new DefTier { name = "Zor", waves = 10, hp = 1.7f, rw = 2.6f, req = 90 },
+            new DefTier { name = Dil.T("Kolay"), waves = 5, hp = .8f, rw = 1f, req = 0 },
+            new DefTier { name = Dil.T("Normal"), waves = 7, hp = 1.15f, rw = 1.7f, req = 30 },
+            new DefTier { name = Dil.T("Zor"), waves = 10, hp = 1.7f, rw = 2.6f, req = 90 },
         };
         public static readonly DefTowerDef[] Towers =
         {
-            new DefTowerDef { id = "arrow", name = "Okçu", cost = 20, dmg = 10, rate = .8f, range = 170, req = 0, color = "#c23b34" },
-            new DefTowerDef { id = "cannon", name = "Top", cost = 35, dmg = 20, rate = 1.8f, range = 160, req = 3, color = "#4a4f5a" },
-            new DefTowerDef { id = "ice", name = "Buz", cost = 30, dmg = 4, rate = 1f, range = 150, req = 6, color = "#4aa8e8" },
+            new DefTowerDef { id = "arrow", name = Dil.T("Okçu"), cost = 20, dmg = 10, rate = .8f, range = 170, req = 0, color = "#c23b34" },
+            new DefTowerDef { id = "cannon", name = Dil.T("Top"), cost = 35, dmg = 20, rate = 1.8f, range = 160, req = 3, color = "#4a4f5a" },
+            new DefTowerDef { id = "ice", name = Dil.T("Buz"), cost = 30, dmg = 4, rate = 1f, range = 150, req = 6, color = "#4aa8e8" },
         };
         public const int CooldownMinutes = 15;
         public static long ReadyIn(SaveData d) => Math.Max(0, d.defenseReadyAt - BaseLogic.Now);

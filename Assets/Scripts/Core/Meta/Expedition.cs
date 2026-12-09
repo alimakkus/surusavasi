@@ -10,7 +10,7 @@ namespace SuruSavasi.Core.Meta
     public static class Expedition
     {
         public const int Count = 12, MinRing = 9, MaxRing = 27, SecPerTile = 15, MinTravel = 30, MaxTravel = 1800;
-        public static readonly string[] KindNames = { "Altın", "Demir", "Yiyecek" };
+        public static readonly string[] KindNames = { Dil.T("Altın"), Dil.T("Demir"), Dil.T("Yiyecek") };
         public static readonly string[] KindColors = { "#ffd23f", "#b0bec5", "#8be39d" };
         public static readonly string[] KindIcons = { "◆", "■", "♣" };
         public enum State { Outbound, Gathering, Returning, Back }
@@ -72,13 +72,13 @@ namespace SuruSavasi.Core.Meta
         /// <summary>Bekçi sürünün seviyesi: zengin madenin bekçisi güçlü (en çok saldırabildiğin seviye kadar).</summary>
         public static int GuardLevel(SaveData d, Node n) { int max = WorldMap.MaxAttack(d); return Math.Max(1, Math.Min(max, max - 8 + n.lvl)); }
         public static bool Cleared(SaveData d, Node n) => d.mapKilled.Contains(n.key);
-        public static string GuardName(SaveData d, Node n) => (Invasion.Active ? "Altın " : "") + WorldMap.ZombieName(GuardLevel(d, n));
+        public static string GuardName(SaveData d, Node n) => (Invasion.Active ? Dil.T("Altın ") : "") + WorldMap.ZombieName(GuardLevel(d, n));
         /// <summary>Bekçiye saldırı için enerji harcar. Hata metni ya da null.</summary>
         public static string StartGuard(SaveData d, Node n)
         {
-            if (n == null || d.nodeUsed.Contains(n.key)) return "Bu maden artık yok";
-            if (Cleared(d, n)) return "Bekçi zaten yenildi";
-            if (!WorldMap.UseEnergy(d, WorldMap.CostZombie)) return "Yeterli enerji yok";
+            if (n == null || d.nodeUsed.Contains(n.key)) return Dil.T("Bu maden artık yok");
+            if (Cleared(d, n)) return Dil.T("Bekçi zaten yenildi");
+            if (!WorldMap.UseEnergy(d, WorldMap.CostZombie)) return Dil.T("Yeterli enerji yok");
             return null;
         }
         public static LevelReward ClearGuard(SaveData d, Node n) => WorldMap.KillGuard(d, n.key, GuardLevel(d, n));
@@ -127,9 +127,9 @@ namespace SuruSavasi.Core.Meta
         /// <summary>Sefer gönderir (bekçi yenilmiş olmalı). Hata metni ya da null.</summary>
         public static string Send(SaveData d, Node n)
         {
-            if (n == null || d.nodeUsed.Contains(n.key)) return "Bu maden artık yok";
-            if (!Cleared(d, n)) return "Önce madenin bekçisini yen";
-            if (Active(d) >= MaxMarches(d)) return $"Aynı anda en çok {MaxMarches(d)} sefer (bölüm ilerledikçe artar)";
+            if (n == null || d.nodeUsed.Contains(n.key)) return Dil.T("Bu maden artık yok");
+            if (!Cleared(d, n)) return Dil.T("Önce madenin bekçisini yen");
+            if (Active(d) >= MaxMarches(d)) return Dil.F("Aynı anda en çok {0} sefer (bölüm ilerledikçe artar)", MaxMarches(d));
             d.nodeUsed.Add(n.key);
             var m = new March { key = n.key, kind = n.kind, lvl = n.lvl, x = n.x, y = n.y, start = Now, travel = TravelSec(d, n.x, n.y), gather = GatherSec(d, n), amount = Amount(d, n.lvl) };
             d.marches.Add(Ser(m));

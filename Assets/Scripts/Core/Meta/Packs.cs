@@ -55,9 +55,9 @@ namespace SuruSavasi.Core.Meta
         public static string HeroPackDesc(SaveData d)
         {
             int t = HeroPackTarget(d);
-            if (t >= 0) return $"{HeroPackShards} {Progress.Heroes[t].name} parçası + {HeroPackGems} elmas";
+            if (t >= 0) return Dil.F("{0} {1} parçası + {2} elmas", HeroPackShards, Progress.Heroes[t].name, HeroPackGems);
             var (h, s) = HeroPackSkin(d);
-            return h >= 0 ? $"{Progress.Heroes[h].name} {Skins.Names[s]} görünümü + {HeroPackGems} elmas" : $"{HeroPackGems * 2} elmas (tüm görünümler sende)";
+            return h >= 0 ? Dil.F("{0} {1} görünümü + {2} elmas", Progress.Heroes[h].name, Skins.Names[s], HeroPackGems) : Dil.F("{0} elmas (tüm görünümler sende)", HeroPackGems * 2);
         }
 
         /// <summary>İçeriği verir (elmas hariç; elmas ürün tanımından gelir). Dönen yazı ekranda gösterilir.</summary>
@@ -65,9 +65,9 @@ namespace SuruSavasi.Core.Meta
         {
             d.heroPackWeek = League.WeekKey(GameClock.Now);
             int t = HeroPackTarget(d);
-            if (t >= 0) { HeroShards.Give(d, HeroPackShards, t); return $"+{HeroPackShards} {Progress.Heroes[t].name} parçası"; }
+            if (t >= 0) { HeroShards.Give(d, HeroPackShards, t); return Dil.F("+{0} {1} parçası", HeroPackShards, Progress.Heroes[t].name); }
             var (h, s) = HeroPackSkin(d);
-            if (h >= 0) { Skins.Give(d, h, s); return $"{Progress.Heroes[h].name} {Skins.Names[s]} görünümü"; }
+            if (h >= 0) { Skins.Give(d, h, s); return Dil.F("{0} {1} görünümü", Progress.Heroes[h].name, Skins.Names[s]); }
             return "BONUS";   // hepsi varsa: çağıran ek elmas verir
         }
 

@@ -18,7 +18,7 @@ namespace SuruSavasi.Core.Meta
         /// <summary>O gün dönerse hoş geldin hediyesi alabilir mi (bkz. Away)?</summary>
         static bool GiftWaits(SaveData d, DateTime when) =>
             d.unlocked >= 3 && new DateTimeOffset(when.ToUniversalTime()).ToUnixTimeMilliseconds() - d.welcomeGiftAt >= Away.GiftEveryMs;
-        public static readonly string[] CatNames = { "İnşaat ve üretim", "Sezon ve etkinlikler", "İttifak", "Hatırlatmalar" };
+        public static readonly string[] CatNames = { Dil.T("İnşaat ve üretim"), Dil.T("Sezon ve etkinlikler"), Dil.T("İttifak"), Dil.T("Hatırlatmalar") };
 
         /// <summary>Bildirime dokununca açılacak ekran (GameFlow.Route çözer).</summary>
         public static string TargetOf(int id)
@@ -66,16 +66,16 @@ namespace SuruSavasi.Core.Meta
             for (int s = 0; s < BaseLogic.MaxBuilders; s++)
             {
                 int kind = BaseLogic.SlotKind(d, s); if (kind < 0) continue;
-                Add(1 + s, NoteCat.Base, 100, "İnşaat tamamlandı!", $"{BaseLogic.Def((BuildingKind)kind).name} {BaseLogic.SlotFrom(d, s) + 1}. seviyeye ulaştı. İnşaatçın yeni iş bekliyor.", Local(BaseLogic.SlotEnd(d, s)));
+                Add(1 + s, NoteCat.Base, 100, Dil.T("İnşaat tamamlandı!"), Dil.F("{0} {1}. seviyeye ulaştı. İnşaatçın yeni iş bekliyor.", BaseLogic.Def((BuildingKind)kind).name, BaseLogic.SlotFrom(d, s) + 1), Local(BaseLogic.SlotEnd(d, s)));
             }
             BaseLogic.TickProduction(d);
             double mins = double.MaxValue;
             void Fill(float pend, float rate) { if (rate > 0) mins = Math.Min(mins, (rate * BaseLogic.CapMinutes - pend) / rate); }
             Fill(d.pendGold, BaseLogic.RateGold(d)); Fill(d.pendIron, BaseLogic.RateIron(d)); Fill(d.pendFood, BaseLogic.RateFood(d));
-            if (mins < double.MaxValue && mins > 1) Add(3, NoteCat.Base, 60, "Depolar doldu", "Üretim duruyor! Toplamazsan kaynak boşa gider.", now.AddMinutes(mins));
+            if (mins < double.MaxValue && mins > 1) Add(3, NoteCat.Base, 60, Dil.T("Depolar doldu"), Dil.T("Üretim duruyor! Toplamazsan kaynak boşa gider."), now.AddMinutes(mins));
             if (d.trainQueue > 0)
-                Add(4, NoteCat.Base, 50, "Askerler hazır", $"Kışla'da {d.troops + d.trainQueue} asker savaşa hazır.", Local(BaseLogic.Now).AddSeconds(Troops.RemainingSeconds(d, BaseLogic.Now)));
-            if (d.defenseReadyAt > 0) Add(5, NoteCat.Base, 55, "Zombiler kapıda!", "Üs savunması yeniden hazır. Kuleleri kur, ödülü kap.", Local(d.defenseReadyAt));
+                Add(4, NoteCat.Base, 50, Dil.T("Askerler hazır"), Dil.F("Kışla'da {0} asker savaşa hazır.", d.troops + d.trainQueue), Local(BaseLogic.Now).AddSeconds(Troops.RemainingSeconds(d, BaseLogic.Now)));
+            if (d.defenseReadyAt > 0) Add(5, NoteCat.Base, 55, Dil.T("Zombiler kapıda!"), Dil.T("Üs savunması yeniden hazır. Kuleleri kur, ödülü kap."), Local(d.defenseReadyAt));
 
             // ---------- Sezon ----------
             if (Season.Open(d))
@@ -83,12 +83,12 @@ namespace SuruSavasi.Core.Meta
                 int sid = Season.Current; var end = Season.End(sid).ToLocalTime();
                 int tier = Season.Tier(d), missing = Season.Tiers - tier;
                 if (missing > 0)
-                    Add(10, NoteCat.Event, 85, $"Sezonun bitmesine 2 gün kaldı", $"{Season.Name(sid)}: {tier}. kademedesin, {missing} kademe eksik. Ödülleri kaçırma!", end.AddHours(-48).Date.AddHours(19));
-                Add(11, NoteCat.Event, 75, $"Yeni sezon başladı: {Season.Name(sid + 1)}", "Yeni ödüller, yeni sezon görevleri. Kademe 1'den başla!", end.ToLocalTime().Date.AddHours(12));
+                    Add(10, NoteCat.Event, 85, Dil.T("Sezonun bitmesine 2 gün kaldı"), Dil.F("{0}: {1}. kademedesin, {2} kademe eksik. Ödülleri kaçırma!", Season.Name(sid), tier, missing), end.AddHours(-48).Date.AddHours(19));
+                Add(11, NoteCat.Event, 75, Dil.F("Yeni sezon başladı: {0}", Season.Name(sid + 1)), Dil.T("Yeni ödüller, yeni sezon görevleri. Kademe 1'den başla!"), end.ToLocalTime().Date.AddHours(12));
                 var wk = Season.Start(sid).AddDays((Season.Week(GameClock.UtcNow) + 1) * 7).ToLocalTime();
-                if (wk < end) Add(12, NoteCat.Event, 40, "Yeni sezon görevleri", $"Bu haftanın 3 görevi seni bekliyor: her biri +{Season.WeeklyPts} SP.", wk.Date.AddHours(12));
+                if (wk < end) Add(12, NoteCat.Event, 40, Dil.T("Yeni sezon görevleri"), Dil.F("Bu haftanın 3 görevi seni bekliyor: her biri +{0} SP.", Season.WeeklyPts), wk.Date.AddHours(12));
                 int cl = Season.Claimable(d);
-                if (cl > 0) Add(13, NoteCat.Event, 45, "Alınmamış sezon ödüllerin var", $"{cl} ödül seni bekliyor. Sezon Bileti ekranından al!", now.AddHours(3));
+                if (cl > 0) Add(13, NoteCat.Event, 45, Dil.T("Alınmamış sezon ödüllerin var"), Dil.F("{0} ödül seni bekliyor. Sezon Bileti ekranından al!", cl), now.AddHours(3));
             }
 
             // ---------- Kar Fırtınası ----------
@@ -97,13 +97,13 @@ namespace SuruSavasi.Core.Meta
                 if (!SnowEvent.Active(now))
                 {
                     var sat = now.Date.AddDays(1); while (sat.DayOfWeek != DayOfWeek.Saturday) sat = sat.AddDays(1);
-                    Add(20, NoteCat.Event, 80, "Kar Fırtınası başladı!", $"Hafta sonu etkinliği: düşmanlar yavaş ama dayanıklı. Her zafer +{SnowEvent.WinSP} SP ve elmas!", sat.AddHours(11));
+                    Add(20, NoteCat.Event, 80, Dil.T("Kar Fırtınası başladı!"), Dil.F("Hafta sonu etkinliği: düşmanlar yavaş ama dayanıklı. Her zafer +{0} SP ve elmas!", SnowEvent.WinSP), sat.AddHours(11));
                 }
                 else
                 {
                     var last = now.DayOfWeek == DayOfWeek.Saturday ? now.Date.AddDays(1) : now.Date;
                     if (SnowEvent.TriesLeft(d, now) > 0 || last > now.Date)
-                        Add(21, NoteCat.Event, 70, "Fırtına yakında diniyor", "Kar Fırtınası bu gece bitiyor. Haklarını kullan, sezon puanını kap!", last.AddHours(17));
+                        Add(21, NoteCat.Event, 70, Dil.T("Fırtına yakında diniyor"), Dil.T("Kar Fırtınası bu gece bitiyor. Haklarını kullan, sezon puanını kap!"), last.AddHours(17));
                 }
             }
 
@@ -111,47 +111,47 @@ namespace SuruSavasi.Core.Meta
             if (Alliance.Joined(d))
             {
                 if (d.allyReqKind >= 0 && d.allyReqGot < d.allyReqMax && BaseLogic.Busy(d, (BuildingKind)d.allyReqKind))
-                    Add(30, NoteCat.Alliance, 65, "İttifaktan yardım geldi", $"Üyeler {d.allyReqMax} kez yardım etti, inşaatın kısaldı. Teşekkür etmeyi unutma!", Local(d.allyReqAt).AddSeconds(d.allyReqMax * 25 + 5));
+                    Add(30, NoteCat.Alliance, 65, Dil.T("İttifaktan yardım geldi"), Dil.F("Üyeler {0} kez yardım etti, inşaatın kısaldı. Teşekkür etmeyi unutma!", d.allyReqMax), Local(d.allyReqAt).AddSeconds(d.allyReqMax * 25 + 5));
                 // Patron: bir sonraki alınmamış sandığa ne zaman ulaşılır (botların hızına göre)
                 float mine = Alliance.MinePct(d);
                 int ready = 0; for (int i = 0; i < Alliance.BossMilestones.Length; i++) if (Alliance.MilestoneReady(d, i)) ready++;
-                if (ready > 0) Add(34, NoteCat.Alliance, 62, "Patron sandığın hazır", ready > 1 ? $"İttifak patronunda {ready} sandık seni bekliyor." : "İttifak patronunda bir sandık seni bekliyor.", now.AddHours(2));
+                if (ready > 0) Add(34, NoteCat.Alliance, 62, Dil.T("Patron sandığın hazır"), ready > 1 ? Dil.F("İttifak patronunda {0} sandık seni bekliyor.", ready) : Dil.T("İttifak patronunda bir sandık seni bekliyor."), now.AddHours(2));
                 else for (int i = 0; i < Alliance.BossMilestones.Length - 1; i++)
                 {
                     if (Alliance.MilestoneClaimed(d, i)) continue;
                     var at = BossReach(d, now, Alliance.BossMilestones[i] - mine);
                     if (at.HasValue)
                     {
-                        Add(31, NoteCat.Alliance, 70, $"İttifak patronu %{Alliance.BossMilestones[i]}'te!", $"%{Alliance.BossMilestones[i]} sandığı açıldı. Gel al, sonra patrona sen de vur!", at.Value);
+                        Add(31, NoteCat.Alliance, 70, Dil.F("İttifak patronu %{0}'te!", Alliance.BossMilestones[i]), Dil.F("%{0} sandığı açıldı. Gel al, sonra patrona sen de vur!", Alliance.BossMilestones[i]), at.Value);
                         break;
                     }
                 }
                 var weekEnd = League.WeekStart(now).AddDays(7);
                 if (Alliance.TotalPct(d) < 100)
-                    Add(32, NoteCat.Alliance, 72, "Patron devrilmek üzere", "Hafta bitmeden ittifak patronuna son darbeyi sen vur!", weekEnd.AddDays(-1).AddHours(18));
-                Add(33, NoteCat.Alliance, 30, v % 2 == 0 ? "İttifakın bağışını bekliyor" : "Bugünkü bağışını yaptın mı?", "Günde 5 bağış: katkı puanı topla, ittifakın seviye atlasın.", now.Date.AddDays(1).AddHours(19).AddMinutes(30));
+                    Add(32, NoteCat.Alliance, 72, Dil.T("Patron devrilmek üzere"), Dil.T("Hafta bitmeden ittifak patronuna son darbeyi sen vur!"), weekEnd.AddDays(-1).AddHours(18));
+                Add(33, NoteCat.Alliance, 30, v % 2 == 0 ? Dil.T("İttifakın bağışını bekliyor") : Dil.T("Bugünkü bağışını yaptın mı?"), Dil.T("Günde 5 bağış: katkı puanı topla, ittifakın seviye atlasın."), now.Date.AddDays(1).AddHours(19).AddMinutes(30));
             }
 
             // ---------- Dünya haritası ----------
             if (WorldMap.Open(d))
             {
                 if (Alliance.Joined(d))
-                    Add(50, NoteCat.Alliance, 78, "İttifak canavarı çıktı!", "Bölgende canavar var. Hasar ver, ganimetten payını al!", (WorldMap.NextMonster(now).Hour >= 22 ? WorldMap.NextMonster(WorldMap.NextMonster(now)) : WorldMap.NextMonster(now)).AddMinutes(1));
+                    Add(50, NoteCat.Alliance, 78, Dil.T("İttifak canavarı çıktı!"), Dil.T("Bölgende canavar var. Hasar ver, ganimetten payını al!"), (WorldMap.NextMonster(now).Hour >= 22 ? WorldMap.NextMonster(WorldMap.NextMonster(now)) : WorldMap.NextMonster(now)).AddMinutes(1));
                 long back = Expedition.NextReturn(d);
-                if (back > 0) Add(51, NoteCat.Base, 58, "Seferin döndü", "Askerlerin madenden kaynakla döndü. Haritadan topla, yeni sefere gönder!", Local(back));
+                if (back > 0) Add(51, NoteCat.Base, 58, Dil.T("Seferin döndü"), Dil.T("Askerlerin madenden kaynakla döndü. Haritadan topla, yeni sefere gönder!"), Local(back));
                 if (Invasion.Active)
-                    Add(53, NoteCat.Event, 68, "Zombi İstilası bitiyor", $"Bu gece bitiyor! {Invasion.Medals(d)} madalyan var, İstila Mağazası'na bak.", Invasion.End.AddDays(-1).Date.AddHours(17));
+                    Add(53, NoteCat.Event, 68, Dil.T("Zombi İstilası bitiyor"), Dil.F("Bu gece bitiyor! {0} madalyan var, İstila Mağazası'na bak.", Invasion.Medals(d)), Invasion.End.AddDays(-1).Date.AddHours(17));
                 else
-                    Add(52, NoteCat.Event, 82, "Zombi İstilası başladı!", "Maden bekçileri altına döndü: madalya topla, altın canavarı ittifakınla devir!", Invasion.NextStart.AddHours(12));
+                    Add(52, NoteCat.Event, 82, Dil.T("Zombi İstilası başladı!"), Dil.T("Maden bekçileri altına döndü: madalya topla, altın canavarı ittifakınla devir!"), Invasion.NextStart.AddHours(12));
                 int en = WorldMap.Energy(d), max = WorldMap.EnergyMax(d);
-                if (en < max) Add(54, NoteCat.Return, 25, "Enerjin doldu", "Madenlerin bekçileri seni bekliyor. Enerjin boşa gitmesin!", Local(d.energyAt + (long)(max - en) * WorldMap.EnergyRegenSec * 1000L));
+                if (en < max) Add(54, NoteCat.Return, 25, Dil.T("Enerjin doldu"), Dil.T("Madenlerin bekçileri seni bekliyor. Enerjin boşa gitmesin!"), Local(d.energyAt + (long)(max - en) * WorldMap.EnergyRegenSec * 1000L));
             }
 
             // ---------- Hatırlatmalar ----------
-            string[] t1 = { "Günlük ödülün hazır", "Giriş ödülün seni bekliyor", "Serini bozma!" };
-            Add(40, NoteCat.Return, 35, t1[v % t1.Length], "Bugünün ödülünü al, günlük görevlere bak.", now.Date.AddDays(1).AddHours(10));
-            Add(41, NoteCat.Return, 20, "Sürü yaklaşıyor…", "Askerlerin seni bekliyor komutan. Bir bölüm daha?", now.AddDays(2).Date.AddHours(19));
-            Add(42, NoteCat.Return, 20, "Üssün seni özledi", GiftWaits(d, now.AddDays(5)) ? "Kaynakların birikti ve seni bir hoş geldin hediyesi bekliyor. Geri dön!" : "Kaynakların birikti, zombiler çoğaldı. Geri dön!", now.AddDays(5).Date.AddHours(19));
+            string[] t1 = { Dil.T("Günlük ödülün hazır"), Dil.T("Giriş ödülün seni bekliyor"), Dil.T("Serini bozma!") };
+            Add(40, NoteCat.Return, 35, t1[v % t1.Length], Dil.T("Bugünün ödülünü al, günlük görevlere bak."), now.Date.AddDays(1).AddHours(10));
+            Add(41, NoteCat.Return, 20, Dil.T("Sürü yaklaşıyor…"), Dil.T("Askerlerin seni bekliyor komutan. Bir bölüm daha?"), now.AddDays(2).Date.AddHours(19));
+            Add(42, NoteCat.Return, 20, Dil.T("Üssün seni özledi"), GiftWaits(d, now.AddDays(5)) ? Dil.T("Kaynakların birikti ve seni bir hoş geldin hediyesi bekliyor. Geri dön!") : Dil.T("Kaynakların birikti, zombiler çoğaldı. Geri dön!"), now.AddDays(5).Date.AddHours(19));
 
             return Pick(all);
         }

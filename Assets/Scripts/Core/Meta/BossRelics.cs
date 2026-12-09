@@ -11,16 +11,16 @@ namespace SuruSavasi.Core.Meta
 
         public static readonly Relic[] All =
         {
-            new Relic { name = "Şapkacının Bastonu", slot = 0, perk = "Mermilerin kaya ve şapka gibi düşman mermilerini tek vuruşta düşürür" },
-            new Relic { name = "Dev Kalkanı", slot = 1, perk = "Yer yarığı ve dev dalgası yarı hasar verir" },
-            new Relic { name = "Kraliçenin Panzehiri", slot = 2, perk = "Zehir ve asit alanları %60 daha az yakar" },
-            new Relic { name = "Buz Kalbi", slot = 1, perk = "Buz mermileri ateşini yavaşlatamaz" },
-            new Relic { name = "Mezarcı Feneri", slot = 2, perk = "Mumyalar dirilemez, çağrılan ölüler yarı canla gelir" },
-            new Relic { name = "Ateş Pelerini", slot = 1, perk = "Ateş duvarı, ateş topu ve alev patlaması yarı hasar verir" },
-            new Relic { name = "Kara Kılıç", slot = 0, perk = "Zırhları ilk vuruşta kırar" },
-            new Relic { name = "Kasap Satırı", slot = 0, perk = "Bölünenin parçaları yarı canla doğar, iri düşmanlara +%15 hasar" },
-            new Relic { name = "Gölge Pelerini", slot = 2, perk = "Görünmez hayaletleri de vurursun, hançerler yarı hasar verir" },
-            new Relic { name = "Boşluk Kristali", slot = 2, perk = "Kara delik seni çekemez, yetenek %10 daha çabuk dolar" },
+            new Relic { name = Dil.T("Şapkacının Bastonu"), slot = 0, perk = Dil.T("Mermilerin kaya ve şapka gibi düşman mermilerini tek vuruşta düşürür") },
+            new Relic { name = Dil.T("Dev Kalkanı"), slot = 1, perk = Dil.T("Yer yarığı ve dev dalgası yarı hasar verir") },
+            new Relic { name = Dil.T("Kraliçenin Panzehiri"), slot = 2, perk = Dil.T("Zehir ve asit alanları %60 daha az yakar") },
+            new Relic { name = Dil.T("Buz Kalbi"), slot = 1, perk = Dil.T("Buz mermileri ateşini yavaşlatamaz") },
+            new Relic { name = Dil.T("Mezarcı Feneri"), slot = 2, perk = Dil.T("Mumyalar dirilemez, çağrılan ölüler yarı canla gelir") },
+            new Relic { name = Dil.T("Ateş Pelerini"), slot = 1, perk = Dil.T("Ateş duvarı, ateş topu ve alev patlaması yarı hasar verir") },
+            new Relic { name = Dil.T("Kara Kılıç"), slot = 0, perk = Dil.T("Zırhları ilk vuruşta kırar") },
+            new Relic { name = Dil.T("Kasap Satırı"), slot = 0, perk = Dil.T("Bölünenin parçaları yarı canla doğar, iri düşmanlara +%15 hasar") },
+            new Relic { name = Dil.T("Gölge Pelerini"), slot = 2, perk = Dil.T("Görünmez hayaletleri de vurursun, hançerler yarı hasar verir") },
+            new Relic { name = Dil.T("Boşluk Kristali"), slot = 2, perk = Dil.T("Kara delik seni çekemez, yetenek %10 daha çabuk dolar") },
         };
 
         public const float BadgeDmg = .01f;   // rozet başına kalıcı hasar

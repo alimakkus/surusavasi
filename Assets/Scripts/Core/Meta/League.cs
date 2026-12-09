@@ -9,7 +9,7 @@ namespace SuruSavasi.Core.Meta
     /// sunucu gelince aynı arayüz gerçek oyuncularla doldurulur.</summary>
     public static class League
     {
-        public static readonly string[] TierNames = { "Bronz", "Gümüş", "Altın", "Elmas", "Usta" };
+        public static readonly string[] TierNames = { Dil.T("Bronz"), Dil.T("Gümüş"), Dil.T("Altın"), Dil.T("Elmas"), Dil.T("Usta") };
         public static readonly string[] TierColors = { "#d08a4a", "#cfd8dc", "#ffd23f", "#7fe8ff", "#c07bff" };
         public const int Size = 30, Promote = 5, Demote = 5;
         static readonly int[] TierMean = { 600, 1000, 1500, 2100, 2800 };
@@ -19,11 +19,11 @@ namespace SuruSavasi.Core.Meta
 
         static readonly string[] Names =
         {
-            "KurtAvcı", "Zeynep_K", "Barbaros34", "GeceBekçisi", "Mert.Usta", "AyşeSavaşçı", "Kılıç_Arslan", "Efe1903", "Derya", "Serdar_TR",
-            "ZombiKıran", "Yağız", "Elif.88", "Komutan_Ali", "Selin", "KaraŞahin", "Burak07", "Defne", "Tolga_K", "ÇelikYumruk",
-            "Emre", "Nisan", "Atlas", "Kaan_35", "Ece", "DemirKale", "Ozan", "Melis", "Batu", "SürüLideri",
-            "Cem", "İpek", "Arda_06", "Ceren", "Yiğit", "Su_Perisi", "Onur", "Asya", "Kerem", "BozKurt42",
-            "Ilgaz", "Pelin", "TaşDuvar", "Eylül", "Umut_61", "Hira", "Alp", "Nehir", "Doruk", "Gökay"
+            Dil.T("KurtAvcı"), "Zeynep_K", "Barbaros34", Dil.T("GeceBekçisi"), "Mert.Usta", Dil.T("AyşeSavaşçı"), Dil.T("Kılıç_Arslan"), "Efe1903", Dil.T("Derya"), "Serdar_TR",
+            Dil.T("ZombiKıran"), Dil.T("Yağız"), "Elif.88", "Komutan_Ali", Dil.T("Selin"), Dil.T("KaraŞahin"), "Burak07", Dil.T("Defne"), "Tolga_K", Dil.T("ÇelikYumruk"),
+            Dil.T("Emre"), Dil.T("Nisan"), Dil.T("Atlas"), "Kaan_35", Dil.T("Ece"), "DemirKale", Dil.T("Ozan"), Dil.T("Melis"), Dil.T("Batu"), Dil.T("SürüLideri"),
+            Dil.T("Cem"), Dil.T("İpek"), "Arda_06", Dil.T("Ceren"), Dil.T("Yiğit"), "Su_Perisi", Dil.T("Onur"), Dil.T("Asya"), Dil.T("Kerem"), "BozKurt42",
+            Dil.T("Ilgaz"), Dil.T("Pelin"), Dil.T("TaşDuvar"), Dil.T("Eylül"), "Umut_61", Dil.T("Hira"), Dil.T("Alp"), Dil.T("Nehir"), Dil.T("Doruk"), Dil.T("Gökay")
         };
 
         public class Entry { public string name; public int score; public bool me; public int tierBadge; }
@@ -50,7 +50,7 @@ namespace SuruSavasi.Core.Meta
                 cur = Math.Floor(cur / 7) * 7;
                 list.Add(new Entry { name = nm, score = (int)cur, tierBadge = r.Next(3) });
             }
-            list.Add(new Entry { name = "Sen", score = myScore, me = true });
+            list.Add(new Entry { name = Dil.T("Sen"), score = myScore, me = true });
             list.Sort((a, b) => b.score != a.score ? b.score.CompareTo(a.score) : (a.me ? -1 : b.me ? 1 : 0));
             return list;
         }

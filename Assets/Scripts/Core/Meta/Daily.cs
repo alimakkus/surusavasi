@@ -12,24 +12,24 @@ namespace SuruSavasi.Core.Meta
     {
         public static readonly QuestDef[] Quests =
         {
-            new QuestDef { id = "clear", text = "{0} bölüm geç", n = 3 },
-            new QuestDef { id = "kills", text = "{0} düşman öldür", n = 50 },
-            new QuestDef { id = "barrels", text = "{0} fıçı topla", n = 12 },
-            new QuestDef { id = "power", text = "{0} güçlendirme topla", n = 3 },
-            new QuestDef { id = "skill", text = "Yeteneği {0} kez kullan", n = 3 },
-            new QuestDef { id = "stars3", text = "{0} bölümü 3 yıldızla bitir", n = 2 },
-            new QuestDef { id = "upgrade", text = "{0} bina yükseltmeye başla", n = 1 },
-            new QuestDef { id = "gather", text = "Üste {0} kez üretim topla", n = 1 },
+            new QuestDef { id = "clear", text = Dil.T("{0} bölüm geç"), n = 3 },
+            new QuestDef { id = "kills", text = Dil.T("{0} düşman öldür"), n = 50 },
+            new QuestDef { id = "barrels", text = Dil.T("{0} fıçı topla"), n = 12 },
+            new QuestDef { id = "power", text = Dil.T("{0} güçlendirme topla"), n = 3 },
+            new QuestDef { id = "skill", text = Dil.T("Yeteneği {0} kez kullan"), n = 3 },
+            new QuestDef { id = "stars3", text = Dil.T("{0} bölümü 3 yıldızla bitir"), n = 2 },
+            new QuestDef { id = "upgrade", text = Dil.T("{0} bina yükseltmeye başla"), n = 1 },
+            new QuestDef { id = "gather", text = Dil.T("Üste {0} kez üretim topla"), n = 1 },
             // Oyun tarzı görevleri: her gün 2 tane, oyuncunun açtığı modlardan
-            new QuestDef { id = "gates", text = "{0} iyi kapıdan geç", n = 4, mode = true, req = d => d.unlocked >= 3 },
-            new QuestDef { id = "boss", text = "{0} patron ya da elit yen", n = 2, mode = true },
-            new QuestDef { id = "tower_floor", text = "Kule Tırmanışı'nda {0} kat çık", n = 5, mode = true, req = d => Modes.TowerOpen(d) },
-            new QuestDef { id = "hunt_tier", text = "Patron Avı'nda {0} kez Gümüş ya da üstü al", n = 1, mode = true, req = d => Modes.HuntOpen(d) },
-            new QuestDef { id = "surv_wave", text = "Hayatta Kalma'da toplam {0} dalga geç", n = 8, mode = true, req = d => Modes.SurvOpen(d) },
-            new QuestDef { id = "league", text = "Ligde {0} puan topla", n = 60, mode = true, req = d => d.unlocked >= 6 },
-            new QuestDef { id = "turret", text = "Deniz ile {0} kez taret kur", n = 3, mode = true, req = d => HeroShards.Owned(d, 3) },
-            new QuestDef { id = "dice6", text = "Cem ile zarda 6 at", n = 1, mode = true, req = d => HeroShards.Owned(d, 4) },
-            new QuestDef { id = "talent", text = "Yetenek ağacına {0} puan ver", n = 1, mode = true, req = d => Talents.Free(d, Progress.HeroIndex(d.hero)) > 0 },
+            new QuestDef { id = "gates", text = Dil.T("{0} iyi kapıdan geç"), n = 4, mode = true, req = d => d.unlocked >= 3 },
+            new QuestDef { id = "boss", text = Dil.T("{0} patron ya da elit yen"), n = 2, mode = true },
+            new QuestDef { id = "tower_floor", text = Dil.T("Kule Tırmanışı'nda {0} kat çık"), n = 5, mode = true, req = d => Modes.TowerOpen(d) },
+            new QuestDef { id = "hunt_tier", text = Dil.T("Patron Avı'nda {0} kez Gümüş ya da üstü al"), n = 1, mode = true, req = d => Modes.HuntOpen(d) },
+            new QuestDef { id = "surv_wave", text = Dil.T("Hayatta Kalma'da toplam {0} dalga geç"), n = 8, mode = true, req = d => Modes.SurvOpen(d) },
+            new QuestDef { id = "league", text = Dil.T("Ligde {0} puan topla"), n = 60, mode = true, req = d => d.unlocked >= 6 },
+            new QuestDef { id = "turret", text = Dil.T("Deniz ile {0} kez taret kur"), n = 3, mode = true, req = d => HeroShards.Owned(d, 3) },
+            new QuestDef { id = "dice6", text = Dil.T("Cem ile zarda 6 at"), n = 1, mode = true, req = d => HeroShards.Owned(d, 4) },
+            new QuestDef { id = "talent", text = Dil.T("Yetenek ağacına {0} puan ver"), n = 1, mode = true, req = d => Talents.Free(d, Progress.HeroIndex(d.hero)) > 0 },
         };
 
         /// <summary>7 günlük giriş ödülü: (altın, demir, yiyecek, elmas).</summary>
@@ -37,10 +37,10 @@ namespace SuruSavasi.Core.Meta
 
         static readonly Dictionary<string, EventDef> Events = new Dictionary<string, EventDef>
         {
-            { "wk", new EventDef { key = "wk", name = "Hafta Sonu Şöleni", desc = "Tüm bölüm ödülleri ×1,5", all = 1.5f } },
-            { "gold", new EventDef { key = "gold", name = "Altın Hücumu", desc = "Bölüm altını ×2", gold = 2 } },
-            { "iron", new EventDef { key = "iron", name = "Demir Fırtınası", desc = "Bölüm demiri ×2", iron = 2 } },
-            { "gem", new EventDef { key = "gem", name = "Elmas Cuması", desc = "İlk geçişte elmas ×2", gem = 2 } },
+            { "wk", new EventDef { key = "wk", name = Dil.T("Hafta Sonu Şöleni"), desc = Dil.T("Tüm bölüm ödülleri ×1,5"), all = 1.5f } },
+            { "gold", new EventDef { key = "gold", name = Dil.T("Altın Hücumu"), desc = Dil.T("Bölüm altını ×2"), gold = 2 } },
+            { "iron", new EventDef { key = "iron", name = Dil.T("Demir Fırtınası"), desc = Dil.T("Bölüm demiri ×2"), iron = 2 } },
+            { "gem", new EventDef { key = "gem", name = Dil.T("Elmas Cuması"), desc = Dil.T("İlk geçişte elmas ×2"), gem = 2 } },
         };
         static readonly string[] EventByDay = { "wk", "gold", "gold", "iron", "iron", "gem", "wk" }; // Pazar=0
 

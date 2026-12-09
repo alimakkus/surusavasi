@@ -75,6 +75,7 @@ namespace SuruSavasi.Game
             }
         }
 
+        static int builtFor = -1;
         static GUIStyle button, buttonGold, buttonGreen, buttonRed, buttonGray, card, cardGold, cardDark, label, small, title, big, ribbon;
         public static GUIStyle Button => Init() ? button : null;
         public static GUIStyle ButtonGold => Init() ? buttonGold : null;
@@ -111,7 +112,7 @@ namespace SuruSavasi.Game
         {
             var ic = Icon(icon);
             if (ic != null) GUI.DrawTexture(new Rect(x, y + h * .1f, h * .8f, h * .8f), ic, ScaleMode.ScaleToFit);
-            var st = new GUIStyle(Small) { alignment = TextAnchor.MiddleLeft, fontStyle = FontStyle.Bold, fontSize = 15, wordWrap = false, normal = { textColor = col } };
+            var st = new GUIStyle(Small) { alignment = TextAnchor.MiddleLeft, fontStyle = FontStyle.Bold, fontSize = Access.Fs(15), wordWrap = false, normal = { textColor = col } };
             float tw = st.CalcSize(new GUIContent(text)).x;
             GUI.Label(new Rect(x + h * .85f, y, tw + 4, h), text, st);
             return h * .85f + tw + 4;
@@ -141,7 +142,7 @@ namespace SuruSavasi.Game
             var n = T("btn_" + name); var h = T("btn_" + name + "_hover"); var a = T("btn_" + name + "_press");
             var st = new GUIStyle(GUI.skin.button)
             {
-                fontSize = 18, fontStyle = FontStyle.Bold, richText = true, alignment = TextAnchor.MiddleCenter,
+                fontSize = Access.Fs(18), fontStyle = FontStyle.Bold, richText = true, alignment = TextAnchor.MiddleCenter,
                 border = n != null ? new RectOffset(16, 16, 15, 19) : new RectOffset(12, 12, 12, 12),
                 padding = new RectOffset(8, 8, 3, 8), overflow = new RectOffset(0, 0, 0, 0),
                 normal = { background = n ?? fbN, textColor = text },
@@ -154,7 +155,8 @@ namespace SuruSavasi.Game
 
         static bool Init()
         {
-            if (button != null) return true;
+            if (button != null && builtFor == Access.Version) return true;
+            builtFor = Access.Version;
             Color c(string h) { ColorUtility.TryParseHtmlString(h, out var v); return v; }
             var fb = Rounded(c("#2b5f9e"), c("#163257"), c("#4a86cc"));
             button = Btn("blue", Color.white, fb, fb, fb);
@@ -167,14 +169,14 @@ namespace SuruSavasi.Game
             card = new GUIStyle(GUI.skin.box) { border = cb, normal = { background = T("card") ?? Rounded(new Color(.09f, .11f, .16f, .92f), new Color(.35f, .42f, .55f, .9f), new Color(.14f, .17f, .24f, .92f)) } };
             cardGold = new GUIStyle(card) { normal = { background = T("card_gold") ?? card.normal.background } };
             cardDark = new GUIStyle(card) { border = new RectOffset(20, 20, 20, 20), normal = { background = T("card_dark") ?? card.normal.background } };
-            label = new GUIStyle(GUI.skin.label) { fontSize = 17, wordWrap = true, richText = true, alignment = TextAnchor.MiddleLeft, normal = { textColor = c("#e9edf5") } };
-            small = new GUIStyle(label) { fontSize = 14 };
-            title = new GUIStyle(label) { fontSize = 44, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter, normal = { textColor = c("#ffd23f") } };
-            big = new GUIStyle(label) { fontSize = 30, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter };
+            label = new GUIStyle(GUI.skin.label) { fontSize = Access.Fs(17), wordWrap = true, richText = true, alignment = TextAnchor.MiddleLeft, normal = { textColor = c("#e9edf5") } };
+            small = new GUIStyle(label) { fontSize = Access.Fs(14) };
+            title = new GUIStyle(label) { fontSize = Access.Fs(44), fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter, normal = { textColor = c("#ffd23f") } };
+            big = new GUIStyle(label) { fontSize = Access.Fs(30), fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter };
             ribbon = new GUIStyle(GUI.skin.box)
             {
                 border = new RectOffset(26, 26, 10, 14), padding = new RectOffset(26, 26, 0, 8), alignment = TextAnchor.MiddleCenter,
-                fontSize = 18, fontStyle = FontStyle.Bold, richText = true, normal = { background = T("ribbon"), textColor = Color.white },
+                fontSize = Access.Fs(18), fontStyle = FontStyle.Bold, richText = true, normal = { background = T("ribbon"), textColor = Color.white },
             };
             return true;
         }

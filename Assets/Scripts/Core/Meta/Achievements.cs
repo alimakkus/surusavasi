@@ -14,7 +14,7 @@ namespace SuruSavasi.Core.Meta
             public Func<SaveData, long> value;
         }
 
-        public static readonly string[] TierNames = { "Bronz", "Gümüş", "Altın" };
+        public static readonly string[] TierNames = { Dil.T("Bronz"), Dil.T("Gümüş"), Dil.T("Altın") };
         public static readonly string[] TierColors = { "#d08a4a", "#cfd8dc", "#ffd23f" };
         public static readonly int[] TierGems = { 10, 25, 60 };
 
@@ -37,19 +37,19 @@ namespace SuruSavasi.Core.Meta
 
         public static readonly Def[] All =
         {
-            new Def { id = "kills", name = "Zombi Avcısı", title = "Zombi Avcısı", icon = "✖", unit = "zombi", tiers = new[] { 500, 5000, 50000 }, value = d => Stat(d, "kills") },
-            new Def { id = "levels", name = "Yolun Sonu", title = "Kurtarıcı", icon = "▲", unit = "seviye", tiers = new[] { 10, 50, 100 }, value = d => Math.Min(Balance.MaxLevel, d.unlocked - 1 + (d.stars[Balance.MaxLevel - 1] > 0 ? 1 : 0)) },
-            new Def { id = "stars", name = "Yıldız Toplayıcı", title = "Yıldız Avcısı", icon = "★", unit = "yıldız", tiers = new[] { 30, 150, 300 }, value = d => Progress.TotalStars(d) },
-            new Def { id = "bosses", name = "Patron Devirici", title = "Dev Avcısı", icon = "☠", unit = "patron/elit", tiers = new[] { 10, 60, 250 }, value = d => Stat(d, "bosses") },
-            new Def { id = "tower", name = "Kule Fatihi", title = "Kule Efendisi", icon = "♜", unit = "kat (rekor)", tiers = new[] { 10, 25, 50 }, value = d => d.towerBest },
-            new Def { id = "hunt", name = "Patron Avcısı", title = "Baş Avcı", icon = "◎", unit = "% hasar (rekor)", tiers = new[] { 50, 75, 100 }, value = d => d.huntBestEver / 10 },
-            new Def { id = "surv", name = "Hayatta Kalan", title = "Yıkılmaz", icon = "♥", unit = "dalga (rekor)", tiers = new[] { 10, 20, 30 }, value = d => d.survBest },
-            new Def { id = "gates", name = "Kapı Ustası", title = "Kapı Ustası", icon = "▬", unit = "iyi kapı", tiers = new[] { 50, 300, 1500 }, value = d => Stat(d, "gates") },
-            new Def { id = "jackpot", name = "Şanslı Zar", title = "Talih Kuşu", icon = "♦", unit = "büyük ikramiye", tiers = new[] { 1, 10, 50 }, value = d => Stat(d, "jackpot") },
-            new Def { id = "turret", name = "Mühendislik", title = "Baş Mühendis", icon = "♖", unit = "taret", tiers = new[] { 10, 100, 500 }, value = d => Stat(d, "turret") },
-            new Def { id = "league", name = "Lig Yıldızı", title = "Lig Ustası", icon = "♛", unit = "en yüksek lig", tiers = new[] { 1, 2, 4 }, value = d => Stat(d, "leagueBest") },
-            new Def { id = "heroes", name = "Koleksiyoncu", title = "Koleksiyoncu", icon = "♣", unit = "kahraman", tiers = new[] { 3, 4, 5 }, value = d => Owned(d) },
-            new Def { id = "hq", name = "Usta İnşaatçı", title = "Kale Mimarı", icon = "■", unit = "Karargâh seviyesi", tiers = new[] { 3, 6, 10 }, value = d => Progress.Level(d, BuildingKind.Headquarters) },
+            new Def { id = "kills", name = Dil.T("Zombi Avcısı"), title = Dil.T("Zombi Avcısı"), icon = "✖", unit = Dil.T("zombi"), tiers = new[] { 500, 5000, 50000 }, value = d => Stat(d, "kills") },
+            new Def { id = "levels", name = Dil.T("Yolun Sonu"), title = Dil.T("Kurtarıcı"), icon = "▲", unit = Dil.T("seviye"), tiers = new[] { 10, 50, 100 }, value = d => Math.Min(Balance.MaxLevel, d.unlocked - 1 + (d.stars[Balance.MaxLevel - 1] > 0 ? 1 : 0)) },
+            new Def { id = "stars", name = Dil.T("Yıldız Toplayıcı"), title = Dil.T("Yıldız Avcısı"), icon = "★", unit = Dil.T("yıldız"), tiers = new[] { 30, 150, 300 }, value = d => Progress.TotalStars(d) },
+            new Def { id = "bosses", name = Dil.T("Patron Devirici"), title = Dil.T("Dev Avcısı"), icon = "☠", unit = "patron/elit", tiers = new[] { 10, 60, 250 }, value = d => Stat(d, "bosses") },
+            new Def { id = "tower", name = Dil.T("Kule Fatihi"), title = Dil.T("Kule Efendisi"), icon = "♜", unit = Dil.T("kat (rekor)"), tiers = new[] { 10, 25, 50 }, value = d => d.towerBest },
+            new Def { id = "hunt", name = Dil.T("Patron Avcısı"), title = Dil.T("Baş Avcı"), icon = "◎", unit = Dil.T("% hasar (rekor)"), tiers = new[] { 50, 75, 100 }, value = d => d.huntBestEver / 10 },
+            new Def { id = "surv", name = Dil.T("Hayatta Kalan"), title = Dil.T("Yıkılmaz"), icon = "♥", unit = Dil.T("dalga (rekor)"), tiers = new[] { 10, 20, 30 }, value = d => d.survBest },
+            new Def { id = "gates", name = Dil.T("Kapı Ustası"), title = Dil.T("Kapı Ustası"), icon = "▬", unit = Dil.T("iyi kapı"), tiers = new[] { 50, 300, 1500 }, value = d => Stat(d, "gates") },
+            new Def { id = "jackpot", name = Dil.T("Şanslı Zar"), title = Dil.T("Talih Kuşu"), icon = "♦", unit = Dil.T("büyük ikramiye"), tiers = new[] { 1, 10, 50 }, value = d => Stat(d, "jackpot") },
+            new Def { id = "turret", name = Dil.T("Mühendislik"), title = Dil.T("Baş Mühendis"), icon = "♖", unit = Dil.T("taret"), tiers = new[] { 10, 100, 500 }, value = d => Stat(d, "turret") },
+            new Def { id = "league", name = Dil.T("Lig Yıldızı"), title = Dil.T("Lig Ustası"), icon = "♛", unit = Dil.T("en yüksek lig"), tiers = new[] { 1, 2, 4 }, value = d => Stat(d, "leagueBest") },
+            new Def { id = "heroes", name = Dil.T("Koleksiyoncu"), title = Dil.T("Koleksiyoncu"), icon = "♣", unit = Dil.T("kahraman"), tiers = new[] { 3, 4, 5 }, value = d => Owned(d) },
+            new Def { id = "hq", name = Dil.T("Usta İnşaatçı"), title = Dil.T("Kale Mimarı"), icon = "■", unit = Dil.T("Karargâh seviyesi"), tiers = new[] { 3, 6, 10 }, value = d => Progress.Level(d, BuildingKind.Headquarters) },
         };
 
         /// <summary>Ulaşılan kademe sayısı (0-3).</summary>

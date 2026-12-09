@@ -1,3 +1,4 @@
+using SuruSavasi.Core;
 namespace SuruSavasi.Services.Platform
 {
     /// <summary>Hedef mağazaya göre doğru servisleri seçer. Yeni mağaza eklemek = buraya bir satır.</summary>
@@ -13,7 +14,7 @@ namespace SuruSavasi.Services.Platform
                 case StoreTarget.AppStore:   store = new AppleStore();      ads = new PendingAds("LevelPlay"); break;
                 case StoreTarget.Samsung:    store = new SamsungStore();    ads = new PendingAds("LevelPlay"); break;
                 case StoreTarget.Amazon:     store = new AmazonStore();     ads = new PendingAds("LevelPlay"); break;
-                case StoreTarget.Huawei:     store = new HuaweiStore();     ads = new PendingAds("Huawei Ads"); break;
+                case StoreTarget.Huawei:     store = new HuaweiStore();     ads = new PendingAds(Dil.T("Huawei Ads")); break;
                 default:                     store = new EditorStore();     ads = new EditorAds(); break;
             }
         }

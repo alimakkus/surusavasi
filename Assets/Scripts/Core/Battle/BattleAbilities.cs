@@ -15,23 +15,23 @@ namespace SuruSavasi.Core.Battle
         public float specRate = 1f;                                                 // Kâbus: patron özel saldırı sıklığı
 
         public static readonly string[] BossSpecialNames =
-            { "ŞAPKA BUMERANGI", "YER YARIĞI", "ZEHİR YAĞMURU", "BUZ NEFESİ", "ÖLÜLERİ ÇAĞIR", "ATEŞ DUVARI", "KARA KILIÇ", "KUSMA", "GÖLGE ADIMI", "KARA DELİK" };
+            { Dil.T("ŞAPKA BUMERANGI"), Dil.T("YER YARIĞI"), Dil.T("ZEHİR YAĞMURU"), Dil.T("BUZ NEFESİ"), Dil.T("ÖLÜLERİ ÇAĞIR"), Dil.T("ATEŞ DUVARI"), Dil.T("KARA KILIÇ"), Dil.T("KUSMA"), Dil.T("GÖLGE ADIMI"), Dil.T("KARA DELİK") };
 
         /// <summary>Tür ilk kez görününce oyuncuya gösterilen kısa açıklama.</summary>
         public static readonly Dictionary<string, string> AbilityText = new Dictionary<string, string>
         {
-            { "walker", "Öfke: canı yarıya inince hızlanır" },
-            { "runner", "Atılma: ara ara ileri fırlar" },
-            { "spitter", "Asit: önüne yakıcı birikinti tükürür, kenara kaç" },
-            { "armored", "Zırh: hasarın yarısını emer. Yetenek zırhı kırar" },
-            { "splitter", "Bölünme: ölünce iki küçük zombiye ayrılır" },
-            { "brute", "Kaya: iri kaya atar, 3 kurşunla düşer" },
-            { "wraith", "Hayalet: ara ara görünmez olur, kurşun geçer" },
-            { "giant", "Yer sarsıntısı: durdurulamaz dalga, yana kaç" },
-            { "mummy", "Diriliş: ilk ölümde bir kez ayağa kalkar" },
-            { "frost", "Buz: isabet ederse ateşin yavaşlar" },
-            { "ember", "Alev: yakında ölürse patlar, uzaktan vur" },
-            { "toxic", "Zehir aurası: yanındaki zombileri iyileştirir, önce onu vur" },
+            { "walker", Dil.T("Öfke: canı yarıya inince hızlanır") },
+            { "runner", Dil.T("Atılma: ara ara ileri fırlar") },
+            { "spitter", Dil.T("Asit: önüne yakıcı birikinti tükürür, kenara kaç") },
+            { "armored", Dil.T("Zırh: hasarın yarısını emer. Yetenek zırhı kırar") },
+            { "splitter", Dil.T("Bölünme: ölünce iki küçük zombiye ayrılır") },
+            { "brute", Dil.T("Kaya: iri kaya atar, 3 kurşunla düşer") },
+            { "wraith", Dil.T("Hayalet: ara ara görünmez olur, kurşun geçer") },
+            { "giant", Dil.T("Yer sarsıntısı: durdurulamaz dalga, yana kaç") },
+            { "mummy", Dil.T("Diriliş: ilk ölümde bir kez ayağa kalkar") },
+            { "frost", Dil.T("Buz: isabet ederse ateşin yavaşlar") },
+            { "ember", Dil.T("Alev: yakında ölürse patlar, uzaktan vur") },
+            { "toxic", Dil.T("Zehir aurası: yanındaki zombileri iyileştirir, önce onu vur") },
         };
 
         /// <summary>Kuşanılan patron ganimeti (bkz. Meta.BossRelics).</summary>
@@ -122,7 +122,7 @@ namespace SuruSavasi.Core.Battle
 
         void ArmorBreak(BattleObj e, float sy)
         {
-            e.armor = 0; AddFloat(e.x, sy - 42, "ZIRH KIRILDI", "#cfd8e3"); Emit("armor", e.x, sy);
+            e.armor = 0; AddFloat(e.x, sy - 42, Dil.T("ZIRH KIRILDI"), "#cfd8e3"); Emit("armor", e.x, sy);
         }
 
         /// <summary>Ölüm anı yetenekleri. false: ölmedi (mumya dirildi).</summary>
@@ -134,7 +134,7 @@ namespace SuruSavasi.Core.Battle
                     if (!e.revived && !Relic(4))
                     {
                         e.revived = true; e.hp = e.chip = e.max * .4f; e.abT = 1.1f; e.flash = 0;
-                        AddFloat(e.x, sy - 42, "DİRİLDİ!", "#ffd25a"); Emit("mrise", e.x, sy);
+                        AddFloat(e.x, sy - 42, Dil.T("DİRİLDİ!"), "#ffd25a"); Emit("mrise", e.x, sy);
                         return false;
                     }
                     break;
@@ -326,7 +326,7 @@ namespace SuruSavasi.Core.Battle
                     if (shieldT > 0) { Emit("shieldblock", e.x, e.y); eb.RemoveAt(ei); continue; }
                     float dm = (float)Math.Ceiling(e.dmg * ShotMul(e.kind));
                     DamageSquad(dm); AddFloat(e.x, e.y - 10, "−" + dm, "#ff8a80"); Emit("hurt", e.x, e.y);
-                    if (e.kind == "ice" && !Relic(3)) { if (chillT <= 0) AddFloat(x, Field.SQY - 62, "DONDU! Ateş yavaşladı", "#bfeaff"); chillT = 2f; Emit("chill", x, Field.SQY); }
+                    if (e.kind == "ice" && !Relic(3)) { if (chillT <= 0) AddFloat(x, Field.SQY - 62, Dil.T("DONDU! Ateş yavaşladı"), "#bfeaff"); chillT = 2f; Emit("chill", x, Field.SQY); }
                     if (e.kind == "fire") foreach (var o in eb) if (o.group == e.group) o.dmg = 0;   // duvar ordudan bir kez geçer
                     eb.RemoveAt(ei); continue;
                 }

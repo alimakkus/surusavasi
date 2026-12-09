@@ -19,17 +19,17 @@ namespace SuruSavasi.Game
         {
             var d = GameServices.Save?.Data;
             var sb = new StringBuilder();
-            sb.Append("Oyuncu kimliği: ").Append(CloudSync.PlayerId ?? "-").Append('\n');
-            sb.Append("Kullanıcı adı: ").Append(CloudSync.Username ?? "-").Append('\n');
-            sb.Append("Sürüm: ").Append(Application.version).Append(" (").Append(GameServices.Store?.Name ?? "-").Append(")\n");
-            sb.Append("Cihaz: ").Append(SystemInfo.deviceModel).Append(", ").Append(SystemInfo.operatingSystem).Append('\n');
+            sb.Append(Dil.T("Oyuncu kimliği: ")).Append(CloudSync.PlayerId ?? "-").Append('\n');
+            sb.Append(Dil.T("Kullanıcı adı: ")).Append(CloudSync.Username ?? "-").Append('\n');
+            sb.Append(Dil.T("Sürüm: ")).Append(Application.version).Append(" (").Append(GameServices.Store?.Name ?? "-").Append(")\n");
+            sb.Append(Dil.T("Cihaz: ")).Append(SystemInfo.deviceModel).Append(", ").Append(SystemInfo.operatingSystem).Append('\n');
             if (d != null)
             {
-                sb.Append("Geçilen bölüm: ").Append(Math.Max(0, d.unlocked - 1)).Append('\n');
-                sb.Append("Elmas: ").Append(GameServices.Wallet?.Get(Currency.Diamonds) ?? 0)
-                  .Append(", bekleyen elmas işlemi: ").Append(GemLedger.Pending(d)).Append('\n');
+                sb.Append(Dil.T("Geçilen bölüm: ")).Append(Math.Max(0, d.unlocked - 1)).Append('\n');
+                sb.Append(Dil.T("Elmas: ")).Append(GameServices.Wallet?.Get(Currency.Diamonds) ?? 0)
+                  .Append(Dil.T(", bekleyen elmas işlemi: ")).Append(GemLedger.Pending(d)).Append('\n');
             }
-            sb.Append("Saat (UTC): ").Append(GameClock.UtcNow.ToString("yyyy-MM-dd HH:mm"));
+            sb.Append(Dil.T("Saat (UTC): ")).Append(GameClock.UtcNow.ToString(Dil.T("yyyy-MM-dd HH:mm")));
             return sb.ToString();
         }
 
@@ -38,11 +38,11 @@ namespace SuruSavasi.Game
         {
             string info = Report();
             GUIUtility.systemCopyBuffer = info;
-            if (!HasEmail) { toast?.Invoke("Bilgilerin panoya kopyalandı"); return; }
-            string body = "Sorunu buraya yaz (ne oldu, ne zaman oldu):\n\n\n\nSatın alma sorunuysa Google Play e-postandaki sipariş numarasını (GPA. ile başlar) ekle.\n\n--- Oyun bilgileri (silme) ---\n" + info;
-            string url = "mailto:" + Links.SupportEmail + "?subject=" + Uri.EscapeDataString("Sürü Savaşı destek") + "&body=" + Uri.EscapeDataString(body);
+            if (!HasEmail) { toast?.Invoke(Dil.T("Bilgilerin panoya kopyalandı")); return; }
+            string body = Dil.T("Sorunu buraya yaz (ne oldu, ne zaman oldu):\n\n\n\nSatın alma sorunuysa Google Play e-postandaki sipariş numarasını (GPA. ile başlar) ekle.\n\n--- Oyun bilgileri (silme) ---\n") + info;
+            string url = "mailto:" + Links.SupportEmail + Dil.T("?subject=") + Uri.EscapeDataString(Dil.T("Sürü Savaşı destek")) + Dil.T("&body=") + Uri.EscapeDataString(body);
             Application.OpenURL(url);
-            toast?.Invoke("E-posta uygulaması açılıyor");
+            toast?.Invoke(Dil.T("E-posta uygulaması açılıyor"));
             GameServices.Analytics?.LogEvent("support_open", null);
         }
 
@@ -51,10 +51,10 @@ namespace SuruSavasi.Game
         {
             EconomySync.SyncSoon();
             var store = GameServices.Store;
-            if (store == null || !store.IsReady) { toast?.Invoke("Mağazaya bağlanılamadı. İnternetini kontrol edip tekrar dene."); return; }
+            if (store == null || !store.IsReady) { toast?.Invoke(Dil.T("Mağazaya bağlanılamadı. İnternetini kontrol edip tekrar dene.")); return; }
             store.RestorePurchases(ok => toast?.Invoke(ok
-                ? "Satın alımların kontrol edildi. Eksik varsa \"Sorun bildir\"e dokun."
-                : "Mağazaya bağlanılamadı. Biraz sonra tekrar dene."));
+                ? Dil.T("Satın alımların kontrol edildi. Eksik varsa \"Sorun bildir\"e dokun.")
+                : Dil.T("Mağazaya bağlanılamadı. Biraz sonra tekrar dene.")));
         }
     }
 }

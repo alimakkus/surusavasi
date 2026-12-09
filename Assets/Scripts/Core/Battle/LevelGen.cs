@@ -115,9 +115,9 @@ namespace SuruSavasi.Core.Battle
             {
                 case GateFx.Add: return "+" + o.v;
                 case GateFx.Mul: return "×" + o.v.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture).Replace('.', ',');
-                case GateFx.Dmg: return $"Hasar +%{o.v * 100:0}";
-                case GateFx.Fire: return $"Hızlı ateş {o.v:0} sn";
-                case GateFx.Heal: return $"Can +%{o.v * 100:0}";
+                case GateFx.Dmg: return Dil.F("Hasar +%{0:0}", o.v * 100);
+                case GateFx.Fire: return Dil.F("Hızlı ateş {0:0} sn", o.v);
+                case GateFx.Heal: return Dil.F("Can +%{0:0}", o.v * 100);
                 case GateFx.Sub: return "−" + o.v;
                 case GateFx.MulDown: return "×" + o.v.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture).Replace('.', ',');
             }
@@ -205,7 +205,7 @@ namespace SuruSavasi.Core.Battle
             {
                 var eid = avail[(int)Math.Floor(rg.Next() * avail.Count)];
                 var et = BattleData.Types[eid];
-                L.fin = new FinalFoe { boss = false, typeId = eid, name = "Elit " + et.nameTr, color = et.skin ?? BattleData.Maps[map].enemySkin, sc = 2.6f, hp = (float)Math.Ceiling(bas * Balance.FinalHp) };
+                L.fin = new FinalFoe { boss = false, typeId = eid, name = Dil.T("Elit ") + et.nameTr, color = et.skin ?? BattleData.Maps[map].enemySkin, sc = 2.6f, hp = (float)Math.Ceiling(bas * Balance.FinalHp) };
             }
             var fresh = BattleData.Order.FirstOrDefault(k => BattleData.Types[k].unlock == lv);
             L.fresh = fresh != null ? BattleData.Types[fresh].nameTr : null;

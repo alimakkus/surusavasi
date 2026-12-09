@@ -43,7 +43,7 @@ namespace SuruSavasi.Game
                     req.timeout = 8;
                     float t0 = Time.realtimeSinceStartup;
                     yield return req.SendWebRequest();
-                    string date = req.GetResponseHeader("Date");
+                    string date = req.GetResponseHeader("Date"); // l10n:skip
                     if (req.result == UnityWebRequest.Result.ConnectionError || string.IsNullOrEmpty(date)) continue;
                     if (DateTime.TryParseExact(date, "r", CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out var utc))
                     {

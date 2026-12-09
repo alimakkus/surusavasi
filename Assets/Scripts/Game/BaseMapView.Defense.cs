@@ -42,7 +42,7 @@ namespace SuruSavasi.Game
                 case "kill": Burst(x, y - 12, 12, new[] { Hex("#8dbd80"), Hex("#ff5a4d"), Color.white }, 90, 30); SoundFx.Play("kill"); break;
                 case "bigkill": Burst(x, y - 20, 30, new[] { Hex("#8dbd80"), Hex("#ff5a4d"), Gold }, 130, 40); SoundFx.Play("boom"); break;
                 case "boom": Burst(x, y - 10, 12, new[] { Hex("#ff9a3a"), Gold, Color.white }, 100, 40); SoundFx.Play("boom"); break;
-                case "bossin": AddFloat(x, y - 60, "BOSS!", Hex("#ff5a4d")); SoundFx.Play("boss"); break;
+                case "bossin": AddFloat(x, y - 60, Dil.T("BOSS!"), Hex("#ff5a4d")); SoundFx.Play("boss"); break;
                 case "hurt": Burst(x, y - 14, 2, new[] { Hex("#c9b08a"), Color.white }, 40, 20); SoundFx.Play("hurt"); break;
                 default: SoundFx.Play(k); break;
             }
@@ -121,7 +121,7 @@ namespace SuruSavasi.Game
             for (int i = 0; i < def.slotX.Length; i++)
                 if (Mathf.Abs(lx - def.slotX[i]) < 34 && ly > def.slotY[i] - 70 && ly < def.slotY[i] + 22)
                 {
-                    if (i >= def.slots) { AddFloat(def.slotX[i], def.slotY[i] - 40, "Gözetleme Kulesi seviyesi yetersiz", Hex("#ff8a80")); SoundFx.Play("hit"); return true; }
+                    if (i >= def.slots) { AddFloat(def.slotX[i], def.slotY[i] - 40, Dil.T("Gözetleme Kulesi seviyesi yetersiz"), Hex("#ff8a80")); SoundFx.Play("hit"); return true; }
                     defPick = defPick == i ? -1 : i; SoundFx.Play("board"); return true;
                 }
             defPick = -1;
@@ -132,24 +132,24 @@ namespace SuruSavasi.Game
         {
             float w = Mathf.Min(440, VW - 12), x0 = VW / 2 - w / 2;
             GUI.Box(new Rect(x0, 6, w, 52), "", card);
-            GUI.Label(new Rect(x0 + 12, 6, 120, 52), $"<b>Dalga {Mathf.Min(def.wave, def.T.waves)}/{def.T.waves}</b>", new GUIStyle(label) { alignment = TextAnchor.MiddleLeft, fontSize = 16 });
+            GUI.Label(new Rect(x0 + 12, 6, 120, 52), Dil.F("<b>Dalga {0}/{1}</b>", Mathf.Min(def.wave, def.T.waves), def.T.waves), new GUIStyle(label) { alignment = TextAnchor.MiddleLeft, fontSize = Access.Fs(16) });
             float gx = x0 + 136, gw = w - 260, f = Mathf.Clamp01(def.gate / def.gmax);
-            GUI.Label(new Rect(gx, 8, gw, 20), "Kapı", new GUIStyle(small) { alignment = TextAnchor.MiddleCenter, fontSize = 12 });
+            GUI.Label(new Rect(gx, 8, gw, 20), Dil.T("Kapı"), new GUIStyle(small) { alignment = TextAnchor.MiddleCenter, fontSize = Access.Fs(12) });
             GUI.DrawTexture(new Rect(gx, 30, gw, 14), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(.05f, .07f, .1f, .9f), 0, 7);
             GUI.DrawTexture(new Rect(gx + 2, 32, Mathf.Max(6, (gw - 4) * f), 10), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, f < .35f ? Hex("#ff5a4d") : Hex("#4fc16a"), 0, 5);
-            GUI.Label(new Rect(x0 + w - 120, 6, 108, 52), $"<color=#ffd23f><b>{Mathf.FloorToInt(def.gold)} altın</b></color>", new GUIStyle(label) { alignment = TextAnchor.MiddleRight, fontSize = 16 });
+            GUI.Label(new Rect(x0 + w - 120, 6, 108, 52), Dil.F("<color=#ffd23f><b>{0} altın</b></color>", Mathf.FloorToInt(def.gold)), new GUIStyle(label) { alignment = TextAnchor.MiddleRight, fontSize = Access.Fs(16) });
 
             if (def.banner > 0 && def.state == DefenseSim.St.Run)
             {
                 var c = def.boss ? Hex("#ff6a4a") : Hex("#ffe45a"); c.a = Mathf.Min(1, def.banner);
-                Outlined(new Vector2(VW / 2, 230), def.boss ? "BOSS DALGASI" : $"DALGA {def.wave}", c, new GUIStyle(center) { fontSize = 32 }, 400);
-                if (def.wave == 1) Outlined(new Vector2(VW / 2, 270), "Boş yere dokun: kule kur", new Color(1, 1, 1, c.a), center, 400);
+                Outlined(new Vector2(VW / 2, 230), def.boss ? Dil.T("BOSS DALGASI") : Dil.F("DALGA {0}", def.wave), c, new GUIStyle(center) { fontSize = Access.Fs(32) }, 400);
+                if (def.wave == 1) Outlined(new Vector2(VW / 2, 270), Dil.T("Boş yere dokun: kule kur"), new Color(1, 1, 1, c.a), center, 400);
             }
 
             if (def.state == DefenseSim.St.Run)
             {
                 if (defPick >= 0) DefensePickMenu(defPick);
-                if (GUI.Button(new Rect(x0, 800 - 62, 110, 52), "Pes et", new GUIStyle(btn) { fontSize = 15 })) { def.gate = 0; SoundFx.Play("click"); }
+                if (GUI.Button(new Rect(x0, 800 - 62, 110, 52), Dil.T("Pes et"), new GUIStyle(btn) { fontSize = Access.Fs(15) })) { def.gate = 0; SoundFx.Play("click"); }
             }
             else DefenseResult();
         }
@@ -171,7 +171,7 @@ namespace SuruSavasi.Game
                 for (int k = 0; k < DefenseSim.Towers.Length; k++)
                 {
                     var w = DefenseSim.Towers[k]; bool req = def.TowerLevel >= w.req;
-                    string txt = req ? $"{w.name} {w.cost}" : $"Kule Sv.{w.req}";
+                    string txt = req ? $"{w.name} {w.cost}" : Dil.F("Kule Sv.{0}", w.req);
                     var st = k == 0 ? hexOrange : k == 1 ? hexGreen : hexBlue;
                     if (Hx(g.x + (k - 1) * 74, k == 0 ? "➶" : k == 1 ? "●" : "❄", txt, st, req && def.gold >= w.cost)) { def.Build(i, k); defPick = -1; }
                 }
@@ -179,8 +179,8 @@ namespace SuruSavasi.Game
             else
             {
                 int uc = DefenseSim.UpgradeCost(q);
-                if (Hx(g.x - 40, "▲", q.lv >= 3 ? "Tam" : $"Yükselt {uc}", hexGreen, q.lv < 3 && def.gold >= uc)) { def.Upgrade(i); defPick = -1; }
-                if (Hx(g.x + 40, "$", $"Sat {DefenseSim.SellValue(q)}", hexOrange, true)) { def.Sell(i); defPick = -1; }
+                if (Hx(g.x - 40, "▲", q.lv >= 3 ? Dil.T("Tam") : Dil.F("Yükselt {0}", uc), hexGreen, q.lv < 3 && def.gold >= uc)) { def.Upgrade(i); defPick = -1; }
+                if (Hx(g.x + 40, "$", Dil.F("Sat {0}", DefenseSim.SellValue(q)), hexOrange, true)) { def.Sell(i); defPick = -1; }
             }
         }
 
@@ -190,28 +190,28 @@ namespace SuruSavasi.Game
             float w = Mathf.Min(380, VW - 24), x = VW / 2 - w / 2, h = 330, y = 400 - h / 2;
             GUI.Box(new Rect(x, y, w, h), "", card);
             bool won = def.state == DefenseSim.St.Won;
-            GUI.Label(new Rect(x, y + 14, w, 40), won ? "<color=#8be39d><b>Savunma başarılı!</b></color>" : "<color=#ff8a80><b>Kapı düştü</b></color>", new GUIStyle(label) { alignment = TextAnchor.MiddleCenter, fontSize = 24 });
-            GUI.Label(new Rect(x, y + 56, w, 28), $"{def.T.name} · Dalga {Mathf.Min(def.wave, def.T.waves)}/{def.T.waves} · {def.kills} zombi", new GUIStyle(small) { alignment = TextAnchor.MiddleCenter });
-            string rw = $"<color=#ffd23f>+{defRw.gold} altın</color>";
-            if (defRw.iron > 0) rw += $"\n<color=#cfd8e0>+{defRw.iron} demir</color>";
-            if (defRw.food > 0) rw += $"\n<color=#8be39d>+{defRw.food} yiyecek</color>";
-            if (defRw.gems > 0) rw += $"\n<color=#9fe8ff>+{defRw.gems} elmas</color>";
+            GUI.Label(new Rect(x, y + 14, w, 40), won ? Dil.T("<color=#8be39d><b>Savunma başarılı!</b></color>") : Dil.T("<color=#ff8a80><b>Kapı düştü</b></color>"), new GUIStyle(label) { alignment = TextAnchor.MiddleCenter, fontSize = Access.Fs(24) });
+            GUI.Label(new Rect(x, y + 56, w, 28), Dil.F("{0} · Dalga {1}/{2} · {3} zombi", def.T.name, Mathf.Min(def.wave, def.T.waves), def.T.waves, def.kills), new GUIStyle(small) { alignment = TextAnchor.MiddleCenter });
+            string rw = Dil.F("<color=#ffd23f>+{0} altın</color>", defRw.gold);
+            if (defRw.iron > 0) rw += Dil.F("\n<color=#cfd8e0>+{0} demir</color>", defRw.iron);
+            if (defRw.food > 0) rw += Dil.F("\n<color=#8be39d>+{0} yiyecek</color>", defRw.food);
+            if (defRw.gems > 0) rw += Dil.F("\n<color=#9fe8ff>+{0} elmas</color>", defRw.gems);
             if (defDrop != null) rw += $"\n<color={Gear.RarityColors[defDrop.rarity]}><b>{Gear.Name(defDrop)}</b></color>";
-            GUI.Label(new Rect(x, y + 92, w, 140), rw, new GUIStyle(label) { alignment = TextAnchor.MiddleCenter, fontSize = 18 });
-            if (GUI.Button(new Rect(x + 20, y + h - 70, w - 40, 54), "Tamam", UiSkin.ButtonGold)) { def = null; defPick = -1; visW = 540; camX = CX; camY = CY + 30; SoundFx.Play("click"); }
+            GUI.Label(new Rect(x, y + 92, w, 140), rw, new GUIStyle(label) { alignment = TextAnchor.MiddleCenter, fontSize = Access.Fs(18) });
+            if (GUI.Button(new Rect(x + 20, y + h - 70, w - 40, 54), Dil.T("Tamam"), UiSkin.ButtonGold)) { def = null; defPick = -1; visW = 540; camX = CX; camY = CY + 30; SoundFx.Play("click"); }
         }
 
         // ---------- Zorluk seçimi (Popup.Defense) ----------
         void DefenseTierPopup(float x, float y, float w, float h, GUIStyle head)
         {
-            GUI.Label(new Rect(x + 16, y + 10, w - 70, 36), "Üs Savunması", head);
-            GUI.Label(new Rect(x + 16, y + 46, w - 32, 44), "Zombi dalgaları kapına geliyor. Kule kur, kapıyı koru, ödülü kap!", small);
+            GUI.Label(new Rect(x + 16, y + 10, w - 70, 36), Dil.T("Üs Savunması"), head);
+            GUI.Label(new Rect(x + 16, y + 46, w - 32, 44), Dil.T("Zombi dalgaları kapına geliyor. Kule kur, kapıyı koru, ödülü kap!"), small);
             long rem = DefenseSim.ReadyIn(D);
             if (rem > 0)
             {
-                GUI.Label(new Rect(x, y + 120, w, 40), $"<b>Yeni saldırıya: {Fmt(rem / 1000f)}</b>", new GUIStyle(label) { alignment = TextAnchor.MiddleCenter, fontSize = 20 });
-                if (GUI.Button(new Rect(x + 20, y + 180, w - 40, 54), "▶ Reklam izle: hemen hazır", UiSkin.ButtonGold))
-                    Shop.WatchAd(AdPlacement.DefenseRefresh, () => { D.defenseReadyAt = 0; GameServices.Save.Save(); }, () => flow.ShowToast("Reklam hazır değil"));
+                GUI.Label(new Rect(x, y + 120, w, 40), Dil.F("<b>Yeni saldırıya: {0}</b>", Fmt(rem / 1000f)), new GUIStyle(label) { alignment = TextAnchor.MiddleCenter, fontSize = Access.Fs(20) });
+                if (GUI.Button(new Rect(x + 20, y + 180, w - 40, 54), Dil.T("▶ Reklam izle: hemen hazır"), UiSkin.ButtonGold))
+                    Shop.WatchAd(AdPlacement.DefenseRefresh, () => { D.defenseReadyAt = 0; GameServices.Save.Save(); }, () => flow.ShowToast(Dil.T("Reklam hazır değil")));
                 return;
             }
             int st = Progress.TotalStars(D);
@@ -220,9 +220,9 @@ namespace SuruSavasi.Game
                 var T = DefenseSim.Tiers[i]; bool ok = st >= T.req; float ry = y + 100 + i * 74;
                 GUI.Box(new Rect(x + 16, ry, w - 32, 64), "", card);
                 GUI.Label(new Rect(x + 30, ry + 4, w - 190, 30), $"<b>{T.name}</b>", label);
-                GUI.Label(new Rect(x + 30, ry + 32, w - 190, 26), ok ? $"{T.waves} dalga · ödül ×{T.rw:0.#}" : $"★ {T.req} gerekli", small);
+                GUI.Label(new Rect(x + 30, ry + 32, w - 190, 26), ok ? Dil.F("{0} dalga · ödül ×{1:0.#}", T.waves, T.rw) : Dil.F("★ {0} gerekli", T.req), small);
                 GUI.enabled = ok;
-                if (GUI.Button(new Rect(x + w - 146, ry + 8, 120, 48), "Başla", i == 0 ? btn : UiSkin.ButtonGold)) { SoundFx.Play("click"); StartDefense(i); }
+                if (GUI.Button(new Rect(x + w - 146, ry + 8, 120, 48), Dil.T("Başla"), i == 0 ? btn : UiSkin.ButtonGold)) { SoundFx.Play("click"); StartDefense(i); }
                 GUI.enabled = true;
             }
         }

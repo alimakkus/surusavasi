@@ -72,9 +72,9 @@ namespace SuruSavasi.Core.Meta
             d.evClaim |= 1 << i;
             switch (i)
             {
-                case 1: d.speedTokens++; return "+1 hızlandırıcı";
-                case 2: { int h = HeroShards.Give(d, 5); return h >= 0 ? $"+5 {Progress.Heroes[h].name} parçası" : ""; }
-                case 3: d.speedTokens += 2; return "+2 hızlandırıcı";
+                case 1: d.speedTokens++; return Dil.T("+1 hızlandırıcı");
+                case 2: { int h = HeroShards.Give(d, 5); return h >= 0 ? Dil.F("+5 {0} parçası", Progress.Heroes[h].name) : ""; }
+                case 3: d.speedTokens += 2; return Dil.T("+2 hızlandırıcı");
             }
             return "";
         }
@@ -84,11 +84,11 @@ namespace SuruSavasi.Core.Meta
         public class Item { public string id, name; public int price, limit; }
         public static readonly Item[] Shop =
         {
-            new Item { id = "shards", name = "5 kahraman parçası", price = 60, limit = 4 },
-            new Item { id = "token", name = "Hızlandırıcı", price = 40, limit = 5 },
-            new Item { id = "res", name = "Kaynak sandığı", price = 50, limit = 3 },
-            new Item { id = "energy", name = "+50 enerji", price = 30, limit = 3 },
-            new Item { id = "gear", name = "Nadir ekipman", price = 200, limit = 1 },
+            new Item { id = "shards", name = Dil.T("5 kahraman parçası"), price = 60, limit = 4 },
+            new Item { id = "token", name = Dil.T("Hızlandırıcı"), price = 40, limit = 5 },
+            new Item { id = "res", name = Dil.T("Kaynak sandığı"), price = 50, limit = 3 },
+            new Item { id = "energy", name = Dil.T("+50 enerji"), price = 30, limit = 3 },
+            new Item { id = "gear", name = Dil.T("Nadir ekipman"), price = 200, limit = 1 },
         };
         public static int Bought(SaveData d, int i) { Check(d); return d.evBuys[i]; }
         public static bool CanBuy(SaveData d, int i) { Check(d); return ShopOpen && d.evMedals >= Shop[i].price && d.evBuys[i] < Shop[i].limit; }
@@ -98,11 +98,11 @@ namespace SuruSavasi.Core.Meta
             d.evMedals -= Shop[i].price; d.evBuys[i]++;
             switch (Shop[i].id)
             {
-                case "shards": { int h = HeroShards.Give(d, 5); if (h >= 0) return $"+5 {Progress.Heroes[h].name} parçası"; d.speedTokens++; return "Tüm kahramanlar açık: +1 hızlandırıcı"; }
-                case "token": d.speedTokens++; return "+1 hızlandırıcı";
-                case "res": { int g = (int)(700 * (1 + Math.Min(100, d.unlocked) / 20f)); d.gold += g; d.iron += g / 3; d.food += g / 2; return $"+{g} altın, +{g / 3} demir, +{g / 2} yiyecek"; }
-                case "energy": WorldMap.AddEnergy(d, 50); return "+50 enerji";
-                case "gear": { var it = new GearItem { id = ++d.gearSeq, slot = rnd.Next(3), rarity = 1 }; Gear.AddToBag(d, it); return $"{Gear.Name(it)} (Nadir)"; }
+                case "shards": { int h = HeroShards.Give(d, 5); if (h >= 0) return Dil.F("+5 {0} parçası", Progress.Heroes[h].name); d.speedTokens++; return Dil.T("Tüm kahramanlar açık: +1 hızlandırıcı"); }
+                case "token": d.speedTokens++; return Dil.T("+1 hızlandırıcı");
+                case "res": { int g = (int)(700 * (1 + Math.Min(100, d.unlocked) / 20f)); d.gold += g; d.iron += g / 3; d.food += g / 2; return Dil.F("+{0} altın, +{1} demir, +{2} yiyecek", g, g / 3, g / 2); }
+                case "energy": WorldMap.AddEnergy(d, 50); return Dil.T("+50 enerji");
+                case "gear": { var it = new GearItem { id = ++d.gearSeq, slot = rnd.Next(3), rarity = 1 }; Gear.AddToBag(d, it); return Dil.F("{0} (Nadir)", Gear.Name(it)); }
             }
             return "";
         }

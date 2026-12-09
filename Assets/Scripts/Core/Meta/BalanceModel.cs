@@ -208,7 +208,7 @@ namespace SuruSavasi.Core.Meta
         /// <summary>Yükseltme yapmadan her bölümün kazanılabilirliği (zorluk eğrisinin çıplak hâli).</summary>
         public static string BareCurve(int seeds = 3)
         {
-            var sb = new StringBuilder("bolum;kazanma_orani;ort_yildiz;ort_sure\n");
+            var sb = new StringBuilder(Dil.T("bolum;kazanma_orani;ort_yildiz;ort_sure\n"));
             var mods = Progress.BuildMods(NewSave());
             for (int lv = 1; lv <= Balance.MaxLevel; lv++)
             {
@@ -273,7 +273,7 @@ namespace SuruSavasi.Core.Meta
         /// Pay: ilk bölümlerde bol, sonra 2 kat (insan oyuncu bottan zayıf olduğu için).</summary>
         public static string Calibrate()
         {
-            var sb = new StringBuilder("bolum;hedef_bina;hedef_pay;yukseltmesiz_pay;zorluk\n");
+            var sb = new StringBuilder(Dil.T("bolum;hedef_bina;hedef_pay;yukseltmesiz_pay;zorluk\n"));
             var pts = new List<int> { 1 }; for (int l = 5; l <= 100; l += 5) pts.Add(l);
             var tbl = new List<float>(); float prev = 1;
             foreach (int lv in pts)
@@ -284,7 +284,7 @@ namespace SuruSavasi.Core.Meta
                 float D = Math.Max(prev, Math.Max(1, hT / margin)); prev = D; tbl.Add(D);
                 sb.AppendLine($"{lv};{Math.Round(lv / 5.5f)};{hT:0.0};{h0:0.0};{D:0.00}");
             }
-            sb.Append("TABLO: ");
+            sb.Append(Dil.T("TABLO: "));
             foreach (var v in tbl) sb.Append(v.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + "f, ");
             return sb.ToString();
         }
@@ -319,7 +319,7 @@ namespace SuruSavasi.Core.Meta
 
         public static string Csv(List<Row> rows)
         {
-            var sb = new StringBuilder("bolum;deneme;yildiz;saat;altin;demir;yiyecek;elmas;ort_bina;karargah;kahraman;silah;savas_sn\n");
+            var sb = new StringBuilder(Dil.T("bolum;deneme;yildiz;saat;altin;demir;yiyecek;elmas;ort_bina;karargah;kahraman;silah;savas_sn\n"));
             foreach (var r in rows)
                 sb.AppendLine($"{r.lv};{r.attempts};{r.stars};{r.hours:0.0};{r.gold};{r.iron};{r.food};{r.gems};{r.avgBld:0.0};{r.hq};{r.hero};{r.weapon};{r.battleSec:0}");
             return sb.ToString();

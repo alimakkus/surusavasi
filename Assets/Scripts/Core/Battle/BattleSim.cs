@@ -114,7 +114,7 @@ namespace SuruSavasi.Core.Battle
             }
         }
 
-        public static string PowerName(Power p) => p == Power.Double ? "ÇİFT ATEŞ" : p == Power.Rapid ? "HIZLI ATEŞ" : "PATLAYICI";
+        public static string PowerName(Power p) => p == Power.Double ? Dil.T("ÇİFT ATEŞ") : p == Power.Rapid ? Dil.T("HIZLI ATEŞ") : Dil.T("PATLAYICI");
 
         public int kills;                 // öldürülen düşman sayısı (Hayatta Kalma parası)
         public int turretL, turretR;      // savunma kulesi seviyeleri (0 = yok)
@@ -196,7 +196,7 @@ namespace SuruSavasi.Core.Battle
                     // Yetenek tabelayı yarı değerli fıçıya çevirir
                     o.kind = ObjKind.Barrel; o.v = Math.Max(3, (float)Math.Round(o.v / 2)); o.rel = 0;
                     o.max = o.hp = Math.Max(4, (float)Math.Ceiling(Balance.DpsOf(hv0, lv) * .5f)); o.chip = o.hp;
-                    AddFloat(o.x, sy, "Fıçı", "#c9b8ff");
+                    AddFloat(o.x, sy, Dil.T("Fıçı"), "#c9b8ff");
                 }
             }
             if (boss != null)
@@ -210,7 +210,7 @@ namespace SuruSavasi.Core.Battle
             {
                 tempTurretT = mods.skillTurret;
                 tempTurretDmg = Math.Max(n * Balance.DmgPer(lv) * mods.dmgMul * .14f, Balance.StartSoldiers(lv) * Balance.DmgPer(lv) * .3f);
-                AddFloat(x, Field.SQY - 90, "TARET KURULDU", "#ffb02e"); Emit("turret", x, Field.SQY);
+                AddFloat(x, Field.SQY - 90, Dil.T("TARET KURULDU"), "#ffb02e"); Emit("turret", x, Field.SQY);
             }
             // Cem: zar
             if (mods.dice) RollDice();
@@ -226,18 +226,18 @@ namespace SuruSavasi.Core.Battle
             string txt;
             switch (r)
             {
-                case 1: case 2: { float g = (float)Math.Ceiling(Math.Max(3, (n - hv0) * .2f + hv0 * .3f)); n += g; if (n > peak) peak = n; txt = $"🎲{r}  +{Fmt(g)} ASKER"; break; }
-                case 3: buffDouble = Math.Max(buffDouble, 8); txt = "🎲3  ÇİFT ATEŞ"; break;
-                case 4: buffRapid = Math.Max(buffRapid, 8); txt = "🎲4  HIZLI ATEŞ"; break;
-                case 5: buffBlast = Math.Max(buffBlast, 8); txt = "🎲5  PATLAYICI"; break;
+                case 1: case 2: { float g = (float)Math.Ceiling(Math.Max(3, (n - hv0) * .2f + hv0 * .3f)); n += g; if (n > peak) peak = n; txt = Dil.F("🎲{0}  +{1} ASKER", r, Fmt(g)); break; }
+                case 3: buffDouble = Math.Max(buffDouble, 8); txt = Dil.T("🎲3  ÇİFT ATEŞ"); break;
+                case 4: buffRapid = Math.Max(buffRapid, 8); txt = Dil.T("🎲4  HIZLI ATEŞ"); break;
+                case 5: buffBlast = Math.Max(buffBlast, 8); txt = Dil.T("🎲5  PATLAYICI"); break;
                 default:
                 {
                     float g = (float)Math.Ceiling(Math.Max(5, (n - hv0) * .3f + hv0 * .3f)); n += g; if (n > peak) peak = n;
                     buffDouble = Math.Max(buffDouble, 6); buffRapid = Math.Max(buffRapid, 6); buffBlast = Math.Max(buffBlast, 6);
-                    txt = $"🎲6  BÜYÜK İKRAMİYE! +{Fmt(g)}"; break;
+                    txt = Dil.F("🎲6  BÜYÜK İKRAMİYE! +{0}", Fmt(g)); break;
                 }
             }
-            AddFloat(x, Field.SQY - 110, txt.Replace("🎲", "ZAR "), r == 6 ? "#ffd23f" : "#8be39d");
+            AddFloat(x, Field.SQY - 110, txt.Replace("🎲", Dil.T("ZAR ")), r == 6 ? "#ffd23f" : "#8be39d");
             Emit(r == 6 ? "jackpot" : "dice", x, Field.SQY);
         }
 
@@ -257,7 +257,7 @@ namespace SuruSavasi.Core.Battle
             eb.Clear(); hazards.Clear(); chillT = 0;
             foreach (var o in objs) if (!o.done && o.kind == ObjKind.Enemy && Osy(o) > Field.SQY - 140) o.done = true;
             state = boss != null ? BattleState.Boss : BattleState.Play;
-            AddFloat(x, Field.SQY - 60, "İKİNCİ ŞANS", "#8be39d");
+            AddFloat(x, Field.SQY - 60, Dil.T("İKİNCİ ŞANS"), "#8be39d");
             Emit("revive", x, Field.SQY);
         }
 
@@ -319,13 +319,13 @@ namespace SuruSavasi.Core.Battle
                 if (B.weakCd <= 0)
                 {
                     B.weakT = WeakDur; B.weakX = (Rand * 2 - 1) * Math.Min(34, 7 * B.sc);
-                    AddFloat(B.x + B.weakX, B.y - 20 * B.sc * .5f - 20, "ZAYIF NOKTA!", "#ffd23f"); Emit("weak", B.x + B.weakX, B.y);
+                    AddFloat(B.x + B.weakX, B.y - 20 * B.sc * .5f - 20, Dil.T("ZAYIF NOKTA!"), "#ffd23f"); Emit("weak", B.x + B.weakX, B.y);
                 }
             }
             if (!noFatigue && B.fightT > FatigueAt)
             {
                 B.tired = Math.Min(4f, 1f + .03f * (B.fightT - FatigueAt));
-                if (!B.tiredShown) { B.tiredShown = true; AddFloat(B.x, B.y - 60, (B.isBoss ? "PATRON" : "ELİT") + " YORULDU!", "#8be39d"); Emit("tired", B.x, B.y); }
+                if (!B.tiredShown) { B.tiredShown = true; AddFloat(B.x, B.y - 60, (B.isBoss ? Dil.T("PATRON") : Dil.T("ELİT")) + Dil.T(" YORULDU!"), "#8be39d"); Emit("tired", B.x, B.y); }
             }
         }
 
@@ -361,7 +361,7 @@ namespace SuruSavasi.Core.Battle
         {
             t += dt;
             if (Live && mods.regen > 0 && hhp > 0 && hhp < HeroMax) hhp = Math.Min(HeroMax, hhp + HeroMax * mods.regen * dt);
-            if (cd > 0) { cd = Math.Max(0, cd - dt); if (cd == 0 && Live) AddFloat(x, Field.SQY - 70, "YETENEK HAZIR", "#c9b8ff"); }
+            if (cd > 0) { cd = Math.Max(0, cd - dt); if (cd == 0 && Live) AddFloat(x, Field.SQY - 70, Dil.T("YETENEK HAZIR"), "#c9b8ff"); }
             buffDouble = Math.Max(0, buffDouble - dt); buffRapid = Math.Max(0, buffRapid - dt); buffBlast = Math.Max(0, buffBlast - dt);
             tempTurretT = Math.Max(0, tempTurretT - dt);
             shieldT = Math.Max(0, shieldT - dt); chillT = Math.Max(0, chillT - dt);
@@ -515,7 +515,7 @@ namespace SuruSavasi.Core.Battle
                                 if (sy2 > 0 && Math.Abs(bu.x - o2.x) < 38 && bu.y < sy2 + 14 && bu.y > sy2 - 26)
                                 {
                                     o2.v -= .34f; gone = true;
-                                    if (o2.v <= .4f) { o2.done = true; AddFloat(o2.x, sy2, "Yıkıldı", "#8be39d"); Emit("board", o2.x, sy2); }
+                                    if (o2.v <= .4f) { o2.done = true; AddFloat(o2.x, sy2, Dil.T("Yıkıldı"), "#8be39d"); Emit("board", o2.x, sy2); }
                                 }
                             }
                         }
@@ -525,7 +525,7 @@ namespace SuruSavasi.Core.Battle
                             if (boss.weakT > 0 && Math.Abs(bu.x - (boss.x + boss.weakX)) < 16)
                             {   // zayıf noktaya isabet: ×3
                                 bm *= WeakMul; boss.weakHits++;
-                                if (boss.weakHits % 6 == 1) { AddFloat(boss.x + boss.weakX, boss.y - 30 * boss.sc * .5f, "ZAYIF NOKTA ×3", "#ffd23f"); Emit("weakhit", bu.x, bu.y); }
+                                if (boss.weakHits % 6 == 1) { AddFloat(boss.x + boss.weakX, boss.y - 30 * boss.sc * .5f, Dil.T("ZAYIF NOKTA ×3"), "#ffd23f"); Emit("weakhit", bu.x, bu.y); }
                             }
                             boss.hp -= bu.dmg * bm; boss.flash = .08f; boss.acc += bu.dmg * bm; gone = true; Emit("hit", bu.x, bu.y);
                             if (bu.blast) Explode(bu.x, bu.y, bu.dmg, null);
@@ -567,7 +567,7 @@ namespace SuruSavasi.Core.Battle
                             if (want > boss.phase)
                             {
                                 boss.phase = want; boss.vuln = want == 2 ? 1.6f : 1.3f;
-                                AddFloat(boss.x, boss.y - 60 * boss.sc * .3f, want == 2 ? "SON AŞAMA! Zırh kırıldı" : "ÖFKELENDİ! Zırhı çatladı", want == 2 ? "#ff5a4d" : "#ffb02e");
+                                AddFloat(boss.x, boss.y - 60 * boss.sc * .3f, want == 2 ? Dil.T("SON AŞAMA! Zırh kırıldı") : Dil.T("ÖFKELENDİ! Zırhı çatladı"), want == 2 ? "#ff5a4d" : "#ffb02e");
                                 Emit("bossin", boss.x, boss.y);
                             }
                         }

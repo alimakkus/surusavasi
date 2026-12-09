@@ -9,33 +9,64 @@ namespace SuruSavasi.Game
     {
         void SupportPopup(float x, float y, float w, float h, GUIStyle head)
         {
-            GUI.Label(new Rect(x + 16, y + 10, w - 70, 36), "Yardım ve destek", head);
+            GUI.Label(new Rect(x + 16, y + 10, w - 70, 36), Dil.T("Yardım ve destek"), head);
             var sm = new GUIStyle(small) { wordWrap = true, richText = true };
             string pid = Cloud.CloudSync.PlayerId;
-            GUI.Label(new Rect(x + 20, y + 52, w - 140, 48), "<size=12>Oyuncu kimliğin</size>\n<b><size=12>" + (pid ?? "internete bağlanınca görünür") + "</size></b>", sm);
+            GUI.Label(new Rect(x + 20, y + 52, w - 140, 48), Dil.T("<size=12>Oyuncu kimliğin</size>\n<b><size=12>") + (pid ?? Dil.T("internete bağlanınca görünür")) + "</size></b>", sm);
             GUI.enabled = pid != null;
-            if (GUI.Button(new Rect(x + w - 112, y + 56, 92, 38), "Kopyala", new GUIStyle(btn) { fontSize = 14 }))
-            { GUIUtility.systemCopyBuffer = pid; flow.ShowToast("Kimlik kopyalandı"); SoundFx.Play("click"); }
+            if (GUI.Button(new Rect(x + w - 112, y + 56, 92, 38), Dil.T("Kopyala"), new GUIStyle(btn) { fontSize = Access.Fs(14) }))
+            { GUIUtility.systemCopyBuffer = pid; flow.ShowToast(Dil.T("Kimlik kopyalandı")); SoundFx.Play("click"); }
             GUI.enabled = true;
 
-            var two = new GUIStyle(UiSkin.ButtonGold) { richText = true, fontSize = 16 };
-            if (GUI.Button(new Rect(x + 20, y + 108, w - 40, 58), "Sorun bildir\n<size=11>" + (Support.HasEmail ? "Oyun bilgilerin e-postaya hazır eklenir" : "Oyun bilgilerin panoya kopyalanır") + "</size>", two))
+            var two = new GUIStyle(UiSkin.ButtonGold) { richText = true, fontSize = Access.Fs(16) };
+            if (GUI.Button(new Rect(x + 20, y + 108, w - 40, 58), Dil.T("Sorun bildir\n<size=11>") + (Support.HasEmail ? Dil.T("Oyun bilgilerin e-postaya hazır eklenir") : Dil.T("Oyun bilgilerin panoya kopyalanır")) + "</size>", two))
             { SoundFx.Play("click"); Support.ReportProblem(flow.ShowToast); }
-            if (GUI.Button(new Rect(x + 20, y + 176, w - 40, 58), "Satın alımları geri yükle\n<size=11>Reklamsız ve Başlangıç paketi gibi kalıcı alımlar</size>", new GUIStyle(btn) { richText = true, fontSize = 16 }))
+            if (GUI.Button(new Rect(x + 20, y + 176, w - 40, 58), Dil.T("Satın alımları geri yükle\n<size=11>Reklamsız ve Başlangıç paketi gibi kalıcı alımlar</size>"), new GUIStyle(btn) { richText = true, fontSize = Access.Fs(16) }))
             { SoundFx.Play("click"); Support.RestorePurchases(flow.ShowToast); }
 
             GUI.Label(new Rect(x + 20, y + 246, w - 40, 150),
-                "<size=13><color=#ffd23f><b>Elmasın gelmediyse:</b></color> ödeme bazen birkaç dakika sürer. Önce \"Satın alımları geri yükle\"ye dokun. " +
-                "Hâlâ gelmediyse \"Sorun bildir\"e dokun ve Google Play e-postandaki sipariş numarasını (GPA. ile başlar) ekle.\n\n" +
-                "<color=#ffd23f><b>Telefon değiştirdiysen:</b></color> Ayarlar > Hesap ekranından giriş yap; ilerlemen ve elmasların geri gelir.</size>", sm);
-            if (GUI.Button(new Rect(x + 20, y + h - 64, w - 40, 46), "< Ayarlar", btn)) { popup = Popup.Settings; SoundFx.Play("click"); }
+                Dil.T("<size=13><color=#ffd23f><b>Elmasın gelmediyse:</b></color> ödeme bazen birkaç dakika sürer. Önce \"Satın alımları geri yükle\"ye dokun. ") +
+                Dil.T("Hâlâ gelmediyse \"Sorun bildir\"e dokun ve Google Play e-postandaki sipariş numarasını (GPA. ile başlar) ekle.\n\n") +
+                Dil.T("<color=#ffd23f><b>Telefon değiştirdiysen:</b></color> Ayarlar > Hesap ekranından giriş yap; ilerlemen ve elmasların geri gelir.</size>"), sm);
+            if (GUI.Button(new Rect(x + 20, y + h - 64, w - 40, 46), Dil.T("< Ayarlar"), btn)) { popup = Popup.Settings; SoundFx.Play("click"); }
+        }
+
+        void ToggleLang()
+        {
+            LangBoot.Choose(Dil.En ? Dil.Lang.Tr : Dil.Lang.En);
+            flow.ShowToast(Dil.T("Dil değişti. Bazı adlar oyun yeniden açılınca değişir."));
+        }
+
+        void AccessPopup(float x, float y, float w, float h, GUIStyle head)
+        {
+            GUI.Label(new Rect(x + 16, y + 10, w - 70, 36), Dil.T("Erişilebilirlik ve pil"), head);
+            var two = new GUIStyle(btn) { richText = true, fontSize = Access.Fs(16) };
+            string On(bool b) => b ? Dil.T("<color=#8be39d>Açık</color>") : Dil.T("<color=#ff8a80>Kapalı</color>");
+            float by = y + 60;
+            if (GUI.Button(new Rect(x + 20, by, w - 40, 64), Dil.F("Pil tasarrufu: {0}\n<size=11>30 FPS, daha az parçacık efekti. Telefon daha az ısınır.</size>", On(Access.Battery)), two))
+            { Access.Battery = !Access.Battery; SoundFx.Play("click"); }
+            by += 74;
+            if (GUI.Button(new Rect(x + 20, by, w - 40, 64), Dil.F("Büyük yazı: {0}\n<size=11>Yazılar %15 büyür. Bazı ekranlar yeniden açılınca güncellenir.</size>", On(Access.BigText)), two))
+            { Access.BigText = !Access.BigText; SoundFx.Play("click"); }
+            by += 74;
+            if (GUI.Button(new Rect(x + 20, by, w - 40, 64), Dil.F("Renk körü modu: {0}\n<size=11>Kapılarda kırmızı-yeşil yerine mavi-turuncu.</size>", On(Access.ColorBlind)), two))
+            { Access.ColorBlind = !Access.ColorBlind; SoundFx.Play("click"); }
+            by += 80;
+            if (Access.ColorBlind)
+            {
+                GUI.DrawTexture(new Rect(x + 40, by, (w - 100) / 2, 22), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, Hex("#3aa0ff"), 0, 6);
+                GUI.DrawTexture(new Rect(x + 60 + (w - 100) / 2, by, (w - 100) / 2, 22), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, Hex("#ff9a1a"), 0, 6);
+                GUI.Label(new Rect(x + 40, by, (w - 100) / 2, 22), Dil.T("iyi kapı"), new GUIStyle(tiny) { alignment = TextAnchor.MiddleCenter });
+                GUI.Label(new Rect(x + 60 + (w - 100) / 2, by, (w - 100) / 2, 22), Dil.T("kötü kapı"), new GUIStyle(tiny) { alignment = TextAnchor.MiddleCenter });
+            }
+            if (GUI.Button(new Rect(x + 20, y + h - 64, w - 40, 46), Dil.T("< Ayarlar"), btn)) { popup = Popup.Settings; SoundFx.Play("click"); }
         }
 
         /// <summary>Otomatik ekran görüntüsü için: 1 Ayarlar, 2 Destek, 0 kapalı.</summary>
         internal void ShotPopup(int which)
         {
             if (which == 3) { away = Away.Build(D, BaseLogic.Now - 4L * 24 * 3600 * 1000, BaseLogic.Now); awayShown = true; popup = away != null ? Popup.Away : Popup.None; return; }
-            popup = which == 1 ? Popup.Settings : which == 2 ? Popup.Support : Popup.None;
+            popup = which == 1 ? Popup.Settings : which == 2 ? Popup.Support : which == 4 ? Popup.Access : Popup.None;
         }
 
         /// <summary>Sandık için boş yer: bina, bina adı ve diğer sandıklarla çakışmayan rastgele nokta.</summary>

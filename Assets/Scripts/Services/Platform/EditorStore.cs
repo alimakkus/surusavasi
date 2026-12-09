@@ -1,3 +1,4 @@
+using SuruSavasi.Core;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,7 +9,7 @@ namespace SuruSavasi.Services.Platform
     public class EditorStore : IStore
     {
         readonly List<ProductDef> products = new List<ProductDef>();
-        public string Name => "Editor (sahte)";
+        public string Name => Dil.T("Editor (sahte)");
         public bool IsReady { get; private set; }
         public IReadOnlyList<ProductDef> Products => products;
 
@@ -31,7 +32,7 @@ namespace SuruSavasi.Services.Platform
     /// <summary>Editor'de sahte reklam: hemen "izlendi" sayılır.</summary>
     public class EditorAds : IAdService
     {
-        public string Name => "Editor (sahte)";
+        public string Name => Dil.T("Editor (sahte)");
         public bool InterstitialsDisabled { get; set; }
         public void Initialize(bool personalizedAds, Action<bool> done) => done?.Invoke(true);
         public bool IsRewardedReady(string placement) => true;

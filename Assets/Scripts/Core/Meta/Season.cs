@@ -13,7 +13,7 @@ namespace SuruSavasi.Core.Meta
         public const int Days = 28, Tiers = 30, TierPts = 200, DailyCap = 220, WeeklyPts = 150, BonusPts = 300, SkipGems = 60;
         static readonly DateTime Epoch = new DateTime(2026, 11, 23, 0, 0, 0, DateTimeKind.Utc); // 1. sezon: 23 Kasım 2026 pazartesi
 
-        public static readonly string[] Names = { "Kış Uyanışı", "Buz Sürüsü", "Bahar Kaçışı", "Kızıl Yaz", "Kum Fırtınası", "Hasat Gecesi", "Sis Ayı", "Demir Kış" };
+        public static readonly string[] Names = { Dil.T("Kış Uyanışı"), Dil.T("Buz Sürüsü"), Dil.T("Bahar Kaçışı"), Dil.T("Kızıl Yaz"), Dil.T("Kum Fırtınası"), Dil.T("Hasat Gecesi"), Dil.T("Sis Ayı"), Dil.T("Demir Kış") };
         public static readonly string[] Colors = { "#7fd6ff", "#a8e6ff", "#8be39d", "#ff8a65", "#ffcc66", "#ffb02e", "#b39ddb", "#cfd8e0" };
 
         /// <summary>Saat kaynağı (testlerde değiştirilir).</summary>
@@ -71,15 +71,15 @@ namespace SuruSavasi.Core.Meta
             float m = ResMul(d);
             switch (r.kind)
             {
-                case "gold": return $"{(int)(r.n * m)} altın";
-                case "iron": return $"{(int)(r.n * m)} demir";
-                case "food": return $"{(int)(r.n * m)} yiyecek";
-                case "gems": return $"{r.n} elmas";
-                case "shards": return $"{r.n} kahraman parçası";
-                case "tokens": return r.n == 1 ? "1 hızlandırıcı" : $"{r.n} hızlandırıcı";
-                case "gear": return r.n >= 2 ? "Epik ekipman" : "Nadir ekipman";
-                case "title": return "Sezon unvanı";
-                case "skin": return SkinFor(d.seasonId) > 0 ? $"{Skins.Names[SkinFor(d.seasonId)]} görünümü (5 kahraman)" : "Kahraman görünümü";
+                case "gold": return Dil.F("{0} altın", (int)(r.n * m));
+                case "iron": return Dil.F("{0} demir", (int)(r.n * m));
+                case "food": return Dil.F("{0} yiyecek", (int)(r.n * m));
+                case "gems": return Dil.F("{0} elmas", r.n);
+                case "shards": return Dil.F("{0} kahraman parçası", r.n);
+                case "tokens": return r.n == 1 ? Dil.T("1 hızlandırıcı") : Dil.F("{0} hızlandırıcı", r.n);
+                case "gear": return r.n >= 2 ? Dil.T("Epik ekipman") : Dil.T("Nadir ekipman");
+                case "title": return Dil.T("Sezon unvanı");
+                case "skin": return SkinFor(d.seasonId) > 0 ? Dil.F("{0} görünümü (5 kahraman)", Skins.Names[SkinFor(d.seasonId)]) : Dil.T("Kahraman görünümü");
             }
             return r.kind;
         }
@@ -187,17 +187,17 @@ namespace SuruSavasi.Core.Meta
         public struct WeeklyTask { public string key, text; public int n; public Func<SaveData, bool> req; }
         static readonly WeeklyTask[] Pool =
         {
-            new WeeklyTask { key = "clear", n = 25, text = "25 savaş kazan" },
-            new WeeklyTask { key = "boss", n = 8, text = "8 patron ya da elit yen" },
-            new WeeklyTask { key = "upgrade", n = 6, text = "6 bina geliştir" },
-            new WeeklyTask { key = "stars3", n = 10, text = "10 bölümü 3 yıldızla bitir" },
-            new WeeklyTask { key = "train", n = 10, text = "10 kez asker eğit" },
-            new WeeklyTask { key = "gates", n = 60, text = "60 iyi kapıdan geç" },
-            new WeeklyTask { key = "quest", n = 12, text = "12 günlük görev tamamla" },
-            new WeeklyTask { key = "tower_floor", n = 15, text = "Kulede 15 kat çık", req = d => Modes.TowerOpen(d) },
-            new WeeklyTask { key = "surv_wave", n = 40, text = "Hayatta Kalma'da 40 dalga geç", req = d => Modes.SurvOpen(d) },
-            new WeeklyTask { key = "hunt_tier", n = 5, text = "Patron Avı'nda 5 kademe aç", req = d => Modes.HuntOpen(d) },
-            new WeeklyTask { key = "talent", n = 3, text = "3 yetenek puanı harca", req = d => d.unlocked >= 12 },
+            new WeeklyTask { key = "clear", n = 25, text = Dil.T("25 savaş kazan") },
+            new WeeklyTask { key = "boss", n = 8, text = Dil.T("8 patron ya da elit yen") },
+            new WeeklyTask { key = "upgrade", n = 6, text = Dil.T("6 bina geliştir") },
+            new WeeklyTask { key = "stars3", n = 10, text = Dil.T("10 bölümü 3 yıldızla bitir") },
+            new WeeklyTask { key = "train", n = 10, text = Dil.T("10 kez asker eğit") },
+            new WeeklyTask { key = "gates", n = 60, text = Dil.T("60 iyi kapıdan geç") },
+            new WeeklyTask { key = "quest", n = 12, text = Dil.T("12 günlük görev tamamla") },
+            new WeeklyTask { key = "tower_floor", n = 15, text = Dil.T("Kulede 15 kat çık"), req = d => Modes.TowerOpen(d) },
+            new WeeklyTask { key = "surv_wave", n = 40, text = Dil.T("Hayatta Kalma'da 40 dalga geç"), req = d => Modes.SurvOpen(d) },
+            new WeeklyTask { key = "hunt_tier", n = 5, text = Dil.T("Patron Avı'nda 5 kademe aç"), req = d => Modes.HuntOpen(d) },
+            new WeeklyTask { key = "talent", n = 3, text = Dil.T("3 yetenek puanı harca"), req = d => d.unlocked >= 12 },
         };
 
         static void WeekCheck(SaveData d)
@@ -247,13 +247,13 @@ namespace SuruSavasi.Core.Meta
             switch (r.kind)
             {
                 case "gold": case "iron": case "food": { int n = (int)(r.n * m); grant(r.kind, n); return RewardText(r, d); }
-                case "gems": grant("gems", r.n); return $"{r.n} elmas";
+                case "gems": grant("gems", r.n); return Dil.F("{0} elmas", r.n);
                 case "tokens": d.speedTokens += r.n; return RewardText(r, d);
                 case "shards":
                     {
                         int h = HeroShards.Give(d, r.n);
-                        if (h >= 0) return $"{r.n} {Progress.Heroes[h].name} parçası";
-                        int g = (int)(1500 * m); grant("gold", g); return $"{g} altın (tüm kahramanlar açık)";
+                        if (h >= 0) return Dil.F("{0} {1} parçası", r.n, Progress.Heroes[h].name);
+                        int g = (int)(1500 * m); grant("gold", g); return Dil.F("{0} altın (tüm kahramanlar açık)", g);
                     }
                 case "gear":
                     {
@@ -265,7 +265,7 @@ namespace SuruSavasi.Core.Meta
                     {
                         string key = "season" + d.seasonId;
                         if (!d.seasonTitles.Contains(key)) d.seasonTitles.Add(key);
-                        return $"Unvan: {TitleName(key)}";
+                        return Dil.F("Unvan: {0}", TitleName(key));
                     }
                 case "skin":
                     {
@@ -275,11 +275,11 @@ namespace SuruSavasi.Core.Meta
                         {
                             for (int hh = 0; hh < Progress.Heroes.Length; hh++) Skins.Give(d, hh, ex);
                             Skins.Equip(d, Progress.HeroIndex(d.hero), ex);
-                            return $"{Skins.Names[ex]} görünümü (5 kahraman) + {FinalPremiumGems} elmas";
+                            return Dil.F("{0} görünümü (5 kahraman) + {1} elmas", Skins.Names[ex], FinalPremiumGems);
                         }
                         var (h, s) = Packs.HeroPackSkin(d);
-                        if (h >= 0) { Skins.Give(d, h, s); return $"{Progress.Heroes[h].name} {Skins.Names[s]} görünümü + {FinalPremiumGems} elmas"; }
-                        grant("gems", 200); return $"{FinalPremiumGems + 200} elmas (tüm görünümler sende)";
+                        if (h >= 0) { Skins.Give(d, h, s); return Dil.F("{0} {1} görünümü + {2} elmas", Progress.Heroes[h].name, Skins.Names[s], FinalPremiumGems); }
+                        grant("gems", 200); return Dil.F("{0} elmas (tüm görünümler sende)", FinalPremiumGems + 200);
                     }
             }
             return "";
@@ -306,7 +306,7 @@ namespace SuruSavasi.Core.Meta
             d.seasonBonus++;
             int g = (int)(400 * ResMul(d)); grant("gold", g); grant("food", g / 2);
             if (d.seasonPremium) grant("gems", 10);
-            return $"Bonus sandık: {g} altın, {g / 2} yiyecek" + (d.seasonPremium ? ", 10 elmas" : "");
+            return Dil.F("Bonus sandık: {0} altın, {1} yiyecek", g, g / 2) + (d.seasonPremium ? Dil.T(", 10 elmas") : "");
         }
 
         /// <summary>Elmasla bir kademe atla (sezon sonuna 7 günden az kalınca açılır; kademe 30'a kadar).</summary>
@@ -322,7 +322,7 @@ namespace SuruSavasi.Core.Meta
         {
             if (!key.StartsWith("season")) return null;
             int id; if (!int.TryParse(key.Substring(6), out id)) return null;
-            return $"{Name(id)} Gazisi";
+            return Dil.F("{0} Gazisi", Name(id));
         }
     }
 }

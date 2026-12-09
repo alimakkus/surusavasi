@@ -38,7 +38,7 @@ namespace SuruSavasi.Game
         public static GUIStyle Small => small ??= new GUIStyle(UiSkin.Small) { alignment = TextAnchor.MiddleCenter, wordWrap = true, richText = true };
 
         public static string RewardLine(LevelReward r) =>
-            $"+{UiSkin.Short(r.gold)} altın  +{UiSkin.Short(r.iron)} demir  +{UiSkin.Short(r.food)} yiyecek" + (r.gems > 0 ? $"  <color=#9fe8ff>+{r.gems} elmas</color>" : "");
+            Dil.F("+{0} altın  +{1} demir  +{2} yiyecek", UiSkin.Short(r.gold), UiSkin.Short(r.iron), UiSkin.Short(r.food)) + (r.gems > 0 ? Dil.F("  <color=#9fe8ff>+{0} elmas</color>", r.gems) : "");
 
         public static void Grant(LevelReward r, string src)
         {
@@ -61,14 +61,14 @@ namespace SuruSavasi.Game
         public TowerMode(int floor) { this.floor = floor; }
 
         public string Id => "tower";
-        public string Title => $"Kule Tırmanışı · Kat {floor}";
-        public string Intro => $"KAT {floor}";
+        public string Title => Dil.F("Kule Tırmanışı · Kat {0}", floor);
+        public string Intro => Dil.F("KAT {0}", floor);
         public int Level => Modes.TowerLevel(D, floor);
         public float HardMul => Modes.TowerHard(D, floor);
         public float TimeLimit => 0;
         public void Configure(BattleMods m) => Modes.ApplyBoons(D, m);
-        public void Setup(BattleSim s) { if (D.towerBoons.Count > 0) s.AddFloat(Field.W / 2, Field.SQY - 100, $"{D.towerBoons.Count} güçlendirme etkin", "#c9b8ff"); }
-        public string Hud(BattleSim s) => Level % 10 == 0 ? "<color=#ff8a80>Patron katı!</color>" : "";
+        public void Setup(BattleSim s) { if (D.towerBoons.Count > 0) s.AddFloat(Field.W / 2, Field.SQY - 100, Dil.F("{0} güçlendirme etkin", D.towerBoons.Count), "#c9b8ff"); }
+        public string Hud(BattleSim s) => Level % 10 == 0 ? Dil.T("<color=#ff8a80>Patron katı!</color>") : "";
         public void Tick(BattleSim s, float dt) { }
         public bool Paused => false;
         public bool DrawOverlay(BattleView v, float VW) => false;
@@ -89,12 +89,12 @@ namespace SuruSavasi.Game
                 text = ModeUi.RewardLine(rw);
                 var g = Modes.MilestoneGear(d, floor, new System.Random());
                 if (g != null) { SoundFx.Play("chest"); text += HeroShards.GiveText(d, 6); }
-                if (g != null) text += $"\n<color={Gear.RarityColors[g.rarity]}><b>Kat {floor} sandığı: {Gear.Name(g)} ({Gear.RarityNames[g.rarity]})</b></color>";
+                if (g != null) text += Dil.F("\n<color={0}><b>Kat {1} sandığı: {2} ({3})</b></color>", Gear.RarityColors[g.rarity], floor, Gear.Name(g), Gear.RarityNames[g.rarity]);
                 League.Add(d, League.PtsTowerBase + floor);
                 Daily.Add(d, "tower_floor");
                 bool record = floor > d.towerBest;
                 Modes.TowerFloorWon(d, floor);
-                if (record) text += "\n<color=#ffd23f>Yeni rekor!</color>";
+                if (record) text += Dil.T("\n<color=#ffd23f>Yeni rekor!</color>");
                 choices = Modes.BoonChoices(d, floor);
                 Daily.Add(d, "clear");
             }
@@ -103,7 +103,7 @@ namespace SuruSavasi.Game
                 // Koşu hemen biter (çıkıp tekrar girerek katı yeniden deneme olmasın). İkinci şans kullanılırsa geri yüklenir.
                 savedBoons = new List<string>(d.towerBoons); savedFloor = d.towerFloor;
                 Modes.TowerEnd(d);
-                text = $"Koşu bitti. Ulaştığın kat: <b>{floor - 1}</b>   Rekor: <b>{d.towerBest}</b>";
+                text = Dil.F("Koşu bitti. Ulaştığın kat: <b>{0}</b>   Rekor: <b>{1}</b>", floor - 1, d.towerBest);
             }
             GameServices.Save.Save();
         }
@@ -115,9 +115,9 @@ namespace SuruSavasi.Game
             if (won)
             {
                 GUI.Box(new Rect(px, py, pw, 470), "", UiSkin.CardGold);
-                GUI.Label(new Rect(px, py + 12, pw, 40), $"<color=#8be39d>Kat {floor} geçildi!</color>", ModeUi.CenterBig);
+                GUI.Label(new Rect(px, py + 12, pw, 40), Dil.F("<color=#8be39d>Kat {0} geçildi!</color>", floor), ModeUi.CenterBig);
                 GUI.Label(new Rect(px + 12, py + 52, pw - 24, 70), text, ModeUi.Small);
-                GUI.Label(new Rect(px, py + 122, pw, 26), "<b>Bir güçlendirme seç</b>", ModeUi.Center);
+                GUI.Label(new Rect(px, py + 122, pw, 26), Dil.T("<b>Bir güçlendirme seç</b>"), ModeUi.Center);
                 float y = py + 152;
                 foreach (var b in choices)
                 {
@@ -135,9 +135,9 @@ namespace SuruSavasi.Game
                     GUI.Label(new Rect(r.x + 28, r.y + 32, r.width - 40, 26), b.desc, new GUIStyle(UiSkin.Small) { richText = true });
                     y += 78;
                 }
-                if (choices.Count == 0 && GUI.Button(new Rect(px + 16, y, pw - 32, 54), "Devam et", UiSkin.ButtonGreen)) v.StartMode(new TowerMode(floor + 1));
-                GUI.Label(new Rect(px, py + 400, pw, 22), $"Sıradaki: Kat {floor + 1} (Bölüm {Modes.TowerLevel(d, floor + 1)} gücünde)", ModeUi.Small);
-                if (GUI.Button(new Rect(px + 16, py + 424, pw - 32, 38), "Seçip sonra devam edeceğim: Üsse dön", new GUIStyle(UiSkin.Button) { fontSize = 13 }))
+                if (choices.Count == 0 && GUI.Button(new Rect(px + 16, y, pw - 32, 54), Dil.T("Devam et"), UiSkin.ButtonGreen)) v.StartMode(new TowerMode(floor + 1));
+                GUI.Label(new Rect(px, py + 400, pw, 22), Dil.F("Sıradaki: Kat {0} (Bölüm {1} gücünde)", floor + 1, Modes.TowerLevel(d, floor + 1)), ModeUi.Small);
+                if (GUI.Button(new Rect(px + 16, py + 424, pw - 32, 38), Dil.T("Seçip sonra devam edeceğim: Üsse dön"), new GUIStyle(UiSkin.Button) { fontSize = Access.Fs(13) }))
                 {
                     // Seçim yapılmadan çıkılırsa ilk seçenek verilir, koşu korunur
                     if (choices.Count > 0) { Modes.TowerPickBoon(d, choices[0].id); GameServices.Save.Save(); }
@@ -147,11 +147,11 @@ namespace SuruSavasi.Game
             }
 
             GUI.Box(new Rect(px, py + 60, pw, 300), "", UiSkin.Card);
-            GUI.Label(new Rect(px, py + 74, pw, 40), "<color=#ff8a80>Kulede düştün</color>", ModeUi.CenterBig);
+            GUI.Label(new Rect(px, py + 74, pw, 40), Dil.T("<color=#ff8a80>Kulede düştün</color>"), ModeUi.CenterBig);
             GUI.Label(new Rect(px + 12, py + 116, pw - 24, 50), text, ModeUi.Center);
             float by = py + 176;
             var sim = v.Sim;
-            if (savedFloor > 0 && !reviving && sim.CanRevive && GUI.Button(new Rect(px + 20, by, pw - 40, 54), "▶ İkinci şans (reklam)", UiSkin.ButtonGold))
+            if (savedFloor > 0 && !reviving && sim.CanRevive && GUI.Button(new Rect(px + 20, by, pw - 40, 54), Dil.T("▶ İkinci şans (reklam)"), UiSkin.ButtonGold))
             {
                 reviving = true;
                 Shop.WatchAd(AdPlacement.SecondChance, () =>
@@ -163,8 +163,8 @@ namespace SuruSavasi.Game
                 }, () => reviving = false);
             }
             by += 66;
-            if (GUI.Button(new Rect(px + 20, by, (pw - 50) / 2, 50), "Modlar", UiSkin.Button)) ModeUi.ToModes(v);
-            if (GUI.Button(new Rect(px + 30 + (pw - 50) / 2, by, (pw - 50) / 2, 50), "Üsse dön", UiSkin.Button)) v.GoMenu();
+            if (GUI.Button(new Rect(px + 20, by, (pw - 50) / 2, 50), Dil.T("Modlar"), UiSkin.Button)) ModeUi.ToModes(v);
+            if (GUI.Button(new Rect(px + 30 + (pw - 50) / 2, by, (pw - 50) / 2, 50), Dil.T("Üsse dön"), UiSkin.Button)) v.GoMenu();
         }
     }
 
@@ -174,8 +174,8 @@ namespace SuruSavasi.Game
     {
         static SaveData D => GameServices.Save.Data;
         public string Id => "hunt";
-        public string Title => "Patron Avı";
-        public string Intro => "AV BAŞLASIN!";
+        public string Title => Dil.T("Patron Avı");
+        public string Intro => Dil.T("AV BAŞLASIN!");
         public int Level => Modes.HuntLevel(D);
         public float HardMul => 1;
         public float TimeLimit => Modes.HuntTime;
@@ -190,7 +190,7 @@ namespace SuruSavasi.Game
             float left = Mathf.Max(0, TimeLimit - s.t), f = Modes.HuntFrac(s);
             int tier = Modes.TierOf(f);
             string tc = tier >= 0 ? $"  <color={Modes.TierColors[tier]}>{Modes.TierNames[tier]}</color>" : "";
-            return $"<color={(left < 10 ? "#ff8a80" : "#ffffff")}>⏱ {left:0} sn</color>   Hasar: %{f * 100:0}{tc}";
+            return Dil.F("<color={0}>⏱ {1:0} sn</color>   Hasar: %{2:0}{3}", (left < 10 ? "#ff8a80" : "#ffffff"), left, f * 100, tc);
         }
 
         float frac; int tier; string text = "";
@@ -205,7 +205,7 @@ namespace SuruSavasi.Game
             ModeUi.Grant(rw, "hunt");
             if (nt.Count > 0)
             {
-                text = "Yeni kademe: ";
+                text = Dil.T("Yeni kademe: ");
                 for (int i = 0; i < nt.Count; i++) text += (i > 0 ? ", " : "") + $"<color={Modes.TierColors[nt[i]]}>{Modes.TierNames[nt[i]]}</color>";
                 text += "\n" + ModeUi.RewardLine(rw);
                 if (nt.Contains(2)) text += HeroShards.GiveText(d, 4);
@@ -213,10 +213,10 @@ namespace SuruSavasi.Game
                 if (tier == 3)
                 {
                     var g = new GearItem { id = ++d.gearSeq, slot = Random.Range(0, 3), rarity = 2 };
-                    if (nt.Contains(3)) { Gear.AddToBag(d, g); text += $"\n<color={Gear.RarityColors[2]}><b>Av ganimeti: {Gear.Name(g)}</b></color>"; }
+                    if (nt.Contains(3)) { Gear.AddToBag(d, g); text += Dil.F("\n<color={0}><b>Av ganimeti: {1}</b></color>", Gear.RarityColors[2], Gear.Name(g)); }
                 }
             }
-            else text = tier >= 0 ? "Bu kademenin ödülünü bugün zaten aldın.\nDaha yüksek kademe için tekrar dene!" : "Hiç kademe yok. Bronz için %25 hasar gerekli.";
+            else text = tier >= 0 ? Dil.T("Bu kademenin ödülünü bugün zaten aldın.\nDaha yüksek kademe için tekrar dene!") : Dil.T("Hiç kademe yok. Bronz için %25 hasar gerekli.");
             GameServices.Save.Save();
         }
 
@@ -225,26 +225,26 @@ namespace SuruSavasi.Game
             var d = D;
             float pw = Mathf.Min(380, VW - 20), px = VW / 2 - pw / 2, py = 190;
             GUI.Box(new Rect(px, py, pw, 400), "", tier >= 2 ? UiSkin.CardGold : UiSkin.Card);
-            GUI.Label(new Rect(px, py + 12, pw, 40), frac >= 1 ? "<color=#8be39d>Patron devrildi!</color>" : "Süre doldu", ModeUi.CenterBig);
-            GUI.Label(new Rect(px, py + 54, pw, 30), $"Verilen hasar: <b>%{frac * 100:0}</b>   Bugünkü en iyi: %{d.huntBest / 10f:0}", ModeUi.Center);
+            GUI.Label(new Rect(px, py + 12, pw, 40), frac >= 1 ? Dil.T("<color=#8be39d>Patron devrildi!</color>") : Dil.T("Süre doldu"), ModeUi.CenterBig);
+            GUI.Label(new Rect(px, py + 54, pw, 30), Dil.F("Verilen hasar: <b>%{0:0}</b>   Bugünkü en iyi: %{1:0}", frac * 100, d.huntBest / 10f), ModeUi.Center);
             TierBar(new Rect(px + 20, py + 90, pw - 40, 34), frac, d.huntTiers);
             GUI.Label(new Rect(px + 12, py + 132, pw - 24, 76), text, ModeUi.Small);
             float by = py + 214;
             int left = Modes.HuntTriesLeft(d);
             if (left > 0)
             {
-                if (GUI.Button(new Rect(px + 20, by, pw - 40, 54), $"Tekrar dene  <size=13>({left} hak)</size>", UiSkin.ButtonGreen))
+                if (GUI.Button(new Rect(px + 20, by, pw - 40, 54), Dil.F("Tekrar dene  <size=13>({0} hak)</size>", left), UiSkin.ButtonGreen))
                 { Modes.HuntUseTry(d); GameServices.Save.Save(); v.StartMode(new HuntMode()); return; }
             }
             else if (Modes.HuntAdLeft(d) > 0)
             {
-                if (GUI.Button(new Rect(px + 20, by, pw - 40, 54), "▶ Reklam izle: +1 deneme", UiSkin.ButtonGold))
+                if (GUI.Button(new Rect(px + 20, by, pw - 40, 54), Dil.T("▶ Reklam izle: +1 deneme"), UiSkin.ButtonGold))
                     Shop.WatchAd(AdPlacement.SecondChance, () => { Modes.HuntAddAdTry(d); GameServices.Save.Save(); });
             }
-            else GUI.Label(new Rect(px + 20, by, pw - 40, 54), "Bugünkü haklar bitti. Yarın yeni patron!", ModeUi.Center);
+            else GUI.Label(new Rect(px + 20, by, pw - 40, 54), Dil.T("Bugünkü haklar bitti. Yarın yeni patron!"), ModeUi.Center);
             by += 66;
-            if (GUI.Button(new Rect(px + 20, by, (pw - 50) / 2, 50), "Modlar", UiSkin.Button)) ModeUi.ToModes(v);
-            if (GUI.Button(new Rect(px + 30 + (pw - 50) / 2, by, (pw - 50) / 2, 50), "Üsse dön", UiSkin.Button)) v.GoMenu();
+            if (GUI.Button(new Rect(px + 20, by, (pw - 50) / 2, 50), Dil.T("Modlar"), UiSkin.Button)) ModeUi.ToModes(v);
+            if (GUI.Button(new Rect(px + 30 + (pw - 50) / 2, by, (pw - 50) / 2, 50), Dil.T("Üsse dön"), UiSkin.Button)) v.GoMenu();
         }
 
         /// <summary>Kademe çubuğu: dolan kısım + 4 işaret (alınanlar parlak).</summary>

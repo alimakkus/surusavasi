@@ -41,16 +41,16 @@ namespace SuruSavasi.Game
         {
             var small = UiSkin.Small; var card = UiSkin.Card;
             int n = Bestiary.Count;
-            GUI.Label(new Rect(x0, y, w, 40), $"<b>Bestiyer</b>  Keşfedilen {Bestiary.SeenCount(D)}/{n} · Ustalık {Bestiary.StarCount(D)}/{n * 3}\n<size=12><color=#c3ccd4>Kendiliğinden dolar: zombiyi görmen ve öldürmen yeter. Ustalık o türe kalıcı hasar verir.</color></size>",
-                new GUIStyle(small) { fontSize = 15, wordWrap = true });
+            GUI.Label(new Rect(x0, y, w, 40), Dil.F("<b>Bestiyer</b>  Keşfedilen {0}/{1} · Ustalık {2}/{3}\n<size=12><color=#c3ccd4>Kendiliğinden dolar: zombiyi görmen ve öldürmen yeter. Ustalık o türe kalıcı hasar verir.</color></size>", Bestiary.SeenCount(D), n, Bestiary.StarCount(D), n * 3),
+                new GUIStyle(small) { fontSize = Access.Fs(15), wordWrap = true });
             y += 46;
             int pg = Bestiary.PendingGems(D);
             if (pg > 0)
             {
-                if (GUI.Button(new Rect(x0, y, w, 40), $"Ödülleri al: +{pg} elmas", UiSkin.ButtonGold))
+                if (GUI.Button(new Rect(x0, y, w, 40), Dil.F("Ödülleri al: +{0} elmas", pg), UiSkin.ButtonGold))
                 {
                     int g = Bestiary.ClaimAll(D);
-                    if (g > 0) { GameServices.Wallet?.Add(Currency.Diamonds, g, "bestiary"); GameServices.Save.Save(); SoundFx.Play("chest"); flow.ShowToast($"+{g} elmas"); }
+                    if (g > 0) { GameServices.Wallet?.Add(Currency.Diamonds, g, "bestiary"); GameServices.Save.Save(); SoundFx.Play("chest"); flow.ShowToast(Dil.F("+{0} elmas", g)); }
                 }
                 y += 46;
             }
@@ -65,9 +65,9 @@ namespace SuruSavasi.Game
                 GUI.Box(r, "", card);
                 if (i == sel) GUI.DrawTexture(r, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(1, .85f, .3f, .22f), 0, 8);
                 DrawEnemy(new Rect(r.x + 4, r.y + 2, r.width - 8, r.width - 8), Bestiary.Order[i], MapOf(i), i == sel ? frame : 0, seen ? Color.white : new Color(.06f, .06f, .1f, .9f));
-                if (!seen) GUI.Label(new Rect(r.x, r.y + r.width * .25f, r.width, 30), "<b>?</b>", new GUIStyle(small) { alignment = TextAnchor.MiddleCenter, fontSize = 22 });
+                if (!seen) GUI.Label(new Rect(r.x, r.y + r.width * .25f, r.width, 30), "<b>?</b>", new GUIStyle(small) { alignment = TextAnchor.MiddleCenter, fontSize = Access.Fs(22) });
                 if (seen) Dots(r.x + r.width / 2 - 23, r.yMax - 13, Bestiary.Mastery(D, i), 3, 10);
-                else GUI.Label(new Rect(r.x, r.yMax - 18, r.width, 16), $"<size=10>Bölüm {Bestiary.FirstLevel(i)}</size>", new GUIStyle(small) { alignment = TextAnchor.MiddleCenter });
+                else GUI.Label(new Rect(r.x, r.yMax - 18, r.width, 16), Dil.F("<size=10>Bölüm {0}</size>", Bestiary.FirstLevel(i)), new GUIStyle(small) { alignment = TextAnchor.MiddleCenter });
                 if (Bestiary.PendingGems(D, i) > 0) GUI.DrawTexture(new Rect(r.xMax - 14, r.y + 4, 10, 10), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(1, .3f, .25f, 1), 0, 5);
                 if (GUI.Button(r, "", GUIStyle.none)) { sel = i; SoundFx.Play("click"); }
             }
@@ -80,15 +80,15 @@ namespace SuruSavasi.Game
             DrawEnemy(new Rect(x0 + 6, y + 6, 96, 96), T.id, MapOf(b), frame, sn ? Color.white : new Color(.06f, .06f, .1f, .9f));
             if (!sn)
             {
-                GUI.Label(new Rect(x0 + 110, y + 10, w - 120, 90), $"<b>???</b>\n<size=13>Henüz karşılaşmadın. Bölüm {Bestiary.FirstLevel(b)} civarında karşına çıkar.</size>", new GUIStyle(small) { fontSize = 15, wordWrap = true });
+                GUI.Label(new Rect(x0 + 110, y + 10, w - 120, 90), Dil.F("<b>???</b>\n<size=13>Henüz karşılaşmadın. Bölüm {0} civarında karşına çıkar.</size>", Bestiary.FirstLevel(b)), new GUIStyle(small) { fontSize = Access.Fs(15), wordWrap = true });
                 return;
             }
             int k = Bestiary.Kills(D, b), m = Bestiary.Mastery(D, b);
             BattleSim.AbilityText.TryGetValue(T.id, out var ab);
-            GUI.Label(new Rect(x0 + 110, y + 6, w - 118, 96), $"<b>{T.nameTr}</b>\n<size=12><color=#ffb02e>{ab}</color></size>", new GUIStyle(small) { fontSize = 15, wordWrap = true });
+            GUI.Label(new Rect(x0 + 110, y + 6, w - 118, 96), $"<b>{T.nameTr}</b>\n<size=12><color=#ffb02e>{ab}</color></size>", new GUIStyle(small) { fontSize = Access.Fs(15), wordWrap = true });
             Dots(x0 + 112, y + 84, m, 3, 12);
-            GUI.Label(new Rect(x0 + 164, y + 80, w - 172, 20), m > 0 ? $"<size=12>Bu türe +%{Mathf.RoundToInt(m * Bestiary.TierDmg * 100)} hasar</size>" : "<size=12>Ustalık yok</size>", small);
-            GUI.Label(new Rect(x0 + 12, y + 106, w - 24, 44), $"<size=12><b>Nasıl yenilir:</b> {Bestiary.Tips[b]}</size>", new GUIStyle(small) { wordWrap = true });
+            GUI.Label(new Rect(x0 + 164, y + 80, w - 172, 20), m > 0 ? Dil.F("<size=12>Bu türe +%{0} hasar</size>", Mathf.RoundToInt(m * Bestiary.TierDmg * 100)) : Dil.T("<size=12>Ustalık yok</size>"), small);
+            GUI.Label(new Rect(x0 + 12, y + 106, w - 24, 44), Dil.F("<size=12><b>Nasıl yenilir:</b> {0}</size>", Bestiary.Tips[b]), new GUIStyle(small) { wordWrap = true });
             // ustalık çubuğu
             float by = y + 152, bw = w - 24;
             if (m < Bestiary.KillAt.Length)
@@ -97,9 +97,9 @@ namespace SuruSavasi.Game
                 float f = Mathf.Clamp01((k - from) / (float)(to - from));
                 GUI.DrawTexture(new Rect(x0 + 12, by, bw, 12), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(0, 0, 0, .4f), 0, 6);
                 GUI.DrawTexture(new Rect(x0 + 12, by, Mathf.Max(12, bw * f), 12), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(1, .78f, .2f), 0, 6);
-                GUI.Label(new Rect(x0 + 12, by + 14, bw, 20), $"<size=12>Öldürülen {k} / {to} → {m + 1}. kademe: +%3 hasar ve {Bestiary.TierGems[m]} elmas</size>", small);
+                GUI.Label(new Rect(x0 + 12, by + 14, bw, 20), Dil.F("<size=12>Öldürülen {0} / {1} → {2}. kademe: +%3 hasar ve {3} elmas</size>", k, to, m + 1, Bestiary.TierGems[m]), small);
             }
-            else GUI.Label(new Rect(x0 + 12, by, bw, 30), $"<size=12><color=#ffd23f>Usta! Öldürülen {k}. Bütün kademeler tamam.</color></size>", small);
+            else GUI.Label(new Rect(x0 + 12, by, bw, 30), Dil.F("<size=12><color=#ffd23f>Usta! Öldürülen {0}. Bütün kademeler tamam.</color></size>", k), small);
         }
     }
 }

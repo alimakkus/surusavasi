@@ -27,86 +27,86 @@ namespace SuruSavasi.Core.Meta
             // Ayaz: saldırı ve komuta
             new Tree
             {
-                branches = new[] { "Ateş Gücü", "Komuta", "Dayanıklılık" }, colors = new[] { "#ff8a5a", "#ffd23f", "#8be39d" },
+                branches = new[] { Dil.T("Ateş Gücü"), Dil.T("Komuta"), Dil.T("Dayanıklılık") }, colors = new[] { "#ff8a5a", "#ffd23f", "#8be39d" },
                 nodes = new[]
                 {
-                    N("Keskin Nişan", "◎", 3, .06f, "Kademe başına +%6 mermi hasarı", (m, v) => m.dmgMul *= 1 + v),
-                    N("Seri Atış", "»", 3, .05f, "Kademe başına %5 daha hızlı ateş", (m, v) => m.fireMul *= 1 - v),
-                    N("Mermi Yağmuru", "✦", 1, 1, "Zirve: mermiler +1 düşmanı deler", (m, v) => m.pierce += (int)v),
-                    N("Toplanma", "▲", 3, .06f, "Kademe başına +%6 başlangıç askeri", (m, v) => m.startMul += v),
-                    N("Fıçı Ustası", "◆", 3, .08f, "Kademe başına fıçılardan +%8 asker", (m, v) => m.barrelMul += v),
-                    N("Savaş Narası", "!", 1, 4, "Zirve: yetenek 4 sn hızlı ateş de verir", (m, v) => m.rapidOnSkill += v),
-                    N("Kalın Zırh", "■", 3, .05f, "Kademe başına %5 daha az hasar", (m, v) => m.guard *= 1 - v),
-                    N("İlk Yardım", "+", 3, .08f, "Kademe başına +%8 kahraman canı", (m, v) => m.heroHpMul += v),
-                    N("Son Direniş", "♥", 1, .01f, "Zirve: kahraman saniyede %1 can yeniler", (m, v) => m.regen += v),
+                    N(Dil.T("Keskin Nişan"), "◎", 3, .06f, Dil.T("Kademe başına +%6 mermi hasarı"), (m, v) => m.dmgMul *= 1 + v),
+                    N(Dil.T("Seri Atış"), "»", 3, .05f, Dil.T("Kademe başına %5 daha hızlı ateş"), (m, v) => m.fireMul *= 1 - v),
+                    N(Dil.T("Mermi Yağmuru"), "✦", 1, 1, Dil.T("Zirve: mermiler +1 düşmanı deler"), (m, v) => m.pierce += (int)v),
+                    N(Dil.T("Toplanma"), "▲", 3, .06f, Dil.T("Kademe başına +%6 başlangıç askeri"), (m, v) => m.startMul += v),
+                    N(Dil.T("Fıçı Ustası"), "◆", 3, .08f, Dil.T("Kademe başına fıçılardan +%8 asker"), (m, v) => m.barrelMul += v),
+                    N(Dil.T("Savaş Narası"), "!", 1, 4, Dil.T("Zirve: yetenek 4 sn hızlı ateş de verir"), (m, v) => m.rapidOnSkill += v),
+                    N(Dil.T("Kalın Zırh"), "■", 3, .05f, Dil.T("Kademe başına %5 daha az hasar"), (m, v) => m.guard *= 1 - v),
+                    N(Dil.T("İlk Yardım"), "+", 3, .08f, Dil.T("Kademe başına +%8 kahraman canı"), (m, v) => m.heroHpMul += v),
+                    N(Dil.T("Son Direniş"), "♥", 1, .01f, Dil.T("Zirve: kahraman saniyede %1 can yeniler"), (m, v) => m.regen += v),
                 }
             },
             // Kaya: kale ve istihkâm
             new Tree
             {
-                branches = new[] { "Kale", "İstihkâm", "Diriliş" }, colors = new[] { "#9fe8ff", "#ffb02e", "#8be39d" },
+                branches = new[] { Dil.T("Kale"), Dil.T("İstihkâm"), Dil.T("Diriliş") }, colors = new[] { "#9fe8ff", "#ffb02e", "#8be39d" },
                 nodes = new[]
                 {
-                    N("Kaya Kalkan", "■", 3, .06f, "Kademe başına %6 daha az hasar", (m, v) => m.guard *= 1 - v),
-                    N("Dev Gövde", "+", 3, .1f, "Kademe başına +%10 kahraman canı", (m, v) => m.heroHpMul += v),
-                    N("Taş Deri", "◈", 1, .12f, "Zirve: alınan hasar %12 daha azalır", (m, v) => m.guard *= 1 - v),
-                    N("Kule Mühendisi", "♜", 3, .15f, "Kademe başına savunma kulesi hasarı +%15", (m, v) => m.turretMul += v),
-                    N("Barikat", "▬", 3, .1f, "Kademe başına tabelalar %10 daha az asker götürür", (m, v) => m.boardMul *= 1 - v),
-                    N("Kule Ustası", "♖", 1, 1, "Zirve: Hayatta Kalma'ya hazır kuleyle başla", (m, v) => m.startTurret += (int)v),
-                    N("Toparlanma", "↺", 3, .03f, "Kademe başına yetenekte +%3 asker geri gelir", (m, v) => m.heal += v),
-                    N("Soğukkanlılık", "◇", 3, .05f, "Kademe başına yetenek %5 daha sık", (m, v) => m.skillCd *= 1 - v),
-                    N("Ölümsüz", "♥", 1, .012f, "Zirve: kahraman saniyede %1,2 can yeniler", (m, v) => m.regen += v),
+                    N(Dil.T("Kaya Kalkan"), "■", 3, .06f, Dil.T("Kademe başına %6 daha az hasar"), (m, v) => m.guard *= 1 - v),
+                    N(Dil.T("Dev Gövde"), "+", 3, .1f, Dil.T("Kademe başına +%10 kahraman canı"), (m, v) => m.heroHpMul += v),
+                    N(Dil.T("Taş Deri"), "◈", 1, .12f, Dil.T("Zirve: alınan hasar %12 daha azalır"), (m, v) => m.guard *= 1 - v),
+                    N(Dil.T("Kule Mühendisi"), "♜", 3, .15f, Dil.T("Kademe başına savunma kulesi hasarı +%15"), (m, v) => m.turretMul += v),
+                    N(Dil.T("Barikat"), "▬", 3, .1f, Dil.T("Kademe başına tabelalar %10 daha az asker götürür"), (m, v) => m.boardMul *= 1 - v),
+                    N(Dil.T("Kule Ustası"), "♖", 1, 1, Dil.T("Zirve: Hayatta Kalma'ya hazır kuleyle başla"), (m, v) => m.startTurret += (int)v),
+                    N(Dil.T("Toparlanma"), "↺", 3, .03f, Dil.T("Kademe başına yetenekte +%3 asker geri gelir"), (m, v) => m.heal += v),
+                    N(Dil.T("Soğukkanlılık"), "◇", 3, .05f, Dil.T("Kademe başına yetenek %5 daha sık"), (m, v) => m.skillCd *= 1 - v),
+                    N(Dil.T("Ölümsüz"), "♥", 1, .012f, Dil.T("Zirve: kahraman saniyede %1,2 can yeniler"), (m, v) => m.regen += v),
                 }
             },
             // Mira: büyü ve simya
             new Tree
             {
-                branches = new[] { "Büyü", "Simya", "Koruma" }, colors = new[] { "#c9b8ff", "#ffe27a", "#7fe8ff" },
+                branches = new[] { Dil.T("Büyü"), Dil.T("Simya"), Dil.T("Koruma") }, colors = new[] { "#c9b8ff", "#ffe27a", "#7fe8ff" },
                 nodes = new[]
                 {
-                    N("Güç Akışı", "✧", 3, .15f, "Kademe başına yetenek hasarı +%15", (m, v) => m.skillMul *= 1 + v),
-                    N("Hızlı Büyü", "◇", 3, .06f, "Kademe başına yetenek %6 daha sık", (m, v) => m.skillCd *= 1 - v),
-                    N("Fırtına", "ϟ", 1, 3, "Zirve: yetenek etkisi 3 sn uzar", (m, v) => m.buffs += v),
-                    N("Fıçı Simyası", "◆", 3, .08f, "Kademe başına fıçılardan +%8 asker", (m, v) => m.barrelMul += v),
-                    N("Altın Kokusu", "$", 3, .05f, "Kademe başına +%5 altın ödülü", (m, v) => m.goldMul += v),
-                    N("Altın Dokunuş", "★", 1, .15f, "Zirve: demir ve yiyecek ödülü +%15", (m, v) => m.marketMul += v),
-                    N("Işık Kalkanı", "◈", 3, .05f, "Kademe başına %5 daha az hasar", (m, v) => m.guard *= 1 - v),
-                    N("Şifa Işığı", "↺", 3, .004f, "Kademe başına saniyede +%0,4 can yenileme", (m, v) => m.regen += v),
-                    N("Koruyucu Ruh", "♥", 1, .25f, "Zirve: +%25 kahraman canı", (m, v) => m.heroHpMul += v),
+                    N(Dil.T("Güç Akışı"), "✧", 3, .15f, Dil.T("Kademe başına yetenek hasarı +%15"), (m, v) => m.skillMul *= 1 + v),
+                    N(Dil.T("Hızlı Büyü"), "◇", 3, .06f, Dil.T("Kademe başına yetenek %6 daha sık"), (m, v) => m.skillCd *= 1 - v),
+                    N(Dil.T("Fırtına"), "ϟ", 1, 3, Dil.T("Zirve: yetenek etkisi 3 sn uzar"), (m, v) => m.buffs += v),
+                    N(Dil.T("Fıçı Simyası"), "◆", 3, .08f, Dil.T("Kademe başına fıçılardan +%8 asker"), (m, v) => m.barrelMul += v),
+                    N(Dil.T("Altın Kokusu"), "$", 3, .05f, Dil.T("Kademe başına +%5 altın ödülü"), (m, v) => m.goldMul += v),
+                    N(Dil.T("Altın Dokunuş"), "★", 1, .15f, Dil.T("Zirve: demir ve yiyecek ödülü +%15"), (m, v) => m.marketMul += v),
+                    N(Dil.T("Işık Kalkanı"), "◈", 3, .05f, Dil.T("Kademe başına %5 daha az hasar"), (m, v) => m.guard *= 1 - v),
+                    N(Dil.T("Şifa Işığı"), "↺", 3, .004f, Dil.T("Kademe başına saniyede +%0,4 can yenileme"), (m, v) => m.regen += v),
+                    N(Dil.T("Koruyucu Ruh"), "♥", 1, .25f, Dil.T("Zirve: +%25 kahraman canı"), (m, v) => m.heroHpMul += v),
                 }
             },
             // Deniz: taretler ve istihkâm
             new Tree
             {
-                branches = new[] { "Taretçi", "Saha İşleri", "Dayanıklılık" }, colors = new[] { "#ffb02e", "#9fe8ff", "#8be39d" },
+                branches = new[] { Dil.T("Taretçi"), Dil.T("Saha İşleri"), Dil.T("Dayanıklılık") }, colors = new[] { "#ffb02e", "#9fe8ff", "#8be39d" },
                 nodes = new[]
                 {
-                    N("Kalibre", "♜", 3, .15f, "Kademe başına taret ve kule hasarı +%15", (m, v) => m.turretMul += v),
-                    N("Uzun Mesai", "◇", 3, 2, "Kademe başına taretler 2 sn daha uzun kalır", (m, v) => m.skillTurret += v),
-                    N("Kale Kulesi", "♖", 1, 1, "Zirve: Hayatta Kalma'ya +1 hazır kuleyle başla", (m, v) => m.startTurret += (int)v),
-                    N("Barikat Ustası", "▬", 3, .1f, "Kademe başına tabelalar %10 daha az asker götürür", (m, v) => m.boardMul *= 1 - v),
-                    N("Fıçı Tamiri", "◆", 3, .08f, "Kademe başına fıçılardan +%8 asker", (m, v) => m.barrelMul += v),
-                    N("Seri Üretim", "»", 1, .15f, "Zirve: yetenek %15 daha sık", (m, v) => m.skillCd *= 1 - v),
-                    N("Çelik Yelek", "■", 3, .05f, "Kademe başına %5 daha az hasar", (m, v) => m.guard *= 1 - v),
-                    N("Saha Hekimi", "+", 3, .08f, "Kademe başına +%8 kahraman canı", (m, v) => m.heroHpMul += v),
-                    N("Onarım Kiti", "↺", 1, .01f, "Zirve: kahraman saniyede %1 can yeniler", (m, v) => m.regen += v),
+                    N(Dil.T("Kalibre"), "♜", 3, .15f, Dil.T("Kademe başına taret ve kule hasarı +%15"), (m, v) => m.turretMul += v),
+                    N(Dil.T("Uzun Mesai"), "◇", 3, 2, Dil.T("Kademe başına taretler 2 sn daha uzun kalır"), (m, v) => m.skillTurret += v),
+                    N(Dil.T("Kale Kulesi"), "♖", 1, 1, Dil.T("Zirve: Hayatta Kalma'ya +1 hazır kuleyle başla"), (m, v) => m.startTurret += (int)v),
+                    N(Dil.T("Barikat Ustası"), "▬", 3, .1f, Dil.T("Kademe başına tabelalar %10 daha az asker götürür"), (m, v) => m.boardMul *= 1 - v),
+                    N(Dil.T("Fıçı Tamiri"), "◆", 3, .08f, Dil.T("Kademe başına fıçılardan +%8 asker"), (m, v) => m.barrelMul += v),
+                    N(Dil.T("Seri Üretim"), "»", 1, .15f, Dil.T("Zirve: yetenek %15 daha sık"), (m, v) => m.skillCd *= 1 - v),
+                    N(Dil.T("Çelik Yelek"), "■", 3, .05f, Dil.T("Kademe başına %5 daha az hasar"), (m, v) => m.guard *= 1 - v),
+                    N(Dil.T("Saha Hekimi"), "+", 3, .08f, Dil.T("Kademe başına +%8 kahraman canı"), (m, v) => m.heroHpMul += v),
+                    N(Dil.T("Onarım Kiti"), "↺", 1, .01f, Dil.T("Zirve: kahraman saniyede %1 can yeniler"), (m, v) => m.regen += v),
                 }
             },
             // Cem: şans ve kapılar
             new Tree
             {
-                branches = new[] { "Şans", "Kapı Ustası", "Blöf" }, colors = new[] { "#ffd23f", "#5ad1ff", "#ff6f91" },
+                branches = new[] { Dil.T("Şans"), Dil.T("Kapı Ustası"), Dil.T("Blöf") }, colors = new[] { "#ffd23f", "#5ad1ff", "#ff6f91" },
                 nodes = new[]
                 {
-                    N("Hileli Zar", "♦", 3, .06f, "Kademe başına yetenek %6 daha sık", (m, v) => m.skillCd *= 1 - v),
-                    N("Büyük Bahis", "✧", 3, .15f, "Kademe başına yetenek hasarı +%15", (m, v) => m.skillMul *= 1 + v),
-                    N("Şanslı Gün", "★", 1, 2, "Zirve: zar etkileri 2 sn uzar", (m, v) => m.buffs += v),
-                    N("Kapı Bekçisi", "▲", 3, .1f, "Kademe başına iyi kapılar %10 daha güçlü", (m, v) => m.gateBoost += v),
-                    N("Sigorta", "■", 3, .12f, "Kademe başına kötü kapıların zararı %12 azalır", (m, v) => m.badGateMul *= 1 - v),
-                    N("Çifte Kâr", "$", 1, .2f, "Zirve: altın ödülü +%20", (m, v) => m.goldMul += v),
-                    N("Poker Yüzü", "◈", 3, .05f, "Kademe başına %5 daha az hasar", (m, v) => m.guard *= 1 - v),
-                    N("Keskin Göz", "◎", 3, .06f, "Kademe başına +%6 mermi hasarı", (m, v) => m.dmgMul *= 1 + v),
-                    N("As Kartı", "♠", 1, .2f, "Zirve: +%20 başlangıç askeri", (m, v) => m.startMul += v),
+                    N(Dil.T("Hileli Zar"), "♦", 3, .06f, Dil.T("Kademe başına yetenek %6 daha sık"), (m, v) => m.skillCd *= 1 - v),
+                    N(Dil.T("Büyük Bahis"), "✧", 3, .15f, Dil.T("Kademe başına yetenek hasarı +%15"), (m, v) => m.skillMul *= 1 + v),
+                    N(Dil.T("Şanslı Gün"), "★", 1, 2, Dil.T("Zirve: zar etkileri 2 sn uzar"), (m, v) => m.buffs += v),
+                    N(Dil.T("Kapı Bekçisi"), "▲", 3, .1f, Dil.T("Kademe başına iyi kapılar %10 daha güçlü"), (m, v) => m.gateBoost += v),
+                    N(Dil.T("Sigorta"), "■", 3, .12f, Dil.T("Kademe başına kötü kapıların zararı %12 azalır"), (m, v) => m.badGateMul *= 1 - v),
+                    N(Dil.T("Çifte Kâr"), "$", 1, .2f, Dil.T("Zirve: altın ödülü +%20"), (m, v) => m.goldMul += v),
+                    N(Dil.T("Poker Yüzü"), "◈", 3, .05f, Dil.T("Kademe başına %5 daha az hasar"), (m, v) => m.guard *= 1 - v),
+                    N(Dil.T("Keskin Göz"), "◎", 3, .06f, Dil.T("Kademe başına +%6 mermi hasarı"), (m, v) => m.dmgMul *= 1 + v),
+                    N(Dil.T("As Kartı"), "♠", 1, .2f, Dil.T("Zirve: +%20 başlangıç askeri"), (m, v) => m.startMul += v),
                 }
             },
         };
@@ -130,9 +130,9 @@ namespace SuruSavasi.Core.Meta
         {
             var n = Trees[hero].nodes[node];
             why = null;
-            if (Rank(d, hero, node) >= n.max) { why = "En üst kademe"; return false; }
-            if (Free(d, hero) <= 0) { why = "Puan yok: kahramanı yükselt"; return false; }
-            if (IsCap(node) && BranchSpent(d, hero, node / 3) < 3) { why = "Bu dala önce 3 puan ver"; return false; }
+            if (Rank(d, hero, node) >= n.max) { why = Dil.T("En üst kademe"); return false; }
+            if (Free(d, hero) <= 0) { why = Dil.T("Puan yok: kahramanı yükselt"); return false; }
+            if (IsCap(node) && BranchSpent(d, hero, node / 3) < 3) { why = Dil.T("Bu dala önce 3 puan ver"); return false; }
             return true;
         }
 

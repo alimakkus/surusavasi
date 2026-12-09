@@ -1,0 +1,1981 @@
+# Sürü Savaşı İngilizce çeviri tablosu: Türkçe<TAB>English. Tools/l10n/extract.py eksikleri listeler.
+not found	not found
+Sunucu modülü yüklenmemiş	Server module not deployed
+Sunucu hatası	Server error
+Bağlantı yok	No connection
+Cloud Code paketi kurulu değil	Cloud Code package not installed
+Bağlanıyor…	Connecting…
+Bağlı	Connected
+Google Play Games bu sürümde kapalı	Google Play Games is disabled in this version
+Google Play Games girişi yapılmadı	Google Play Games sign-in was not completed
+İnternet bağlantısı gerekli: 	Internet connection required: 
+Hesap silindi	Account deleted
+Bu kullanıcı adı alınmış ya da hesap zaten bağlı.	This username is taken or the account is already linked.
+Invalid username or password	Invalid username or password
+Kullanıcı adı ya da şifre yanlış.	Wrong username or password.
+Kullanıcı adı ya da şifre kurallara uymuyor.	Username or password does not meet the rules.
+cloud project	cloud project
+Proje Unity Cloud'a bağlı değil	Project is not linked to Unity Cloud
+Bulut paketi kurulu değil	Cloud package not installed
+ŞAPKA BUMERANGI	HAT BOOMERANG
+YER YARIĞI	GROUND RIFT
+ZEHİR YAĞMURU	POISON RAIN
+BUZ NEFESİ	ICE BREATH
+ÖLÜLERİ ÇAĞIR	RAISE THE DEAD
+ATEŞ DUVARI	FIRE WALL
+KARA KILIÇ	BLACK SWORD
+GÖLGE ADIMI	SHADOW STEP
+KARA DELİK	BLACK HOLE
+Öfke: canı yarıya inince hızlanır	Rage: speeds up below half health
+Atılma: ara ara ileri fırlar	Dash: lunges forward now and then
+Asit: önüne yakıcı birikinti tükürür, kenara kaç	Acid: spits burning puddles ahead, dodge sideways
+Zırh: hasarın yarısını emer. Yetenek zırhı kırar	Armor: absorbs half the damage. Skills break the armor
+Bölünme: ölünce iki küçük zombiye ayrılır	Split: splits into two small zombies when killed
+Kaya: iri kaya atar, 3 kurşunla düşer	Rock: throws a big rock, takes 3 bullets to destroy
+Hayalet: ara ara görünmez olur, kurşun geçer	Ghost: turns invisible now and then, bullets pass through
+Yer sarsıntısı: durdurulamaz dalga, yana kaç	Quake: unstoppable wave, dodge sideways
+Diriliş: ilk ölümde bir kez ayağa kalkar	Revive: gets back up once after the first death
+Buz: isabet ederse ateşin yavaşlar	Ice: slows your fire rate if it hits
+Alev: yakında ölürse patlar, uzaktan vur	Flame: explodes if killed up close, shoot from afar
+Zehir aurası: yanındaki zombileri iyileştirir, önce onu vur	Poison aura: heals nearby zombies, shoot it first
+ZIRH KIRILDI	ARMOR BROKEN
+DİRİLDİ!	REVIVED!
+DONDU! Ateş yavaşladı	FROZEN! Fire rate slowed
+Zombi	Zombie
+Zombie	Zombie
+Koşucu	Runner
+Runner	Runner
+Tükürükçü	Spitter
+Spitter	Spitter
+Zırhlı Zombi	Armored Zombie
+Armored	Armored
+Bölünen	Splitter
+Splitter	Splitter
+Canavar	Brute
+Brute	Brute
+Hayalet	Wraith
+Wraith	Wraith
+Dev	Giant
+Giant	Giant
+Mumya	Mummy
+Mummy	Mummy
+Buz Zombisi	Frost Zombie
+Frost Zombie	Frost Zombie
+Alev Zombisi	Ember Zombie
+Ember Zombie	Ember Zombie
+Zehirli Zombi	Toxic Zombie
+Toxic Zombie	Toxic Zombie
+Şapkalı Zombi	Hatted Zombie
+Zırhlı Dev	Armored Giant
+Zehir Kraliçesi	Poison Queen
+Buz Golemi	Ice Golem
+Mezar Bekçisi	Gravekeeper
+Alev Canavarı	Flame Beast
+Karanlık Şövalye	Dark Knight
+Çürük Dev	Rotten Giant
+Gölge Avcı	Shadow Hunter
+Boşluk Lordu	Void Lord
+Çayır	Meadow
+Orman	Forest
+Köy Yolu	Village Road
+Bataklık	Swamp
+Mezarlık	Graveyard
+Çöl Kenarı	Desert Edge
+Çöl	Desert
+Harabeler	Ruins
+Kayalık	Rocklands
+Dağ Geçidi	Mountain Pass
+Kar Ovası	Snow Plain
+Buzul	Glacier
+Yanardağ Eteği	Volcano Foot
+Lav Nehri	Lava River
+Terk Şehir	Abandoned City
+Fabrika	Factory
+Zehirli Çorak	Toxic Wasteland
+Ölüm Vadisi	Death Valley
+Gölge Diyarı	Shadow Realm
+Boşluk	The Void
+ÇİFT ATEŞ	DOUBLE SHOT
+HIZLI ATEŞ	RAPID FIRE
+Fıçı	Barrel
+TARET KURULDU	TURRET DEPLOYED
+🎲{0}  +{1} ASKER	🎲{0}  +{1} SOLDIERS
+🎲3  ÇİFT ATEŞ	🎲3  DOUBLE SHOT
+🎲4  HIZLI ATEŞ	🎲4  RAPID FIRE
+🎲5  PATLAYICI	🎲5  EXPLOSIVE
+🎲6  BÜYÜK İKRAMİYE! +{0}	🎲6  JACKPOT! +{0}
+ZAR 	DICE 
+İKİNCİ ŞANS	SECOND CHANCE
+ZAYIF NOKTA!	WEAK SPOT!
+ELİT	ELITE
+ YORULDU!	 IS TIRED!
+YETENEK HAZIR	SKILL READY
+Yıkıldı	Destroyed
+ZAYIF NOKTA ×3	WEAK SPOT ×3
+SON AŞAMA! Zırh kırıldı	FINAL PHASE! Armor broken
+ÖFKELENDİ! Zırhı çatladı	ENRAGED! Armor cracked
+Hasar +%{0:0}	Damage +{0:0}%
+Hızlı ateş {0:0} sn	Rapid fire {0:0} s
+Can +%{0:0}	Health +{0:0}%
+Elit 	Elite 
+Bronz	Bronze
+Gümüş	Silver
+Altın	Gold
+Zombi Avcısı	Zombie Hunter
+Yolun Sonu	End of the Road
+Kurtarıcı	Savior
+Yıldız Toplayıcı	Star Collector
+Yıldız Avcısı	Star Hunter
+yıldız	stars
+Patron Devirici	Boss Slayer
+Dev Avcısı	Giant Hunter
+Kule Fatihi	Tower Conqueror
+Kule Efendisi	Tower Master
+kat (rekor)	floors (record)
+Patron Avcısı	Boss Hunter
+Baş Avcı	Master Hunter
+% hasar (rekor)	% damage (record)
+Hayatta Kalan	Survivor
+Yıkılmaz	Unbreakable
+dalga (rekor)	waves (record)
+Kapı Ustası	Gate Master
+iyi kapı	good gates
+Şanslı Zar	Lucky Dice
+Talih Kuşu	Fortune Seeker
+büyük ikramiye	jackpots
+Mühendislik	Engineering
+Baş Mühendis	Chief Engineer
+Lig Yıldızı	League Star
+Lig Ustası	League Master
+en yüksek lig	highest league
+Koleksiyoncu	Collector
+Usta İnşaatçı	Master Builder
+Kale Mimarı	Fortress Architect
+Karargâh seviyesi	HQ level
+Demir	Iron
+Kızıl	Crimson
+Gece	Night
+Kurt	Wolf
+Çelik	Steel
+Fırtına	Storm
+Yıldız	Star
+Kara	Black
+Gök	Sky
+Ateş	Fire
+Buz	Ice
+Aslan	Lion
+Muhafızlar	Guardians
+Kalkan	Shield
+Sürüsü	Horde
+Lejyonu	Legion
+Kardeşliği	Brotherhood
+Bekçileri	Wardens
+Kartalları	Eagles
+Ordusu	Army
+Akıncıları	Raiders
+Kalesi	Fortress
+KurtAvcı	WolfHunter
+GeceBekçisi	NightWatch
+AyşeSavaşçı	AyseWarrior
+Kılıç_Arslan	Sword_Lion
+Derya	Derya
+ZombiKıran	ZombieBreaker
+Yağız	Yagiz
+Selin	Selin
+KaraŞahin	BlackHawk
+Defne	Defne
+ÇelikYumruk	SteelFist
+Emre	Emre
+Nisan	Nisan
+Atlas	Atlas
+Ece	Ece
+Ozan	Ozan
+Melis	Melis
+Batu	Batu
+SürüLideri	HordeLeader
+İpek	Ipek
+Ceren	Ceren
+Yiğit	Yigit
+Onur	Onur
+Ad 3–20 karakter olmalı	Name must be 3–20 characters
+Adda yalnızca harf, rakam ve boşluk olabilir	Name can only contain letters, digits and spaces
+Etiket 2–4 karakter olmalı	Tag must be 2–4 characters
+Etikette yalnızca harf ve rakam olabilir	Tag can only contain letters and digits
+Bu ad kullanılıyor	This name is taken
+Sistem	System
+[{0}] {1} kuruldu. Lider sensin!	[{0}] {1} founded. You are the leader!
+ittifaka katıldı. Merhaba!	joined the alliance. Hello!
+başvurusu kabul edildi. Teşekkürler lider!	application accepted. Thanks, leader!
+{0} ittifaktan çıkarıldı.	{0} was removed from the alliance.
+{0} subay yapıldı.	{0} was made an officer.
+{0} artık üye.	{0} is now a member.
+Sen	You
+İttifaka katıldın. Hoş geldin!	You joined the alliance. Welcome!
+Hoş geldin! Günlük bağışları unutma, patronu hafta bitmeden düşürelim.	Welcome! Don't forget the daily donations, let's take down the boss before the week ends.
+{0} {1} bağışladı.	donated {0} {1}.
+altın	gold
+Kışla	Barracks
+Çiftlik	Farm
+Altın Madeni	Gold Mine
+Demir Ocağı	Iron Forge
+Hastane	Hospital
+Kale Duvarı	Castle Wall
+Silahhane	Armory
+Karargâh	Headquarters
+{0} Sv. {1}	{0} Lv. {1}
+inşaatı için yardım istedi.	asked for help with construction.
+ve {0} kişi inşaatına yardım etti.	and {0} others helped with construction.
+inşaatına yardım etti.	helped with construction.
+patrona %{0:0.0} hasar verdi.	dealt {0:0.0}% damage to the boss.
+Hızlandırıcı	Speed-up
+İnşaatı 1 saat kısaltır	Cuts construction by 1 hour
+5 kahraman parçası	5 hero shards
+Kilitli kahramana	For a locked hero
+Kaynak sandığı	Resource chest
+Altın, demir, yiyecek	Gold, iron, food
+Nadir ekipman	Rare gear
+Rastgele yuva	Random slot
++50 enerji	+50 energy
+Harita: canavar ve bekçiler için	Map: for monsters and guards
++1 hızlandırıcı	+1 speed-up
++5 {0} parçası	+5 {0} shards
++{0} altın	+{0} gold
++{0} altın, +{1} demir, +{2} yiyecek	+{0} gold, +{1} iron, +{2} food
+{0} (Nadir)	{0} (Rare)
+Merhaba herkese!	Hello everyone!
+Yardım lazım!	Need help!
+Teşekkürler!	Thanks!
+Patrona saldırıyorum!	Attacking the boss!
+Bağışımı yaptım.	Made my donation.
+Harika iş çıkardınız!	Great job, everyone!
+{0} altın bağışladı.	donated {0} gold.
+patrona %{1} hasar verdi.	dealt {1}% damage to the boss.
+{2} kişinin inşaatına yardım etti.	helped {2} people with construction.
+Kışla'yı Sv. {3} yaptı.	upgraded Barracks to Lv. {3}.
+kahramanını yükseltti.	upgraded their hero.
+Günaydın ittifak!	Good morning, alliance!
+Patron bu hafta düşer bence	I think the boss goes down this week
+Bağışları unutmayın	Don't forget the donations
+Kim kulede kaçıncı katta?	Which floor is everyone on in the tower?
+Hayatta kalmada 20. dalgayı geçtim!	Beat wave 20 in Survival!
+Yardımlar için teşekkürler	Thanks for the help
+İyi geceler herkese	Good night, everyone
+Bereket	Abundance
+Üretim	Production
+Canavar Avcısı	Monster Hunter
+İttifak canavarına hasar	Damage to the alliance monster
+Dayanıklılık	Endurance
+Enerji sınırı	Energy cap
+Düello Ustalığı	Duel Mastery
+Düello puanı	Duel points
+Yardımlaşma	Teamwork
+İnşaat başına yardım	Help per construction
+Maden Ustalığı	Mining Mastery
+Madenden gelen kaynak	Resources from mines
+Ar-Ge: {0} {1}. seviyeye çıktı ({2} {3}).	R&D: {0} reached level {1} ({2} {3}).
+İnşaat Günü	Construction Day
+Bina yükselt, üretim topla, ittifaka yardım et	Upgrade buildings, collect production, help the alliance
+Savaş Günü	Battle Day
+Bölüm geç, 3 yıldız al, patron devir	Clear levels, get 3 stars, defeat bosses
+Eğitim Günü	Training Day
+Asker eğit, yetenek aç, bağış yap	Train soldiers, unlock skills, donate
+Meydan Okuma	Challenge
+Kule, Hayatta Kalma ve Patron Avı	Tower, Survival and Boss Hunt
+Ortak Güç	Joint Power
+İttifak patronu, bağış, yardım, görevler	Alliance boss, donations, help, quests
+Topyekün Savaş	Total War
+Her iş puan verir (%60) · gün 4 galibiyet sayar	Everything scores (60%) · day 4 counts as a win
+Pzt	Mon
+Sal	Tue
+Çar	Wed
+Per	Thu
+Cum	Fri
+Cmt	Sat
+Paz	Sun
+İttifak düellosunu kazandık! Ödüller dağıtıldı.	We won the alliance duel! Rewards distributed.
+Düelloyu kaybettik. Teselli sandıkları dağıtıldı.	We lost the duel. Consolation chests distributed.
+{0} gün {1} saat	{0} d {1} h
+{0} gün	{0} d
+{0} saat {1} dakika	{0} h {1} min
+{0} saat	{0} h
+{0} dakika	{0} min
+bolum;kazanma_orani;ort_yildiz;ort_sure\n	bolum;kazanma_orani;ort_yildiz;ort_sure\n
+bolum;hedef_bina;hedef_pay;yukseltmesiz_pay;zorluk\n	bolum;hedef_bina;hedef_pay;yukseltmesiz_pay;zorluk\n
+TABLO: 	TABLE: 
+bolum;deneme;yildiz;saat;altin;demir;yiyecek;elmas;ort_bina;karargah;kahraman;silah;savas_sn\n	bolum;deneme;yildiz;saat;altin;demir;yiyecek;elmas;ort_bina;karargah;kahraman;silah;savas_sn\n
+Dakikada {0} yiyecek	{0} food per minute
+Kahraman canı +%{0}	Hero health +{0}%
+Dakikada {0} altın	{0} gold per minute
+Zafer altını +%{0}	Victory gold +{0}%
+Dakikada {0} demir	{0} iron per minute
+Yetenek bekleme −%{0}	Skill cooldown −{0}%
+Ateş gücü +%{0}	Firepower +{0}%
+Yetenek +%{0}, yeni silahlar açar	Skill +{0}%, unlocks new weapons
+Başlangıç gücü +%{0}	Starting power +{0}%
++{0} asker	+{0} soldiers
+Savaşta can yenilenmesi %{0}/sn	Health regen in battle {0}%/s
+Gözetleme Kulesi	Watchtower
+Ateş hızı +%{0}	Fire rate +{0}%
+Pazar	Market
+Takas oranı %{0}	Trade rate {0}%
+Zafer demir/yiyeceği +%{0}	Victory iron/food +{0}%
+Diğer binalar en fazla Sv. {0}	Other buildings up to Lv. {0}
+Alınan hasar −%{0}	Damage taken −{0}%
+Ek hasar −%{0}	Extra damage −{0}%
+Uzaktan vur, canı yarıya inince hızlanır: önce zayıflayanı bitir.	Shoot from afar, it speeds up at half health: finish off the weakened one first.
+Atılmadan önce kısa durur. Yakına gelmeden vurmak için orduyu önüne çek.	It pauses briefly before lunging. Move your army in front to hit it before it gets close.
+Asit önüne düşer ve yolla birlikte kayar: birikintiye girmeden yana geç.	Acid lands ahead and slides with the road: step aside before you enter the puddle.
+Zırh çubuğu bitene kadar hasarın yarısı gider. Yeteneği zırhlılara sakla.	Half your damage is lost until the armor bar is gone. Save your skill for armored ones.
+Öldürünce iki küçük zombi çıkar: hemen arkasından ateşe devam et.	Killing it spawns two small zombies: keep firing right behind it.
+Kayası 3 kurşunla düşer: kayanın hizasında kal ve vur, kaçmak zorunda kalmazsın.	Its rock falls after 3 bullets: stay in line with the rock and shoot, no need to dodge.
+Silikleşince kurşun geçer. Görünür olduğu anı bekle ya da yeteneği kullan.	Bullets pass through while it fades. Wait for it to be visible or use your skill.
+Dalgası durdurulamaz ama yavaştır: geldiğini görünce şerit değiştir.	Its wave can't be stopped but it's slow: change lanes when you see it coming.
+İlk ölümde ayağa kalkar ama dirilirken hareketsizdir: ikinci kez çabuk bitir.	It gets back up after the first death but can't move while reviving: finish it quickly the second time.
+Buz mermisini kurşunla düşür; değerse ateşin yavaşlar.	Shoot down its ice bullet; if it hits, your fire rate slows.
+Yakında ölürse patlar: alev zombisini ordudan uzaktayken bitir.	It explodes if killed up close: finish the ember zombie while it's far from your army.
+Yanındakileri iyileştirir: kalabalıkta önce onu hedefle.	It heals those around it: target it first in a crowd.
+Kâbus 	Nightmare 
+Şapkacının Bastonu	Hatter's Cane
+Mermilerin kaya ve şapka gibi düşman mermilerini tek vuruşta düşürür	Your bullets destroy enemy projectiles like rocks and hats in one hit
+Dev Kalkanı	Giant's Shield
+Yer yarığı ve dev dalgası yarı hasar verir	Ground rifts and giant waves deal half damage
+Kraliçenin Panzehiri	Queen's Antidote
+Zehir ve asit alanları %60 daha az yakar	Poison and acid areas burn 60% less
+Buz Kalbi	Heart of Ice
+Buz mermileri ateşini yavaşlatamaz	Ice bullets can't slow your fire rate
+Mezarcı Feneri	Gravekeeper's Lantern
+Mumyalar dirilemez, çağrılan ölüler yarı canla gelir	Mummies can't revive, summoned dead come with half health
+Ateş Pelerini	Fire Cloak
+Ateş duvarı, ateş topu ve alev patlaması yarı hasar verir	Fire walls, fireballs and flame blasts deal half damage
+Kara Kılıç	Black Sword
+Zırhları ilk vuruşta kırar	Breaks armor on the first hit
+Kasap Satırı	Butcher's Cleaver
+Bölünenin parçaları yarı canla doğar, iri düşmanlara +%15 hasar	Splitter pieces spawn with half health, +15% damage to large enemies
+Gölge Pelerini	Shadow Cloak
+Görünmez hayaletleri de vurursun, hançerler yarı hasar verir	You can hit invisible wraiths too, daggers deal half damage
+Boşluk Kristali	Void Crystal
+Kara delik seni çekemez, yetenek %10 daha çabuk dolar	The black hole can't pull you, skill charges 10% faster
+{0} bölüm geç	Clear {0} levels
+{0} düşman öldür	Kill {0} enemies
+{0} fıçı topla	Collect {0} barrels
+{0} güçlendirme topla	Collect {0} power-ups
+Yeteneği {0} kez kullan	Use your skill {0} times
+{0} bölümü 3 yıldızla bitir	Finish {0} levels with 3 stars
+{0} bina yükseltmeye başla	Start {0} building upgrades
+Üste {0} kez üretim topla	Collect production at base {0} times
+{0} iyi kapıdan geç	Pass through {0} good gates
+{0} patron ya da elit yen	Defeat {0} bosses or elites
+Kule Tırmanışı'nda {0} kat çık	Climb {0} floors in Tower Climb
+Patron Avı'nda {0} kez Gümüş ya da üstü al	Get Silver or better {0} times in Boss Hunt
+Hayatta Kalma'da toplam {0} dalga geç	Clear {0} waves in total in Survival
+Ligde {0} puan topla	Earn {0} points in the league
+Deniz ile {0} kez taret kur	Deploy a turret {0} times with Deniz
+Cem ile zarda 6 at	Roll a 6 with Cem
+Yetenek ağacına {0} puan ver	Spend {0} points in the talent tree
+Hafta Sonu Şöleni	Weekend Feast
+Tüm bölüm ödülleri ×1,5	All level rewards ×1.5
+Altın Hücumu	Gold Rush
+Bölüm altını ×2	Level gold ×2
+Demir Fırtınası	Iron Storm
+Bölüm demiri ×2	Level iron ×2
+Elmas Cuması	Diamond Friday
+İlk geçişte elmas ×2	Diamonds ×2 on first clear
+Kolay	Easy
+Normal	Normal
+Zor	Hard
+Okçu	Archer
+Top	Cannon
+Yiyecek	Food
+Altın 	Gold 
+Bu maden artık yok	This mine is gone
+Bekçi zaten yenildi	The guard is already defeated
+Yeterli enerji yok	Not enough energy
+Önce madenin bekçisini yen	Defeat the mine's guard first
+Aynı anda en çok {0} sefer (bölüm ilerledikçe artar)	At most {0} marches at once (increases as you progress)
+Silah	Weapon
+Zırh	Armor
+Muska	Amulet
+Sıradan	Common
+Nadir	Rare
+Epik	Epic
+Efsanevi	Legendary
+Paslı Bıçak	Rusty Knife
+Çelik Kılıç	Steel Sword
+Gök Mızrağı	Sky Spear
+Ejder Dişi	Dragon Fang
+Deri Yelek	Leather Vest
+Zincir Zırh	Chain Mail
+Kale Zırhı	Castle Armor
+Titan Kalkanı	Titan Shield
+Kemik Kolye	Bone Necklace
+Ay Taşı	Moonstone
+Ruh Kristali	Soul Crystal
+Güneş Mührü	Sun Seal
+Kâbus ganimeti	Nightmare loot
+Patron ganimeti	Boss loot
+Hasar +{0}	Damage +{0}
+Alınan hasar −{0}, can +{1}	Damage taken −{0}, health +{1}
+Yetenek +{0}, bekleme −{1}	Skill +{0}, cooldown −{1}
+\n<color=#ffb02e><b>+{0} {1} parçası</b> ({2}/{3})</color>	\n<color=#ffb02e><b>+{0} {1} shards</b> ({2}/{3})</color>
++2 hızlandırıcı	+2 speed-ups
+Tüm kahramanlar açık: +1 hızlandırıcı	All heroes unlocked: +1 speed-up
+Elmas	Diamonds
+Usta	Master
+Cem	Cem
+Asya	Asya
+Kerem	Kerem
+Ilgaz	Ilgaz
+Pelin	Pelin
+TaşDuvar	StoneWall
+Eylül	Eylul
+Hira	Hira
+Alp	Alp
+Nehir	Nehir
+Doruk	Doruk
+Gökay	Gokay
+Keskin Mermi	Sharp Bullet
++%20 mermi hasarı	+20% bullet damage
+Takviye	Reinforcements
++%25 başlangıç askeri	+25% starting soldiers
+Hızlı Tetik	Quick Trigger
+%12 daha hızlı ateş	12% faster fire rate
+%15 daha az hasar al	Take 15% less damage
+Odak	Focus
+Yetenek %20 daha sık	Skill 20% more often
+Yıkım	Destruction
+Yetenek hasarı +%50	Skill damage +50%
+Can Pınarı	Fountain of Life
++%20 kahraman canı, can yenilenir	+20% hero health, health regenerates
+Delici Mermi	Piercing Bullet
+Mermiler +1 düşmanı deler	Bullets pierce +1 enemy
+Patlayıcı	Explosive
+Mermiler çevreye patlar	Bullets explode around them
+Ganimetçi	Looter
+Kat ödülleri +%30	Floor rewards +30%
+Savunma Kulesi	Defense Tower
+Şifa	Healing
+İnşaat ve üretim	Construction and production
+Sezon ve etkinlikler	Season and events
+İttifak	Alliance
+Hatırlatmalar	Reminders
+İnşaat tamamlandı!	Construction complete!
+{0} {1}. seviyeye ulaştı. İnşaatçın yeni iş bekliyor.	{0} reached level {1}. Your builder is waiting for a new job.
+Depolar doldu	Storage full
+Üretim duruyor! Toplamazsan kaynak boşa gider.	Production has stopped! Resources go to waste if you don't collect.
+Askerler hazır	Soldiers ready
+Kışla'da {0} asker savaşa hazır.	{0} soldiers are ready for battle at the Barracks.
+Zombiler kapıda!	Zombies at the gate!
+Üs savunması yeniden hazır. Kuleleri kur, ödülü kap.	Base defense is ready again. Build the towers, grab the reward.
+{0}: {1}. kademedesin, {2} kademe eksik. Ödülleri kaçırma!	{0}: you're on tier {1}, {2} tiers to go. Don't miss the rewards!
+Yeni sezon başladı: {0}	New season started: {0}
+Yeni ödüller, yeni sezon görevleri. Kademe 1'den başla!	New rewards, new season quests. Start from tier 1!
+Yeni sezon görevleri	New season quests
+Bu haftanın 3 görevi seni bekliyor: her biri +{0} SP.	This week's 3 quests are waiting: +{0} SP each.
+Alınmamış sezon ödüllerin var	You have unclaimed season rewards
+{0} ödül seni bekliyor. Sezon Bileti ekranından al!	{0} rewards are waiting. Claim them on the Season Pass screen!
+Kar Fırtınası başladı!	The Snowstorm has begun!
+Hafta sonu etkinliği: düşmanlar yavaş ama dayanıklı. Her zafer +{0} SP ve elmas!	Weekend event: enemies are slow but tough. Every victory gives +{0} SP and diamonds!
+Fırtına yakında diniyor	The storm is ending soon
+Kar Fırtınası bu gece bitiyor. Haklarını kullan, sezon puanını kap!	The Snowstorm ends tonight. Use your attempts, grab the season points!
+İttifaktan yardım geldi	Help arrived from the alliance
+Üyeler {0} kez yardım etti, inşaatın kısaldı. Teşekkür etmeyi unutma!	Members helped {0} times, your construction got shorter. Don't forget to say thanks!
+Patron sandığın hazır	Your boss chest is ready
+İttifak patronunda {0} sandık seni bekliyor.	{0} chests are waiting for you at the alliance boss.
+İttifak patronunda bir sandık seni bekliyor.	A chest is waiting for you at the alliance boss.
+İttifak patronu %{0}'te!	The alliance boss is at {0}%!
+%{0} sandığı açıldı. Gel al, sonra patrona sen de vur!	The {0}% chest is open. Come claim it, then hit the boss yourself!
+Patron devrilmek üzere	The boss is about to fall
+Hafta bitmeden ittifak patronuna son darbeyi sen vur!	Land the final blow on the alliance boss before the week ends!
+İttifakın bağışını bekliyor	Your alliance is waiting for your donation
+Bugünkü bağışını yaptın mı?	Have you donated today?
+Günde 5 bağış: katkı puanı topla, ittifakın seviye atlasın.	5 donations a day: earn contribution points, level up your alliance.
+İttifak canavarı çıktı!	An alliance monster appeared!
+Bölgende canavar var. Hasar ver, ganimetten payını al!	There's a monster in your region. Deal damage, take your share of the loot!
+Seferin döndü	Your march is back
+Askerlerin madenden kaynakla döndü. Haritadan topla, yeni sefere gönder!	Your soldiers returned from the mine with resources. Collect them on the map and send a new march!
+Zombi İstilası bitiyor	The Zombie Invasion is ending
+Bu gece bitiyor! {0} madalyan var, İstila Mağazası'na bak.	It ends tonight! You have {0} medals, check the Invasion Shop.
+Zombi İstilası başladı!	The Zombie Invasion has begun!
+Maden bekçileri altına döndü: madalya topla, altın canavarı ittifakınla devir!	Mine guards turned golden: collect medals, take down the golden monster with your alliance!
+Enerjin doldu	Energy full
+Madenlerin bekçileri seni bekliyor. Enerjin boşa gitmesin!	The mine guards are waiting for you. Don't let your energy go to waste!
+Günlük ödülün hazır	Your daily reward is ready
+Giriş ödülün seni bekliyor	Your login reward is waiting
+Serini bozma!	Don't break your streak!
+Bugünün ödülünü al, günlük görevlere bak.	Claim today's reward, check the daily quests.
+Sürü yaklaşıyor…	The horde is coming…
+Askerlerin seni bekliyor komutan. Bir bölüm daha?	Your soldiers are waiting for you, commander. One more level?
+Üssün seni özledi	Your base misses you
+Kaynakların birikti ve seni bir hoş geldin hediyesi bekliyor. Geri dön!	Your resources piled up and a welcome gift is waiting for you. Come back!
+Kaynakların birikti, zombiler çoğaldı. Geri dön!	Your resources piled up, the zombies multiplied. Come back!
+{0} {1} parçası + {2} elmas	{0} {1} shards + {2} diamonds
+{0} {1} görünümü + {2} elmas	{0} {1} skin + {2} diamonds
+{0} elmas (tüm görünümler sende)	{0} diamonds (you own all skins)
++{0} {1} parçası	+{0} {1} shards
+{0} {1} görünümü	{0} {1} skin
+Ayaz	Ayaz
+Boşluk Büyücüsü	Void Mage
+Boşluk Dalgası	Void Wave
+Ekrandaki herkese ateş gücünün 1,5 saniyesi kadar hasar verir	Deals damage to everyone on screen equal to 1.5 seconds of your firepower
+Yetenek %15 daha hızlı dolar	Skill charges 15% faster
+Yetenek ayrıca 4 sn hızlı ateş verir	Skill also gives 4 s of rapid fire
+Kaya	Kaya
+Zırhlı Komutan	Armored Commander
+Siper Çağrısı	Call to Cover
+Ekrana hasar verir ve askerlerinin %15'ini geri getirir	Damages the screen and brings back 15% of your soldiers
+Düşman ve tabela hasarı %20 azalır	Enemy and sign damage reduced by 20%
+Alınan hasar ayrıca %10 azalır	Damage taken also reduced by 10%
+Mira	Mira
+Keskin Nişancı	Sharpshooter
+Kurşun Fırtınası	Bullet Storm
+Hafif hasar verir, 8 sn çift ve hızlı ateş açar	Deals light damage, enables double and rapid fire for 8 s
+Ateş hızı %14 artar	Fire rate +14%
+Çift ve hızlı ateş 12 sn sürer	Double and rapid fire last 12 s
+Deniz	Deniz
+Mühendis	Engineer
+Taret Kur	Deploy Turret
+Hasar verir ve 10 sn yolun iki yanına ateş eden taret kurar	Deals damage and deploys a turret that fires on both sides of the road for 10 s
+Kule/taret %50 güçlü, kuleyle başlar	Tower/turret 50% stronger, starts with a tower
+Taretler 15 sn kalır	Turrets last 15 s
+Kumarbaz	Gambler
+Zar At	Roll the Dice
+Hasar verir ve zar atar: asker, çift/hızlı ateş, patlayıcı ya da büyük ikramiye	Deals damage and rolls a die: soldiers, double/rapid fire, explosive or jackpot
+İyi kapılar %25 daha güçlü	Good gates are 25% stronger
+Kötü kapıların zararı yarıya iner	Bad gates do half the harm
+Tabanca	Pistol
+Dengeli, her işe yarar	Balanced, good for everything
+Delici Tüfek	Piercing Rifle
+Mermi bir düşmanı delip arkasındakine de vurur	Bullet pierces one enemy and hits the one behind
+Alev Atar	Flamethrower
+Çok hızlı, orta menzilli alev	Very fast, medium-range flame
+Roketatar	Rocket Launcher
+Yavaş ama her mermi patlar	Slow but every shot explodes
+1. bölümü geç	Clear level 1
+{0} kur	Build a {0}
+Üste üretim topla	Collect production at base
+3. bölümü geç	Clear level 3
+5. bölümü geç	Clear level 5
+Karargâh'ı 2. seviyeye çıkar	Upgrade the Headquarters to level 2
+Bir üs savunmasını kazan	Win a base defense
+10. bölümün patronunu yen	Defeat the boss of level 10
+Kahramanını 2. seviyeye çıkar	Upgrade your hero to level 2
+Gece baskınında 3 zombi yen	Defeat 3 zombies in a night raid
+Toplam 30 yıldız topla	Collect 30 stars in total
+{0}. bölümün patronunu yen	Defeat the boss of level {0}
+{0}. bölümü geç	Clear level {0}
+{0} binasını {1}. seviyeye çıkar	Upgrade {0} to level {1}
+Karargâh'ı {0}. seviyeye çıkar	Upgrade the Headquarters to level {0}
+Toplam {0} yıldız topla	Collect {0} stars in total
+{0} üs savunması kazan	Win {0} base defenses
+Gece baskınında {0} zombi yen	Defeat {0} zombies in night raids
+Kahramanını {0}. seviyeye çıkar	Upgrade your hero to level {0}
+Bir silahı {0}. seviyeye çıkar	Upgrade a weapon to level {0}
+Bronz Arena	Bronze Arena
+Gümüş Arena	Silver Arena
+Altın Arena	Gold Arena
+Kristal Arena	Crystal Arena
+Şampiyon Arena	Champion Arena
+Efsane Arena	Legend Arena
+Kurt Kalesi	Wolf Keep
+Demir Köy	Iron Village
+Kızılyurt	Redland
+Karakaya	Blackrock
+Sisli Vadi	Misty Valley
+Yanık Ova	Burnt Plain
+Taşhisar	Stonehold
+Kuzgun Yuvası	Raven's Nest
+Ayazköy	Frostvale
+Boz Tepe	Grey Hill
+Çakal Obası	Jackal Camp
+Gökbayır	Skyridge
+Kara Orman	Dark Forest
+Yıldızlı Köy	Starry Village
+Selvi Köyü	Cypress Village
+Eski Kale	Old Castle
+Kuru Dere	Dry Creek
+Kartal Yuvası	Eagle's Nest
+Paslı Değirmen	Rusty Mill
+Kayıp Kasaba	Lost Town
+Sarıtaş	Yellowstone
+Uzun Yayla	Long Plateau
+Gümüşsu	Silverwater
+Ateş Ocağı	Fire Forge
+SİS	MST
+ATŞ	FIR
+GÖK	SKY
+TAŞ	STN
+Yağma {0}. bölümde açılır	Raid unlocks at level {0}
+Önce Kışla kur	Build the Barracks first
+En az {0} eğitimli asker gerekli (Kışla'da eğit)	At least {0} trained soldiers needed (train them at the Barracks)
+ Muhafızı	 Guardian
+Kış Uyanışı	Winter Awakening
+Buz Sürüsü	Ice Horde
+Bahar Kaçışı	Spring Escape
+Kızıl Yaz	Crimson Summer
+Kum Fırtınası	Sandstorm
+Hasat Gecesi	Harvest Night
+Sis Ayı	Fog Moon
+Demir Kış	Iron Winter
+{0} altın	{0} gold
+{0} demir	{0} iron
+{0} yiyecek	{0} food
+{0} elmas	{0} diamonds
+{0} kahraman parçası	{0} hero shards
+1 hızlandırıcı	1 speed-up
+{0} hızlandırıcı	{0} speed-ups
+Epik ekipman	Epic gear
+Sezon unvanı	Season title
+{0} görünümü (5 kahraman)	{0} skin (5 heroes)
+Kahraman görünümü	Hero skin
+25 savaş kazan	Win 25 battles
+8 patron ya da elit yen	Defeat 8 bosses or elites
+6 bina geliştir	Upgrade 6 buildings
+10 bölümü 3 yıldızla bitir	Finish 10 levels with 3 stars
+10 kez asker eğit	Train soldiers 10 times
+60 iyi kapıdan geç	Pass through 60 good gates
+12 günlük görev tamamla	Complete 12 daily quests
+Kulede 15 kat çık	Climb 15 floors in the tower
+Hayatta Kalma'da 40 dalga geç	Clear 40 waves in Survival
+Patron Avı'nda 5 kademe aç	Unlock 5 tiers in Boss Hunt
+3 yetenek puanı harca	Spend 3 talent points
+{0} {1} parçası	{0} {1} shards
+{0} altın (tüm kahramanlar açık)	{0} gold (all heroes unlocked)
+Unvan: {0}	Title: {0}
+{0} görünümü (5 kahraman) + {1} elmas	{0} skin (5 heroes) + {1} diamonds
+Bonus sandık: {0} altın, {1} yiyecek	Bonus chest: {0} gold, {1} food
+, 10 elmas	, 10 diamonds
+{0} Gazisi	{0} Veteran
+Klasik	Classic
+Bayram	Festival
+Kahramanın ilk görünümü.	The hero's first look.
+Altın zırh ve pelerin, etrafında parıltılar.	Golden armor and cape, with sparkles around.
+Gece mavisi pelerin, parlayan gözler, yıldız tozu.	Midnight blue cape, glowing eyes, stardust.
+Kırmızı-beyaz pelerin ve uçuşan konfeti. Ligden de kazanılır.	Red and white cape with flying confetti. Can also be earned in the league.
+Buz tacı, dönen kristaller, kar taneleri. 1. sezona özel.	Ice crown, spinning crystals, snowflakes. Exclusive to season 1.
+Son Sığınak	The Last Refuge
+Çamurlu Yollar	Muddy Roads
+Ölülerin Toprağı	Land of the Dead
+Kum ve Taş	Sand and Stone
+Dağların Sırrı	Secret of the Mountains
+Beyaz Sessizlik	White Silence
+Ateşin Kalbi	Heart of Fire
+Çürüyen Şehir	The Rotting City
+Gölgelerin Vadisi	Valley of Shadows
+Boşluğun Kapısı	Gate of the Void
+Muhtar Nuri	Headman Nuri
+1. Bölüm: Son Sığınak	Chapter 1: The Last Refuge
+nuri|Uyan evlat! Kuzeyden bir sürü geliyor. Binlercesi... Köyümüz bu ovada kalan son sığınak.	nuri|Wake up, son! A horde is coming from the north. Thousands of them... Our village is the last refuge left on this plain.
+ayaz|Sesleri duyuyorum, muhtar. Boşluğun soğuğu onlarla birlikte geliyor.	ayaz|I hear them, headman. The cold of the Void comes with them.
+nuri|Askerlerimiz az ama yürekleri büyük. Yolda fıçıları topla, her fıçı yeni bir savaşçı demek.	nuri|We have few soldiers but they have big hearts. Collect the barrels on the road, every barrel means a new fighter.
+ayaz|O zaman yola çıkalım. Bu köy düşmeyecek.	ayaz|Then let's get going. This village will not fall.
+Ormanın Kenarında	At the Forest's Edge
+boss|Hıııh... Yeni etler! Şapkam da benim kadar aç!	boss|Hhhhh... Fresh meat! My hat is just as hungry as I am!
+ayaz|Şu şapkayı da seni de buraya gömeceğiz.	ayaz|We'll bury you and that hat right here.
+İlk Zafer	First Victory
+nuri|Başardın! Köyde herkes senin adını konuşuyor.	nuri|You did it! Everyone in the village is talking about you.
+ayaz|Bu sadece öncüydü. Sürüyü biri yönetiyor... Bunu hissediyorum.	ayaz|That was only the vanguard. Someone is leading the horde... I can feel it.
+nuri|Güneydeki yolda zırhlı bir komutanın askerleriyle sıkıştığı söyleniyor. Ona yardım edersen bize katılabilir.	nuri|They say an armored commander is trapped with his soldiers on the southern road. If you help him, he may join us.
+2. Bölüm: Çamurlu Yollar	Chapter 2: Muddy Roads
+kaya|Sen de kimsin? Ah... Muhtar Nuri'nin büyücüsü! Tam zamanında geldin.	kaya|And who are you? Ah... Headman Nuri's mage! Right on time.
+ayaz|Ayaz. Adamlarınla birlikte köye gel, Kaya. Orada surlarımız var.	ayaz|Ayaz. Bring your men to the village, Kaya. We have walls there.
+kaya|Bataklığı geçmeden olmaz. Orada bir dev var; yarısı zırh, yarısı çürük et.	kaya|Not before we cross the swamp. There's a giant in there; half armor, half rotten flesh.
+ayaz|Önce o zaman.	ayaz|Then that comes first.
+Bataklığın Devi	The Giant of the Swamp
+boss|KIRAR... EZERİM... ZIRHIM DELİNMEZ!	boss|BREAK... CRUSH... MY ARMOR CAN'T BE PIERCED!
+kaya|Her zırhın bir dikiş yeri vardır. Askerler, dağılın ve ateş!	kaya|Every armor has a seam. Soldiers, spread out and fire!
+Kaya Katıldı	Kaya Joined
+kaya|Bu devin zırhında bir işaret var: mor bir göz. Hepsinde aynı damga.	kaya|There's a mark on this giant's armor: a purple eye. They all bear the same brand.
+ayaz|Boşluğun işareti. Biri ölüleri ordu gibi kullanıyor.	ayaz|The mark of the Void. Someone is using the dead like an army.
+kaya|O zaman ordumuz onlarınkinden daha büyük olmalı. Kışlayı büyütün, asker eğitelim!	kaya|Then our army must be bigger than theirs. Expand the barracks, let's train soldiers!
+3. Bölüm: Ölülerin Toprağı	Chapter 3: Land of the Dead
+mira|Kıpırdama. Okum başının yanındaki zombiye nişanlı... Tamam, artık kıpırdayabilirsin.	mira|Don't move. My arrow is aimed at the zombie next to your head... Okay, now you can move.
+kaya|Ha! Keskin gözlü Mira. Mezarlığın bekçisi olarak tanınırsın.	kaya|Ha! Sharp-eyed Mira. Known as the keeper of the graveyard.
+mira|Bekçilik bitti. Mezarlar boşaldı. Hepsi doğuya, çöle doğru yürüyor.	mira|No more keeping. The graves are empty. They're all marching east, toward the desert.
+ayaz|Bizimle gel. Birlikte daha güçlüyüz.	ayaz|Come with us. We're stronger together.
+Zehirli Taht	The Poisoned Throne
+boss|Tatlı kokulu dirilerim... Zehrimin bir damlası, hepinizi benim yapar.	boss|My sweet-smelling living ones... One drop of my poison makes you all mine.
+mira|Uzaktan vururum. Damlan bana ulaşamaz.	mira|I shoot from afar. Your drops can't reach me.
+Mira Katıldı	Mira Joined
+mira|Kraliçe ölürken bir isim fısıldadı: "Lord". Boşluk Lordu.	mira|As the queen died, she whispered a name: "Lord". The Void Lord.
+ayaz|Demek o. Eski kitaplarda adı geçer. Ölüleri boşluktan çağıran bir büyücü.	ayaz|So it's him. His name appears in the old books. A sorcerer who calls the dead from the Void.
+nuri|Köy büyüdükçe daha çok saldırı gelecek. Surları güçlendirin, Karargâh'ı büyütün!	nuri|The bigger the village grows, the more attacks will come. Strengthen the walls, expand the Headquarters!
+4. Bölüm: Kum ve Taş	Chapter 4: Sand and Stone
+kaya|Bu sıcakta zombiler bile terler herhalde.	kaya|In this heat even the zombies must be sweating.
+mira|Harabelerde eski bir kale var. Lord'un ilk kalesi olduğu söylenir.	mira|There's an old castle in the ruins. They say it was the Lord's first fortress.
+ayaz|Çölün ortasında soğuk bir esinti var... Bu doğal değil.	ayaz|There's a cold breeze in the middle of the desert... This isn't natural.
+Kumların Altındaki Buz	Ice Beneath the Sands
+boss|...BUZ... SONSUZ... UYKU...	boss|...ICE... ETERNAL... SLEEP...
+ayaz|Çölde bir buz golemi. Lord onu buraya saklamış. Ateş edin, eriyene kadar!	ayaz|An ice golem in the desert. The Lord hid it here. Fire until it melts!
+Kalenin Sırrı	The Fortress's Secret
+mira|Golemin içinde bir harita vardı. Dağ geçidini gösteriyor.	mira|There was a map inside the golem. It shows the mountain pass.
+kaya|Lord'un orduları oradan geçiyor. Geçidi tutarsak sürünün yarısını keseriz.	kaya|The Lord's armies march through there. If we hold the pass, we cut the horde in half.
+5. Bölüm: Dağların Sırrı	Chapter 5: Secret of the Mountains
+kaya|Geçit dar. Burada sayı değil, cesaret kazanır.	kaya|The pass is narrow. Here courage wins, not numbers.
+ayaz|Kayaların arasından fısıltılar geliyor. Bekçi bizi bekliyor.	ayaz|Whispers come from between the rocks. The keeper is waiting for us.
+Geçidin Bekçisi	Keeper of the Pass
+boss|Bu geçidi yüz yıldır kimse geçmedi. Siz de geçemeyeceksiniz.	boss|No one has crossed this pass in a hundred years. Neither will you.
+kaya|Yüz yıl yeter. Emekliliğin geldi!	kaya|A hundred years is enough. Time for your retirement!
+Geçit Bizim	The Pass Is Ours
+nuri|Geçidin tutulduğu haberi geldi! Köye kaçan aileler akın akın geliyor.	nuri|News came that the pass is held! Families are flooding into the village.
+ayaz|Yarı yoldayız. Ama Lord'un gücü giderek artıyor; kuzeyde kar fırtınaları başladı.	ayaz|We're halfway there. But the Lord's power keeps growing; snowstorms have started in the north.
+6. Bölüm: Beyaz Sessizlik	Chapter 6: White Silence
+mira|Karda izleri saklamak imkânsız. Zombiler de biz de görünürüz.	mira|It's impossible to hide tracks in the snow. Both the zombies and we can be seen.
+kaya|Buz ovasında bir ateş görüyorum... Kar onu söndüremiyor.	kaya|I see a fire on the ice plain... The snow can't put it out.
+ayaz|Lord'un alev canavarı. Kuzeyi eritip yolu açmaya çalışıyor.	ayaz|The Lord's flame beast. It's trying to melt the north and open the road.
+Buzdaki Alev	Flame in the Ice
+boss|YANSIN! HEPSİ YANSIN! KAR, BUZ, SİZ!	boss|BURN! LET IT ALL BURN! SNOW, ICE, YOU!
+ayaz|Benim büyüm boşluğun soğuğundan gelir. Alevin bile donar.	ayaz|My magic comes from the cold of the Void. Even your flame will freeze.
+Sessizlik Döndü	Silence Returns
+kaya|Buzul yeniden dondu. Kuzey yolu kapandı.	kaya|The glacier froze again. The northern road is closed.
+mira|Ama güneyde, yanardağın eteğinde bir ordu toplanıyor. Kara zırhlı bir şövalye komuta ediyor.	mira|But in the south, at the foot of the volcano, an army is gathering. A black-armored knight leads it.
+7. Bölüm: Ateşin Kalbi	Chapter 7: Heart of Fire
+kaya|O şövalyeyi tanıyorum. Bir zamanlar krallığın en iyi kılıcıydı.	kaya|I know that knight. He was once the finest sword in the kingdom.
+ayaz|Lord onu da almış. Belki içinde hâlâ bir parça insan kalmıştır.	ayaz|The Lord took him too. Maybe a piece of the man is still inside.
+kaya|Kalmışsa, onu ben kurtaracağım.	kaya|If there is, I'll be the one to save him.
+Lav Köprüsü	The Lava Bridge
+boss|Kaya... Eski dostum. Diz çök ve Lord'a katıl.	boss|Kaya... My old friend. Kneel and join the Lord.
+kaya|Ben dizimi yalnızca düşenleri kaldırmak için çökerim. Hazırlan!	kaya|I only kneel to lift up the fallen. Get ready!
+Eski Bir Dost	An Old Friend
+kaya|Son nefesinde gülümsedi. Teşekkür etti... Lanetten kurtuldu.	kaya|He smiled with his last breath. He thanked me... He's free of the curse.
+mira|Zırhının içinde bir anahtar vardı. Üzerinde terk edilmiş şehrin arması var.	mira|There was a key inside his armor. It bears the crest of the abandoned city.
+8. Bölüm: Çürüyen Şehir	Chapter 8: The Rotting City
+mira|Şehir boş. Ama fabrikadan duman çıkıyor.	mira|The city is empty. But smoke is rising from the factory.
+ayaz|Zombileri orada üretiyorlar. Bütün bu sürünün kaynağı burası olabilir.	ayaz|That's where they make the zombies. This could be the source of the whole horde.
+kaya|O zaman fabrikayı yerle bir edelim.	kaya|Then let's raze the factory to the ground.
+Fabrikanın Kalbi	Heart of the Factory
+boss|BEN... ÜRETİLDİM... SİZ... HAMMADDE...	boss|I... WAS MADE... YOU... ARE RAW MATERIAL...
+mira|Ne kadar büyükse, o kadar kolay hedef.	mira|The bigger it is, the easier the target.
+Kaynak Kurudu	The Source Has Dried Up
+nuri|Fabrika yıkıldı! Saldırılar yarıya indi, köyde ilk kez bayram yapıldı.	nuri|The factory is destroyed! The attacks dropped by half, and the village celebrated for the first time.
+ayaz|Lord bunu affetmeyecek. Gölge avcısını üzerimize salacak.	ayaz|The Lord won't forgive this. He'll set his shadow hunter on us.
+9. Bölüm: Gölgelerin Vadisi	Chapter 9: Valley of Shadows
+mira|Biri bizi izliyor. Günlerdir.	mira|Someone's watching us. For days now.
+kaya|Ben de hissediyorum. Gece nöbetlerini ikiye katlayın.	kaya|I feel it too. Double the night watches.
+ayaz|Vadiden geçeceğiz. Boşluğun kapısı vadinin sonunda.	ayaz|We'll cross the valley. The Gate of the Void is at the end of it.
+Avcı ve Av	Hunter and Prey
+boss|Haftalardır sizi izliyorum. En zayıfınız kim, biliyorum.	boss|I've watched you for weeks. I know which of you is the weakest.
+mira|Ben de seni izliyordum. Ve ben ıskalamam.	mira|I was watching you too. And I don't miss.
+Kapının Önünde	Before the Gate
+ayaz|İşte Boşluğun Kapısı. Lord'un ötede bizi beklediğini hissediyorum.	ayaz|There it is, the Gate of the Void. I can feel the Lord waiting for us beyond.
+kaya|Ne olursa olsun, birlikte gireceğiz.	kaya|Whatever happens, we go in together.
+mira|Birlikte çıkacağız da.	mira|And we come out together.
+10. Bölüm: Boşluğun Kapısı	Chapter 10: Gate of the Void
+lord|Demek sonunda geldiniz. Köyünüz, surlarınız, askerleriniz... Hepsi boşluğun içinde bir toz tanesi.	lord|So you've finally come. Your village, your walls, your soldiers... All just a speck of dust in the Void.
+ayaz|Bir zamanlar sen de bir köyü korumak için büyü öğrendin. Ne oldu sana?	ayaz|Once you too learned magic to protect a village. What happened to you?
+lord|Gördüm. Her şeyin sonunu gördüm. Ben yalnızca kaçınılmaz olanı hızlandırıyorum.	lord|I saw. I saw the end of everything. I'm only hastening the inevitable.
+kaya|Biz de kaçınılmaz olanı erteliyoruz. Hem de çok uzun bir süre!	kaya|And we're postponing the inevitable. For a very long time!
+Son Savaş	The Final Battle
+lord|Gelin o zaman. Boşluğun gerçek yüzünü görün!	lord|Come, then. See the true face of the Void!
+ayaz|Herkes yerine! Bu, son savaş!	ayaz|Everyone to your posts! This is the final battle!
+Son: Şafak	Epilogue: Dawn
+lord|İmkânsız... Boşluk... beni... geri çağırıyor...	lord|Impossible... The Void... is calling... me back...
+ayaz|Kapı kapanıyor. Sürü dağılıyor!	ayaz|The gate is closing. The horde is scattering!
+nuri|Köyden haber var: zombiler toz olup savruldu. Çocuklar sokaklarda oynuyor!	nuri|News from the village: the zombies turned to dust and blew away. Children are playing in the streets!
+kaya|Şimdi ne yapacağız, büyücü?	kaya|So what now, mage?
+ayaz|Şimdi mi? Yeniden inşa edeceğiz. Ve bir dahaki sürüye hazır olacağız.	ayaz|Now? We rebuild. And we'll be ready for the next horde.
+Ateş Gücü	Firepower
+Komuta	Command
+Keskin Nişan	Sharp Aim
+Kademe başına +%6 mermi hasarı	+6% bullet damage per tier
+Seri Atış	Rapid Shot
+Kademe başına %5 daha hızlı ateş	5% faster fire rate per tier
+Mermi Yağmuru	Bullet Rain
+Zirve: mermiler +1 düşmanı deler	Peak: bullets pierce +1 enemy
+Toplanma	Rally
+Kademe başına +%6 başlangıç askeri	+6% starting soldiers per tier
+Fıçı Ustası	Barrel Master
+Kademe başına fıçılardan +%8 asker	+8% soldiers from barrels per tier
+Savaş Narası	War Cry
+Zirve: yetenek 4 sn hızlı ateş de verir	Peak: skill also gives 4 s of rapid fire
+Kalın Zırh	Thick Armor
+Kademe başına %5 daha az hasar	5% less damage per tier
+İlk Yardım	First Aid
+Kademe başına +%8 kahraman canı	+8% hero health per tier
+Son Direniş	Last Stand
+Zirve: kahraman saniyede %1 can yeniler	Peak: hero regenerates 1% health per second
+Kale	Fortress
+İstihkâm	Fortification
+Diriliş	Revival
+Kaya Kalkan	Rock Shield
+Kademe başına %6 daha az hasar	6% less damage per tier
+Dev Gövde	Giant Body
+Kademe başına +%10 kahraman canı	+10% hero health per tier
+Taş Deri	Stone Skin
+Zirve: alınan hasar %12 daha azalır	Peak: damage taken reduced by another 12%
+Kule Mühendisi	Tower Engineer
+Kademe başına savunma kulesi hasarı +%15	Defense tower damage +15% per tier
+Barikat	Barricade
+Kademe başına tabelalar %10 daha az asker götürür	Signs take 10% fewer soldiers per tier
+Kule Ustası	Tower Master
+Zirve: Hayatta Kalma'ya hazır kuleyle başla	Peak: start Survival with a ready tower
+Toparlanma	Recovery
+Kademe başına yetenekte +%3 asker geri gelir	+3% soldiers return with the skill per tier
+Soğukkanlılık	Composure
+Kademe başına yetenek %5 daha sık	Skill 5% more often per tier
+Ölümsüz	Immortal
+Zirve: kahraman saniyede %1,2 can yeniler	Peak: hero regenerates 1.2% health per second
+Büyü	Magic
+Simya	Alchemy
+Koruma	Protection
+Güç Akışı	Power Flow
+Kademe başına yetenek hasarı +%15	Skill damage +15% per tier
+Hızlı Büyü	Quick Spell
+Kademe başına yetenek %6 daha sık	Skill 6% more often per tier
+Zirve: yetenek etkisi 3 sn uzar	Peak: skill effect lasts 3 s longer
+Fıçı Simyası	Barrel Alchemy
+Altın Kokusu	Scent of Gold
+Kademe başına +%5 altın ödülü	+5% gold reward per tier
+Altın Dokunuş	Golden Touch
+Zirve: demir ve yiyecek ödülü +%15	Peak: iron and food rewards +15%
+Işık Kalkanı	Light Shield
+Şifa Işığı	Healing Light
+Kademe başına saniyede +%0,4 can yenileme	+0.4% health regen per second per tier
+Koruyucu Ruh	Guardian Spirit
+Zirve: +%25 kahraman canı	Peak: +25% hero health
+Taretçi	Gunner
+Saha İşleri	Fieldwork
+Kalibre	Caliber
+Kademe başına taret ve kule hasarı +%15	Turret and tower damage +15% per tier
+Uzun Mesai	Overtime
+Kademe başına taretler 2 sn daha uzun kalır	Turrets stay 2 s longer per tier
+Kale Kulesi	Castle Tower
+Zirve: Hayatta Kalma'ya +1 hazır kuleyle başla	Peak: start Survival with +1 ready tower
+Barikat Ustası	Barricade Master
+Fıçı Tamiri	Barrel Repair
+Seri Üretim	Mass Production
+Zirve: yetenek %15 daha sık	Peak: skill 15% more often
+Çelik Yelek	Steel Vest
+Saha Hekimi	Field Medic
+Onarım Kiti	Repair Kit
+Şans	Luck
+Blöf	Bluff
+Hileli Zar	Loaded Dice
+Büyük Bahis	Big Bet
+Şanslı Gün	Lucky Day
+Zirve: zar etkileri 2 sn uzar	Peak: dice effects last 2 s longer
+Kapı Bekçisi	Gatekeeper
+Kademe başına iyi kapılar %10 daha güçlü	Good gates 10% stronger per tier
+Sigorta	Insurance
+Kademe başına kötü kapıların zararı %12 azalır	Bad gates do 12% less harm per tier
+Çifte Kâr	Double Profit
+Zirve: altın ödülü +%20	Peak: gold reward +20%
+Poker Yüzü	Poker Face
+Keskin Göz	Keen Eye
+As Kartı	Ace Card
+Zirve: +%20 başlangıç askeri	Peak: +20% starting soldiers
+En üst kademe	Top tier
+Puan yok: kahramanı yükselt	No points: upgrade your hero
+Bu dala önce 3 puan ver	Put 3 points into this branch first
+Yeşil Vadi	Green Valley
+Çiçekli çayırlar ve meşe ağaçları	Flowering meadows and oak trees
+Kış Kalesi	Winter Castle
+Karla kaplı topraklar ve çam ağaçları	Snow-covered lands and pine trees
+Çöl Vahası	Desert Oasis
+Kum tepeleri ve kaktüsler	Sand dunes and cacti
+Sonbahar	Autumn
+Kızıl yapraklar ve altın ışık	Red leaves and golden light
+Volkan	Volcano
+Kor çatlakları ve kül rengi toprak	Ember cracks and ash-colored soil
+Üssünü yalnızca ittifak toprağına taşıyabilirsin	You can only move your base to alliance territory
+Bu kare dolu ya da bir üsse çok yakın	This tile is occupied or too close to a base
+Aylak Sürü	Idle Horde
+Çürük Sürü	Rotten Horde
+Kemirgen Sürü	Gnawing Horde
+Zırhlı Sürü	Armored Horde
+Uluyan Sürü	Howling Horde
+Kızıl Sürü	Crimson Horde
+Kemik Kral	Bone King
+Zehir Ana	Poison Mother
+Demir Kasap	Iron Butcher
+Kızıl Behemot	Crimson Behemoth
+Kıyamet Ayısı	Doom Bear
+Canavar artık yok	The monster is gone
+Bir canavara en çok {0} kez saldırabilirsin	You can attack a monster at most {0} times
+{0} canavarına {1} hasar verdi!	dealt {1} damage to {0}!
+‹ Geri	‹ Back
+<b>Hesap ve Bulut Kayıt</b>	<b>Account and Cloud Save</b>
+<color=#ff8a80>Bulut paketi kurulu değil</color>	<color=#ff8a80>Cloud package not installed</color>
+<color=#8be39d>Bağlı</color>	<color=#8be39d>Connected</color>
+<color=#ffd23f>Bağlanıyor…</color>	<color=#ffd23f>Connecting…</color>
+<color=#8be39d>Korunuyor</color> · kullanıcı adı: <b>{0}</b>	<color=#8be39d>Protected</color> · username: <b>{0}</b>
+<color=#8be39d>Korunuyor</color> · Google Play Games	<color=#8be39d>Protected</color> · Google Play Games
+<color=#ffb02e>Korunmuyor</color> (sadece bu cihaza bağlı)	<color=#ffb02e>Not protected</color> (tied to this device only)
+HH:mm	HH:mm
+<color=#7d8696>sunucu doğrulaması kapalı</color>	<color=#7d8696>server verification off</color>
+<color=#8be39d>sunucuda doğrulandı</color>	<color=#8be39d>verified on server</color>
+<color=#7d8696>sunucuya henüz bağlanmadı</color>	<color=#7d8696>not connected to server yet</color>
+<color=#ffb02e>{0} işlem bekliyor</color> <size=11>({1})</size>	<color=#ffb02e>{0} operations pending</color> <size=11>({1})</size>
+<color=#ffd23f>{0} işlem bekliyor</color>	<color=#ffd23f>{0} operations pending</color>
+Bulut: {0}\nHesap: {1}\nSon yedek: <b>{2}</b>   ·   Seviye {3}, ★ {4}\nElmas: <b>{5}</b> · {6}\n<size=11><color=#7d8696>Oyuncu kimliği: {7}</color></size>	Cloud: {0}\nAccount: {1}\nLast backup: <b>{2}</b>   ·   Level {3}, ★ {4}\nDiamonds: <b>{5}</b> · {6}\n<size=11><color=#7d8696>Player ID: {7}</color></size>
+Şimdi yedekle	Back up now
+Yedeklendi	Backed up
+Tekrar bağlan	Reconnect
+<color=#ffb02e><b>Bu Google Play Games hesabında başka bir kayıt var.</b></color>\nO kayda geçersen bu cihazdaki ilerleme onun <b>yerine geçer</b>.	<color=#ffb02e><b>This Google Play Games account has a different save.</b></color>\nIf you switch to that save, it <b>replaces</b> the progress on this device.
+Lütfen bekle…	Please wait…
+O kayda geç	Switch to that save
+<color=#9fe8ff>Vazgeç</color>	<color=#9fe8ff>Cancel</color>
+<b>Kaydını koru:</b> Google Play Games hesabına bağla. Telefonun değişirse aynı Google hesabıyla girdiğinde kaldığın yerden devam edersin.	<b>Protect your save:</b> link it to your Google Play Games account. If you change phones, sign in with the same Google account and continue where you left off.
+Google Play Games ile koru (tek dokunuş)	Protect with Google Play Games (one tap)
+<color=#9fe8ff>ya da kullanıcı adı + şifre belirle ></color>	<color=#9fe8ff>or set a username + password ></color>
+<b>Kaydını koru:</b> bir kullanıcı adı ve şifre belirle. Telefonun değişirse ya da oyunu silersen, aynı bilgilerle başka cihazda kaldığın yerden devam edersin.	<b>Protect your save:</b> set a username and password. If you change phones or delete the game, continue where you left off on another device with the same details.
+Hesabımı koru (kullanıcı adı + şifre)	Protect my account (username + password)
+<b>Başka cihazda oynadın mı?</b> O hesabın bilgileriyle gir, kaydın bu cihaza gelsin.	<b>Played on another device?</b> Sign in with that account and bring your save to this device.
+Play Games ile gir	Sign in with Play Games
+Kullanıcı adıyla gir	Sign in with username
+Başka cihazdaki hesabımla giriş yap	Sign in with my account from another device
+<color=#ff8a80>Hesabımı ve verilerimi sil</color>	<color=#ff8a80>Delete my account and data</color>
+<b><color=#ff8a80>Hesabını silmek üzeresin.</color></b>\nBu cihazdaki ilerlemen	<b><color=#ff8a80>You are about to delete your account.</color></b>\nYour progress on this device
+, buluttaki yedeğin ve hesabın (kullanıcı adı dahil)	, your cloud backup and your account (including the username)
+ kalıcı olarak silinir. Satın aldığın elmaslar ve paketler de gider. Bu işlem <b>geri alınamaz</b>.\nOnaylamak için aşağıya büyük harfle <b>SİL</b> yaz.	 will be permanently deleted. Diamonds and packs you bought will also be lost. This <b>cannot be undone</b>.\nTo confirm, type <b>DELETE</b> in capital letters below.
+SİL	DELETE
+Siliniyor…	Deleting…
+HESABIMI KALICI OLARAK SİL	DELETE MY ACCOUNT PERMANENTLY
+Kullanıcı adı: 3-20 karakter (harf, rakam, . - @ _).\nŞifre: 8-30 karakter; büyük harf, küçük harf, rakam ve sembol içermeli.	Username: 3-20 characters (letters, digits, . - @ _).\nPassword: 8-30 characters; must include uppercase, lowercase, a digit and a symbol.
+<color=#ffb02e>Dikkat:</color> giriş yapınca o hesabın kaydı bu cihazdakinin <b>yerine geçer</b>. Bu cihazdaki ilerleme korunmamışsa kaybolur.	<color=#ffb02e>Warning:</color> when you sign in, that account's save <b>replaces</b> the one on this device. Progress on this device is lost if it isn't protected.
+Kullanıcı adı	Username
+Şifre	Password
+HESABIMI KORU	PROTECT MY ACCOUNT
+GİRİŞ YAP VE KAYDI GETİR	SIGN IN AND LOAD SAVE
+<color=#ff8a80>{0}</color>\nİnternet yoksa sonra tekrar dene ya da web sayfasından talep gönder.	<color=#ff8a80>{0}</color>\nIf there's no internet, try again later or send a request from the web page.
+<color=#8be39d>Hesabın ve verilerin silindi. Oyun kapanıyor.</color>	<color=#8be39d>Your account and data were deleted. The game is closing.</color>
+Hesabın silindi	Your account was deleted
+Bağlandı	Connected
+Hoş geldin! Seviye {0} kaydın yüklendi	Welcome! Your level {0} save was loaded
+Bu hesapta kayıt bulunamadı; bu cihazdaki ilerleme bu hesaba yedeklenecek.	No save found on this account; progress on this device will be backed up to this account.
+<b>Başarımlar</b>   <color=#ffd23f>{0}/{1} rozet</color>	<b>Achievements</b>   <color=#ffd23f>{0}/{1} badges</color>
+Unvanın: <color=#ffd23f><b>{0}</b></color>	Your title: <color=#ffd23f><b>{0}</b></color>
+<size=11>Bir başarımın Altın kademesini al, adını unvan yap</size>	<size=11>Get the Gold tier of an achievement to use its name as your title</size>
+<size=12>Tamamlandı · {0} {1}</size>	<size=12>Completed · {0} {1}</size>
+AL\n<size=12>+{0} elmas</size>	CLAIM\n<size=12>+{0} diamonds</size>
+{0}: {1} rozet! +{2} elmas	{0}: {1} badge! +{2} diamonds
+Unvan\n<size=11>seçili</size>	Title\n<size=11>selected</size>
+Unvan yap\n<size=10>{0}</size>	Set as title\n<size=10>{0}</size>
+<size=11>Sıradaki:\n{0}  +{1} elmas</size>	<size=11>Next:\n{0}  +{1} diamonds</size>
+İttifak Patronu	Alliance Boss
+İTTİFAK İÇİN!	FOR THE ALLIANCE!
+<color={0}>⏱ {1:0} sn</color>   İttifak payı: %{2:0.0}	<color={0}>⏱ {1:0} s</color>   Alliance share: {2:0.0}%
+İttifak patronuna <b>%{0:0.0}</b> hasar ekledin.\nPatronun toplam canı: <b>%{1:0}</b> indirildi.\n<color=#ffd23f>+{2} katkı puanı</color>	You added <b>{0:0.0}%</b> damage to the alliance boss.\nBoss total health brought down: <b>{1:0}%</b>.\n<color=#ffd23f>+{2} contribution points</color>
+İttifak için savaştın!	You fought for the alliance!
+Tekrar saldır  <size=13>({0} hak)</size>	Attack again  <size=13>({0} attempts)</size>
+Patron devrildi! Sandıkları al.	The boss is down! Claim the chests.
+Bugünkü hakların bitti.	No attempts left today.
+Üsse dön	Back to base
+Akış	Feed
+Bağış	Donate
+Patron	Boss
+Üyeler	Members
+Mağaza	Shop
+Düello	Duel
+Ar-Ge	R&D
+<b>İttifak</b>	<b>Alliance</b>
+Seviye <b>{0}</b> · {1}/{2} üye · katkı puanın: <color=#ffd23f><b>{3}</b></color>	Level <b>{0}</b> · {1}/{2} members · your contribution: <color=#ffd23f><b>{3}</b></color>
+<size=11>Yardım: {0}/inşaat · patron sandığı +%{1:0}	<size=11>Help: {0}/construction · boss chest +{1:0}%
+ · mağaza %{0} indirim	 · shop {0}% off
+İttifaka katıl: üyeler inşaatına yardım eder, birlikte haftalık patronu devirir, bağışlarla ittifakı büyütürsünüz.	Join an alliance: members help with your construction, you take down the weekly boss together and grow the alliance with donations.
+<color=#8be39d>Çok aktif</color>	<color=#8be39d>Very active</color>
+<color=#ffd23f>Aktif</color>	<color=#ffd23f>Active</color>
+<color=#c9d3e0>Sakin</color>	<color=#c9d3e0>Quiet</color>
+Seviye {0} · {1}/{2} üye · {3}\n<size=11>Dil: Türkçe · katılım serbest</size>	Level {0} · {1}/{2} members · {3}\n<size=11>Language: Turkish · open to join</size>
+[{0}] {1} ittifakına katıldın!	You joined [{0}] {1}!
+KENDİ İTTİFAKINI KUR  <size=13>({0} elmas)</size>	FOUND YOUR OWN ALLIANCE  <size=13>({0} diamonds)</size>
+<color=#ffe27a>Sen</color>	<color=#ffe27a>You</color>
+<color=#8be39d>Sistem</color>	<color=#8be39d>System</color>
+<b>Bağış</b>  <size=12>bugün kalan {0}/{1} · her bağış +{2} katkı, +{3} ittifak XP</size>	<b>Donate</b>  <size=12>{0}/{1} left today · each donation +{2} contribution, +{3} alliance XP</size>
+Yeterli {0} yok	Not enough {0}
+<b>Yardım bekleyenler</b>	<b>Waiting for help</b>
+<size=11>her yardım +{0} katkı</size>	<size=11>each help +{0} contribution</size>
+Hepsine yardım ({0})	Help everyone ({0})
+Yardım edildi	Helped
+Yardım et	Help
+<b>Haftanın patronu: {0}</b>	<b>Boss of the week: {0}</b>
+<size=12>Bitişe {0}g {1}sa · senin payın %{2:0.0}</size>	<size=12>Ends in {0}d {1}h · your share {2:0.0}%</size>
+<b>%{0:0} indirildi</b>	<b>{0:0}% brought down</b>
+Patron devrildi!	The boss is down!
+SALDIR  <size=13>({0}/{1} hak)</size>	ATTACK  <size=13>({0}/{1} attempts)</size>
+Bugünkü haklar bitti	No attempts left today
+<size=11><color=#9fe8ff>{0} elmas</color>\n{1} altın</size>	<size=11><color=#9fe8ff>{0} diamonds</color>\n{1} gold</size>
+<size=12><color=#8be39d>Alındı</color></size>	<size=12><color=#8be39d>Claimed</color></size>
+%{0} sandığı: 	{0}% chest: 
+<size=11><color=#7d8696>Kilitli</color></size>	<size=11><color=#7d8696>Locked</color></size>
+<size=11><color=#ffb02e>Patrona hiç vurmazsan sandıkların yarısını alırsın.</color></size>	<size=11><color=#ffb02e>If you never hit the boss, you get half of the chests.</color></size>
+<b>Bu haftaki hasar sıralaması</b>	<b>This week's damage ranking</b>
+<b>Katılım:</b> {0}	<b>Joining:</b> {0}
+Onaylıya çevir	Switch to approval
+Serbest yap	Make it open
+<b>Başvurular ({0})</b>	<b>Applications ({0})</b>
+<color=#8be39d>çok aktif</color>	<color=#8be39d>very active</color>
+<color=#ffd23f>aktif</color>	<color=#ffd23f>active</color>
+<color=#c9d3e0>az aktif</color>	<color=#c9d3e0>less active</color>
+<b>{0}</b>  <size=11>güç {1:N0} · {2}</size>	<b>{0}</b>  <size=11>power {1:N0} · {2}</size>
+Kabul	Accept
+Red	Reject
+Üye	Member
+Subay	Officer
+Lider	Leader
+<color=#8be39d>çevrimiçi</color>	<color=#8be39d>online</color>
+<color=#7d8696>{0} sa önce</color>	<color=#7d8696>{0} h ago</color>
+<color=#7d8696>dün</color>	<color=#7d8696>yesterday</color>
+<size=12>Güç</size> <b>{0:N0}</b>	<size=12>Power</size> <b>{0:N0}</b>
+En çok {0} subay olabilir	There can be at most {0} officers
+Emin misin? İttifak dağılır — tekrar dokun	Are you sure? The alliance will disband — tap again
+Emin misin? Tekrar dokun	Are you sure? Tap again
+İttifakı dağıt	Disband alliance
+İttifaktan ayrıl	Leave alliance
+<b>Kendi ittifakını kur</b>  <size=12>lider sen olursun</size>	<b>Found your own alliance</b>  <size=12>you will be the leader</size>
+İttifak adı (3–20 harf)	Alliance name (3–20 letters)
+Etiket (2–4 harf, adının yanında görünür)	Tag (2–4 letters, shown next to your name)
+Renk	Color
+Katılım	Joining
+<size=12>Başvuran herkes hemen katılır.</size>	<size=12>Everyone who applies joins immediately.</size>
+<size=12>Başvuruları sen onaylarsın (Üyeler sekmesi).</size>	<size=12>You approve applications (Members tab).</size>
+KUR  <size=14>({0} elmas)</size>	FOUND  <size=14>({0} diamonds)</size>
+[{0}] {1} kuruldu!	[{0}] {1} founded!
+Yeterli elmas yok	Not enough diamonds
+<b>Ar-Ge</b>  <size=12>bugün {0}/{1} bağış · her bağış +{2} puan</size>	<b>R&D</b>  <size=12>{0}/{1} donations today · each donation +{2} points</size>
+<size=11>Teknoloji en çok ittifak seviyesi ({0}) kadar yükselir · üyeler önerilene katkı verir</size>	<size=11>Technology goes up to the alliance level ({0}) at most · members contribute to the recommended one</size>
+<b>{0} {1}</b> <size=11>Sv. {2}/{3}{4}</size>	<b>{0} {1}</b> <size=11>Lv. {2}/{3}{4}</size>
+ · <color=#ffd23f>önerilen</color>	 · <color=#ffd23f>recommended</color>
+<color=#8be39d>En üst seviye</color>	<color=#8be39d>Max level</color>
+<size=11><color=#ffb02e>İttifak Sv. {0} gerekli</color></size>	<size=11><color=#ffb02e>Alliance Lv. {0} required</color></size>
+Bağış\n<size=11>{0} altın</size>	Donate\n<size=11>{0} gold</size>
+Yeterli altın yok	Not enough gold
+Bina yükselt	Upgrade building
+Üretim topla	Collect production
+Bölüm geç	Clear level
+3 yıldız	3 stars
+Kapı	Gate
+Asker eğit	Train soldiers
+Yetenek aç	Unlock skill
+Kule katı	Tower floor
+Dalga	Wave
+Av kademesi	Hunt tier
+İttifak patronu	Alliance boss
+Günlük görev	Daily quest
+<size=11><color={0}>[{1}]</color> biz</size>	<size=11><color={0}>[{1}]</color> us</size>
+<color=#8be39d>Düelloyu kazandık!</color>	<color=#8be39d>We won the duel!</color>
+<color=#ff8a65>Düelloyu kaybettik</color>	<color=#ff8a65>We lost the duel</color>
+<size=11>{0} galibiyet puanı kazandırır · Cmt ×4</size>	<size=11>Worth {0} victory points · Sat ×4</size>
+<b>Zafer sandığı</b>	<b>Victory chest</b>
+<b>Teselli sandığı</b>	<b>Consolation chest</b>
+  +{0} katkı · +{1} hızlandırıcı</size>	  +{0} contribution · +{1} speed-ups</size>
+Zafer sandığı: 	Victory chest: 
+Teselli sandığı: 	Consolation chest: 
+<b>Pazar: sonuç günü.</b> <size=12>Yeni düello pazartesi başlar; yeni rakip ve yeni temalar gelir.</size>	<b>Sunday: results day.</b> <size=12>A new duel starts on Monday with a new rival and new themes.</size>
+<b>{0} {1}</b>  <size=11>bitişe {2}sa {3}dk</size>	<b>{0} {1}</b>  <size=11>ends in {2}h {3}m</size>
+<size=12><b>{0:N0}</b> biz</size>	<size=12><b>{0:N0}</b> us</size>
+<size=12>rakip <b>{0:N0}</b></size>	<size=12>rival <b>{0:N0}</b></size>
+<b>Senin puanın bugün: <color=#ffd23f>{0:N0}</color></b>	<b>Your points today: <color=#ffd23f>{0:N0}</color></b>
+<size=10>{0} altın	<size=10>{0} gold
+ +hız	 +speed
+<size=11><color=#8be39d>Alındı</color></size>	<size=11><color=#8be39d>Claimed</color></size>
+Önceki günlerin sandıklarını al	Claim chests from previous days
+<b>Bugün en çok katkı verenler</b>	<b>Top contributors today</b>
+<b>Katkı puanın: <color=#ffd23f>{0}</color></b>	<b>Your contribution points: <color=#ffd23f>{0}</color></b>
+<size=11>Bağış, yardım ve patrondan kazanılır · haftalık sınırlar pazartesi yenilenir</size>	<size=11>Earned from donations, help and the boss · weekly limits reset on Monday</size>
+{0} · bu hafta {1}/{2}	{0} · this week {1}/{2}
+Tükendi	Sold out
+{0} katkı	{0} contribution
+<b>Patron Rozetleri {0}/{1}</b>\n<size=12><color=#c3ccd4>Her rozet kalıcı +%1 hasar. İlk zafer patrona özel ganimet verir.</color></size>	<b>Boss Badges {0}/{1}</b>\n<size=12><color=#c3ccd4>Each badge gives a permanent +1% damage. The first victory gives boss-specific loot.</color></size>
+<size=11>Bölüm {0}</size>	<size=11>Level {0}</size>
+<b><color={0}>{1}</color></b>\n<size=12>Bölüm {2} patronu</size>\n<size=13><color=#ffb02e>Özel saldırı:</color> {3}</size>	<b><color={0}>{1}</color></b>\n<size=12>Level {2} boss</size>\n<size=13><color=#ffb02e>Special attack:</color> {3}</size>
+<color=#ffb02e><b>Ganimet: {0}</b></color> <size=11>({1}, Epik)</size>\n<size=12>{2}</size>	<color=#ffb02e><b>Loot: {0}</b></color> <size=11>({1}, Epic)</size>\n<size=12>{2}</size>
+<color=#ffd23f>Kâbus yenildi</color>  <size=11>(tekrar oyna)</size>	<color=#ffd23f>Nightmare defeated</color>  <size=11>(play again)</size>
+Kâbus Savaşı  <size=11>İlk zafer: ganimet Efsanevi + {0} elmas</size>	Nightmare Battle  <size=11>First victory: Legendary loot + {0} diamonds</size>
+Ganimeti al	Claim loot
+<color=#8be39d><b>Rozet ve ganimet alındı</b></color>  <size=11>(Ekipman'dan kuşan)</size>	<color=#8be39d><b>Badge and loot claimed</b></color>  <size=11>(equip from Gear)</size>
+<color=#c3ccd4>Bölüm {0}'u geçince rozet ve ganimet senin</color>	<color=#c3ccd4>Clear level {0} and the badge and loot are yours</color>
+Şapka Bumerangı: döner gelir, iki kez vurabilir	Hat Boomerang: comes back, can hit twice
+Yer Yarığı: kırmızı şeritten çık	Ground Rift: get out of the red lane
+Zehir Yağmuru: dairelerden uzak dur	Poison Rain: stay away from the circles
+Buz Nefesi: buz parçaları ateşini yavaşlatır	Ice Breath: ice shards slow your fire rate
+Ölüleri Çağır: mezarlardan zombi kalkar	Raise the Dead: zombies rise from the graves
+Ateş Duvarı: tek boşluktan geç	Fire Wall: pass through the single gap
+Kara Kılıç: durdurulamaz kılıç dalgaları	Black Sword: unstoppable sword waves
+Kusma: asit birikintileri bırakır	Vomit: leaves acid puddles
+Gölge Adımı: ışınlanır, hançer atar	Shadow Step: teleports, throws daggers
+Kara Delik: orduyu içine çeker	Black Hole: pulls your army in
+<color=#ffd23f>+{0} altın</color>	<color=#ffd23f>+{0} gold</color>
+<color=#b0bec5>+{0} demir</color>	<color=#b0bec5>+{0} iron</color>
+<color=#8be39d>+{0} yiyecek</color>	<color=#8be39d>+{0} food</color>
+Tekrar hoş geldin!	Welcome back!
+<color=#9fe8ff>{0} uzaktaydın. Sen yokken:</color>	<color=#9fe8ff>You were away for {0}. While you were gone:</color>
+Depolarda birikti: 	Stored in your warehouses: 
+\n<size=12><color=#ff8a80>Depolar doldu, üretim durmuştu (en çok 8 saat birikir)</color></size>	\n<size=12><color=#ff8a80>Storage was full, production had stopped (up to 8 hours accumulate)</color></size>
+İnşaat bitti: <b>	Construction finished: <b>
+Askerler hazır: <b>{0}</b> yeni asker	Soldiers ready: <b>{0}</b> new soldiers
+Seferden dönen birlik: <b>{0}</b> (ganimetleri birlikte toplanır)	Marches back: <b>{0}</b> (loot is collected too)
+<b><color=#ffd23f>Hoş geldin hediyesi</color></b>	<b><color=#ffd23f>Welcome gift</color></b>
+<color=#9fe8ff>+{0} elmas</color>  <color=#ffd23f>+{1} altın</color>  <color=#b0bec5>+{2} demir</color>  <color=#8be39d>+{3} yiyecek</color>	<color=#9fe8ff>+{0} diamonds</color>  <color=#ffd23f>+{1} gold</color>  <color=#b0bec5>+{2} iron</color>  <color=#8be39d>+{3} food</color>
+Hepsini topla	Collect all
+Tamam	OK
++{0} elmas	+{0} diamonds
++{0} altın  +{1} demir  +{2} yiyecek	+{0} gold  +{1} iron  +{2} food
+ +1 elmas	 +1 diamond
++1 elmas	+1 diamond
+Henüz birikmedi	Not ready yet
+Topla!	Collect!
+Dokun!	Tap!
+<color=#ffd23f><b>Görev {0}</b></color>  {1}	<color=#ffd23f><b>Quest {0}</b></color>  {1}
+<color=#9fe8ff>+{0} elmas</color>	<color=#9fe8ff>+{0} diamonds</color>
+<color=#8be39d><b>Tamamlandı! Ödülü al ›</b></color>	<color=#8be39d><b>Completed! Claim reward ›</b></color>
++{0} altın  +{1} demir	+{0} gold  +{1} iron
++{0} yiyecek  +{1} elmas	+{0} food  +{1} diamonds
+Yeni görev: 	New quest: 
+Gece baskını akşam karanlığında başlar	Night raids start at dusk
+İkinci İnşaatçı	Second Builder
+Aynı anda iki binayı yükselt! İkinci inşaatçı kalıcıdır ve üssünün gelişimini neredeyse iki katına çıkarır.\n\n<color=#8be39d>• İki inşaat aynı anda\n• Kalıcı, bir kez alınır</color>	Upgrade two buildings at once! The second builder is permanent and nearly doubles your base's growth.\n\n<color=#8be39d>• Two constructions at once\n• Permanent, bought once</color>
+Satın al: {0} elmas	Buy: {0} diamonds
+Yeni inşaatçı geldi!	A new builder arrived!
+{0} elmas gerekli	{0} diamonds needed
+Elmasın: {0} · eksik kalırsa mağazaya gidersin	Your diamonds: {0} · if short, you'll go to the shop
+İnşaatçı {0}\n<size=10><color=#8be39d>Boşta</color></size>	Builder {0}\n<size=10><color=#8be39d>Idle</color></size>
+Savunma\n<size=12>{0}</size>	Defense\n<size=12>{0}</size>
+Savunma\n<size=12>Hazır!</size>	Defense\n<size=12>Ready!</size>
+İttifaktan {0} yardım geldi!	{0} helps arrived from the alliance!
+İttifaktan yardım geldi!	Help arrived from the alliance!
+<size=10>katıl</size>	<size=10>join</size>
+Köyüne {0} saldırı geldi!	Your village was attacked {0} times!
+Köyüne saldırı geldi!	Your village was attacked!
+<b><color={0}>Sezon {1}</color></b>	<b><color={0}>Season {1}</color></b>
+Kademe <b>{0}</b>	Tier <b>{0}</b>
+<color=#ff9a3a><b>TEST (sadece Editor)</b></color>	<color=#ff9a3a><b>TEST (Editor only)</b></color>
+Sv. {0}	Lv. {0}
+Topla	Collect
+Takas	Trade
+Eğit	Train
+Tema	Theme
+Kahraman	Hero
+Bildirim türleri	Notification types
+<size=13>Gece 22:00-09:00 arası bildirim gelmez. Günde en çok 2 bildirim gönderilir.</size>	<size=13>No notifications between 22:00 and 09:00. At most 2 notifications a day.</size>
+inşaat bitti, depolar doldu, askerler hazır	construction done, storage full, soldiers ready
+sezon bitişi, Kar Fırtınası, sezon görevleri	season end, Snowstorm, season quests
+yardımlar, patron sandıkları, bağış	help, boss chests, donations
+günlük ödül, geri dön hatırlatmaları	daily reward, come-back reminders
+<color=#8be39d>Açık</color>	<color=#8be39d>On</color>
+<color=#ff8a80>Kapalı</color>	<color=#ff8a80>Off</color>
+‹ Ayarlar	‹ Settings
+Ayarlar	Settings
+Ses: Kapalı	Sound: Off
+Ses: Açık	Sound: On
+Müzik: Açık	Music: On
+Müzik: Kapalı	Music: Off
+Titreşim: Açık	Vibration: On
+Titreşim: Kapalı	Vibration: Off
+Gece görünümü: Saate göre	Night view: By clock
+Gece görünümü: Kapalı	Night view: Off
+Bildirimler: Açık	Notifications: On
+Bildirimler: Kapalı	Notifications: Off
+Kişiselleştirilmiş reklam: Açık	Personalized ads: On
+Kişiselleştirilmiş reklam: Kapalı	Personalized ads: Off
+Hesap ve bulut kayıt ›	Account and cloud save ›
+  <size=11><color=#ffb02e>(korunmuyor)</color></size>	  <size=11><color=#ffb02e>(not protected)</color></size>
+  <size=11><color=#8be39d>(korunuyor)</color></size>	  <size=11><color=#8be39d>(protected)</color></size>
+Sürüm {0}	Version {0}
+<color=#ffd23f>Seviye {0} / {1}</color>	<color=#ffd23f>Level {0} / {1}</color>
+<b>Şu an:</b> {0}	<b>Now:</b> {0}
+Henüz kurulmadı	Not built yet
+<color=#c9b8ff><b>5. ve 10. seviye eki:</b> {0}</color>	<color=#c9b8ff><b>Level 5 and 10 bonus:</b> {0}</color>
+Karargâh köyün kalbidir. Her seviyesi diğer binaların 2 seviye daha yükselmesine izin verir. Her 2 seviyede görünümü değişir.	The Headquarters is the heart of the village. Each level lets other buildings go 2 levels higher. Its look changes every 2 levels.
+Her 4 seviyede binanın görünümü değişir. 10. seviyeden sonra etki yarı hızla artar. Şu an en fazla Sv. {0} (Karargâh sınırı).	The building's look changes every 4 levels. After level 10 the effect grows at half speed. Currently up to Lv. {0} (Headquarters limit).
+Yükseltme ekranı	Upgrade screen
+100 kaynak ver, {0} al.	Give 100 resources, get {0}.
+Altın → Demir	Gold → Iron
+Altın → Yiyecek	Gold → Food
+Demir → Altın	Iron → Gold
+Yiyecek → Altın	Food → Gold
+100 kaynak gerekli	100 resources needed
+Seviye {0} inşa ediliyor	Building level {0}
+Hemen bitir (bedava)	Finish now (free)
+Hemen bitir: {0} elmas	Finish now: {0} diamonds
+▶ Reklam izle: 5 dakika kısalt	▶ Watch ad: cut 5 minutes
+Reklam hazır değil	Ad not ready
+Hızlandırıcı kullan: 1 saat kısalt  <size=12>(elinde {0})</size>	Use speed-up: cut 1 hour  <size=12>(you have {0})</size>
+Hızlandırıcı yok (Mağaza > Teklif)	No speed-ups (Shop > Offers)
+İttifaktan yardım iste  <size=12>({0} yardım)</size>	Ask the alliance for help  <size=12>({0} helps)</size>
+Yardımlar geliyor… {0}/{1}	Help is coming… {0}/{1}
+Bu inşaat için yardım istendi	Help requested for this construction
+<color=#8be39d><b>En üst seviye</b></color>	<color=#8be39d><b>Max level</b></color>
+<color=#8be39d>▲ Sv. {0}: {1}</color>	<color=#8be39d>▲ Lv. {0}: {1}</color>
+Yıldız şartı	Star requirement
+Süre	Time
+YÜKSELT	UPGRADE
+İnşaatçılar meşgul	Builders are busy
+İnşaatçı meşgul	Builder is busy
+{0} yıldız gerekli	{0} stars needed
+Karargâh Sv. {0} gerekli	Headquarters Lv. {0} required
+Kaynak yetersiz	Not enough resources
+▶ Reklam izle: eksik kaynak yardımı ({0} hak)	▶ Watch ad: help with missing resources ({0} left)
++ İkinci inşaatçı al ({0} elmas)	+ Get a second builder ({0} diamonds)
+<b>Dalga {0}/{1}</b>	<b>Wave {0}/{1}</b>
+<color=#ffd23f><b>{0} altın</b></color>	<color=#ffd23f><b>{0} gold</b></color>
+BOSS DALGASI	BOSS WAVE
+DALGA {0}	WAVE {0}
+Boş yere dokun: kule kur	Tap an empty spot: build a tower
+Kule Sv.{0}	Tower Lv.{0}
+Tam	Max
+Yükselt {0}	Upgrade {0}
+Sat {0}	Sell {0}
+<color=#8be39d><b>Savunma başarılı!</b></color>	<color=#8be39d><b>Defense successful!</b></color>
+<color=#ff8a80><b>Kapı düştü</b></color>	<color=#ff8a80><b>The gate fell</b></color>
+{0} · Dalga {1}/{2} · {3} zombi	{0} · Wave {1}/{2} · {3} zombies
+\n<color=#cfd8e0>+{0} demir</color>	\n<color=#cfd8e0>+{0} iron</color>
+\n<color=#8be39d>+{0} yiyecek</color>	\n<color=#8be39d>+{0} food</color>
+\n<color=#9fe8ff>+{0} elmas</color>	\n<color=#9fe8ff>+{0} diamonds</color>
+Üs Savunması	Base Defense
+Zombi dalgaları kapına geliyor. Kule kur, kapıyı koru, ödülü kap!	Zombie waves are coming to your gate. Build towers, guard the gate, grab the reward!
+<b>Yeni saldırıya: {0}</b>	<b>Next attack in: {0}</b>
+▶ Reklam izle: hemen hazır	▶ Watch ad: ready now
+{0} dalga · ödül ×{1:0.#}	{0} waves · reward ×{1:0.#}
+★ {0} gerekli	★ {0} needed
+saate göre	by clock
+gündüz	day
+akşam	evening
+<b>Önizleme: {0}</b>	<b>Preview: {0}</b>
+<color=#ffd23f><b>{0} sn</b></color>	<color=#ffd23f><b>{0} s</b></color>
+Seç	Select
+Satın al\n<size=13>{0} elmas</size>	Buy\n<size=13>{0} diamonds</size>
+Kurucu Paketi\n<size=12>{0}</size>	Founder Pack\n<size=12>{0}</size>
+Kurucu Paketi	Founder Pack
+<color=#ff8a80><b>Sadece {0} kaldı · tek seferlik</b></color>	<color=#ff8a80><b>Only {0} left · one time only</b></color>
+<b>İkinci İnşaatçı</b> (kalıcı)	<b>Second Builder</b> (permanent)
+<b>+{0} elmas</b> (inşaatçın zaten var)	<b>+{0} diamonds</b> (you already have the builder)
+<b>{0} elmas</b>	<b>{0} diamonds</b>
+<b>Kesin Epik ekipman</b> <size=12>(Silah, Zırh ya da Muska: her biri %33)</size>	<b>Guaranteed Epic gear</b> <size=12>(Weapon, Armor or Amulet: 33% each)</size>
+<b>{0} altın</b>	<b>{0} gold</b>
+<color=#8be39d><b>%500 değer</b></color> · ayrı ayrı alınana göre	<color=#8be39d><b>500% value</b></color> · compared to buying separately
+Satın al · {0}	Buy · {0}
+Mağaza hazır değil	Store not ready
+Satın alma tamamlanmadı	Purchase not completed
+Kurucu Paketi açıldı!	Founder Pack opened!
+{0} (Epik)	{0} (Epic)
+Daha sonra	Later
+Yardım ve destek	Help and support
+<size=12>Oyuncu kimliğin</size>\n<b><size=12>	<size=12>Your player ID</size>\n<b><size=12>
+internete bağlanınca görünür	appears once you're online
+Kopyala	Copy
+Sorun bildir\n<size=11>	Report a problem\n<size=11>
+Oyun bilgilerin e-postaya hazır eklenir	Your game info is added to the email
+Oyun bilgilerin panoya kopyalanır	Your game info is copied to the clipboard
+Satın alımları geri yükle\n<size=11>Reklamsız ve Başlangıç paketi gibi kalıcı alımlar</size>	Restore purchases\n<size=11>Permanent purchases like No Ads and the Starter Pack</size>
+<size=13><color=#ffd23f><b>Elmasın gelmediyse:</b></color> ödeme bazen birkaç dakika sürer. Önce "Satın alımları geri yükle"ye dokun. 	<size=13><color=#ffd23f><b>Diamonds didn't arrive?</b></color> Payment can take a few minutes. First tap "Restore purchases". 
+Hâlâ gelmediyse "Sorun bildir"e dokun ve Google Play e-postandaki sipariş numarasını (GPA. ile başlar) ekle.\n\n	If they still haven't arrived, tap "Report a problem" and add the order number from your Google Play email (starts with GPA.).\n\n
+<color=#ffd23f><b>Telefon değiştirdiysen:</b></color> Ayarlar > Hesap ekranından giriş yap; ilerlemen ve elmasların geri gelir.</size>	<color=#ffd23f><b>Changed phones?</b></color> Sign in from Settings > Account; your progress and diamonds come back.</size>
+Asker Eğitimi	Soldier Training
+Eğitilen askerler bir sonraki savaşa ek asker olarak katılır.	Trained soldiers join the next battle as extra soldiers.
+<b>Hazır asker: <color=#8be39d>{0}</color> / {1}</b>	<b>Ready soldiers: <color=#8be39d>{0}</color> / {1}</b>
+Eğitimde: {0} asker · kalan {1}	In training: {0} soldiers · {1} left
+Asker başına <color=#8be39d>{0} yiyecek</color> + <color=#ffd23f>{1} altın</color> · {2:0} sn	Per soldier <color=#8be39d>{0} food</color> + <color=#ffd23f>{1} gold</color> · {2:0} s
+Doldur ({0})	Fill ({0})
+{0}\n<size=12>{1} yiyecek</size>	{0}\n<size=12>{1} food</size>
+Kışla dolu. Kapasite için Kışla'yı yükselt.	The Barracks is full. Upgrade the Barracks for more capacity.
++{0} eğitimli asker	+{0} trained soldiers
+Güç takviyesi!	Power boost!
+BÖLÜM {0}	LEVEL {0}
+\n<size=13><color=#ffb02e>Kumbara: {0}/{1} elmas</color></size>	\n<size=13><color=#ffb02e>Piggy bank: {0}/{1} diamonds</color></size>
+\n<color={0}><b>Yeni ekipman: {1} ({2})</b></color>	\n<color={0}><b>New gear: {1} ({2})</b></color>
+\n<color=#ffd23f><b>Patron sandığı: +{0} altın</b></color>	\n<color=#ffd23f><b>Boss chest: +{0} gold</b></color>
+\n<color=#ffb02e><b>Patron rozeti + ganimet: {0}</b></color>\n<size=12>{1}</size>	\n<color=#ffb02e><b>Boss badge + loot: {0}</b></color>\n<size=12>{1}</size>
+\n<color={0}><b>Ek ganimet: {1} ({2})</b></color>	\n<color={0}><b>Extra loot: {1} ({2})</b></color>
+  +{0} elmas	  +{0} diamonds
+  (tekrar)	  (repeat)
+<color=#ffd23f><b>Görev tamam!</b></color> Ödülünü üste al	<color=#ffd23f><b>Quest complete!</b></color> Claim your reward at base
+<color=#ffd23f><b>Sıradaki görev:</b></color> 	<color=#ffd23f><b>Next quest:</b></color> 
+  (2 kat)	  (2×)
+ÇİFT	DOUBLE
+Pes et	Give up
+Üs	Base
+ sn	 s
+▶ Ödülü 2 katına çıkar (reklam)	▶ Double the reward (ad)
+Sonraki bölüm	Next level
+Tekrar oyna	Play again
+Kahramanın düştü.	Your hero fell.
+▶ İkinci şans (reklam izle)	▶ Second chance (watch ad)
+Tekrar dene	Try again
+▶ Reklam izle: +%{0:0} hasar, +{1} asker (1 savaş)	▶ Watch ad: +{0:0}% damage, +{1} soldiers (1 battle)
+Bugünkü reklam hakkı bitti	No ads left today
+{0} elmas: +%{1:0} hasar, +{2} asker ({3} savaş)	{0} diamonds: +{1:0}% damage, +{2} soldiers ({3} battles)
+<b>Bestiyer</b>  Keşfedilen {0}/{1} · Ustalık {2}/{3}\n<size=12><color=#c3ccd4>Kendiliğinden dolar: zombiyi görmen ve öldürmen yeter. Ustalık o türe kalıcı hasar verir.</color></size>	<b>Bestiary</b>  Discovered {0}/{1} · Mastery {2}/{3}\n<size=12><color=#c3ccd4>Fills by itself: just see and kill the zombies. Mastery gives permanent damage against that type.</color></size>
+Ödülleri al: +{0} elmas	Claim rewards: +{0} diamonds
+<size=10>Bölüm {0}</size>	<size=10>Level {0}</size>
+<b>???</b>\n<size=13>Henüz karşılaşmadın. Bölüm {0} civarında karşına çıkar.</size>	<b>???</b>\n<size=13>Not encountered yet. You'll meet it around level {0}.</size>
+<size=12>Bu türe +%{0} hasar</size>	<size=12>+{0}% damage to this type</size>
+<size=12>Ustalık yok</size>	<size=12>No mastery</size>
+<size=12><b>Nasıl yenilir:</b> {0}</size>	<size=12><b>How to beat it:</b> {0}</size>
+<size=12>Öldürülen {0} / {1} → {2}. kademe: +%3 hasar ve {3} elmas</size>	<size=12>Killed {0} / {1} → tier {2}: +3% damage and {3} diamonds</size>
+<size=12><color=#ffd23f>Usta! Öldürülen {0}. Bütün kademeler tamam.</color></size>	<size=12><color=#ffd23f>Master! Killed {0}. All tiers complete.</color></size>
+Bulut kaydın yüklendi!	Your cloud save was loaded!
+Buluttaki kayıt yüklendi	The cloud save was loaded
+Bu cihazdaki kayıt buluta yazıldı	This device's save was written to the cloud
+<b>Bulutta başka bir kayıt var</b>	<b>There's another save in the cloud</b>
+Hesabındaki bulut kaydı bu cihazdakinden farklı. Hangisiyle devam etmek istersin? Seçmediğin kayıt silinir.	The cloud save on your account is different from the one on this device. Which one do you want to continue with? The one you don't choose will be deleted.
+BULUTTAKİ	CLOUD
+BU CİHAZDAKİ	THIS DEVICE
+<b>Bölüm {0}</b>\n★ {1}\n<size=11>{2:dd.MM HH:mm}\n{3}</size>	<b>Level {0}</b>\n★ {1}\n<size=11>{2:dd.MM HH:mm}\n{3}</size>
+<b>Gizliliğin bizim için önemli</b>	<b>Your privacy matters to us</b>
+Sürü Savaşı ücretsizdir ve reklamlarla desteklenir. Reklam ortaklarımız, sana daha ilgili reklamlar göstermek için 	Sürü Savaşı is free and supported by ads. Our ad partners may use data such as your device ID 
+cihaz kimliği gibi verileri kullanabilir.\n\n	to show you more relevant ads.\n\n
+<b>Kabul et</b>: Sana göre seçilmiş reklamlar.\n	<b>Accept</b>: ads picked for you.\n
+<b>Reddet</b>: Kişiselleştirilmemiş reklamlar. Oyunun hiçbir özelliği kısıtlanmaz.\n\n	<b>Decline</b>: non-personalized ads. No game features are restricted.\n\n
+Seçimini istediğin zaman Ayarlar'dan değiştirebilirsin.	You can change your choice anytime in Settings.
+<color=#9aa6b8>{0}/{1}   Devam için dokun ›</color>	<color=#9aa6b8>{0}/{1}   Tap to continue ›</color>
+Atla	Skip
+Sunucu yanıtı okunamadı	Couldn't read the server response
+Bir satın alma doğrulanamadı; elmaslar eklenmedi.	A purchase couldn't be verified; diamonds weren't added.
+Kar Fırtınası	Snowstorm
+FIRTINA BAŞLIYOR!	THE STORM BEGINS!
+Fırtına: düşmanlar yavaş ama dayanıklı	Storm: enemies are slow but tough
+<color=#bff4ff>Kar Fırtınası</color>	<color=#bff4ff>Snowstorm</color>
+\n<color=#9fe4ff><b>+{0} sezon puanı</b></color>	\n<color=#9fe4ff><b>+{0} season points</b></color>
+Fırtına bu sefer ağır bastı. Hakkın varsa tekrar dene!	The storm won this time. Try again if you have attempts left!
+<color=#9fe4ff>Fırtınayı yendin!</color>	<color=#9fe4ff>You beat the storm!</color>
+Fırtınada kaybettin	You lost in the storm
+<size=12>Bu sezon fırtına zaferi: <b>{0}</b></size>	<size=12>Storm victories this season: <b>{0}</b></size>
+Tekrar  <size=13>({0} hak)</size>	Again  <size=13>({0} attempts)</size>
+Bugünkü fırtına hakların bitti.	No storm attempts left today.
+Modlar	Modes
+<color=#e8dcff>100 BÖLÜM · ZOMBİ SÜRÜSÜNE KARŞI</color>	<color=#e8dcff>100 LEVELS · AGAINST THE ZOMBIE HORDE</color>
+Yükleniyor{0}  %{1}	Loading{0}  {1}%
+<color=#ffffff99>Sürüm {0}</color>	<color=#ffffff99>Version {0}</color>
+<b>Kahramanlar</b>\n<size=12>★ {0}</size>	<b>Heroes</b>\n<size=12>★ {0}</size>
+<b>KİLİTLİ</b>	<b>LOCKED</b>
+Sv. {0}/{1}	Lv. {0}/{1}
+Görünüm ›  <size=10>{0}/{1}</size>	Skins ›  <size=10>{0}/{1}</size>
+<color=#8be39d>●</color> {0}\n<color=#9fe8ff>●</color> 5. seviye: {1}	<color=#8be39d>●</color> {0}\n<color=#9fe8ff>●</color> Level 5: {1}
+<b>Parça {0}/{1}</b>	<b>Shards {0}/{1}</b>
+KAHRAMANI AÇ	UNLOCK HERO
+<size=11>Parçalar: Kule sandıkları, Patron Avı, Hayatta Kalma, lig ve bölüm sandıkları</size>	<size=11>Shards: Tower chests, Boss Hunt, Survival, league and chapter chests</size>
++{0} parça\n<size=11>{1} elmas</size>	+{0} shards\n<size=11>{1} diamonds</size>
+{0} yıldızla açılır	Unlocks at {0} stars
+<b>Yetenek Ağacı · {0} boş puan</b>	<b>Talent Tree · {0} free points</b>
+Yetenek Ağacı	Talent Tree
+Yükselt\n<size=11>{0} altın + {1} elmas</size>	Upgrade\n<size=11>{0} gold + {1} diamonds</size>
+En üst	Max
+Yeterli kaynak yok	Not enough resources
+<b>Silahlar</b>  (Silahhane Sv. {0})	<b>Weapons</b>  (Armory Lv. {0})
+<b>{0}</b>   <color=#ffd23f>Sv. {1}/{2}</color>{3}	<b>{0}</b>   <color=#ffd23f>Lv. {1}/{2}</color>{3}
+  <color=#8be39d>(seçili)</color>	  <color=#8be39d>(selected)</color>
+Hasar x{0:0.##} · Ateş aralığı x{1:0.##} · Her seviye hasar +%8	Damage x{0:0.##} · Fire interval x{1:0.##} · +8% damage per level
+Kilitli: Silahhane seviye {0}	Locked: Armory level {0}
+Seçili	Selected
+Yükselt: {0} altın + {1} demir	Upgrade: {0} gold + {1} iron
+En üst seviye	Max level
+{0} seviye {1}!	{0} level {1}!
+Ekipman	Gear
+Rozetler	Badges
+Bestiyer	Bestiary
+   <color=#c07bff>Parça {0}</color>	   <color=#c07bff>Shards {0}</color>
+<color={0}><b>{1}</b></color>\nSv. {2}	<color={0}><b>{1}</b></color>\nLv. {2}
+<color=#8b97a0>Boş</color>	<color=#8b97a0>Empty</color>
+Bir eşyaya dokun. Eşyalar savaş ve savunma zaferlerinden düşer; patron bölümleri kesin eşya verir.	Tap an item. Items drop from battle and defense victories; boss levels always give an item.
+<color={0}><b>{1}</b></color>  {2} {3} · Sv. {4}/{5}{6}	<color={0}><b>{1}</b></color>  {2} {3} · Lv. {4}/{5}{6}
+  <color=#8be39d>(kuşanılı)</color>	  <color=#8be39d>(equipped)</color>
+Yükselt\n<size=11>{0} parça + {1} altın</size>	Upgrade\n<size=11>{0} shards + {1} gold</size>
+Ekipman sandığı aç: {0} elmas  (Nadir ve üstü şansı yüksek)	Open gear chest: {0} diamonds  (high chance of Rare or better)
+Çanta dolu	Bag is full
+<size=11><color=#c3ccd4>Olasılık: {0} · yuva eşit şans</color></size>	<size=11><color=#c3ccd4>Odds: {0} · slots have equal chance</color></size>
+<b>Çanta</b>  {0}/{1}	<b>Bag</b>  {0}/{1}
+<color={0}><b>{1}</b></color>\n<size=11>Sv. {2}{3}</size>	<color={0}><b>{1}</b></color>\n<size=11>Lv. {2}{3}</size>
+<b>Haftalık Lig</b>	<b>Weekly League</b>
+Sıralama	Ranking
+Puanlar	Points
+<b><color={0}>{1} Ligi</color></b>	<b><color={0}>{1} League</color></b>
+Sıran: <b>{0}.</b>   Puanın: <b>{1}</b>	Your rank: <b>{0}.</b>   Your points: <b>{1}</b>
+Bitişe: {0}g {1}sa  ·  İlk {2} yükselir, son {3} düşer	Ends in: {0}d {1}h  ·  Top {2} promote, bottom {3} drop
+<b><color=#ffe27a>Sen</color></b>	<b><color=#ffe27a>You</color></b>
+<b>Puan nasıl kazanılır?</b>\n	<b>How to earn points?</b>\n
+• Kampanya bölümü: ilk geçiş +{0}, tekrar +{1}\n	• Campaign level: first clear +{0}, repeat +{1}\n
+• Kule Tırmanışı: her kat +{0} + kat no\n	• Tower Climb: each floor +{0} + floor number\n
+• Patron Avı: her deneme hasar oranı kadar (en çok +{0})\n	• Boss Hunt: each attempt by damage share (at most +{0})\n
+• Hayatta Kalma: her dalga +{0}\n\n	• Survival: each wave +{0}\n\n
+<b>Hafta sonu ödülleri</b> (	<b>Weekend rewards</b> (
+ ligi)\n	 league)\n
+• {0}  <color=#9fe8ff>{1} elmas</color> + {2} altın	• {0}  <color=#9fe8ff>{1} diamonds</color> + {2} gold
+  <color=#c07bff>+ Epik ekipman</color>	  <color=#c07bff>+ Epic gear</color>
+\nİlk {0} oyuncu bir üst lige çıkar, son {1} oyuncu düşer. Hiç puan almayan da düşer. Üst liglerde ödüller büyür.	\nThe top {0} players move up a league, the bottom {1} drop. Anyone with no points also drops. Rewards grow in higher leagues.
+<b>Geçen Haftanın Sonucu</b>	<b>Last Week's Result</b>
+<color=#8be39d>{0} Ligine yükseldin!</color>	<color=#8be39d>You were promoted to the {0} League!</color>
+<color=#ff8a80>{0} Ligine düştün</color>	<color=#ff8a80>You dropped to the {0} League</color>
+{0} Liginde kaldın	You stayed in the {0} League
+{0} Ligi'nde <b>{1}.</b> oldun ({2} puan)\n{3}	You finished <b>{1}.</b> in the {0} League ({2} points)\n{3}
+\n<color=#ffb02e>+{0} kahraman parçası</color>	\n<color=#ffb02e>+{0} hero shards</color>
+\n<color=#c07bff>+ Epik ekipman</color>	\n<color=#c07bff>+ Epic gear</color>
+<color=#ff6f91><b>Ödül: {0} Bayram görünümü!</b></color>	<color=#ff6f91><b>Reward: {0} Festival skin!</b></color>
+SANDIĞI AÇ	OPEN CHEST
+<b>Bölüm {0}: {1}</b>	<b>Chapter {0}: {1}</b>
+Toplam ★ {0} / {1}   ·   Sıradaki: {2}. seviye	Total ★ {0} / {1}   ·   Next: level {2}
+<size=13><color=#ffd23f>BÖLÜM {0}</color></size>	<size=13><color=#ffd23f>CHAPTER {0}</color></size>
+Patron: {0}   ·   ★ {1}/30	Boss: {0}   ·   ★ {1}/30
+{0}. seviyeyi geç	Clear level {0}
+<b>Bölüm {0} · {1}★ sandığı</b>\n{2}	<b>Chapter {0} · {1}★ chest</b>\n{2}
+Bölüm {0}: {1}  ·  Seviye {2}	Chapter {0}: {1}  ·  Level {2}
+TEKRAR SAVAŞ	FIGHT AGAIN
+PATRONA SALDIR	ATTACK THE BOSS
+▶ Hikâyeyi yeniden izle  <size=12>({0} sahne)</size>	▶ Watch the story again  <size=12>({0} scenes)</size>
+Hikâye henüz görülmedi	Story not seen yet
+Kapat	Close
+<color=#ffd23f><b>YENİ BÖLGE AÇILDI</b></color>	<color=#ffd23f><b>NEW REGION UNLOCKED</b></color>
+<b><size=30>Bölüm {0}: {1}</size></b>	<b><size=30>Chapter {0}: {1}</size></b>
+Seni bekleyen patron: <b>{0}</b>	The boss awaiting you: <b>{0}</b>
+<b><size=13>OYNA ›</size></b>	<b><size=13>PLAY ›</size></b>
+<color=#ffd23f>{0} altın</color> 	<color=#ffd23f>{0} gold</color> 
+<color=#cfd8e0>{0} demir</color> 	<color=#cfd8e0>{0} iron</color> 
+<color=#8be39d>{0} yiyecek</color> 	<color=#8be39d>{0} food</color> 
+<color=#9fe8ff>{0} elmas</color>	<color=#9fe8ff>{0} diamonds</color>
+<color=#ffb02e>Yeni\npaket</color>	<color=#ffb02e>New\npack</color>
+<color=#8be39d>+%50\nelmas</color>	<color=#8be39d>+50%\ndiamonds</color>
+<color=#7d8696>Hız\npaketi</color>	<color=#7d8696>Speed\npack</color>
+<b><color=#ff6f91>İLK ALIMA 2 KAT ELMAS</color></b>	<b><color=#ff6f91>2× DIAMONDS ON FIRST PURCHASE</color></b>
+<size=12>İlk elmas paketinde iki katı elmas alırsın. Tek seferlik.</size>	<size=12>Get double diamonds on your first diamond pack. One time only.</size>
+Paketlere bak	See packs
+<b><color=#8be39d>HAFTA SONU: +%50 ELMAS</color></b>	<b><color=#8be39d>WEEKEND: +50% DIAMONDS</color></b>
+<b>Hafta sonu bonusu</b>	<b>Weekend bonus</b>
+<size=12>Tüm elmas paketlerinde. Bitişe {0}sa {1}dk</size>	<size=12>On all diamond packs. Ends in {0}h {1}m</size>
+<size=12>Cumartesi başlıyor: {0}g {1}sa</size>	<size=12>Starts Saturday: {0}d {1}h</size>
+Paketler	Packs
+<b><color=#ffb02e>HAFTALIK KAHRAMAN PAKETİ</color></b>	<b><color=#ffb02e>WEEKLY HERO PACK</color></b>
+<size=11>Haftada 1 · yenilenmesine {0}g {1}sa</size>	<size=11>Once a week · renews in {0}d {1}h</size>
+Bu hafta alındı	Bought this week
+<b>Hız Paketi</b>  <size=12><color=#9fe8ff>elinde 	<b>Speed Pack</b>  <size=12><color=#9fe8ff>you have 
+ hızlandırıcı</color></size>	 speed-ups</color></size>
+<size=12>{0} hızlandırıcı (her biri inşaatı 1 saat kısaltır) + {1} elmas · günde 1</size>	<size=12>{0} speed-ups (each cuts construction by 1 hour) + {1} diamonds · once a day</size>
+Yarın	Tomorrow
+Başlangıç paketi	Starter pack
+500 elmas, reklamsız oyun · tek seferlik	500 diamonds, no ads · one time only
+<b>HAFTANIN GÖRÜNÜMÜ  ·  %40 İNDİRİM</b>	<b>SKIN OF THE WEEK  ·  40% OFF</b>
+<color=#ff8a80><size=14>{0} yerine</size></color>  <color=#9fe8ff><b><size=22>{1}</size> elmas</b></color>	<color=#ff8a80><size=14>instead of {0}</size></color>  <color=#9fe8ff><b><size=22>{1}</size> diamonds</b></color>
+<size=12>Bitişe {0}g {1}sa</size>	<size=12>Ends in {0}d {1}h</size>
+Bu görünüme sahipsin	You own this skin
+Önce {0} kahramanını aç	Unlock {0} first
+SATIN AL VE KUŞAN  <size=14>({0} elmas)</size>	BUY AND EQUIP  <size=14>({0} diamonds)</size>
+<size=12>{0}/{1} görünüm</size>	<size=12>{0}/{1} skins</size>
+Görünümler	Skins
+Kilitli	Locked
+<b>Mağaza</b>	<b>Shop</b>
+Teklif	Offers
+Kaynak	Resources
+Görünüm	Skins
+<color=#9fe8ff><b>Elmas {0}</b></color>	<color=#9fe8ff><b>Diamonds {0}</b></color>
+Reklam izle, <color=#9fe8ff>{0} elmas</color> al · bugün {1} hak	Watch an ad, get <color=#9fe8ff>{0} diamonds</color> · {1} left today
+▶ İzle	▶ Watch
+İkinci inşaatçı	Second builder
+ + {0} elmas + Epik ekipman (Silah/Zırh/Muska %33) + {1} altın	 + {0} diamonds + Epic gear (Weapon/Armor/Amulet 33%) + {1} gold
+Kurucu Paketi  <color=#ff8a80><size=13>{0}:{1:00}:{2:00}</size></color>	Founder Pack  <color=#ff8a80><size=13>{0}:{1:00}:{2:00}</size></color>
+<b>Kumbara</b>  <color=#9fe8ff>{0}/{1} elmas</color>	<b>Piggy Bank</b>  <color=#9fe8ff>{0}/{1} diamonds</color>
+Her zaferde elmas birikir. Kır, hepsini al!	Diamonds pile up with every victory. Break it, take them all!
+En az {0}	At least {0}
+Kumbara kırıldı!	Piggy bank broken!
+▶ Reklam: {0} al	▶ Ad: take {0}
+Aylık kart	Monthly card
+Aktif · {0} gün kaldı	Active · {0} days left
+Hemen 300 elmas + 30 gün her gün {0} elmas	300 diamonds now + {0} diamonds every day for 30 days
++%10 bonus	+10% bonus
++%20 bonus	+20% bonus
++%30 bonus	+30% bonus
+En çok tercih edilen	Most popular
+  <color=#ff6f91><b>İLK ALIM 2 KAT!</b></color>	  <color=#ff6f91><b>FIRST PURCHASE 2×!</b></color>
+  <color=#8be39d><b>Hafta sonu +%50</b></color>	  <color=#8be39d><b>Weekend +50%</b></color>
+<color=#ff8a80>{0}</color> → {1} elmas	<color=#ff8a80>{0}</color> → {1} diamonds
+Reklamsız	No Ads
+Bölüm aralarındaki reklamlar kalkar. Ödüllü reklamlar isteğe bağlı kalır.	Removes ads between levels. Rewarded ads stay optional.
+Satın alımları geri yükle	Restore purchases
+<size=12>Mağaza: {0}. Fiyatlar mağazadan gelir; Editor'de satın alma sahtedir, para çekilmez.</size>	<size=12>Store: {0}. Prices come from the store; in the Editor purchases are fake, no money is charged.</size>
+<b>İkinci İnşaatçı</b>	<b>Second Builder</b>
+Aynı anda iki bina yükselt. Kalıcı.	Upgrade two buildings at once. Permanent.
+Altın (büyük)	Gold (large)
+Demir (büyük)	Iron (large)
+Yiyecek (büyük)	Food (large)
+<size=13>Paket miktarı açtığın bölümle büyür.</size>	<size=13>Pack size grows with the levels you've unlocked.</size>
+<size=13>Üssünün çevresini değiştir. Tema sadece görünümü değiştirir.</size>	<size=13>Change the surroundings of your base. Themes only change the look.</size>
+<b>Önizle</b>	<b>Preview</b>
+<color=#8be39d><b>Kullanılıyor</b></color>	<color=#8be39d><b>In use</b></color>
+Hazır değil	Not ready
+<b>Günlük</b>	<b>Daily</b>
+Başarımlar\n<size=11>{0}/{1} rozet</size>	Achievements\n<size=11>{0}/{1} badges</size>
+<color=#ffd23f><b>Etkinlik: {0}</b></color>	<color=#ffd23f><b>Event: {0}</b></color>
+{0} · bitmesine {1}{2}s {3}dk	{0} · ends in {1}{2}h {3}m
+<b>Giriş ödülü</b>	<b>Login reward</b>
+<color=#ffd23f>{0}\naltın</color>	<color=#ffd23f>{0}\ngold</color>
+<color=#cfd8e0>{0}\ndemir</color>	<color=#cfd8e0>{0}\niron</color>
+<color=#8be39d>{0}\nyiyecek</color>	<color=#8be39d>{0}\nfood</color>
+<color=#9fe8ff>{0}\nelmas</color>	<color=#9fe8ff>{0}\ndiamonds</color>
+Bugünkü ödülü al	Claim today's reward
+Bugünkü ödül alındı, yarın gel	Today's reward claimed, come back tomorrow
+{0}. gün ödülü alındı	Day {0} reward claimed
+<b>Aylık kart</b>\n<size=13>{0} gün kaldı</size>	<b>Monthly card</b>\n<size=13>{0} days left</size>
+{0} elmas al	Claim {0} diamonds
+Alındı	Claimed
+<b>Günlük görevler</b>	<b>Daily quests</b>
+Al	Claim
+Devam	In progress
+Bonus alındı	Bonus claimed
+Tüm görevler bonusu: {0} elmas, {1} yiyecek	All quests bonus: {0} diamonds, {1} food
+  <color=#9fe8ff>+{0} elmas</color>	  <color=#9fe8ff>+{0} diamonds</color>
+Kule Tırmanışı · Kat {0}	Tower Climb · Floor {0}
+KAT {0}	FLOOR {0}
+{0} güçlendirme etkin	{0} boosts active
+<color=#ff8a80>Patron katı!</color>	<color=#ff8a80>Boss floor!</color>
+\n<color={0}><b>Kat {1} sandığı: {2} ({3})</b></color>	\n<color={0}><b>Floor {1} chest: {2} ({3})</b></color>
+\n<color=#ffd23f>Yeni rekor!</color>	\n<color=#ffd23f>New record!</color>
+Koşu bitti. Ulaştığın kat: <b>{0}</b>   Rekor: <b>{1}</b>	Run over. Floor reached: <b>{0}</b>   Record: <b>{1}</b>
+<color=#8be39d>Kat {0} geçildi!</color>	<color=#8be39d>Floor {0} cleared!</color>
+<b>Bir güçlendirme seç</b>	<b>Choose a boost</b>
+Devam et	Continue
+Sıradaki: Kat {0} (Bölüm {1} gücünde)	Next: Floor {0} (level {1} strength)
+Seçip sonra devam edeceğim: Üsse dön	I'll pick and continue later: Back to base
+<color=#ff8a80>Kulede düştün</color>	<color=#ff8a80>You fell in the tower</color>
+▶ İkinci şans (reklam)	▶ Second chance (ad)
+Patron Avı	Boss Hunt
+AV BAŞLASIN!	LET THE HUNT BEGIN!
+<color={0}>⏱ {1:0} sn</color>   Hasar: %{2:0}{3}	<color={0}>⏱ {1:0} s</color>   Damage: {2:0}%{3}
+Yeni kademe: 	New tier: 
+\n<color={0}><b>Av ganimeti: {1}</b></color>	\n<color={0}><b>Hunt loot: {1}</b></color>
+Bu kademenin ödülünü bugün zaten aldın.\nDaha yüksek kademe için tekrar dene!	You already claimed this tier's reward today.\nTry again for a higher tier!
+Hiç kademe yok. Bronz için %25 hasar gerekli.	No tier reached. 25% damage is needed for Bronze.
+<color=#8be39d>Patron devrildi!</color>	<color=#8be39d>The boss is down!</color>
+Süre doldu	Time's up
+Verilen hasar: <b>%{0:0}</b>   Bugünkü en iyi: %{1:0}	Damage dealt: <b>{0:0}%</b>   Today's best: {1:0}%
+Tekrar dene  <size=13>({0} hak)</size>	Try again  <size=13>({0} attempts)</size>
+▶ Reklam izle: +1 deneme	▶ Watch ad: +1 attempt
+Bugünkü haklar bitti. Yarın yeni patron!	No attempts left today. New boss tomorrow!
+<b>Oyun Modları</b>	<b>Game Modes</b>
+Lig: {0}\n<size=11>{1} puan</size>	League: {0}\n<size=11>{1} points</size>
+<b>KİLİTLİ</b>\n<size=13>{0}. bölümü geç</size>	<b>LOCKED</b>\n<size=13>Clear level {0}</size>
+bitişe {0}sa {1}dk	ends in {0}h {1}m
+cumartesi açılır · {0}g {1}sa	opens Saturday · {0}d {1}h
+<size=12>Düşmanlar yavaş ama dayanıklı, kapılar güçlü. Zafer: +{0} SP, {1} elmas · {2}</size>	<size=12>Enemies are slow but tough, gates are strong. Victory: +{0} SP, {1} diamonds · {2}</size>
+FIRTINAYA GİR\n<size=12>{0}/{1} hak</size>	ENTER THE STORM\n<size=12>{0}/{1} attempts</size>
+Haklar bitti	No attempts left
+Kapalı	Closed
+Rekor	Record
+Kat {0}	Floor {0}
+Devam eden koşu: <b>Kat {0}</b> · {1} güçlendirme	Run in progress: <b>Floor {0}</b> · {1} boosts
+DEVAM ET  <size=13>Kat {0}</size>	CONTINUE  <size=13>Floor {0}</size>
+<size=12>Bırak</size>	<size=12>Quit</size>
+Bugünkü ücretsiz koşu: <b>{0}/{1}</b>	Today's free runs: <b>{0}/{1}</b>
+TIRMANIŞA BAŞLA	START CLIMBING
+▶ Reklamla\nyeni koşu	▶ New run\nwith an ad
+{0} elmas\nyeni koşu	{0} diamonds\nnew run
+Bugünün patronu	Today's boss
+AVA ÇIK  <size=13>({0} hak · en iyi %{1:0})</size>	GO HUNTING  <size=13>({0} attempts · best {1:0}%)</size>
+Haklar bitti, yarın yeni patron	No attempts left, new boss tomorrow
+Dalga {0}	Wave {0}
+Bugünkü ücretsiz koşu: <b>{0}/{1}</b>   Lig: +{2}/dalga	Today's free runs: <b>{0}/{1}</b>   League: +{2}/wave
+SAVUNMAYA GEÇ	START DEFENDING
+▶ Reklam izle: yeni koşu	▶ Watch ad: new run
+Haklar bitti, yarın tekrar	No attempts left, try again tomorrow
+Kâbus · 	Nightmare · 
+KÂBUS	NIGHTMARE
+<color=#c07bff>Kâbus</color>   Patron: %{0:0}	<color=#c07bff>Nightmare</color>   Boss: {0:0}%
+<color=#c07bff>Kâbus</color>	<color=#c07bff>Nightmare</color>
+<color=#ffb02e><b>{0} artık Efsanevi!</b></color>\n{1}\n<color=#9fe8ff>+{2} elmas</color>	<color=#ffb02e><b>{0} is now Legendary!</b></color>\n{1}\n<color=#9fe8ff>+{2} diamonds</color>
+Ekipmandaki ganimetin güçlendi.	The loot in your gear got stronger.
+Ganimeti Rozetler'den alınca Efsanevi gelir.	When you claim the loot from Badges, it comes as Legendary.
+Bu Kâbus'u daha önce yendin. Ödülü bir kez verilir; istediğin kadar tekrar oynayabilirsin.	You've beaten this Nightmare before. The reward is given once; you can replay as much as you like.
+Patronun %{0:0} canını indirdin.\nAcele yok: ordunu ve ekipmanını güçlendirip istediğin zaman tekrar dene.	You took {0:0}% of the boss's health.\nNo rush: strengthen your army and gear and try again whenever you like.
+<color=#8be39d>Kâbus yenildi!</color>	<color=#8be39d>Nightmare defeated!</color>
+Kâbus kazandı	The Nightmare won
+Rozetlere dön	Back to badges
+<b>Köy Yağması</b>	<b>Village Raid</b>
+<b><color={0}>{1}</color></b>   <size=14>{2} kupa</size>  <size=11>(en iyi {3})</size>	<b><color={0}>{1}</color></b>   <size=14>{2} trophies</size>  <size=11>(best {3})</size>
+<size=11>{0}: {1} kupa kaldı · galibiyet bonusu {2} altın</size>	<size=11>{0}: {1} trophies to go · victory bonus {2} gold</size>
+<size=11>En üst arena · galibiyet bonusu {0} altın</size>	<size=11>Top arena · victory bonus {0} gold</size>
+<color=#ffb02e>Kışla yok</color>	<color=#ffb02e>No barracks</color>
+Ordu <b>{0}/{1}</b>	Army <b>{0}/{1}</b>
+ <size=11>(+{0} eğitimde)</size>	 <size=11>(+{0} in training)</size>
+  ·  <color=#7fe8ff>Kalkan {0}sa {1}dk</color>	  ·  <color=#7fe8ff>Shield {0}h {1}m</color>
+Rakipler	Rivals
+Savunma ({0})	Defense ({0})
+Savunma	Defense
+<color=#8be39d>Kolay</color>	<color=#8be39d>Easy</color>
+<color=#ffd23f>Dengeli</color>	<color=#ffd23f>Balanced</color>
+<color=#ff8a65>Güçlü</color>	<color=#ff8a65>Strong</color>
+  <color=#ff8a65><size=12>İNTİKAM +%50</size></color>	  <color=#ff8a65><size=12>REVENGE +50%</size></color>
+<size=12>{0} · Karargâh Sv.{1} · güç {2:N0} · {3} kupa · {4}</size>	<size=12>{0} · Headquarters Lv.{1} · power {2:N0} · {3} trophies · {4}</size>
+<size=11>Kupa: <color=#8be39d>+{0}</color> / <color=#ff8a65>{1}</color>\nGanimet yıkım yüzdesi kadar</size>	<size=11>Trophies: <color=#8be39d>+{0}</color> / <color=#ff8a65>{1}</color>\nLoot matches the destruction percentage</size>
+Yeni rakipler  <size=12>({0} altın)</size>	New rivals  <size=12>({0} gold)</size>
+<size=11>Saldırınca eğitimli askerlerinin hepsi savaşa katılır. Köyün muhafızını yenersen 2 yıldız, ordunun yarısı ayaktayken yenersen 3 yıldız.</size>	<size=11>When you attack, all your trained soldiers join the battle. Beat the village guardian for 2 stars, or with half your army still standing for 3 stars.</size>
+{0} gün önce	{0} days ago
+{0} sa önce	{0} h ago
+{0} dk önce	{0} min ago
+<size=12>Savunma gücün: <b>%{0:0}</b> (Kale Duvarı + Gözetleme Kulesi). Her kaynaktan <b>{1}</b> korunur. Yağmalanırsan {2} saat kalkan.</size>	<size=12>Your defense power: <b>{0:0}%</b> (Castle Wall + Watchtower). <b>{1}</b> of each resource is protected. If you're raided, you get a {2} hour shield.</size>
+İlk yağmanı yaptıktan sonra başka köyler de sana saldırmaya başlar.	After your first raid, other villages start attacking you too.
+Henüz kimse saldırmadı.	No one has attacked yet.
+<color=#8be39d>Savunma tuttu</color>  <size=12>+{0} kupa</size>	<color=#8be39d>Defense held</color>  <size=12>+{0} trophies</size>
+<color=#ff8a65>Yağmalandın</color>  <size=12>−{0} altın −{1} demir −{2} yiyecek · {3} kupa</size>	<color=#ff8a65>You were raided</color>  <size=12>−{0} gold −{1} iron −{2} food · {3} trophies</size>
+İNTİKAM	REVENGE
+<size=12>İntikam alındı</size>	<size=12>Revenge taken</size>
+İNTİKAM!	REVENGE!
+YAĞMA!	RAID!
+Yıkım %{0:0}	Destruction {0:0}%
+{0} yağmalandı!	{0} raided!
+Saldırı püskürtüldü	Attack repelled
+Yıkım <b>%{0:0}</b>\n{1}	Destruction <b>{0:0}%</b>\n{1}
+\n<size=12>(galibiyet bonusu {0} altın dahil)</size>	\n<size=12>(including {0} gold victory bonus)</size>
+\n\n<b>{0}{1} kupa</b> → {2}  <color={3}>{4}</color>	\n\n<b>{0}{1} trophies</b> → {2}  <color={3}>{4}</color>
+Yağmaya dön	Back to raids
+<b>Sezon Bileti</b>	<b>Season Pass</b>
+<b>Ödül alındı!</b>\n{0}	<b>Reward claimed!</b>\n{0}
+<size=11>KADEME</size>\n<b><size=30>{0}</size></b>	<size=11>TIER</size>\n<b><size=30>{0}</size></b>
+<b><color={0}>Sezon {1}: {2}</color></b>	<b><color={0}>Season {1}: {2}</color></b>
+Bitişe {0}g {1}sa  ·  bugün {2}/{3} SP	Ends in {0}d {1}h  ·  today {2}/{3} SP
+<b>{0}/{1} SP</b>	<b>{0}/{1} SP</b>
+Sonraki: bonus sandık	Next: bonus chest
+Sonraki kademe: {0}	Next tier: {0}
+<color=#ffd23f><b>♛ Sezon Bileti etkin</b></color>  <size=12>· iki yolun ödülleri de senin</size>	<color=#ffd23f><b>♛ Season Pass active</b></color>  <size=12>· rewards from both tracks are yours</size>
+ · <color=#8be39d>{0} ödül hemen açılır</color>	 · <color=#8be39d>{0} rewards unlock right away</color>
+Aç\n<size=12>{0}</size>	Unlock\n<size=12>{0}</size>
+Tümünü al ({0})	Claim all ({0})
+… ve {0} ödül daha	… and {0} more rewards
+1 kademe atla: {0} elmas	Skip 1 tier: {0} diamonds
+<size=13>Oynadıkça sezon puanı (SP) toplarsın · <color=#7d8696>Görevler</color> sekmesinde haftalık büyük ödüller</size>	<size=13>Earn season points (SP) as you play · big weekly rewards in the <color=#7d8696>Quests</color> tab</size>
+<b>ÜCRETSİZ</b>	<b>FREE</b>
+<b><color=#ffd23f>♛ SEZON BİLETİ</color></b>	<b><color=#ffd23f>♛ SEASON PASS</color></b>
+<b>Bonus sandıklar</b>\n<size=12>Her {0} SP bir sandık · açılan {1}</size>	<b>Bonus chests</b>\n<size=12>One chest every {0} SP · opened {1}</size>
+AÇ ({0})	OPEN ({0})
+Bekliyor	Waiting
+<color=#8be39d>Alındı</color>	<color=#8be39d>Claimed</color>
+<color=#ffe27a><b>AL</b></color>	<color=#ffe27a><b>CLAIM</b></color>
+<color=#7d8696>Bilet gerekli</color>	<color=#7d8696>Pass required</color>
+<color=#7d8696>Kilitli</color>	<color=#7d8696>Locked</color>
+<b>Hafta {0}/4 sezon görevleri</b>  <size=12>· yenilenmesine {1}g {2}sa</size>	<b>Week {0}/4 season quests</b>  <size=12>· renews in {1}d {2}h</size>
+<size=13>{0}/{1} · +{2} SP</size>	<size=13>{0}/{1} · +{2} SP</size>
++{0} SP	+{0} SP
+<b>Sezon puanı (SP) nasıl kazanılır?</b>\n	<b>How to earn season points (SP)?</b>\n
+<size=13>• Savaş kazan: 10 SP  ·  3 yıldız: +3\n	<size=13>• Win a battle: 10 SP  ·  3 stars: +3\n
+• Patron/elit yen: 5  ·  Bina geliştir: 8  ·  Asker eğit: 3\n	• Defeat a boss/elite: 5  ·  Upgrade a building: 8  ·  Train soldiers: 3\n
+• Günlük görev: 15  ·  Tüm görevler bonusu: 20  ·  Giriş: 15\n	• Daily quest: 15  ·  All quests bonus: 20  ·  Login: 15\n
+• Kule katı: 3  ·  Av kademesi: 5  ·  Hayatta kalma dalgası: 1\n	• Tower floor: 3  ·  Hunt tier: 5  ·  Survival wave: 1\n
+• Haftalık sezon görevi: {0} (günlük sınıra sayılmaz)\n	• Weekly season quest: {0} (doesn't count toward the daily limit)\n
+Günde en çok {0} SP · her {1} SP bir kademe</size>	At most {0} SP a day · one tier every {1} SP</size>
+<b>{0} · Görünümler</b>	<b>{0} · Skins</b>
+{0}/{1} görünüm  ·  <size=11>yalnızca görsel, güç vermez</size>	{0}/{1} skins  ·  <size=11>visual only, gives no power</size>
+<size=11>Savaşta:\n{0}</size>	<size=11>In battle:\n{0}</size>
+altın mermi, parıltı	golden bullets, sparkles
+mavi mermi, yıldız tozu	blue bullets, stardust
+buz mermi, kar fırtınası	ice bullets, snowstorm
+renkli mermi, konfeti	colorful bullets, confetti
+<color=#8be39d>Kuşanıldı</color>	<color=#8be39d>Equipped</color>
+<color=#c9d3e0>Sahipsin</color>	<color=#c9d3e0>Owned</color>
+<color=#9fe4ff>Sezon Bileti ödülü</color>\n<size=10>satılmaz</size>	<color=#9fe4ff>Season Pass reward</color>\n<size=10>not for sale</size>
+<color=#ff8a80>{0} →</color> <color=#9fe8ff><b>{1} elmas</b></color>\n<size=10><color=#ffd23f>Haftanın görünümü %40</color></size>	<color=#ff8a80>{0} →</color> <color=#9fe8ff><b>{1} diamonds</b></color>\n<size=10><color=#ffd23f>Skin of the week 40%</color></size>
+\n<size=10>ya da lig ödülü</size>	\n<size=10>or league reward</size>
+Kuşanıldı	Equipped
+SEZON BİLETİ'NDE KAZAN ›	EARN IT IN THE SEASON PASS ›
+Sezon Bileti 4. bölümden sonra açılır	The Season Pass unlocks after chapter 4
+SATIN AL  <size=14>({0} elmas)</size>	BUY  <size=14>({0} diamonds)</size>
+Oyuncu kimliği: 	Player ID: 
+Kullanıcı adı: 	Username: 
+Sürüm: 	Version: 
+Cihaz: 	Device: 
+Geçilen bölüm: 	Levels cleared: 
+Elmas: 	Diamonds: 
+, bekleyen elmas işlemi: 	, pending diamond operations: 
+Saat (UTC): 	Time (UTC): 
+yyyy-MM-dd HH:mm	yyyy-MM-dd HH:mm
+Bilgilerin panoya kopyalandı	Your info was copied to the clipboard
+Sorunu buraya yaz (ne oldu, ne zaman oldu):\n\n\n\nSatın alma sorunuysa Google Play e-postandaki sipariş numarasını (GPA. ile başlar) ekle.\n\n--- Oyun bilgileri (silme) ---\n	Write your problem here (what happened, when it happened):\n\n\n\nIf it's a purchase problem, add the order number from your Google Play email (starts with GPA.).\n\n--- Game info (don't delete) ---\n
+?subject=	?subject=
+Sürü Savaşı destek	Sürü Savaşı support
+&body=	&body=
+E-posta uygulaması açılıyor	Opening your email app
+Mağazaya bağlanılamadı. İnternetini kontrol edip tekrar dene.	Couldn't connect to the store. Check your internet and try again.
+Satın alımların kontrol edildi. Eksik varsa "Sorun bildir"e dokun.	Your purchases were checked. If something is missing, tap "Report a problem".
+Mağazaya bağlanılamadı. Biraz sonra tekrar dene.	Couldn't connect to the store. Try again in a little while.
+Hayatta Kalma	Survival
+DALGALAR GELİYOR!	THE WAVES ARE COMING!
+Dalga <b>{0}</b>   <color=#ffd23f>Para {1}</color>	Wave <b>{0}</b>   <color=#ffd23f>Coins {1}</color>
+   Kule {0}	   Tower {0}
+Dalga {0} temizlendi! +{1} para	Wave {0} cleared! +{1} coins
+Dev zombi geliyor!	A giant zombie is coming!
+{0} zombi yaklaşıyor	{0} zombies approaching
+<color=#8be39d>Dalga {0} temizlendi!</color>	<color=#8be39d>Wave {0} cleared!</color>
+Para: <b><color=#ffd23f>{0}</color></b>    Ordu: <b>{1}</b>    Can: %{2:0}	Coins: <b><color=#ffd23f>{0}</color></b>    Army: <b>{1}</b>    Health: {2:0}%
++%15 mermi hasarı	+15% bullet damage
+Yol kenarına kule kur	Build a tower by the road
+Kuleyi güçlendir	Upgrade the tower
+Kahraman canı tamamen dolar	Hero health fully restored
+<b><color={0}>{1}</color></b>\n<size=11>para</size>	<b><color={0}>{1}</color></b>\n<size=11>coins</size>
+▶ DALGA {0}	▶ WAVE {0}
+Ulaşılan dalga: <b>{0}</b>   Rekor: <b>{1}</b>	Wave reached: <b>{0}</b>   Record: <b>{1}</b>
+  <color=#ffd23f>Yeni rekor!</color>	  <color=#ffd23f>New record!</color>
+İlk dalgayı geçemedin. Asker toplamak için fıçıları vur!	You couldn't clear the first wave. Shoot the barrels to gather soldiers!
+<color=#ff8a80>Ordun düştü</color>	<color=#ff8a80>Your army fell</color>
+Yeni koşu  <size=13>({0} ücretsiz)</size>	New run  <size=13>({0} free)</size>
+<b>{0} · Yetenek Ağacı</b>	<b>{0} · Talent Tree</b>
+Boş puan: <b><color={0}>{1}</color></b> / {2}   <size=11>(kahraman seviyesi başına 1, 5. ve 10. seviyede +1)</size>	Free points: <b><color={0}>{1}</color></b> / {2}   <size=11>(1 per hero level, +1 at levels 5 and 10)</size>
+  <size=12><color=#ffd23f>ZİRVE</color></size>	  <size=12><color=#ffd23f>PEAK</color></size>
+\n<size=12>Kademe: {0}/{1}</size>	\n<size=12>Tier: {0}/{1}</size>
+GELİŞTİR  <size=13>(1 puan)</size>	UPGRADE  <size=13>(1 point)</size>
+Puanları sıfırla (ücretsiz)	Reset points (free)
+Puanları sıfırla ({0} elmas)	Reset points ({0} diamonds)
+Parmağını <b>sağa sola sürükle</b>: ordun seni takip eder	<b>Drag your finger left and right</b>: your army follows you
+<b>Fıçıyı vur!</b> İçindeki askerler ordunun olur	<b>Shoot the barrel!</b> The soldiers inside join your army
+<b>Kırmızı tabela</b> asker götürür: kaç ya da vurarak yık	<b>Red signs</b> take soldiers: dodge them or shoot them down
+<b>Güç kutusunu vur:</b> çift, hızlı ya da patlayıcı ateş kazan	<b>Shoot the power box:</b> get double, rapid or explosive fire
+<b>Kapı seçimi!</b> Hangi yarıdan geçersen o etkiyi alırsın	<b>Gate choice!</b> You get the effect of the half you pass through
+<b>Yeteneğin hazır!</b> Kalabalık gelince düğmeye dokun	<b>Your skill is ready!</b> Tap the button when a crowd comes
+<b>Sarı hedefe nişan al:</b> zayıf noktaya ×3 hasar!	<b>Aim at the yellow target:</b> ×3 damage on the weak spot!
+Bölüm Haritası	Chapter Map
+Yolu takip et, her seviyeden <b>3 yıldız</b> almaya çalış.\n\nBölüm başlıklarındaki <b>15★ ve 30★ sandıklarını</b> aç. Patron düğümüne dokunarak hikâyeyi yeniden izleyebilirsin.	Follow the road and try to get <b>3 stars</b> on every level.\n\nOpen the <b>15★ and 30★ chests</b> in the chapter headers. Tap the boss node to watch the story again.
+Kahramanlar	Heroes
+Her kahramanın farklı bir <b>yeteneği</b> ve özelliği var.\n\nKahramanı yükselttikçe <b>yetenek puanı</b> kazanırsın: Yetenek Ağacı'nda kendi tarzını seç. Deniz ve Cem <b>parçayla</b> açılır.	Each hero has a different <b>skill</b> and trait.\n\nAs you upgrade a hero you earn <b>talent points</b>: pick your style in the Talent Tree. Deniz and Cem are unlocked with <b>shards</b>.
+3 dal var; her dalın sonunda güçlü bir <b>zirve yeteneği</b> bulunur. Zirveyi açmak için o dala önce 3 puan ver.\n\nPuanlar sınırlı: tarzını seç. İlk sıfırlama ücretsiz.	There are 3 branches; each ends in a powerful <b>peak talent</b>. To unlock the peak, first put 3 points into that branch.\n\nPoints are limited: pick your style. The first reset is free.
+Oyun Modları	Game Modes
+<b>Kule Tırmanışı:</b> tek can, her kattan sonra güçlendirme seç.\n<b>Patron Avı:</b> 75 saniyede en çok hasarı ver.\n<b>Hayatta Kalma:</b> dalgalara dayan, aralarda mağazadan güçlen.\n\nHepsi lig puanı ve kahraman parçası verir.	<b>Tower Climb:</b> one life, pick a boost after each floor.\n<b>Boss Hunt:</b> deal as much damage as you can in 75 seconds.\n<b>Survival:</b> hold out against waves, power up at the shop in between.\n\nAll of them give league points and hero shards.
+Haftalık Lig	Weekly League
+30 kişilik grupta yarışırsın. Hafta sonunda <b>ilk 5 yükselir</b>, son 5 düşer.\n\nPuanlar kampanyadan ve bütün modlardan gelir. Sıralamana göre sandık kazanırsın.	You compete in a group of 30. At the end of the week <b>the top 5 promote</b>, the bottom 5 drop.\n\nPoints come from the campaign and all modes. You win a chest based on your rank.
+Başarımlar	Achievements
+Her başarımın Bronz, Gümüş ve Altın kademesi var. Kademe dolunca <b>elmasını al</b>.\n\nAltın kademeyi aldığın başarımın adını <b>unvan</b> yapabilirsin; ligde adının yanında görünür.	Each achievement has Bronze, Silver and Gold tiers. When a tier fills up, <b>claim your diamonds</b>.\n\nYou can use the name of an achievement whose Gold tier you got as your <b>title</b>; it shows next to your name in the league.
+Sezon Bileti	Season Pass
+Her sezon <b>4 hafta</b> sürer. Savaştıkça, bina geliştirdikçe ve görev bitirdikçe <b>sezon puanı (SP)</b> toplarsın; her 200 SP bir kademe.\n\n30 kademede iki ödül yolu var: <b>ücretsiz</b> ve <b>Sezon Bileti</b>. Her hafta 3 sezon görevi büyük SP verir.	Each season lasts <b>4 weeks</b>. You earn <b>season points (SP)</b> by battling, upgrading buildings and finishing quests; every 200 SP is a tier.\n\n30 tiers have two reward tracks: <b>free</b> and <b>Season Pass</b>. Every week 3 season quests give big SP.
+Günde 5 kez <b>bağış</b> yap: katkı puanı kazanırsın, ittifak seviye atlar.\n\nİnşaatlarında <b>yardım iste</b>, üyeler süreyi kısaltsın. Her hafta birlikte <b>ittifak patronunu</b> devirin; katkı puanını İttifak Mağazası'nda harca.	<b>Donate</b> 5 times a day: you earn contribution points and the alliance levels up.\n\n<b>Ask for help</b> with your construction and members shorten the time. Take down the <b>alliance boss</b> together every week; spend contribution points in the Alliance Shop.
+Günlük	Daily
+Her gün <b>giriş ödülü</b> al, 4 görevi tamamla, hepsini bitirince bonus kazan.\n\nGörevlerin ikisi oyun modlarından gelir: her gün farklı bir tarz dene.	Claim your <b>login reward</b> every day, complete 4 quests and get a bonus when you finish them all.\n\nTwo of the quests come from game modes: try a different style every day.
+Anladım	Got it
+Sezon Bileti açıldı!	Season Pass unlocked!
+Oynadıkça <b>sezon puanı</b> topla, 30 kademede ödülleri al. Her hafta yeni sezon görevleri var!	Earn <b>season points</b> as you play and claim rewards across 30 tiers. New season quests every week!
+İttifak açıldı!	Alliance unlocked!
+Bir ittifaka katıl: üyeler <b>inşaatına yardım</b> eder, birlikte <b>haftalık patronu</b> devirirsiniz.	Join an alliance: members <b>help with your construction</b> and you take down the <b>weekly boss</b> together.
+Haftalık Lig açıldı!	Weekly League unlocked!
+Artık her savaş ve mod <b>lig puanı</b> veriyor. Haftanın sonunda sıralamana göre sandık kazan, üst lige çık!	Every battle and mode now gives <b>league points</b>. At the end of the week win a chest based on your rank and move up a league!
+Yeni mod: Kule Tırmanışı	New mode: Tower Climb
+Tek canla kat kat tırman, her kattan sonra <b>3 güçlendirmeden birini seç</b>. Günde 1 koşu ücretsiz!	Climb floor by floor with one life and <b>pick one of 3 boosts</b> after each floor. 1 free run a day!
+Yeni mod: Hayatta Kalma	New mode: Survival
+Dalga dalga gelen zombilere dayan; aralarda <b>asker, hasar ve savunma kulesi</b> al.	Hold out against waves of zombies; in between, get <b>soldiers, damage and defense towers</b>.
+Yeni mod: Patron Avı	New mode: Boss Hunt
+Her gün farklı bir patron! 75 saniyede en çok hasarı ver, <b>Bronz'dan Elmas'a</b> kademe ödülleri topla.	A different boss every day! Deal as much damage as you can in 75 seconds and collect tier rewards <b>from Bronze to Diamond</b>.
+Köy Yağması açıldı!	Village Raid unlocked!
+Kışla'da eğittiğin askerlerle başka köylere saldır: <b>ganimet</b> ve <b>kupa</b> topla, arena atla. Dikkat: sen de yağmalanabilirsin!	Attack other villages with soldiers trained at the Barracks: collect <b>loot</b> and <b>trophies</b>, climb the arenas. Careful: you can be raided too!
+Kahramanın yetenek puanı kazandı! Kahramanlar ekranındaki <b>Yetenek Ağacı</b>'ndan tarzını seç.	Your hero earned a talent point! Pick your style in the <b>Talent Tree</b> on the Heroes screen.
+Göster	Show
+Sonra	Later
+<b><color={0}>[{1}]</color> İttifak Bölgesi</b>	<b><color={0}>[{1}]</color> Alliance Territory</b>
+<b>Bölgen</b>	<b>Your region</b>
+<size=11>X:{0} Y:{1} · yeni madenler {2}sa {3}dk</size>	<size=11>X:{0} Y:{1} · new mines in {2}h {3}m</size>
+İstila	Event
+<b>Ganimet hazır</b> <size=11>{0} · hasarın {1:N0}</size>	<b>Loot ready</b> <size=11>{0} · your damage {1:N0}</size>
+Canavar devrildi! Pay %{0:0}, {1}. sıra: 	Monster down! Share {0:0}%, rank {1}: 
+Canavar kaçtı, teselli: 	The monster escaped, consolation: 
+<b>{0} sefer döndü</b> <size=11>kaynaklar kapıda</size>	<b>{0} marches back</b> <size=11>resources at the gate</size>
+<color=#ffd23f>SEN</color>	<color=#ffd23f>YOU</color>
+<color={0}>{1}</color> Sv.{2}	<color={0}>{1}</color> Lv.{2}
+{0} Sv.{1}	{0} Lv.{1}
+<b>DEVRİLDİ</b>	<b>DEFEATED</b>
+<b>{0}</b> <size=11>can %{1:0} · {2}sa {3}dk · vuruşun {4}/{5}</size>	<b>{0}</b> <size=11>health {1:0}% · {2}h {3}m · your hits {4}/{5}</size>
+Git	Go
+<b>İttifak canavarı</b> <size=11>sonraki: {0} {1:HH:mm} · her gün 13:00, 19:00, 22:00</size>	<b>Alliance monster</b> <size=11>next: {0} {1:HH:mm} · every day 13:00, 19:00, 22:00</size>
+bugün	today
+yarın	tomorrow
+<b>İttifak bölgen</b>	<b>Your alliance territory</b>
+Ortada karargâh, çevrede üyelerin. Günde 3 kez canavar çıkar: herkes vurur, ganimet hasar payına göre bölünür. 	HQ in the middle, your members around it. A monster appears 3 times a day: everyone hits it, and loot is split by damage share. 
+İttifaka katılınca üyelerin ve ittifak canavarı burada görünür. 	When you join an alliance, your members and the alliance monster appear here. 
+Madenlere dokun: önce bekçiyi yen ({0} enerji), sonra sefer gönder. Seferler: {1}/{2}.	Tap the mines: first defeat the guard ({0} energy), then send a march. Marches: {1}/{2}.
+En yakın maden	Nearest mine
+Üsse gir	Enter base
+<b><color={0}>[{1}]</color> {2}</b>  <size=12>Karargâh · Sv. {3}</size>	<b><color={0}>[{1}]</color> {2}</b>  <size=12>Headquarters · Lv. {3}</size>
+<size=12>{0} üye. Toprağımız karargâhın {1} kare çevresi: içindeki üsler +%5 üretir, madenleri %20 hızlı toplanır.</size>	<size=12>{0} members. Our territory is {1} tiles around the HQ: bases inside produce +5%, and their mines are gathered 20% faster.</size>
+İttifak ekranı	Alliance screen
+<b>Üssün</b>  <size=12>X:{0} Y:{1} · güç {2:N0}</size>	<b>Your base</b>  <size=12>X:{0} Y:{1} · power {2:N0}</size>
+<size=12><color=#8be39d>İttifak toprağındasın: +%5 üretim.</color> Toprakta boş bir kareye dokunup üssünü ücretsiz taşıyabilirsin.</size>	<size=12><color=#8be39d>You're on alliance territory: +5% production.</color> Tap an empty tile in the territory to move your base for free.</size>
+<size=12><color=#ffb02e>Toprak dışındasın.</color> Toprakta boş bir kareye dokun, ücretsiz taşın.</size>	<size=12><color=#ffb02e>You're outside the territory.</color> Tap an empty tile in the territory to move for free.</size>
+<size=12>Boş bir kareye dokunup üssünü taşıyabilirsin.</size>	<size=12>Tap an empty tile to move your base.</size>
+dönüyor	returning
+<b><color={0}>{1} madeni</color> Sv. {2}</b>  <size=12>X:{3} Y:{4}</size>	<b><color={0}>{1} mine</color> Lv. {2}</b>  <size=12>X:{3} Y:{4}</size>
+<size=12>Seferin {0} · eve dönüşe {1}sa {2}dk {3}sn\nGetireceği: {4:N0} {5}</size>	<size=12>Your march is {0} · home in {1}h {2}m {3}s\nBringing: {4:N0} {5}</size>
+Geri çağır  <size=12>(o ana kadar toplananla döner)</size>	Recall  <size=12>(returns with what it gathered so far)</size>
+<b><color={0}>{1} madeni</color> Sv. {2}</b>  <size=12>kapasite {3:N0}</size>	<b><color={0}>{1} mine</color> Lv. {2}</b>  <size=12>capacity {3:N0}</size>
+<size=12>Bekçi: <b>{0} Sv. {1}</b>. Yenersen {2}{3} ve maden açılır.\nYol {4}dk {5}sn · toplama {6}dk{7}</size>	<size=12>Guard: <b>{0} Lv. {1}</b>. Defeat it for {2}{3} and the mine opens.\nTravel {4}m {5}s · gathering {6}m{7}</size>
+ <color=#ffd23f>+{0} madalya</color>	 <color=#ffd23f>+{0} medals</color>
+ (toprak: %20 hızlı)	 (territory: 20% faster)
+BEKÇİYE SALDIR  <size=13>({0} enerji)</size>	ATTACK THE GUARD  <size=13>({0} energy)</size>
+<size=12><color=#8be39d>Bekçi yenildi, maden açık.</color> Yol {0}dk {1}sn · toplama {2}dk{3}\nSeferler: {4}/{5}</size>	<size=12><color=#8be39d>Guard defeated, mine open.</color> Travel {0}m {1}s · gathering {2}m{3}\nMarches: {4}/{5}</size>
+ <color=#8be39d>(toprak: %20 hızlı)</color>	 <color=#8be39d>(territory: 20% faster)</color>
+SEFER GÖNDER	SEND MARCH
+<size=12>İttifak üyen. Canavara birlikte vurursunuz; yardım ve bağışlar İttifak ekranında.</size>	<size=12>Your alliance member. You hit the monster together; help and donations are on the Alliance screen.</size>
+İttifak üyeleri	Alliance members
+<color=#8be39d>İttifak toprağı</color>	<color=#8be39d>Alliance territory</color>
+Toprak dışı	Outside territory
+Boş arazi	Empty land
+Üssünü buraya taşı  <size=12>(ücretsiz)</size>	Move your base here  <size=12>(free)</size>
+Yalnızca ittifak toprağına taşınabilirsin	You can only move to alliance territory
+Bu kare dolu	This tile is occupied
+<b><color={0}>{1}</color> Sv. {2}</b>  <size=12>{3}</size>	<b><color={0}>{1}</color> Lv. {2}</b>  <size=12>{3}</size>
+{0}sa {1}dk kaldı	{0}h {1}m left
+<size=12>Hasarın <b>{0:N0}</b>{1} · vuruş {2}/{3}</size>	<size=12>Your damage <b>{0:N0}</b>{1} · hits {2}/{3}</size>
+ · {0}. sıra · pay %{1:0}	 · rank {0} · share {1:0}%
+<color=#ffd23f>Sen</color>	<color=#ffd23f>You</color>
+Vuruşların bitti	No hits left
+SALDIR  <size=13>({0} enerji)</size>	ATTACK  <size=13>({0} energy)</size>
+Devrildi	Defeated
+Hasar tablosu	Damage table
+<b>Enerji: {0}/{1}</b>	<b>Energy: {0}/{1}</b>
+<size=12>5 dakikada 1 dolar{0}. Bekçi {1}, canavar vuruşu {2}.</size>	<size=12>Refills 1 every 5 minutes{0}. Guard {1}, monster hit {2}.</size>
+ · sonraki {0}:{1:00}	 · next {0}:{1:00}
+Reklam izle: +{0} enerji  <size=12>({1}/{2})</size>	Watch ad: +{0} energy  <size=12>({1}/{2})</size>
++{0} enerji	+{0} energy
+{0} elmas: +{1} enerji	{0} diamonds: +{1} energy
+<b>Hasar tablosu</b>	<b>Damage table</b>
+Şu an canavar yok.	No monster right now.
+<size=11>{0} · ganimet, verilen hasarın payına göre bölünür. 1. olana +10 elmas.</size>	<size=11>{0} · loot is split by damage share. +10 diamonds for first place.</size>
+<b><color=#ffd23f>Sen</color></b>	<b><color=#ffd23f>You</color></b>
+Henüz kimse vurmadı. İlk sen vur!	No one has hit it yet. Be the first!
+<b>Zombi İstilası</b>	<b>Zombie Invasion</b>
+<color=#8be39d>Sürüyor</color> · bitişe {0}g {1}sa	<color=#8be39d>Ongoing</color> · ends in {0}d {1}h
+Bitti · mağaza {0:dd.MM} tarihine kadar açık	Over · shop open until {0:dd.MM}
+Sonraki: {0:dd.MM ddd} (cuma–pazar)	Next: {0:dd.MM ddd} (Fri–Sun)
+<size=11>Bekçiler altına döner: yen, altın canavara vur ve devir. Madalya topla.</size>	<size=11>Guards turn golden: defeat them, hit the golden monster and take it down. Collect medals.</size>
+<b>Madalyan: <color=#ffd23f>{0}</color></b>  <size=11>bu istilada toplam {1}</size>	<b>Your medals: <color=#ffd23f>{0}</color></b>  <size=11>{1} total this invasion</size>
++hız	+speed
++parça	+shards
++2 hız	+2 speed
+<size=10>{0} altın\n{1}{2}</size>	<size=10>{0} gold\n{1}{2}</size>
+<b>İstila Mağazası</b> <size=11>{0}</size>	<b>Invasion Shop</b> <size=11>{0}</size>
+istila sırasında açılır	opens during the invasion
+{0} madalya	{0} medals
+BEKÇİYİ YEN!	DEFEAT THE GUARD!
+Maden açıldı!	Mine opened!
+Bekçi kazandı	The guard won
+\n\n<b>{0} madeni Sv. {1}</b> artık senin: askerlerini sefere gönder.	\n\n<b>{0} mine Lv. {1}</b> is now yours: send your soldiers on a march.
+Süre doldu. Biraz daha güçlenip tekrar dene.	Time's up. Get a bit stronger and try again.
+Sefer gönder	Send march
+Haritaya dön	Back to map
+CANAVARA VUR!	HIT THE MONSTER!
+{0} · vuruş {1}/{2}	{0} · hit {1}/{2}
+{0:N0} hasar!	{0:N0} damage!
+Toplam hasarın: <b>{0:N0}</b> · {1}. sıradasın\nVuruş hakkın: {2}\n\n<size=12>Canavar ölünce ya da süresi bitince ganimet hasar payına göre gelir.</size>	Your total damage: <b>{0:N0}</b> · you're rank {1}\nHits left: {2}\n\n<size=12>When the monster dies or time runs out, loot comes based on your damage share.</size>
+Sürü Savaşı	Sürü Savaşı
+İnşaat, üretim ve ödül hatırlatmaları	Construction, production and reward reminders
+app store	app store
++{0} ek elmas	+{0} bonus diamonds
+Sezon Bileti açıldı	Season Pass unlocked
++{0} hızlandırıcı	+{0} speed-ups
+Editor (sahte)	Editor (fake)
+Google Play	Google Play
+App Store	App Store
+Samsung Galaxy Store	Samsung Galaxy Store
+Amazon Appstore	Amazon Appstore
+Huawei AppGallery	Huawei AppGallery
+ (eklenmedi)	 (not added)
+Huawei Ads	Huawei Ads
+<color=#8be39d>Hesabın korunuyor! Bu bilgileri unutma.</color>	<color=#8be39d>Your account is protected! Don't forget these details.</color>
+<color=#8be39d>Hesabın Google Play Games ile korunuyor!</color>	<color=#8be39d>Your account is protected with Google Play Games!</color>
++{0} katkı puanı	+{0} contribution points
+{0} kişiye yardım ettin: +{1} katkı	You helped {0} people: +{1} contribution
+{0} çıkarıldı	{0} was removed
+İttifak dağıtıldı	Alliance disbanded
+İttifaktan ayrıldın	You left the alliance
+Vazgeç	Cancel
+{0} +{1} puan · +{2} katkı	{0} +{1} points · +{2} contribution
+Düello sandığı: 	Duel chest: 
+{0} çantada!	{0} is in your bag!
+GECE BASKINI! Zombiler ×2 ödül	NIGHT RAID! Zombies ×2 rewards
+Gece baskını!	Night raid!
+Kaçak zombi!	Runaway zombie!
+Askerler hazır!	Soldiers ready!
+{0} Sv. {1}!	{0} Lv. {1}!
+TEST: {0} (N)	TEST: {0} (N)
++ İnşaatçı\n<size=10>{0} elmas</size>	+ Builder\n<size=10>{0} diamonds</size>
+Bölümler	Levels
+SAVAŞ\n<size=13>Bölüm {0}</size>	BATTLE\n<size=13>Level {0}</size>
+Modlar\n<size=10>Bölüm 6</size>	Modes\n<size=10>Level 6</size>
+İttifak\n{0}	Alliance\n{0}
+Dünya\n<size=10>♥ {0}</size>	World\n<size=10>♥ {0}</size>
+Yağma\n<size=10>{0} kupa</size>	Raid\n<size=10>{0} trophies</size>
+TEST: Sv. {0} · kademe {1}	TEST: Lv. {0} · tier {1}
+Bilgi	Info
+Yükselt	Upgrade
+Kur	Build
+Türler ›	Types ›
+Yardım ve destek ›	Help and support ›
+BOSS!	BOSS!
+Gözetleme Kulesi seviyesi yetersiz	Watchtower level too low
+Başla	Start
+Gündüz	Day
+{0} seçildi	{0} selected
+{0} açıldı!	{0} unlocked!
+Kimlik kopyalandı	ID copied
+< Ayarlar	< Settings
+BÜYÜK İKRAMİYE!	JACKPOT!
+Zar 6 geldi	Rolled a 6
+YORULDU!	TIRED!
+Patron artık daha çok hasar alıyor	The boss now takes more damage
+ÖFKELENDİ!	ENRAGED!
+Zırhı çatladı: şimdi vur!	Its armor cracked: hit it now!
+Bölüm {0} · {1}	Level {0} · {1}
+PATRON: 	BOSS: 
+  <color=#8be39d>Yorgun ×{0:0.0}</color>	  <color=#8be39d>Tired ×{0:0.0}</color>
+Bölüm {0} tamam!  {1}. bölüm açıldı	Level {0} complete!  Level {1} unlocked
+Bölüm {0} tamam	Level {0} complete
+Yenildin	Defeated
+Zorlanıyor musun? Güç takviyesi al:	Struggling? Get a power boost:
+Boşluğa kaç!	Dodge the void!
+Buluttakini yükle	Load the cloud save
+Bu cihazdakiyle devam et	Continue with this device
+Kabul et	Accept
+Reddet	Decline
+Ekipman <color=#ff5a4d><b>!</b></color>	Gear <color=#ff5a4d><b>!</b></color>
+{0} katıldı!	{0} joined!
+{0} seviye {1}! +{2} yetenek puanı	{0} level {1}! +{2} talent points
+Kuşan	Equip
+Parçalanmaz	Can't dismantle
+Parçala\n<size=11>+{0} parça</size>	Dismantle\n<size=11>+{0} shards</size>
+ + {0} elmas	 + {0} diamonds
+{0}: {1} görünümü!	{0}: {1} skin!
+{0} alındı!	{0} claimed!
+Ödüller	Rewards
+Görevler	Quests
+Unvan yap	Set as title
+Sezon Bileti açıldı! Ücretli yolun ödülleri hazır.	Season Pass unlocked! The paid track's rewards are ready.
++{0} sezon puanı	+{0} season points
+KUŞAN	EQUIP
+Puanlar geri verildi	Points refunded
+Üssün X:{0} Y:{1} noktasına taşındı	Your base moved to X:{0} Y:{1}
+Sefer yola çıktı: {0} dk sonra döner	March sent: returns in {0} min
+zombi	zombies
+seviye	levels
+taret	turrets
+kahraman	heroes
+demir	iron
+yiyecek	food
+gece	night
+yok	none
+yolda	on the way
+topluyor	gathering
+devrildi	defeated
+madalyayla	with medals
+English	English
+Türkçe	Türkçe
+Dil: {0}	Language: {0}
+Erişilebilirlik ›	Accessibility ›
+Dil değişti. Bazı adlar oyun yeniden açılınca değişir.	Language changed. Some names update when the game restarts.
+Erişilebilirlik ve pil	Accessibility and battery
+Pil tasarrufu: {0}\n<size=11>30 FPS, daha az parçacık efekti. Telefon daha az ısınır.</size>	Battery saver: {0}\n<size=11>30 FPS, fewer particle effects. The phone runs cooler.</size>
+Büyük yazı: {0}\n<size=11>Yazılar %15 büyür. Bazı ekranlar yeniden açılınca güncellenir.</size>	Large text: {0}\n<size=11>Text is 15% larger. Some screens update after a restart.</size>
+Renk körü modu: {0}\n<size=11>Kapılarda kırmızı-yeşil yerine mavi-turuncu.</size>	Color-blind mode: {0}\n<size=11>Blue-orange instead of red-green on gates.</size>
+kötü kapı	bad gate
+<color=#9fe8ff>Web'den silme talebi ve ayrıntılar ></color>	<color=#9fe8ff>Deletion request on the web and details ></color>
+<color=#9fe8ff>Gizlilik politikası ›</color>	<color=#9fe8ff>Privacy policy ›</color>
+<color=#9fe8ff><b>Gizlilik politikasını oku ›</b></color>	<color=#9fe8ff><b>Read the privacy policy ›</b></color>
+KUSMA	VOMIT
+PATLAYICI	EXPLOSIVE
+PATRON	BOSS
+Serbest katılım	Open joining
+Onaylı katılım	Approval joining
+Sezonun bitmesine 2 gün kaldı	2 days left in the season
+KATIL	JOIN
+<color=#ffd23f><b>GANİMET</b></color>	<color=#ffd23f><b>LOOT</b></color>
+KUR	BUILD
+HIZ	FAST
+PATLA	BOOM
+YETENEK	SKILL
+<b>Bedava elmas</b>	<b>Free diamonds</b>
+<b><color=#bff4ff>KAR FIRTINASI</color></b>  <size=11>hafta sonu etkinliği</size>	<b><color=#bff4ff>SNOWSTORM</color></b>  <size=11>weekend event</size>
+KULE TIRMANIŞI	TOWER CLIMB
+Tek can, sonsuz kat. Her kattan sonra 3 güçlendirmeden birini seç. 5, 10, 20. katlarda ekipman sandığı!	One life, endless floors. Pick one of 3 boosts after each floor. Gear chests on floors 5, 10 and 20!
+PATRON AVI	BOSS HUNT
+Koşu yok, ordun hazır! {0:0} saniyede patrona en çok hasarı ver. Canı 10 kat, kademe ödülleri her gün yenilenir.	No run, your army is ready! Deal as much damage to the boss as you can in {0:0} seconds. It has 10× health; tier rewards reset every day.
+HAYATTA KALMA	SURVIVAL
+Dalga dalga zombi! Her öldürme para verir. Dalga arasında asker, hasar, şifa ve yol kenarına savunma kulesi al.	Wave after wave of zombies! Every kill gives coins. Between waves, buy soldiers, damage, healing and defense towers by the road.
+SALDIR	ATTACK
+<b><color=#ffd23f>♛ SEZON BİLETİ</color></b>\n<size=12>Görünüm, epik ekipman, parça, 350+ elmas	<b><color=#ffd23f>♛ SEASON PASS</color></b>\n<size=12>Skins, epic gear, shards, 350+ diamonds
+TOPLA	COLLECT

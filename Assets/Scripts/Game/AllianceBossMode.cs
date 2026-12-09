@@ -12,8 +12,8 @@ namespace SuruSavasi.Game
     {
         static SaveData D => GameServices.Save.Data;
         public string Id => "alliance";
-        public string Title => "İttifak Patronu";
-        public string Intro => "İTTİFAK İÇİN!";
+        public string Title => Dil.T("İttifak Patronu");
+        public string Intro => Dil.T("İTTİFAK İÇİN!");
         public int Level => Modes.HuntLevel(D);
         public float HardMul => 1;
         public float TimeLimit => Alliance.BossTime;
@@ -36,7 +36,7 @@ namespace SuruSavasi.Game
         public string Hud(BattleSim s)
         {
             float left = Mathf.Max(0, TimeLimit - s.t), f = Modes.HuntFrac(s);
-            return $"<color={(left < 10 ? "#ff8a80" : "#ffffff")}>⏱ {left:0} sn</color>   İttifak payı: %{f * Alliance.BossRunPct:0.0}";
+            return Dil.F("<color={0}>⏱ {1:0} sn</color>   İttifak payı: %{2:0.0}", (left < 10 ? "#ff8a80" : "#ffffff"), left, f * Alliance.BossRunPct);
         }
 
         float pct; string text = "";
@@ -47,7 +47,7 @@ namespace SuruSavasi.Game
             pct = Alliance.BossHit(d, frac);
             League.Add(d, Mathf.RoundToInt(frac * League.PtsHuntMax * .5f));
             Daily.Add(d, "ally_boss");
-            text = $"İttifak patronuna <b>%{pct:0.0}</b> hasar ekledin.\nPatronun toplam canı: <b>%{Alliance.TotalPct(d):0}</b> indirildi.\n<color=#ffd23f>+{Mathf.RoundToInt(frac * 20)} katkı puanı</color>";
+            text = Dil.F("İttifak patronuna <b>%{0:0.0}</b> hasar ekledin.\nPatronun toplam canı: <b>%{1:0}</b> indirildi.\n<color=#ffd23f>+{2} katkı puanı</color>", pct, Alliance.TotalPct(d), Mathf.RoundToInt(frac * 20));
             GameServices.Save.Save();
         }
 
@@ -56,7 +56,7 @@ namespace SuruSavasi.Game
             var d = D;
             float pw = Mathf.Min(380, VW - 20), px = VW / 2 - pw / 2, py = 200;
             GUI.Box(new Rect(px, py, pw, 340), "", pct >= 3 ? UiSkin.CardGold : UiSkin.Card);
-            GUI.Label(new Rect(px, py + 12, pw, 40), "İttifak için savaştın!", ModeUi.CenterBig);
+            GUI.Label(new Rect(px, py + 12, pw, 40), Dil.T("İttifak için savaştın!"), ModeUi.CenterBig);
             GUI.Label(new Rect(px + 12, py + 56, pw - 24, 90), text, ModeUi.Small);
             var bar = new Rect(px + 20, py + 152, pw - 40, 16);
             GUI.DrawTexture(bar, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(0, 0, 0, .55f), 0, 8);
@@ -65,13 +65,13 @@ namespace SuruSavasi.Game
             int left = Alliance.BossTriesLeft(d);
             if (left > 0 && Alliance.TotalPct(d) < 100)
             {
-                if (GUI.Button(new Rect(px + 20, by, pw - 40, 54), $"Tekrar saldır  <size=13>({left} hak)</size>", UiSkin.ButtonRed))
+                if (GUI.Button(new Rect(px + 20, by, pw - 40, 54), Dil.F("Tekrar saldır  <size=13>({0} hak)</size>", left), UiSkin.ButtonRed))
                 { Alliance.BossUseTry(d); GameServices.Save.Save(); v.StartMode(new AllianceBossMode()); return; }
             }
-            else GUI.Label(new Rect(px + 20, by, pw - 40, 54), Alliance.TotalPct(d) >= 100 ? "Patron devrildi! Sandıkları al." : "Bugünkü hakların bitti.", ModeUi.Center);
+            else GUI.Label(new Rect(px + 20, by, pw - 40, 54), Alliance.TotalPct(d) >= 100 ? Dil.T("Patron devrildi! Sandıkları al.") : Dil.T("Bugünkü hakların bitti."), ModeUi.Center);
             by += 66;
-            if (GUI.Button(new Rect(px + 20, by, (pw - 50) / 2, 50), "İttifak", UiSkin.Button)) { v.GoMenu(); GameFlow.I?.Show(GameScreen.Alliance); }
-            if (GUI.Button(new Rect(px + 30 + (pw - 50) / 2, by, (pw - 50) / 2, 50), "Üsse dön", UiSkin.Button)) v.GoMenu();
+            if (GUI.Button(new Rect(px + 20, by, (pw - 50) / 2, 50), Dil.T("İttifak"), UiSkin.Button)) { v.GoMenu(); GameFlow.I?.Show(GameScreen.Alliance); }
+            if (GUI.Button(new Rect(px + 30 + (pw - 50) / 2, by, (pw - 50) / 2, 50), Dil.T("Üsse dön"), UiSkin.Button)) v.GoMenu();
         }
     }
 }

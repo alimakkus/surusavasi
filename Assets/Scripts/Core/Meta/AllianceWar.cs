@@ -20,20 +20,20 @@ namespace SuruSavasi.Core.Meta
 
         public static readonly Theme[] Themes =
         {
-            new Theme { name = "İnşaat Günü", icon = "▲", hint = "Bina yükselt, üretim topla, ittifaka yardım et",
+            new Theme { name = Dil.T("İnşaat Günü"), icon = "▲", hint = Dil.T("Bina yükselt, üretim topla, ittifaka yardım et"),
                 pts = new Dictionary<string, int> { { "upgrade", 1500 }, { "gather", 80 }, { "ally_help", 60 }, { "map_gather", 400 } } },
-            new Theme { name = "Savaş Günü", icon = "★", hint = "Bölüm geç, 3 yıldız al, patron devir",
+            new Theme { name = Dil.T("Savaş Günü"), icon = "★", hint = Dil.T("Bölüm geç, 3 yıldız al, patron devir"),
                 pts = new Dictionary<string, int> { { "clear", 400 }, { "stars3", 200 }, { "boss", 600 }, { "gates", 20 }, { "map_zombie", 300 }, { "map_rally", 900 }, { "raid", 700 } } },
-            new Theme { name = "Eğitim Günü", icon = "♦", hint = "Asker eğit, yetenek aç, bağış yap",
+            new Theme { name = Dil.T("Eğitim Günü"), icon = "♦", hint = Dil.T("Asker eğit, yetenek aç, bağış yap"),
                 pts = new Dictionary<string, int> { { "train", 500 }, { "talent", 700 }, { "donate", 250 } } },
-            new Theme { name = "Meydan Okuma", icon = "♜", hint = "Kule, Hayatta Kalma ve Patron Avı",
+            new Theme { name = Dil.T("Meydan Okuma"), icon = "♜", hint = Dil.T("Kule, Hayatta Kalma ve Patron Avı"),
                 pts = new Dictionary<string, int> { { "tower_floor", 350 }, { "surv_wave", 60 }, { "hunt_tier", 600 }, { "clear", 150 }, { "map_zombie", 250 }, { "raid", 600 } } },
-            new Theme { name = "Ortak Güç", icon = "♥", hint = "İttifak patronu, bağış, yardım, görevler",
+            new Theme { name = Dil.T("Ortak Güç"), icon = "♥", hint = Dil.T("İttifak patronu, bağış, yardım, görevler"),
                 pts = new Dictionary<string, int> { { "ally_boss", 1200 }, { "donate", 300 }, { "ally_help", 80 }, { "quest", 300 }, { "map_rally", 1000 } } },
-            new Theme { name = "Topyekün Savaş", icon = "♛", hint = "Her iş puan verir (%60) · gün 4 galibiyet sayar",
+            new Theme { name = Dil.T("Topyekün Savaş"), icon = "♛", hint = Dil.T("Her iş puan verir (%60) · gün 4 galibiyet sayar"),
                 pts = null },
         };
-        public static readonly string[] DayShort = { "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz" };
+        public static readonly string[] DayShort = { Dil.T("Pzt"), Dil.T("Sal"), Dil.T("Çar"), Dil.T("Per"), Dil.T("Cum"), Dil.T("Cmt"), Dil.T("Paz") };
 
         static DateTime Now => Alliance.Clock();
         public static int DayIndex(DateTime t) => ((int)t.DayOfWeek + 6) % 7;
@@ -192,7 +192,7 @@ namespace SuruSavasi.Core.Meta
             if (d.warPendRes != 0) { d.warPendRes = 0; d.warPendWeek = 0; }
             else d.warDone = true;
             d.allyCoins += c == 1 ? 150 : 60; d.speedTokens += c == 1 ? 2 : 1;
-            Alliance.Say(d, "Sistem", c == 1 ? "İttifak düellosunu kazandık! Ödüller dağıtıldı." : "Düelloyu kaybettik. Teselli sandıkları dağıtıldı.");
+            Alliance.Say(d, Dil.T("Sistem"), c == 1 ? Dil.T("İttifak düellosunu kazandık! Ödüller dağıtıldı.") : Dil.T("Düelloyu kaybettik. Teselli sandıkları dağıtıldı."));
         }
 
         // ---------------- Bugünkü katkı sıralaması ----------------
@@ -202,7 +202,7 @@ namespace SuruSavasi.Core.Meta
             var mem = Alliance.MembersOf(d); float sum = 0;
             foreach (var m in mem) if (!m.me) sum += m.activity * m.activity;
             var list = new List<(string, int, bool)>();
-            foreach (var m in mem) list.Add(m.me ? ("Sen", s.mine, true) : (m.name, sum <= 0 ? 0 : (int)(bots * m.activity * m.activity / sum), false));
+            foreach (var m in mem) list.Add(m.me ? (Dil.T("Sen"), s.mine, true) : (m.name, sum <= 0 ? 0 : (int)(bots * m.activity * m.activity / sum), false));
             list.Sort((a, b) => b.Item2.CompareTo(a.Item2));
             return list;
         }

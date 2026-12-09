@@ -1,3 +1,4 @@
+using SuruSavasi.Core;
 using System;
 
 namespace SuruSavasi.Services
@@ -35,7 +36,7 @@ namespace SuruSavasi.Services
             string n = (storeName ?? "").ToLowerInvariant();
             if (n.Contains("editor")) return "editor";
             if (n.Contains("google")) return "google";
-            if (n.Contains("app store") || n.Contains("apple")) return "apple";
+            if (n.Contains(Dil.T("app store")) || n.Contains("apple")) return "apple";
             if (n.Contains("samsung")) return "samsung";
             if (n.Contains("amazon")) return "amazon";
             if (n.Contains("huawei")) return "huawei";
@@ -56,10 +57,10 @@ namespace SuruSavasi.Services
             if (def.id == Catalog.HeroPack)
             {
                 LastPackText = Core.Meta.Packs.GrantHeroPack(data);
-                if (LastPackText == "BONUS") { GameServices.Wallet.Add(Currency.Diamonds, Core.Meta.Packs.HeroPackGems, "purchase:" + def.id); LastPackText = $"+{Core.Meta.Packs.HeroPackGems} ek elmas"; }
+                if (LastPackText == "BONUS") { GameServices.Wallet.Add(Currency.Diamonds, Core.Meta.Packs.HeroPackGems, "purchase:" + def.id); LastPackText = Dil.F("+{0} ek elmas", Core.Meta.Packs.HeroPackGems); }
             }
-            if (def.id == Catalog.SeasonPass) { Core.Meta.Season.UnlockPremium(data); LastPackText = "Sezon Bileti açıldı"; }
-            if (def.id == Catalog.SpeedPack) { Core.Meta.Packs.GrantSpeedPack(data); LastPackText = $"+{Core.Meta.Packs.SpeedPackTokens} hızlandırıcı"; }
+            if (def.id == Catalog.SeasonPass) { Core.Meta.Season.UnlockPremium(data); LastPackText = Dil.T("Sezon Bileti açıldı"); }
+            if (def.id == Catalog.SpeedPack) { Core.Meta.Packs.GrantSpeedPack(data); LastPackText = Dil.F("+{0} hızlandırıcı", Core.Meta.Packs.SpeedPackTokens); }
             if (def.id == Catalog.NoAds || def.id == Catalog.StarterPack)
             {
                 data.noAds = true;

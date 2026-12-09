@@ -20,16 +20,16 @@ namespace SuruSavasi.Core.Meta
 
         public static readonly BuildingDef[] Defs =
         {
-            new BuildingDef { kind = BuildingKind.Farm, name = "Çiftlik", gold = 40, iron = 20, g = 1.5f, effect = e => $"Dakikada {F1(.8f * e)} yiyecek", extra = m => $"Kahraman canı +%{Math.Round(4f * m)}" },
-            new BuildingDef { kind = BuildingKind.Mine, name = "Altın Madeni", iron = 30, food = 30, g = 1.5f, effect = e => $"Dakikada {F1(1f * e)} altın", extra = m => $"Zafer altını +%{Math.Round(4f * m)}" },
-            new BuildingDef { kind = BuildingKind.Quarry, name = "Demir Ocağı", gold = 40, food = 20, g = 1.5f, effect = e => $"Dakikada {F1(.7f * e)} demir", extra = m => $"Yetenek bekleme −%{Math.Round(2f * m)}" },
-            new BuildingDef { kind = BuildingKind.Armory, name = "Silahhane", gold = 80, iron = 50, g = 1.6f, effect = e => $"Ateş gücü +%{Math.Round(5 * e)}", extra = m => $"Yetenek +%{5 * m}, yeni silahlar açar" },
-            new BuildingDef { kind = BuildingKind.Barracks, name = "Kışla", gold = 60, food = 40, g = 1.6f, effect = e => $"Başlangıç gücü +%{Math.Round(6 * e)}", extra = m => $"+{2 * m} asker" },
-            new BuildingDef { kind = BuildingKind.Hospital, name = "Hastane", gold = 70, food = 50, g = 1.55f, effect = e => $"Savaşta can yenilenmesi %{F1(.2f * e)}/sn", extra = m => $"Kahraman canı +%{Math.Round(2f * m)}" },
-            new BuildingDef { kind = BuildingKind.Tower, name = "Gözetleme Kulesi", gold = 60, iron = 60, g = 1.55f, effect = e => $"Ateş hızı +%{Math.Round(1.2f * e)}", extra = m => "" },
-            new BuildingDef { kind = BuildingKind.Market, name = "Pazar", gold = 80, iron = 30, food = 30, g = 1.55f, effect = e => $"Takas oranı %{Math.Round(TradeRateFor(e) * 100)}", extra = m => $"Zafer demir/yiyeceği +%{Math.Round(1f * m)}" },
-            new BuildingDef { kind = BuildingKind.Headquarters, name = "Karargâh", gold = 150, iron = 100, food = 100, g = 1.7f, effect = e => $"Diğer binalar en fazla Sv. {Progress.CapFromHq((int)Math.Round(e))}", extra = m => "" },
-            new BuildingDef { kind = BuildingKind.Wall, name = "Kale Duvarı", iron = 60, food = 30, g = 1.6f, effect = e => $"Alınan hasar −%{Math.Round(3 * e)}", extra = m => $"Ek hasar −%{4 * m}" },
+            new BuildingDef { kind = BuildingKind.Farm, name = Dil.T("Çiftlik"), gold = 40, iron = 20, g = 1.5f, effect = e => Dil.F("Dakikada {0} yiyecek", F1(.8f * e)), extra = m => Dil.F("Kahraman canı +%{0}", Math.Round(4f * m)) },
+            new BuildingDef { kind = BuildingKind.Mine, name = Dil.T("Altın Madeni"), iron = 30, food = 30, g = 1.5f, effect = e => Dil.F("Dakikada {0} altın", F1(1f * e)), extra = m => Dil.F("Zafer altını +%{0}", Math.Round(4f * m)) },
+            new BuildingDef { kind = BuildingKind.Quarry, name = Dil.T("Demir Ocağı"), gold = 40, food = 20, g = 1.5f, effect = e => Dil.F("Dakikada {0} demir", F1(.7f * e)), extra = m => Dil.F("Yetenek bekleme −%{0}", Math.Round(2f * m)) },
+            new BuildingDef { kind = BuildingKind.Armory, name = Dil.T("Silahhane"), gold = 80, iron = 50, g = 1.6f, effect = e => Dil.F("Ateş gücü +%{0}", Math.Round(5 * e)), extra = m => Dil.F("Yetenek +%{0}, yeni silahlar açar", 5 * m) },
+            new BuildingDef { kind = BuildingKind.Barracks, name = Dil.T("Kışla"), gold = 60, food = 40, g = 1.6f, effect = e => Dil.F("Başlangıç gücü +%{0}", Math.Round(6 * e)), extra = m => Dil.F("+{0} asker", 2 * m) },
+            new BuildingDef { kind = BuildingKind.Hospital, name = Dil.T("Hastane"), gold = 70, food = 50, g = 1.55f, effect = e => Dil.F("Savaşta can yenilenmesi %{0}/sn", F1(.2f * e)), extra = m => Dil.F("Kahraman canı +%{0}", Math.Round(2f * m)) },
+            new BuildingDef { kind = BuildingKind.Tower, name = Dil.T("Gözetleme Kulesi"), gold = 60, iron = 60, g = 1.55f, effect = e => Dil.F("Ateş hızı +%{0}", Math.Round(1.2f * e)), extra = m => "" },
+            new BuildingDef { kind = BuildingKind.Market, name = Dil.T("Pazar"), gold = 80, iron = 30, food = 30, g = 1.55f, effect = e => Dil.F("Takas oranı %{0}", Math.Round(TradeRateFor(e) * 100)), extra = m => Dil.F("Zafer demir/yiyeceği +%{0}", Math.Round(1f * m)) },
+            new BuildingDef { kind = BuildingKind.Headquarters, name = Dil.T("Karargâh"), gold = 150, iron = 100, food = 100, g = 1.7f, effect = e => Dil.F("Diğer binalar en fazla Sv. {0}", Progress.CapFromHq((int)Math.Round(e))), extra = m => "" },
+            new BuildingDef { kind = BuildingKind.Wall, name = Dil.T("Kale Duvarı"), iron = 60, food = 30, g = 1.6f, effect = e => Dil.F("Alınan hasar −%{0}", Math.Round(3 * e)), extra = m => Dil.F("Ek hasar −%{0}", 4 * m) },
         };
 
         public static BuildingDef Def(BuildingKind k) { foreach (var d in Defs) if (d.kind == k) return d; return Defs[0]; }
