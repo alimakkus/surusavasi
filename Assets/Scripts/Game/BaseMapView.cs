@@ -61,7 +61,7 @@ namespace SuruSavasi.Game
         float evTimer = 8, nextTick;
 
         // Seçim ve pencereler
-        enum Popup { None, Upgrade, Info, Trade, Settings, Defense, Train, Builder, Founder, Notif, Support, Away, Access }
+        enum Popup { None, Upgrade, Info, Trade, Settings, Defense, Train, Builder, Founder, Notif, Support, Away, Access, News }
         BuildingKind? sel;
         Popup popup;
         Rect popupRect;
@@ -763,6 +763,7 @@ namespace SuruSavasi.Game
             AllianceHudButton(x0 + w - 104, 158);
             WorldHudButton(x0 + w - 104, 208);
             RaidHudButton(x0 + w - 104, 258);
+            NewsHudButton(x0 + w - 104, 310);
 
             FounderHudButton(x0);
 
@@ -900,7 +901,7 @@ namespace SuruSavasi.Game
         void DrawPopup()
         {
             GUI.DrawTexture(new Rect(0, 0, VW, 800), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, new Color(0, 0, 0, .55f), 0, 0);
-            float w = Mathf.Min(400, VW - 24), x = VW / 2 - w / 2, h = popup == Popup.Settings ? 640 : popup == Popup.Access ? 470 : popup == Popup.Support ? 470 : popup == Popup.Away ? AwayHeight() : popup == Popup.Notif ? 440 : popup == Popup.Defense ? 340 : popup == Popup.Train ? 380 : popup == Popup.Builder ? 340 : popup == Popup.Founder ? 440 : popup == Popup.Upgrade && BaseLogic.Busy(D, popKind) && Alliance.Joined(D) ? 470 : 420, y = 400 - h / 2;
+            float w = Mathf.Min(400, VW - 24), x = VW / 2 - w / 2, h = popup == Popup.Settings ? 640 : popup == Popup.News ? 620 : popup == Popup.Access ? 470 : popup == Popup.Support ? 470 : popup == Popup.Away ? AwayHeight() : popup == Popup.Notif ? 440 : popup == Popup.Defense ? 340 : popup == Popup.Train ? 380 : popup == Popup.Builder ? 340 : popup == Popup.Founder ? 440 : popup == Popup.Upgrade && BaseLogic.Busy(D, popKind) && Alliance.Joined(D) ? 470 : 420, y = 400 - h / 2;
             popupRect = new Rect(x, y, w, h);
             GUI.Box(popupRect, "", card);
             if (GUI.Button(new Rect(x + w - 48, y + 8, 40, 40), "✕", new GUIStyle(btn) { fontSize = Access.Fs(16) })) { popup = Popup.None; return; }
@@ -914,6 +915,7 @@ namespace SuruSavasi.Game
             if (popup == Popup.Founder) { FounderPopup(x, y, w, h, head); return; }
             if (popup == Popup.Support) { SupportPopup(x, y, w, h, head); return; }
             if (popup == Popup.Access) { AccessPopup(x, y, w, h, head); return; }
+            if (popup == Popup.News) { NewsPopup(x, y, w, h, head); return; }
             if (popup == Popup.Away) { AwayPopup(x, y, w, h, head); return; }
             if (popup == Popup.Notif)
             {

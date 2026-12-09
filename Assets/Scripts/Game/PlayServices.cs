@@ -154,6 +154,7 @@ namespace SuruSavasi.Game
                     }
                 }
                 if (changed) { PlayerPrefs.SetString(Key, string.Join(",", sent)); PlayerPrefs.Save(); }
+                PlayLeaderboards.SubmitAll(d);
             }
             catch (Exception e) { Debug.LogWarning("[PlayGames] başarım: " + e.Message); }
             finally { busy = false; }
@@ -188,6 +189,59 @@ namespace SuruSavasi.Game
                 var client = new AndroidJavaClass("com.google.android.gms.games.PlayGames").CallStatic<AndroidJavaObject>("getAchievementsClient", activity);
                 var intent = await PlayJava.Await(client.Call<AndroidJavaObject>("getAchievementsIntent"));
                 if (intent != null) activity.Call("startActivityForResult", intent, 9003);
+            }
+            catch (Exception e) { Debug.LogWarning("[PlayGames] " + e.Message); }
+#endif
+        }
+    }
+
+    /// <summary>Google Play Games skor tabloları: Kule Tırmanışı (en yüksek kat), Hayatta Kalma (en iyi dalga), toplam yıldız.
+    /// Rekor arttıkça gönderilir (PlayAchievements.Tick ile birlikte). Kimlikler derlemede games-ids.xml'den (suru_lb_tower gibi).</summary>
+    public static class PlayLeaderboards
+    {
+        public static readonly string[] Keys = { "tower", "surv", "stars" };
+
+        static long Value(SaveData d, string k) =>
+            k == "tower" ? d.towerBest : k == "surv" ? d.survBest : Core.Meta.Progress.TotalStars(d);
+
+        public static void SubmitAll(SaveData d)
+        {
+            foreach (var k in Keys)
+            {
+                long v = Value(d, k);
+                string pk = "suru_pgs_lb_" + k;
+                if (v <= 0 || v <= long.Parse(PlayerPrefs.GetString(pk, "0"))) continue;
+                if (Submit(k, v)) { PlayerPrefs.SetString(pk, v.ToString()); PlayerPrefs.Save(); }
+            }
+        }
+
+        static bool Submit(string key, long score)
+        {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            string id = PlayJava.StringRes("suru_lb_" + key);
+            if (string.IsNullOrEmpty(id)) return false;
+            new AndroidJavaClass("com.google.android.gms.games.PlayGames").CallStatic<AndroidJavaObject>("getLeaderboardsClient", PlayJava.Activity()).Call("submitScore", id, score);
+            Debug.Log($"[PlayGames] skor gönderildi: {key} {score}");
+            return true;
+#else
+            return false;
+#endif
+        }
+
+        /// <summary>Skor tablosunu açar; key null ise hepsinin listesi.</summary>
+        public static async void Show(string key, Action<string> toast)
+        {
+            if (!PlayGames.Available) return;
+            if (!await PlayGames.Authenticated(true)) { toast?.Invoke(Dil.T("Google Play Games girişi yapılmadı")); return; }
+#if UNITY_ANDROID && !UNITY_EDITOR
+            try
+            {
+                var activity = PlayJava.Activity();
+                var client = new AndroidJavaClass("com.google.android.gms.games.PlayGames").CallStatic<AndroidJavaObject>("getLeaderboardsClient", activity);
+                string id = key != null ? PlayJava.StringRes("suru_lb_" + key) : null;
+                var task = string.IsNullOrEmpty(id) ? client.Call<AndroidJavaObject>("getAllLeaderboardsIntent") : client.Call<AndroidJavaObject>("getLeaderboardIntent", id);
+                var intent = await PlayJava.Await(task);
+                if (intent != null) activity.Call("startActivityForResult", intent, 9004);
             }
             catch (Exception e) { Debug.LogWarning("[PlayGames] " + e.Message); }
 #endif

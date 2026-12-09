@@ -176,5 +176,20 @@ def main():
             prev.paste(im, (c * 132 + 2, t * 132 + 2), im)
     prev.save(os.path.join(HERE, 'preview.png'))
     print(f'{len(meta)} başarım, toplam {total} puan -> {os.path.getsize(z) // 1024} KB')
+    # skor tabloları (Play Console'da elle 3 tane oluşturulur; simgeleri ve eşleme dosyası buradan)
+    lb_dir = os.path.join(HERE, 'leaderboard_icons'); os.makedirs(lb_dir, exist_ok=True)
+    rows = []
+    for key, en, tr, emb in LEADERBOARDS:
+        icon(emb, 2).save(os.path.join(lb_dir, f'leaderboard_{key}.png'), optimize=True)
+        rows.append(f'{key}\t{en}')
+    io.open(os.path.join(HERE, 'leaderboards_map.txt'), 'w', encoding='utf-8', newline='\n').write(
+        '# oyun anahtarı <TAB> Play Console İngilizce adı (skor tabloları)\n' + '\n'.join(rows) + '\n')
+    print(f'{len(rows)} skor tablosu simgesi -> leaderboard_icons/')
+
+LEADERBOARDS = [  # anahtar, İngilizce ad, Türkçe ad, simge
+    ('tower', 'Tower Climb', 'Kule Tırmanışı', 'tower'),
+    ('surv', 'Survival', 'Hayatta Kalma', 'surv'),
+    ('stars', 'Total Stars', 'Toplam Yıldız', 'stars'),
+]
 
 if __name__ == '__main__': main()

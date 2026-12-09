@@ -1981,3 +1981,8 @@ SALDIR	ATTACK
 TOPLA	COLLECT
 patron/elit	bosses/elites
 Play Games ›	Play Games ›
+Sıralamalar ›	Leaderboards ›
+Duyurular	News
+<color=#ff8a80>YENİ</color> · 	<color=#ff8a80>NEW</color> · 
+Git ›	Go ›
+Rekor · Sıralama ›	Record · Ranking ›

@@ -58,6 +58,14 @@ namespace SuruSavasi.Game
             return art;
         }
 
+        /// <summary>Rekor yazısı; Play Games açıksa dokununca o modun dünya sıralaması açılır.</summary>
+        static void RecordCaption(Rect art, string main, string lb)
+        {
+            bool pgs = PlayGames.Available;
+            Caption(art, pgs ? Dil.T("Rekor · Sıralama ›") : Dil.T("Rekor"), main);
+            if (pgs && GUI.Button(new Rect(art.x - 6, art.yMax + 2, art.width + 12, 44), "", GUIStyle.none)) { SoundFx.Play("click"); PlayLeaderboards.Show(lb, null); }
+        }
+
         static void Caption(Rect art, string top, string main) =>
             GUI.Label(new Rect(art.x - 6, art.yMax + 2, art.width + 12, 44), $"<size=11>{top}</size>\n<b>{main}</b>", ModeUi.Small);
 
@@ -109,7 +117,7 @@ namespace SuruSavasi.Game
             }
             GUI.DrawTexture(new Rect(art.center.x - 2, art.y + 6, 3, 14), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, Color.white, 0, 0);
             GUI.DrawTexture(new Rect(art.center.x + 1, art.y + 6 + Mathf.Sin(t * 4), 15, 8), Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, ModeUi.C("#ff5a4d"), 0, 2);
-            Caption(art, Dil.T("Rekor"), Dil.F("Kat {0}", d.towerBest));
+            RecordCaption(art, Dil.F("Kat {0}", d.towerBest), "tower");
 
             Header(r, Dil.T("KULE TIRMANIŞI"), Dil.T("Tek can, sonsuz kat. Her kattan sonra 3 güçlendirmeden birini seç. 5, 10, 20. katlarda ekipman sandığı!"));
             if (!Modes.TowerOpen(d)) { Locked(r, Modes.TowerUnlock); return; }
@@ -192,7 +200,7 @@ namespace SuruSavasi.Game
                     float zx = art.x + Mathf.Repeat(Time.time * 14 + i * 48, art.width - 20);
                     DialogBox.DrawSprite(new Rect(zx - 8, art.yMax - 46, 36, 44), z);
                 }
-            Caption(art, Dil.T("Rekor"), Dil.F("Dalga {0}", d.survBest));
+            RecordCaption(art, Dil.F("Dalga {0}", d.survBest), "surv");
 
             Header(r, Dil.T("HAYATTA KALMA"), Dil.T("Dalga dalga zombi! Her öldürme para verir. Dalga arasında asker, hasar, şifa ve yol kenarına savunma kulesi al."));
             if (!Modes.SurvOpen(d)) { Locked(r, Modes.SurvUnlock); return; }

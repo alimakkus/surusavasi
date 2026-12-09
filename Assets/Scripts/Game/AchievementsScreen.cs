@@ -17,8 +17,10 @@ namespace SuruSavasi.Game
             var d = D;
             if (GUI.Button(new Rect(x0, 48, 90, 40), Dil.T("‹ Geri"), UiSkin.Button)) { flow.Show(GameScreen.Daily); return; }
             bool pgs = PlayGames.Available;
-            if (pgs && GUI.Button(new Rect(x0 + w - 120, 48, 120, 40), Dil.T("Play Games ›"), new GUIStyle(UiSkin.ButtonGreen) { fontSize = Access.Fs(14) }))
+            if (pgs && GUI.Button(new Rect(x0 + w - 120, 44, 120, 26), Dil.T("Play Games ›"), new GUIStyle(UiSkin.ButtonGreen) { fontSize = Access.Fs(12) }))
             { SoundFx.Play("click"); PlayAchievements.Show(flow.ShowToast); }
+            if (pgs && GUI.Button(new Rect(x0 + w - 120, 72, 120, 22), Dil.T("Sıralamalar ›"), new GUIStyle(UiSkin.Button) { fontSize = Access.Fs(11) }))
+            { SoundFx.Play("click"); PlayLeaderboards.Show(null, flow.ShowToast); }
             int score = Achievements.Score(d), max = Achievements.All.Length * 3;
             string ttl = Achievements.Title(d);
             GUI.Label(new Rect(x0 + 100, 44, w - (pgs ? 226 : 100), 26), Dil.F("<b>Başarımlar</b>   <color=#ffd23f>{0}/{1} rozet</color>", score, max), new GUIStyle(UiSkin.Label) { richText = true });

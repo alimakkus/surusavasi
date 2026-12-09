@@ -65,6 +65,11 @@ namespace SuruSavasi.Game
         /// <summary>Otomatik ekran görüntüsü için: 1 Ayarlar, 2 Destek, 0 kapalı.</summary>
         internal void ShotPopup(int which)
         {
+            if (which == 5)
+            {
+                News.SetForTest("{\"items\":[{\"id\":\"t1\",\"date\":\"2026-12-12\",\"action\":\"modes\",\"tr\":{\"title\":\"Kar Fırtınası başlıyor!\",\"body\":\"Bu hafta sonu fırtınaya gir, her zaferde sezon puanı ve elmas kazan.\"},\"en\":{\"title\":\"The Snowstorm is coming!\",\"body\":\"Enter the storm this weekend and earn season points and diamonds with every victory.\"}},{\"id\":\"t0\",\"date\":\"2026-12-01\",\"tr\":{\"title\":\"Sürü Savaşı'na hoş geldin\",\"body\":\"Duyurular burada görünür. İyi savaşlar komutan!\"},\"en\":{\"title\":\"Welcome to Sürü Savaşı\",\"body\":\"Announcements show up here. Good luck, commander!\"}}]}"); // l10n:skip
+                popup = Popup.News; return;
+            }
             if (which == 3) { away = Away.Build(D, BaseLogic.Now - 4L * 24 * 3600 * 1000, BaseLogic.Now); awayShown = true; popup = away != null ? Popup.Away : Popup.None; return; }
             popup = which == 1 ? Popup.Settings : which == 2 ? Popup.Support : which == 4 ? Popup.Access : Popup.None;
         }

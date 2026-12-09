@@ -1,0 +1,4 @@
+# oyun anahtarı <TAB> Play Console İngilizce adı (skor tabloları)
+tower	Tower Climb
+surv	Survival
+stars	Total Stars
